@@ -4,6 +4,7 @@ plugins {
     signing
     `java-platform`
     `maven-publish`
+    `version-catalog`
 }
 
 group = "education.cccp"
@@ -412,14 +413,25 @@ val selectedCatalogue = layout.projectDirectory.file(
         "gradle/libs.versions.toml"
     },
 )
+
+// The `version-catalog` plugin exposes the `catalog.versionCatalog` component: it
+// is what generates the Gradle Module Metadata (`.module`) declaring the
+// `versionCatalogElements` variant (category=platform, usage=version-catalog).
+// Publishing the raw `.toml` artifact alone (ab8c06d) dropped the `.module`, so
+// `from("education.cccp:workspace-catalog:…")` fails with "No matching variant".
+catalog {
+    versionCatalog {
+        from(files(selectedCatalogue))
+    }
+}
+
 publishing {
     publications {
         create<MavenPublication>("workspaceCatalog") {
             groupId = "education.cccp"
             artifactId = "workspace-catalog"
-            artifact(selectedCatalogue) { extension = "toml" }
+            from(components["versionCatalog"])
             pom {
-                packaging = "toml"
                 name.set("CCCP Education Workspace Catalog")
                 description.set("Version catalog for CCCP Education plugins — single source of truth for cross-borough versions, consumed via settings.gradle.kts versionCatalogs { from(...) }")
                 url.set("https://github.com/cccp-education/workspace-bom")
