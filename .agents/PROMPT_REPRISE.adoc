@@ -12,3 +12,6 @@ mis à jour à chaque clôture).
 Portabilité CI livrée : image \`cccp-ci-base\`, \`ci/run.sh\`, adapter fin.
 Rapport \`.agents/sessions/355-gbl-013-ci-portability.adoc\`. Reste : US-5→US-9 (cadrage racine
 \`.agents/CADRAGE_EPIC_GBL_013_PORTABILITE_CI.adoc\`).
+
+== Canal dual (2026-11-30, S-361)
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut de resolution `central`. Detail : `.agents/sessions/361-canal-dual-*.adoc`.
