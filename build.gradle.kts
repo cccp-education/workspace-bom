@@ -405,7 +405,7 @@ publishing {
 // Même cycle release que le BOM (même commit, même bundle nmcp). GBL-014 : le
 // artefact publié est la projection du canal (JitPack ou Central), jamais le
 // catalogue de l'autre canal.
-val publicationChannel = providers.gradleProperty("channel").getOrElse("jitpack")
+val publicationChannel = providers.gradleProperty("channel").getOrElse("central")
 val selectedCatalogue = layout.projectDirectory.file(
     if (publicationChannel == "central") {
         "gradle/central/libs.versions.toml"

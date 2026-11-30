@@ -19,7 +19,7 @@ cd "$ROOT"
 
 job="${1:-}"
 # GBL-014 — publication channel (jitpack default until the Sonatype reset).
-channel="${CHANNEL:-jitpack}"
+channel="${CHANNEL:-central}"
 
 contracts=(
   agent-contracts
