@@ -462,3 +462,7 @@ publication Maven Central TODO session 017.
 * `CiPortabilityJobsAudit` + `CiPortabilityMain` (source set `test`, zéro
   publication). Total agent-contracts : 7 tests ajoutés.
 
+
+== Session 361 (2026-11-30) — canal dual
+
+Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.

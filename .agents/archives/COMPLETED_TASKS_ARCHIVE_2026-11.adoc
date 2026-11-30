@@ -387,3 +387,5 @@
   `setup-qemu@v4` (`ee2ed31` magic-stick, `5705b89` conventions).
 * `Build ISO` `44197533337` ✅, `ci-image` `44197536562` ✅ ;
   **0 alerte « Node.js 20 »** sur tout le périmètre audité.
+
+[2026-11-30] Session 361 — canal dual (Central + Portal), JitPack desactive, defaut `central` ; publication Central/Portal, migration central, conventions 0.0.20, BOM 0.0.140.
