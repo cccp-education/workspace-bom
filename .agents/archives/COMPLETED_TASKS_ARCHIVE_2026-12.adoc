@@ -1,0 +1,24 @@
+= Archive des tâches complétées — Décembre 2026
+
+== Session 362 — 2026-12-01 — catalogue 0.0.141 (bakery-plugin 0.0.41)
+
+=== Fait
+* `gradle/libs.versions.toml` : `workspace-bom 0.0.140 → 0.0.141`,
+  `bakery-plugin 0.0.40 → 0.0.41` ; projection Central régénérée ;
+  `PlatformCatalogAlignmentTest` ré-alignée.
+* Release DAG pilotée depuis bakery (S-286) : commit `5eac6f5`, N0 contracts ✅,
+  Central bundle `01b1515a`, propagation repo1 200.
+
+== Session 363 — 2026-12-01 — catalogue 0.0.142 (bakery 0.0.42, conventions 0.0.21)
+
+=== Fait
+* `gradle/libs.versions.toml` : `workspace-bom 0.0.141 → 0.0.142`,
+  `bakery-plugin 0.0.41 → 0.0.42`, `conventions-plugin 0.0.20 → 0.0.21` ;
+  projection Central régénérée ; gardes ré-alignées.
+* Release DAG pilotée depuis bakery (S-287, séquence A → C → B) : commit
+  `dfd0ebd`, N0 contracts ✅ (`46569802025`), Central bundle `4b0970e9`,
+  propagation repo1 200.
+
+=== Prochaine session (364)
+* Adoption chez les consommateurs (rollout `conventions-plugin 0.0.21`) ;
+  `Check · slider` rouge préexistant (marker `slider 0.0.20`).

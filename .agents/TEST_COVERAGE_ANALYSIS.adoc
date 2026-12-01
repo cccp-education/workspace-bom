@@ -466,3 +466,16 @@ publication Maven Central TODO session 017.
 == Session 361 (2026-11-30) — canal dual
 
 Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
+
+== Session 362 (2026-12-01) — catalogue 0.0.141
+
+`PlatformCatalogAlignmentTest` : assertions `workspace-bom = 0.0.141` et
+`bakery-plugin = 0.0.41` (version alignment, aucun comportement change).
+Preuve = CI N0 contracts.
+
+== Session 363 (2026-12-01) — catalogue 0.0.142
+
+`PlatformCatalogAlignmentTest` : assertions `workspace-bom = 0.0.142`,
+`bakery-plugin = 0.0.42`, `conventions-plugin = 0.0.21` (version alignment).
+Projetion `gradle/central/libs.versions.toml` regeneree. Preuve = CI
+`46569802025` (N0 contracts ✅).
