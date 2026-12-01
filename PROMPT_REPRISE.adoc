@@ -1,5 +1,15 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 362 terminée — catalogue 0.0.141 (bakery-plugin 0.0.41)
+
+* Release DAG pilotée depuis bakery (S-286) : `workspace-bom`/`workspace-catalog
+  **0.0.141** déclare `bakery-plugin 0.0.41`. Commit `5eac6f5`, Central bundle
+  `01b1515a-571d-4ef7-875f-39f46950d286`, propagation repo1 200.
+* `PlatformCatalogAlignmentTest` ré-alignée ; N0 contracts ✅.
+* Échecs non imputables : `Check · slider` (marker slider préexistant) ; shard
+  BDD bakery transitoire (vert au rerun).
+* Rapport `.agents/sessions/362-bom-0.0.141-bakery-0.0.41.adoc`.
+
 == Session 360 terminée — GBL-014-5 / 5b / 4
 
 * **US-5 ✅ hors `bakery`** : **20 dépôts publics + `workspace-bom`** (root + 10 contrats

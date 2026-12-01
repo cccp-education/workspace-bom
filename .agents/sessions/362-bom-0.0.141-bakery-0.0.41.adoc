@@ -1,0 +1,42 @@
+= Session 362 — catalogue 0.0.141 (bakery-plugin 0.0.41)
+:session: 362
+:date: 2026-12-01
+:type: release DAG (pilotée depuis bakery S-286), canal dual
+:statut: TERMINEE
+
+== Contexte
+
+Release `bakery-plugin 0.0.41` (EPIC BKY-ARTICLE-IMAGES, dogfooding + 2 fixes)
+pilotée depuis le borough bakery (S-286). Le catalogue MEMPHIS doit déclarer
+`bakery-plugin 0.0.41` **avant** la publication bakery (ordre DAG N0 → N2).
+
+== Livré (ce borough)
+
+* `gradle/libs.versions.toml` : `workspace-bom 0.0.140 → 0.0.141`,
+  `bakery-plugin 0.0.40 → 0.0.41` (source JitPack).
+* `gradle/central/libs.versions.toml` : projection régénérée via
+  `./gradlew generateCentralCatalogue` (2 lignes).
+* `PlatformCatalogAlignmentTest` : garde ré-alignée (`0.0.141` + `bakery-plugin
+  0.0.41`).
+* Commit `5eac6f5`.
+
+== Validation
+
+* CI `runAllTests` `46556532629` : **N0 · contracts (11 builds) ✅**, Bakery
+  unit + functional shards ✅, `Check · {planner,dashboard,api-key-pool} ✅`.
+* Échecs **non imputables** : `Check · slider` (rouge préexistant — marker
+  `slider 0.0.20` absent de Central/Portal) ; `Bakery · bdd-shard-lang-switch-
+  ecosystem` transitoire (nmcp introuvable au 1er run) → **vert au rerun**.
+
+== Publication
+
+* `workspace-bom` + `workspace-catalog` **0.0.141** — Central bundle
+  `01b1515a-571d-4ef7-875f-39f46950d286` (AUTOMATIC), propagation repo1 200
+  (pom + toml + bom).
+
+== Note gouvernance
+
+La garde « central-channel task » des conventions défaut `jitpack` alors que
+les settings défautent `central` : la release exige `-Pchannel=central`
+(sinon `publishAggregationToCentralPortal` échoue après l'upload nmcp). À
+aligner côté ABIDJAN.
