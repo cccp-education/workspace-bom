@@ -22,3 +22,16 @@
 === Prochaine session (364)
 * Adoption chez les consommateurs (rollout `conventions-plugin 0.0.21`) ;
   `Check · slider` rouge préexistant (marker `slider 0.0.20`).
+
+== Session 364 — 2026-12-01 — catalogue 0.0.143 (conventions 0.0.22, wrapper 9.9.3)
+
+=== Fait
+* `workspace-bom 0.0.142 → 0.0.143`, `conventions-plugin 0.0.21 → 0.0.22`
+  (bakery reste 0.0.42) ; projection Central régénérée ; gardes ré-alignées.
+* Contrats N0 en conventions 0.0.22 + wrapper 9.9.3 (`1de48bd`), catalogue
+  (`11d4228`).
+* Release DAG pilotée conventions S-056 : N0 contracts ✅ (`46664651744`),
+  Central bundle `72582bdc`, propagation repo1 200.
+
+=== Prochaine session (365)
+Surveillance dérive wrapper ; adoption cat. 0.0.143 ; `Check · slider` préexistant.

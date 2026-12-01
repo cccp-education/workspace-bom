@@ -1,0 +1,31 @@
+= Session 364 — catalogue 0.0.143 (conventions-plugin 0.0.22, wrapper 9.9.3)
+:session: 364
+:date: 2026-12-01
+:type: release DAG (pilotée depuis conventions S-056), canal dual
+:statut: TERMINEE
+
+== Contexte
+
+Upgrade transverse « tous les boroughs en Gradle 9.9.3 ». Le wrapper est
+vérifié par `verifyGradleWrapper` contre la version attendue fournie par les
+conventions : il faut donc une conventions `0.0.22` (expected 9.9.3) et un
+catalogue qui la déclare.
+
+== Livré (ce borough)
+
+* `gradle/libs.versions.toml` : `workspace-bom 0.0.142 → 0.0.143`,
+  `conventions-plugin 0.0.21 → 0.0.22` (bakery reste `0.0.42`).
+* `gradle/central/libs.versions.toml` : projection régénérée.
+* `PlatformCatalogAlignmentTest` : gardes ré-alignées (0.0.143, conventions
+  0.0.22).
+* Les 10 contrats N0 : `education.cccp.build.*` `0.0.21 → 0.0.22` + wrapper
+  `9.9.3` (commit `1de48bd`), puis catalogue `0.0.143` (commit `11d4228`).
+
+== Validation
+
+* CI `runAllTests` `46664651744` : **N0 · contracts (11 builds) ✅**.
+
+== Publication
+
+* `workspace-bom` + `workspace-catalog` **0.0.143** — Central bundle
+  `72582bdc-85bb-4baa-9544-b53e35c8da70` ; propagation repo1 200.

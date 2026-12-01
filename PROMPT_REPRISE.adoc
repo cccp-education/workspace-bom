@@ -1,19 +1,24 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 364
+:session: 365
 :date: 2026-12-01
-:etat: ✅ S-362/S-363 — catalogues **0.0.141** puis **0.0.142** publiés (bakery 0.0.41/0.0.42, conventions 0.0.21) ; canal dual Central + Portal.
-:epic_suivant: adoption chez les consommateurs (rollout `conventions-plugin 0.0.21` + pins catalogue `v0.0.142`) ; `Check · slider` rouge préexistant.
+:etat: ✅ S-363/S-364 — catalogues **0.0.142** (bakery 0.0.42, conventions 0.0.21) puis **0.0.143** (conventions 0.0.22, wrapper **Gradle 9.9.3**) ; canal dual.
+:epic_suivant: surveillance dérive wrapper ; adoption catalogue v0.0.143 ; `Check · slider` rouge préexistant.
 
-== Prochaine session 364 — options
+== Prochaine session 365 — options
 
-* **Rollout cat. 0.0.142** : bump des pins `workspace-catalog` chez les
-  consommateurs (`v0.0.142`) — chaque borough dans sa session.
+* **Rollout cat. 0.0.143** : bump des pins consommateurs (`v0.0.143`) — chaque
+  borough dans sa session.
 * **`Check · slider`** : rouge **préexistant** (marker `slider 0.0.20` absent de
-  Central/Portal) → republier slider (Portal `publishPlugins`) ou re-pin.
-* **`MEM-WARN-ZERO`** reste ouvert (F2 `buildDir`, F3 `kotlinOptions`, gate).
-* Canal dual : toujours passer `-Pchannel=central` en release.
+  Central/Portal) → republier slider ou re-pin.
+* **`MEM-WARN-ZERO`** : F2 `buildDir`, F3 `kotlinOptions`, gate statique.
 
-== Session 363 terminée — catalogue 0.0.142 (bakery 0.0.42, conventions 0.0.21)
+== Session 364 terminée — catalogue 0.0.143 (conventions 0.0.22, wrapper 9.9.3)
+
+* Release DAG pilotée depuis conventions (S-056) : `workspace-bom`/`workspace-catalog`
+  **0.0.143** déclare `conventions-plugin 0.0.22` (expected wrapper **9.9.3**).
+  Commit `11d4228`, N0 contracts ✅ (`46664651744`), Central bundle `72582bdc` ;
+  propagation repo1 200.
+* Rapport `.agents/sessions/364-bom-0.0.143-conventions-0.0.22.adoc`.
 
 * Release DAG pilotée depuis bakery (S-287, séquence A → C → B) :
   `workspace-bom`/`workspace-catalog` **0.0.142** déclare `bakery-plugin 0.0.42`
