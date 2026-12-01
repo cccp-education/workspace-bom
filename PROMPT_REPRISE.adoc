@@ -1,15 +1,26 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 365
+:session: 366
 :date: 2026-12-01
-:etat: ✅ S-363/S-364 — catalogues **0.0.142** (bakery 0.0.42, conventions 0.0.21) puis **0.0.143** (conventions 0.0.22, wrapper **Gradle 9.9.3**) ; canal dual.
-:epic_suivant: surveillance dérive wrapper ; adoption catalogue v0.0.143 ; `Check · slider` rouge préexistant.
+:etat: ✅ S-365 — catalogue **0.0.144** (bakery-plugin **0.0.43**, conventions 0.0.22) ; canal dual.
+:epic_suivant: adoption catalogue v0.0.144 ; republier/re-pin slider 0.0.20 ; `MEM-WARN-ZERO` F2/F3.
 
-== Prochaine session 365 — options
+== Session 365 terminée — catalogue 0.0.144 (bakery-plugin 0.0.43)
 
-* **Rollout cat. 0.0.143** : bump des pins consommateurs (`v0.0.143`) — chaque
-  borough dans sa session.
-* **`Check · slider`** : rouge **préexistant** (marker `slider 0.0.20` absent de
-  Central/Portal) → republier slider ou re-pin.
+* DAG piloté bakery S-289 : `workspace-bom 0.0.143→0.0.144`, `bakery-plugin
+  0.0.42→0.0.43` (toml source + projection Central), garde
+  `PlatformCatalogAlignmentTest` ré-alignée. Commit `8092d3b`.
+* `publishToMavenLocal` + `publishAggregationToCentralPortal` VERT — bundle
+  `ac2e83f6-5010-402f-8cee-c4e270bad7e7` ; propagation repo1 200 (BOM + catalog).
+* CI `46678385453` : N0 contracts ✅, bakery shards ✅ sauf garde de partition
+  S-288 (corrigée côté bakery `cd5ba462`) ; `Check · slider` rouge préexistant.
+* Rapport `.agents/sessions/365-bom-0.0.144-bakery-0.0.43.adoc`.
+
+== Prochaine session 366 — options
+
+* **Adoption cat. 0.0.144** : bump des pins consommateurs (`v0.0.144`) — chaque
+  borough dans sa session ; priorité bakery (déjà fait S-289).
+* **`Check · slider`** : republier `slider-plugin 0.0.20` (Central/Portal) ou
+  re-pin.
 * **`MEM-WARN-ZERO`** : F2 `buildDir`, F3 `kotlinOptions`, gate statique.
 
 == Session 364 terminée — catalogue 0.0.143 (conventions 0.0.22, wrapper 9.9.3)

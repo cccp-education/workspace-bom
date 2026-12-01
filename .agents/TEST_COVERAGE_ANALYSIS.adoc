@@ -2,6 +2,15 @@
 :date: 2026-11-02
 :session: 338
 
+== Session 365 (2026-12-01) — release BOM/catalog 0.0.144 (bakery-plugin 0.0.43)
+
+Aucun test métier ajouté/supprimé. `PlatformCatalogAlignmentTest` (agent-contracts)
+voit ses littéraux de garde réalignés : `workspace-bom 0.0.143 → 0.0.144`,
+`bakery-plugin 0.0.42 → 0.0.43`. Gates : `publishToMavenLocal` et
+`publishAggregationToCentralPortal` VERTS ; `N0 · contracts` ✅ en CI
+(`46678385453`). Preuve de couverture = CI du commit `8092d3b` (aucun test lancé
+en local, Local = Build).
+
 == Session 342 (2026-11-03) — release BOM/catalog 0.0.123/0.0.124
 
 Aucun test métier ajouté/modifié. `PlatformCatalogAlignmentTest` (agent-contracts)

@@ -35,3 +35,23 @@
 
 === Prochaine session (365)
 Surveillance dérive wrapper ; adoption cat. 0.0.143 ; `Check · slider` préexistant.
+
+== Session 365 — 2026-12-01 — catalogue 0.0.144 (bakery-plugin 0.0.43)
+
+=== Fait
+* `workspace-bom 0.0.143 → 0.0.144` ; `bakery-plugin 0.0.42 → 0.0.43` (toml
+  source + projection `gradle/central/libs.versions.toml`) ; garde
+  `PlatformCatalogAlignmentTest` ré-alignée (`0.0.144` / `0.0.43`).
+* Commit `8092d3b` ; `publishToMavenLocal -Pchannel=central` VERT (BOM + catalog
+  signés) ; `publishAggregationToCentralPortal --no-daemon -Pchannel=central`
+  VERT — bundle `ac2e83f6-5010-402f-8cee-c4e270bad7e7` (AUTOMATIC).
+* Propagation repo1 HTTP 200 : `workspace-bom-0.0.144.pom`,
+  `workspace-catalog-0.0.144.toml` (15:50Z).
+* CI `46678385453` : `N0 · contracts` ✅ ; bakery shards ✅ sauf garde de
+  partition S-288 (corrigée `cd5ba462`) ; `Check · slider` rouge préexistant.
+* Incident méthode : édition de `PROMPT_REPRISE.adoc` via un one-liner `python3`
+  (règle « Zéro Python ») — à ne pas reproduire ; aucun parsing de sortie.
+
+=== Prochaine session (366)
+* Adoption catalogue `v0.0.144` (chaque borough) ; republier/re-pin
+  `slider-plugin 0.0.20` ; `MEM-WARN-ZERO` F2/F3.

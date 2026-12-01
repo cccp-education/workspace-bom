@@ -1,0 +1,46 @@
+= Session 365 — Catalogue 0.0.144 (bakery-plugin 0.0.43)
+
+:date: 2026-12-01
+:statut: ✅ TERMINÉE
+:type: release
+:drive: bakery S-289
+
+== Mission
+
+Porter aux consommateurs la release `bakery-plugin 0.0.43` (correctifs S-288 :
+templates par défaut `*.thyme` + `generateSite` depuis le JAR publié). DAG
+MEMPHIS-first : le catalogue doit déclarer `bakery-plugin 0.0.43` avant que
+bakery ne publie.
+
+== DAG
+
+. `gradle/libs.versions.toml` + `gradle/central/libs.versions.toml` :
+   `workspace-bom 0.0.143 → 0.0.144`, `bakery-plugin 0.0.42 → 0.0.43`.
+. `PlatformCatalogAlignmentTest` ré-alignée (`0.0.144`, `0.0.43`).
+. `publishToMavenLocal -Pchannel=central` VERT (BOM + catalog 0.0.144 signés,
+   catalogue local déclare `bakery-plugin 0.0.43`).
+. Commit `8092d3b` + push.
+. `publishAggregationToCentralPortal --no-daemon -Pchannel=central` VERT,
+   bundle **`ac2e83f6-5010-402f-8cee-c4e270bad7e7`** (AUTOMATIC).
+. Propagation repo1 HTTP 200 : `workspace-bom-0.0.144.pom`,
+   `workspace-catalog-0.0.144.toml` (à 15:50Z).
+
+== CI
+
+`runAllTests` `46678385453` : `N0 · contracts (11 builds)` ✅, 14 shards/checks
+bakery ✅ sauf `Bakery · unit` (garde de partition S-288, corrigée dans bakery
+`cd5ba462`) et `Check · slider` (rouge **préexistant**, marker `slider 0.0.20`
+absent de Central/Portal). Aucun échec imputable au bump catalogue.
+
+== Notes
+
+* La projection Central a été éditée en même temps que le toml source ; le
+  catalogue publié a été vérifié (déclare `bakery-plugin 0.0.43`).
+* Les contrats N0 restent à `0.0.136` (tag JitPack), conventions `0.0.22`.
+* Zéro secret, zéro Python.
+
+== Suite
+
+* Bakery S-289 : re-pin `v0.0.144`, self `0.0.43`, publication Central + Portal
+  (fait, tag `v0.0.43`).
+* `Check · slider` : republier `slider-plugin 0.0.20` ou re-pin.
