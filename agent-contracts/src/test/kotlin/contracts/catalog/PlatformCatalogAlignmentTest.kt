@@ -32,7 +32,7 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml version workspace-bom matches platform version`() {
         assertEquals(
-            "0.0.144",
+            "0.0.145",
             tomlVersions["workspace-bom"],
             "workspace-bom = version du tag JitPack (CNV-17)",
         )
@@ -78,9 +78,9 @@ class PlatformCatalogAlignmentTest {
             )
         }
         assertEquals(
-            "0.0.22",
+            "0.0.23",
             tomlVersions["conventions-plugin"],
-            "conventions-plugin 0.0.22 (wrapper 9.9.3 single source)",
+            "conventions-plugin 0.0.23 (CNV-18 Plugin Portal compatibility by convention)",
         )
     }
 
