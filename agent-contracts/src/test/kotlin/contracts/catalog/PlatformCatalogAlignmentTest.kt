@@ -32,7 +32,7 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml version workspace-bom matches platform version`() {
         assertEquals(
-            "0.0.143",
+            "0.0.144",
             tomlVersions["workspace-bom"],
             "workspace-bom = version du tag JitPack (CNV-17)",
         )
@@ -96,9 +96,9 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml bakery plugin version is aligned on the latest N2 release`() {
         assertEquals(
-            "0.0.42",
+            "0.0.43",
             tomlVersions["bakery-plugin"],
-            "bakery-plugin 0.0.42 (option Qwen-Image, Central + Portal)",
+            "bakery-plugin 0.0.43 (default templates bake + jar scaffold, Central + Portal)",
         )
     }
 
