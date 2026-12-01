@@ -637,10 +637,10 @@ BOM + 5 libraries de contrats partagés (N0). Premier artefact publié (VAGUE 1)
 **Priorite** : P0
 **Estimation** : 1 pt
 **Dependances** : PUB-0 et PUB-1 complets (DNS TXT + GPG)
-**Statut** : ✅ PUBLIÉ + VÉRIFIÉ (dernière version **0.0.144** — S-365, bundle `ac2e83f6-5010-402f-8cee-c4e270bad7e7`, `bakery-plugin 0.0.43`, `conventions-plugin 0.0.22` (wrapper 9.9.3) ; précédent 0.0.141 S-362 `bakery-plugin 0.0.41`, 0.0.140 S-361 canal dual)
+**Statut** : ✅ PUBLIÉ + VÉRIFIÉ (dernière version **0.0.146** — S-366, bundle `510c8090-b09d-4c42-8441-5ab2d4bfba05`, `document-plugin 0.0.31`, `conventions-plugin 0.0.23`) ; précédent 0.0.141 S-362 `bakery-plugin 0.0.41`, 0.0.140 S-361 canal dual)
 
-. Artefact : `education.cccp:workspace-bom:0.0.144` (dernière)
-. Versions publiées : 0.0.1 → 0.0.144 (historique complet `.agents/SESSIONS_HISTORY.adoc`)
+. Artefact : `education.cccp:workspace-bom:0.0.146` (dernière)
+. Versions publiées : 0.0.1 → 0.0.146 (historique complet `.agents/SESSIONS_HISTORY.adoc`)
 . Verifiée sur https://central.sonatype.com/artifact/education.cccp/workspace-bom
 
 === PUB-3.02 — agent-contracts

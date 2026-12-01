@@ -55,3 +55,12 @@ Surveillance dérive wrapper ; adoption cat. 0.0.143 ; `Check · slider` préexi
 === Prochaine session (366)
 * Adoption catalogue `v0.0.144` (chaque borough) ; republier/re-pin
   `slider-plugin 0.0.20` ; `MEM-WARN-ZERO` F2/F3.
+
+== Session 366 — 2026-12-01 — catalogue 0.0.146 (document-plugin 0.0.31)
+
+* Collision inter-sessions : `0.0.145` publié par une session concurrente
+  (conventions 0.0.23, document 0.0.30) ; bundle refusé. Catalogue `0.0.146`
+  (conventions 0.0.23 conservé, document 0.0.31 déclaré).
+* Commit `b231d2a` ; Central bundle `510c8090-b09d-4c42-8441-5ab2d4bfba05` ;
+  propagation repo1 200.
+* Consommateurs : document 0.0.31 (Central + Portal, tag v0.0.31) ; runner 0.0.146.

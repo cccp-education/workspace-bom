@@ -1,8 +1,19 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 366
+:session: 367
 :date: 2026-12-01
-:etat: ✅ S-365 — catalogue **0.0.144** (bakery-plugin **0.0.43**, conventions 0.0.22) ; canal dual.
-:epic_suivant: adoption catalogue v0.0.144 ; republier/re-pin slider 0.0.20 ; `MEM-WARN-ZERO` F2/F3.
+:etat: ✅ S-366 — catalogue **0.0.146** (document-plugin **0.0.31**, conventions 0.0.23) ; collision `0.0.145` inter-sessions gérée.
+:epic_suivant: adoption catalogue v0.0.146 ; `Check · slider` ; `MEM-WARN-ZERO` F2/F3.
+
+== Session 366 terminée — catalogue 0.0.146 (document-plugin 0.0.31)
+
+* Une session concurrente a publié **0.0.145** (conventions 0.0.23, document
+  0.0.30) ; notre bundle a été refusé (« currently being published in another
+  deployment »). Catalogue porté à **0.0.146** en conservant conventions 0.0.23
+  et en déclarant **document 0.0.31** (garde source-fallback).
+* Commit `b231d2a` ; Central bundle `510c8090-b09d-4c42-8441-5ab2d4bfba05` ;
+  propagation repo1 200. Rapport `.agents/sessions/366-bom-0.0.146-document-0.0.31.adoc`.
+* Runner adopté sur `0.0.146` (document `0.0.31` résolu) ; document `0.0.31`
+  publié Central + Portal (tag `v0.0.31`).
 
 == Session 365 terminée — catalogue 0.0.144 (bakery-plugin 0.0.43)
 

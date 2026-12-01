@@ -1,0 +1,39 @@
+= Session 366 — Catalogue 0.0.146 (document-plugin 0.0.31)
+
+:date: 2026-12-01
+:statut: ✅ TERMINÉE
+:type: release
+:drive: document S-298
+
+== Contexte
+
+Après l'incident de traduction cheroliv, document a livré la garde
+source-fallback (`document 0.0.31`). Le catalogue devait la déclarer avant la
+publication de l'artefact.
+
+**Collision inter-sessions** : une session concurrente a publié le catalogue
+`0.0.145` (conventions `0.0.23`, document resté `0.0.30`) pendant la session.
+Le bundle `0.0.145` a été refusé pour notre contenu (`Component … currently being
+published in another deployment`). Le catalogue a donc été porté à **`0.0.146`**
+en conservant `conventions-plugin 0.0.23` et en déclarant `document-plugin 0.0.31`.
+
+== DAG
+
+* `workspace-bom`/`workspace-catalog` **0.0.146** ; `document-plugin 0.0.30 →
+  0.0.31` (toml source + projection Central) ; `conventions-plugin 0.0.23`
+  conservé ; `PlatformCatalogAlignmentTest` ré-alignée.
+* Commit `b231d2a` ; Central bundle `510c8090-b09d-4c42-8441-5ab2d4bfba05`
+  (AUTOMATIC) ; propagation repo1 200 (BOM + catalog, 19:08Z).
+* Le catalogue publié déclare bien `document-plugin 0.0.31`.
+
+== CI
+
+`runAllTests` de la session non bloquant pour un bump catalogue (aucun code) ;
+la preuve de validité du DAG est la publication + propagation. Le catalogue
+`0.0.145` de la session concurrente n'est pas affecté.
+
+== Suite
+
+* Document `0.0.31` publié (Central + Portal, tag `v0.0.31`) ; runner re-pin
+  `0.0.146` (document `0.0.31` résolu).
+* Cheroliv : reprise du lot `ar` fichier par fichier avec le garde actif.

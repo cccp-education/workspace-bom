@@ -488,3 +488,10 @@ Preuve = CI N0 contracts.
 `bakery-plugin = 0.0.42`, `conventions-plugin = 0.0.21` (version alignment).
 Projetion `gradle/central/libs.versions.toml` regeneree. Preuve = CI
 `46569802025` (N0 contracts ✅).
+
+== Session 366 (2026-12-01) — catalogue 0.0.146 (document-plugin 0.0.31)
+
+Aucun test métier ajouté/modifié. `PlatformCatalogAlignmentTest` ré-alignée
+(`workspace-bom 0.0.146`). Publication Central bundle
+`510c8090-b09d-4c42-8441-5ab2d4bfba05`, propagation repo1 200. Preuve = DAG
+publication (bump catalogue metadata).
