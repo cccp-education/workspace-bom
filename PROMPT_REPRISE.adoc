@@ -1,5 +1,14 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 363 terminée — catalogue 0.0.142 (bakery 0.0.42, conventions 0.0.21)
+
+* Release DAG pilotée depuis bakery (S-287, séquence A → C → B) :
+  `workspace-bom`/`workspace-catalog` **0.0.142** déclare `bakery-plugin 0.0.42`
+  (option Qwen-Image) + `conventions-plugin 0.0.21` (défaut canal central).
+  Commit `dfd0ebd`, N0 contracts ✅, Central bundle `4b0970e9` ; propagation
+  repo1 200.
+* Rapport `.agents/sessions/363-bom-0.0.142-bakery-0.0.42-conventions-0.0.21.adoc`.
+
 == Session 362 terminée — catalogue 0.0.141 (bakery-plugin 0.0.41)
 
 * Release DAG pilotée depuis bakery (S-286) : `workspace-bom`/`workspace-catalog

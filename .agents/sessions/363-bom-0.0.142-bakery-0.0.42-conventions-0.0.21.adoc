@@ -1,0 +1,31 @@
+= Session 363 — catalogue 0.0.142 (bakery-plugin 0.0.42, conventions-plugin 0.0.21)
+:session: 363
+:date: 2026-12-01
+:type: release DAG (pilotée depuis bakery S-287), canal dual
+:statut: TERMINEE
+
+== Contexte
+
+Séquence A → C → B demandée : A (conventions 0.0.21, défaut canal central) et
+C (bakery 0.0.42, option Qwen-Image) sont livrés ; le catalogue MEMPHIS doit
+déclarer les deux avant l'adoption (B).
+
+== Livré (ce borough)
+
+* `gradle/libs.versions.toml` : `workspace-bom 0.0.141 → 0.0.142`,
+  `bakery-plugin 0.0.41 → 0.0.42`, `conventions-plugin 0.0.20 → 0.0.21`.
+* `gradle/central/libs.versions.toml` : projection régénérée
+  (`generateCentralCatalogue`).
+* `PlatformCatalogAlignmentTest` : gardes ré-alignées (0.0.142, bakery 0.0.42,
+  conventions 0.0.21).
+* Commit `dfd0ebd`.
+
+== Validation
+
+* CI `runAllTests` `46569802025` : **N0 · contracts (11 builds) ✅**.
+
+== Publication
+
+* `workspace-bom` + `workspace-catalog` **0.0.142** — Central bundle
+  `4b0970e9-f9e8-43f4-84c5-09fb0c0e4d0a` (AUTOMATIC) ; propagation repo1 200
+  (pom + bom).

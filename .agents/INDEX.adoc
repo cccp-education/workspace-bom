@@ -126,6 +126,7 @@ _session terminee_ : 326 — LINT-ADOPT-2 ✅ : video-kernel + youtube-auth (312
 _session terminee_ : 325 — MEM-LINT-ADOPTION ouvert + pilote graphify ✅ (convention lint + `.editorconfig` + 647 violations + garde whitespace-insensitive, gate gratuit).
 _session terminee_ : 324 — MEM-LINT-GATE TERMINÉ : 32 violations ktlint résorbées (19 fichiers, formatting-only) + step `Lint (ktlint)` dans le job `unit` + garde de test.
 _session terminee_ : 362 — catalogue 0.0.141 (bakery-plugin 0.0.41) : release DAG pilotée bakery S-286, N0 contracts ✅, Central bundle `01b1515a`, propagation repo1 200.
+_session terminee_ : 363 — catalogue 0.0.142 (bakery-plugin 0.0.42 + conventions-plugin 0.0.21) : release DAG pilotée bakery S-287, N0 ✅, Central bundle `4b0970e9`, propagation repo1 200.
 _Session en cours_ : —
 
 '''
