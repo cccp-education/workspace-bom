@@ -1,4 +1,17 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
+:session: 364
+:date: 2026-12-01
+:etat: ✅ S-362/S-363 — catalogues **0.0.141** puis **0.0.142** publiés (bakery 0.0.41/0.0.42, conventions 0.0.21) ; canal dual Central + Portal.
+:epic_suivant: adoption chez les consommateurs (rollout `conventions-plugin 0.0.21` + pins catalogue `v0.0.142`) ; `Check · slider` rouge préexistant.
+
+== Prochaine session 364 — options
+
+* **Rollout cat. 0.0.142** : bump des pins `workspace-catalog` chez les
+  consommateurs (`v0.0.142`) — chaque borough dans sa session.
+* **`Check · slider`** : rouge **préexistant** (marker `slider 0.0.20` absent de
+  Central/Portal) → republier slider (Portal `publishPlugins`) ou re-pin.
+* **`MEM-WARN-ZERO`** reste ouvert (F2 `buildDir`, F3 `kotlinOptions`, gate).
+* Canal dual : toujours passer `-Pchannel=central` en release.
 
 == Session 363 terminée — catalogue 0.0.142 (bakery 0.0.42, conventions 0.0.21)
 
