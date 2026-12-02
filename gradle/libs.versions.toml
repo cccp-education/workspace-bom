@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.149"
+workspace-bom = "0.0.150"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.4.10"
@@ -47,7 +47,7 @@ node-gradle = "7.1.0"
 jetbrains-annotations = "26.0.2-1"
 
 # ── Plugin versions (published by education.cccp) ────────────────────────────
-bakery-plugin = "0.0.44"
+bakery-plugin = "0.0.45"
 capsule-plugin = "0.0.21"
 codex-plugin = "0.0.12"
 planner-plugin = "0.0.2"
