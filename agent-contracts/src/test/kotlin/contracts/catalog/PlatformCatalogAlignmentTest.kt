@@ -96,9 +96,9 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml bakery plugin version is aligned on the latest N2 release`() {
         assertEquals(
-            "0.0.43",
+            "0.0.45",
             tomlVersions["bakery-plugin"],
-            "bakery-plugin 0.0.43 (default templates bake + jar scaffold, Central + Portal)",
+            "bakery-plugin 0.0.45 (catalogue 0.0.150)",
         )
     }
 
