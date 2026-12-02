@@ -64,3 +64,11 @@ Surveillance dérive wrapper ; adoption cat. 0.0.143 ; `Check · slider` préexi
 * Commit `b231d2a` ; Central bundle `510c8090-b09d-4c42-8441-5ab2d4bfba05` ;
   propagation repo1 200.
 * Consommateurs : document 0.0.31 (Central + Portal, tag v0.0.31) ; runner 0.0.146.
+
+== Session 367 — 2026-12-01 — Adoption conventions + catalogue 0.0.151
+
+=== Fait
+* Pins contrats `0.0.25` ; catalogue `0.0.151` (conventions `0.0.25`), bundle `5dd84dd7…`.
+* Catalogue `0.0.145` (conventions `0.0.23`), bundle `e8660f87…`.
+* Purge `testLogging` 5 contrats ; import N0 ; assertion bakery `0.0.45`.
+* N0 contracts vert ; bakery i18n rouge préexistant.

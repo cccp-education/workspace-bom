@@ -1,0 +1,43 @@
+= Session 367 — Adoption conventions (CNV-19) : catalogue 0.0.145→0.0.151
+:session: 367
+:date: 2026-12-01
+:type: adoption cross-borough + release catalogue + correctifs
+:statut: TERMINÉE
+
+== Mission
+
+Clôturer côté MEMPHIS les altérations de la session agentique de factorisation
+conventions (CNV-19) : pins des contrats, catalogues, purge `testLogging`,
+correctifs N0.
+
+== Livré
+
+* **Pins contrats** `education.cccp.build.*` `0.0.23 → 0.0.25` sur les 10
+  modules contrats (`edc678a`, `3145ed2`).
+* **Catalogue `0.0.145`** : `conventions-plugin 0.0.22 → 0.0.23` (commit
+  `6f18862`, Central bundle `e8660f87-9b8a-4bf9-9a21-86969a5dc064`,
+  propagation 200).
+* **Catalogue `0.0.151`** : `workspace-bom 0.0.150 → 0.0.151`,
+  `conventions-plugin 0.0.23 → 0.0.25` (commit `d46b3b4`, Central bundle
+  `5dd84dd7-03ed-4961-ba8a-cbe512636f91`, propagation 200 ; le catalogue publié
+  déclare `conventions-plugin = "0.0.25"`).
+* **Purge `testLogging`** redondants sur 5 contrats (`da409f9`) — la convention
+  0.0.25 pose `events` + `showStandardStreams` + `exceptionFormat = FULL`.
+* **Correctifs N0** : import `TestExceptionFormat.FULL` orphelin retiré
+  (`agent-contracts`, `7f03ece`) ; assertion `bakery-plugin` ré-alignée
+  `0.0.43 → 0.0.45` (dérive des releases parallèles, `72ef19a`).
+
+== Gates
+
+* `runAllTests` sur `72ef19a` : **N0 · contracts VERT**.
+* Shards **bakery** rouges **préexistants** (tests i18n `405c310c`, session
+  parallèle) — sans lien avec MEMPHIS/conventions.
+* `PlatformCatalogAlignmentTest` : workspace-bom `0.0.151`,
+  conventions `0.0.25`, codebase `0.0.18`, bakery `0.0.45`.
+
+== Notes
+
+* Des sessions parallèles ont publié `0.0.146`→`0.0.150`
+  (document 0.0.31, plantuml 0.0.18, bakery 0.0.44/0.0.45) ; `0.0.151` est la
+  première catalogue portant `conventions-plugin 0.0.25`.
+* Zéro secret, zéro Python.

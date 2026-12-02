@@ -1549,3 +1549,9 @@ _Ce dépôt est **porteur du contrat** (`contracts.ci`, source set `test`) et du
   Central du même numéro (dérive DOC-OUT-2 sur `document 0.0.30`).
   Réapplication = après réalignement amont ; audit
   `bakery-plugin/.agents/sessions/279-gbl-014-5b-relabelled-catalogue-audit.adoc`.
+
+== Session 367 — adoption conventions CNV-19 (clôture)
+Catalogue **0.0.151** publié (Central bundle `5dd84dd7-03ed-4961-ba8a-cbe512636f91`,
+propagation 200) : `workspace-bom 0.0.151`, `conventions-plugin 0.0.25`.
+Contrats alignés `0.0.25` ; purge `testLogging` ; N0 contracts vert.
+Dette bakery i18n (`405c310c`) hors périmètre MEMPHIS (session bakery).

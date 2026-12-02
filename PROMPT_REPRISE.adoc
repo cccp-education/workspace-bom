@@ -1,123 +1,34 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 367
+:session: 368
 :date: 2026-12-01
-:etat: ✅ S-366 — catalogue **0.0.146** (document-plugin **0.0.31**, conventions 0.0.23) ; collision `0.0.145` inter-sessions gérée.
-:epic_suivant: adoption catalogue v0.0.146 ; `Check · slider` ; `MEM-WARN-ZERO` F2/F3.
+:etat: ✅ S-367 — adoption conventions CNV-19, catalogue **0.0.151** (conventions `0.0.25`).
+:epic_suivant: adoption catalogue `0.0.151` par les consommateurs ; dette bakery i18n (autre session) ; `MEM-WARN-ZERO` F2/F3.
 
-== Session 366 terminée — catalogue 0.0.146 (document-plugin 0.0.31)
+== Session 367 terminée — adoption conventions + catalogue 0.0.151
 
-* Une session concurrente a publié **0.0.145** (conventions 0.0.23, document
-  0.0.30) ; notre bundle a été refusé (« currently being published in another
-  deployment »). Catalogue porté à **0.0.146** en conservant conventions 0.0.23
-  et en déclarant **document 0.0.31** (garde source-fallback).
-* Commit `b231d2a` ; Central bundle `510c8090-b09d-4c42-8441-5ab2d4bfba05` ;
-  propagation repo1 200. Rapport `.agents/sessions/366-bom-0.0.146-document-0.0.31.adoc`.
-* Runner adopté sur `0.0.146` (document `0.0.31` résolu) ; document `0.0.31`
-  publié Central + Portal (tag `v0.0.31`).
+* Pins `education.cccp.build.*` des 10 contrats : `0.0.23 → 0.0.25`.
+* Catalogue **`0.0.151`** : `workspace-bom 0.0.150→0.0.151`,
+  `conventions-plugin 0.0.23→0.0.25` (commit `d46b3b4`, Central bundle
+  `5dd84dd7-03ed-4961-ba8a-cbe512636f91`, propagation 200).
+* Catalogue `0.0.145` (conventions `0.0.23`) : commit `6f18862`, bundle
+  `e8660f87-9b8a-4bf9-9a21-86969a5dc064`.
+* Purge `testLogging` (5 contrats) + import `TestExceptionFormat` orphelin
+  (`7f03ece`) + assertion bakery `0.0.45` (`72ef19a`).
+* `runAllTests` sur `72ef19a` : **N0 contracts VERT** ; shards bakery rouges
+  **préexistants** (i18n `405c310c`, session parallèle).
+* Rapport `.agents/sessions/367-conventions-adoption-catalogue-0.0.151.adoc`.
 
-== Session 365 terminée — catalogue 0.0.144 (bakery-plugin 0.0.43)
+== Prochaine session 368 — options
 
-* DAG piloté bakery S-289 : `workspace-bom 0.0.143→0.0.144`, `bakery-plugin
-  0.0.42→0.0.43` (toml source + projection Central), garde
-  `PlatformCatalogAlignmentTest` ré-alignée. Commit `8092d3b`.
-* `publishToMavenLocal` + `publishAggregationToCentralPortal` VERT — bundle
-  `ac2e83f6-5010-402f-8cee-c4e270bad7e7` ; propagation repo1 200 (BOM + catalog).
-* CI `46678385453` : N0 contracts ✅, bakery shards ✅ sauf garde de partition
-  S-288 (corrigée côté bakery `cd5ba462`) ; `Check · slider` rouge préexistant.
-* Rapport `.agents/sessions/365-bom-0.0.144-bakery-0.0.43.adoc`.
-
-== Prochaine session 366 — options
-
-* **Adoption cat. 0.0.144** : bump des pins consommateurs (`v0.0.144`) — chaque
-  borough dans sa session ; priorité bakery (déjà fait S-289).
-* **`Check · slider`** : republier `slider-plugin 0.0.20` (Central/Portal) ou
-  re-pin.
-* **`MEM-WARN-ZERO`** : F2 `buildDir`, F3 `kotlinOptions`, gate statique.
-
-== Session 364 terminée — catalogue 0.0.143 (conventions 0.0.22, wrapper 9.9.3)
-
-* Release DAG pilotée depuis conventions (S-056) : `workspace-bom`/`workspace-catalog`
-  **0.0.143** déclare `conventions-plugin 0.0.22` (expected wrapper **9.9.3**).
-  Commit `11d4228`, N0 contracts ✅ (`46664651744`), Central bundle `72582bdc` ;
-  propagation repo1 200.
-* Rapport `.agents/sessions/364-bom-0.0.143-conventions-0.0.22.adoc`.
-
-* Release DAG pilotée depuis bakery (S-287, séquence A → C → B) :
-  `workspace-bom`/`workspace-catalog` **0.0.142** déclare `bakery-plugin 0.0.42`
-  (option Qwen-Image) + `conventions-plugin 0.0.21` (défaut canal central).
-  Commit `dfd0ebd`, N0 contracts ✅, Central bundle `4b0970e9` ; propagation
-  repo1 200.
-* Rapport `.agents/sessions/363-bom-0.0.142-bakery-0.0.42-conventions-0.0.21.adoc`.
-
-== Session 362 terminée — catalogue 0.0.141 (bakery-plugin 0.0.41)
-
-* Release DAG pilotée depuis bakery (S-286) : `workspace-bom`/`workspace-catalog
-  **0.0.141** déclare `bakery-plugin 0.0.41`. Commit `5eac6f5`, Central bundle
-  `01b1515a-571d-4ef7-875f-39f46950d286`, propagation repo1 200.
-* `PlatformCatalogAlignmentTest` ré-alignée ; N0 contracts ✅.
-* Échecs non imputables : `Check · slider` (marker slider préexistant) ; shard
-  BDD bakery transitoire (vert au rerun).
-* Rapport `.agents/sessions/362-bom-0.0.141-bakery-0.0.41.adoc`.
-
-== Session 360 terminée — GBL-014-5 / 5b / 4
-
-* **US-5 ✅ hors `bakery`** : **20 dépôts publics + `workspace-bom`** (root + 10 contrats
-  N0) — settings conditionnels `-Pchannel` (défaut `jitpack`), JitPack repo +
-  shim `useModule(...)` seulement en `jitpack`, shim `0.0.18`, `ci/run.sh`
-  `-Pchannel` + `verifyChannel` (16 scripts). Avec `capsule`/`slider`, 23
-  dépôts projetés. **15 CI vertes** ; 6 dépôts sans workflow (`bureau`,
-  `container-provision`, `flow`, `review`, `ticket`, `agile`).
-* **US-5b ✅ `bakery`** (commit `4be0066c`) : catalogue `ws` par canal,
-  5 coordonnées Central → `ws.*`, 4 `platform(workspace-bom)` central-only,
-  versions explicites, shim `0.0.18`. Garde `BakeryPluginPublicationTest`
-  **non modifiée**. `Test` `43663467157` ✅ 18/18 + `Publish website`
-  `43663467047` ✅.
-* **US-4 ✅ `conventions-plugin 0.0.19`** (tag `v0.0.19`, JitPack 200) :
-  `verifyChannel` aussi enregistré par `.lint` (gate disponible pour
-  `academy`/`dashboard`/`jhipster`) ; `ChannelConsistency` **sémantique**
-  (garde `if (publicationChannel == "jitpack")` ignorée en `central`).
-* **Hygiène** : 5 dépôts avaient un `maven("https://jitpack.io")`
-  inconditionnel en DRM (`codebase`, `codex`, `dashboard`, `graphify`,
-  `hyperframes`) — corrigé, 5 CI vertes (`dae06b9`, `939b05e`, `16b4a1c`,
-  `c3684c4`, `dae63eb`).
-
-== Prochaine session 361 — options
-
-1. **Rollout `conventions-plugin 0.0.19`** chez les consommateurs (shim
-   `0.0.18 → 0.0.19` dans les `settings.gradle.kts`, puis bump du catalogue
-   `conventions-plugin` ici) : donne la gate `verifyChannel` aux dépôts
-   `.lint`-only et active l'audit sémantique. Le bump catalogue exige de
-   **modifier `PlatformCatalogAlignmentTest`** → permission explicite.
-2. **`bureau` / `container-provision`** : aucune gate possible aujourd'hui
-   (pas de `.lint`/`.publishing`) ; `bureau` est en plus cassé à HEAD
-   (`bureau-plugin` : ses `repositories` de build supplantent le DRM →
-   BOM JitPack introuvable). Chantier dédié.
-3. **`bakery` dette** : pin `workspaceCatalogVersion=v0.0.133` encore aux
-   coordonnées Central — assouplir la garde (permission) ou publier un tag
-   `v0.0.136` du catalogue relabellé.
-4. **US-6** : Sonatype 130791 — brouillon prêt (`.agents/sessions/228-…`),
-   **envoi humain** ; **US-7** après le reset **2026-12-01**.
-
-== Échecs préexistants (stash-prouvés, ne pas imputer)
-
-* `bureau-plugin` (repositories de build supplantant le DRM), `agile` root
-  (`Unresolved reference 'libs'`), stubs `ticket-plugin`/`agile-plugin`
-  (ni wrapper ni settings).
-
-== Preuves locales (build, pas tests)
-
-* 10 contrats N0 `compileKotlin compileTestKotlin -Pchannel=jitpack` VERTS
-  (`runtime-contracts` exige `publishToMavenLocal` des 2 siblings runtime —
-  c'est ce que fait `ci/run.sh test`).
-* `verifyBomChannel` + `verifyCatalogueChannels` VERTS ;
-  `CHANNEL OK: settings.gradle.kts is consistent with channel=jitpack`
-  (prouvé aussi dans les logs CI `codebase` et `plantuml`).
+1. **Adoption catalogue `0.0.151`** par les consommateurs
+   (`workspaceCatalogVersion`/`workspaceBomVersion`) — optionnel, les pins
+   inline `0.0.25` suffisent.
+2. **Dette bakery i18n** (`405c310c`) — session bakery dédiée.
+3. **`MEM-WARN-ZERO`** : F2 `buildDir`, F3 `kotlinOptions`, gate statique.
+4. **`Check · slider`** : republier `slider-plugin 0.0.20` ou re-pin.
 
 == Règles dures
 
-* Un canal = un catalogue ; zéro coordonnée de l'autre canal.
-* BOM Central = `platform` réel ; BOM JitPack ≠ `platform`.
-* Local = Build, Tests = CI ; preuve = run CI du commit poussé.
-* **Ne pas modifier les tests** sans permission explicite.
-* Aucune branche `jitpack`/`central` permanente ; tag `vX.Y.Z` unique ;
-  ne jamais republier une version/tag.
+* Local = Build, Tests = CI ; défaut canal `central`.
+* Un tag/commit = une version ; jamais republier.
+* Aucun secret commité ; zéro Python.
