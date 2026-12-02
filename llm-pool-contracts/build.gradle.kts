@@ -1,7 +1,7 @@
 plugins {
-    id("education.cccp.build.library") version "0.0.23"
-    id("education.cccp.build.publishing") version "0.0.23"
-    id("education.cccp.build.lint") version "0.0.23"
+    id("education.cccp.build.library") version "0.0.25"
+    id("education.cccp.build.publishing") version "0.0.25"
+    id("education.cccp.build.lint") version "0.0.25"
 }
 
 group = "education.cccp"
