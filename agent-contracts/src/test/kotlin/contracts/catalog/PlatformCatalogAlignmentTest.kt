@@ -32,7 +32,7 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml version workspace-bom matches platform version`() {
         assertEquals(
-            "0.0.151",
+            "0.0.152",
             tomlVersions["workspace-bom"],
             "workspace-bom = version du tag JitPack (CNV-17)",
         )
@@ -90,6 +90,15 @@ class PlatformCatalogAlignmentTest {
             "0.0.18",
             tomlVersions["codebase-plugin"],
             "codebase-plugin 0.0.18 (KOOG-PIPELINE-DEDUP BS-1 : squelette codebase.koog.pipeline N1)",
+        )
+    }
+
+    @Test
+    fun `toml plantuml plugin version is aligned on the latest N2 release`() {
+        assertEquals(
+            "0.0.19",
+            tomlVersions["plantuml-plugin"],
+            "plantuml-plugin 0.0.19 (S-095 legend cells + [*] transitions)",
         )
     }
 
