@@ -41,11 +41,6 @@ val cucumberTest =
         jvmArgs("-XX:+UseSerialGC", "-XX:MaxMetaspaceSize=256m", "-XX:TieredStopAtLevel=1")
         timeout.set(Duration.ofMinutes(5))
 
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-            exceptionFormat = FULL
-        }
         outputs.upToDateWhen { false }
     }
 
@@ -73,11 +68,6 @@ val versionCatalogCucumberTest =
         jvmArgs("-XX:+UseSerialGC", "-XX:MaxMetaspaceSize=256m", "-XX:TieredStopAtLevel=1")
         timeout.set(Duration.ofMinutes(5))
 
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-            exceptionFormat = FULL
-        }
         outputs.upToDateWhen { false }
     }
 
@@ -105,11 +95,6 @@ val ciShellGatesCucumberTest =
         jvmArgs("-XX:+UseSerialGC", "-XX:MaxMetaspaceSize=256m", "-XX:TieredStopAtLevel=1")
         timeout.set(Duration.ofMinutes(5))
 
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-            exceptionFormat = FULL
-        }
         outputs.upToDateWhen { false }
     }
 

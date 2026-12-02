@@ -39,11 +39,6 @@ val cucumberTest =
         jvmArgs("-XX:+UseSerialGC", "-XX:MaxMetaspaceSize=256m", "-XX:TieredStopAtLevel=1")
         timeout.set(Duration.ofMinutes(5))
 
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-            exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
-        }
         outputs.upToDateWhen { false }
     }
 
