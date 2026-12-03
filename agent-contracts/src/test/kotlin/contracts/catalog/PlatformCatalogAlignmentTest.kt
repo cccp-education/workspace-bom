@@ -32,7 +32,7 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml version workspace-bom matches platform version`() {
         assertEquals(
-            "0.0.156",
+            "0.0.157",
             tomlVersions["workspace-bom"],
             "workspace-bom = version du tag JitPack (CNV-17)",
         )
@@ -105,18 +105,18 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml document plugin version is aligned on the latest N2 release`() {
         assertEquals(
-            "0.0.34",
+            "0.0.35",
             tomlVersions["document-plugin"],
-            "document-plugin 0.0.34 (S-095 table rows + fenced source block)",
+            "document-plugin 0.0.35 (S-095 jbake renderer fenced source block)",
         )
     }
 
     @Test
     fun `toml bakery plugin version is aligned on the latest N2 release`() {
         assertEquals(
-            "0.0.48",
+            "0.0.49",
             tomlVersions["bakery-plugin"],
-            "bakery-plugin 0.0.48 (rebuilt on catalogue 0.0.156 / document 0.0.34)",
+            "bakery-plugin 0.0.49 (rebuilt on catalogue 0.0.157 / document 0.0.35)",
         )
     }
 
