@@ -2,6 +2,13 @@
 :date: 2026-11-02
 :session: 338
 
+== Session 373 (2026-12-04) — catalogue 0.0.165 (document 0.0.38)
+
+Aucun test métier ajouté/supprimé. `PlatformCatalogAlignmentTest` (agent-contracts)
+réaligne les littéraux de garde (`workspace-bom 0.0.164 → 0.0.165`,
+`document-plugin 0.0.37 → 0.0.38`) ; `verifyCatalogueChannels` et
+`verifyBomChannel` VERTS. Sessions 371/372 : même classe (versions seules).
+
 == Session 365 (2026-12-01) — release BOM/catalog 0.0.144 (bakery-plugin 0.0.43)
 
 Aucun test métier ajouté/supprimé. `PlatformCatalogAlignmentTest` (agent-contracts)

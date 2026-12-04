@@ -1,5 +1,27 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 373 — 2026-12-04 — catalogue 0.0.165 (document 0.0.38)
+
+=== Fait
+* `workspace-bom 0.0.164 → 0.0.165`, `document-plugin 0.0.37 → 0.0.38`.
+* Central bundle `3b32441f`, propagation repo1 200 ; guards VERTS.
+* Rapport `.agents/sessions/373-catalogue-0.0.165-document-0.0.38.adoc`.
+
+== Session 372 — 2026-12-04 — catalogue 0.0.164 (plantuml 0.0.22)
+
+=== Fait
+* `workspace-bom 0.0.163 → 0.0.164`, `plantuml-plugin 0.0.21 → 0.0.22`.
+* Central bundle `fbe0ed0e`, propagation repo1 200 ; guards VERTS.
+* Rapport `.agents/sessions/372-catalogue-0.0.164-plantuml-0.0.22.adoc`.
+
+== Session 371 — 2026-12-04 — catalogue 0.0.163 (plantuml 0.0.21)
+
+=== Fait
+* `workspace-bom 0.0.161 → 0.0.163`, `plantuml-plugin 0.0.20 → 0.0.21` ;
+  `0.0.162` sauté (projection stale).
+* Central bundle `513938bb`, propagation repo1 200 ; guards VERTS.
+* Rapport `.agents/sessions/371-catalogue-0.0.163-plantuml-0.0.21.adoc`.
+
 == Session 370 — 2026-12-04 — catalogue 0.0.161 (plantuml 0.0.20, document 0.0.37)
 
 === Fait
