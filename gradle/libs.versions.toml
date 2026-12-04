@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.159"
+workspace-bom = "0.0.161"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.4.10"
@@ -52,7 +52,7 @@ capsule-plugin = "0.0.21"
 codex-plugin = "0.0.12"
 planner-plugin = "0.0.2"
 slider-plugin = "0.0.20"
-plantuml-plugin = "0.0.19"
+plantuml-plugin = "0.0.20"
 readme-plugin = "0.0.2"
 hyperframes-plugin = "0.0.17"
 graphify-plugin = "0.0.5"
@@ -85,7 +85,7 @@ runtime-contracts = "0.0.136"
 ocr-contracts = "0.0.136"
 plantuml-contracts = "0.0.136"
 catalog-contracts = "0.0.136"
-document-plugin = "0.0.36"
+document-plugin = "0.0.37"
 
 # ── Docker / Infrastructure ───────────────────────────────────────────────────
 docker-java = "3.7.0"
