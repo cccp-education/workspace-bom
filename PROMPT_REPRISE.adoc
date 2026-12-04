@@ -1,29 +1,26 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 369
+:session: 370
 :date: 2026-12-04
-:etat: ✅ S-368 — catalogue **0.0.158** (document `0.0.36`, bakery `0.0.50`), Central bundle `32ed096d`.
-:epic_suivant: catalogue `0.0.159` (bakery `0.0.51`, `BKY-VARIANT-BAKE-DIAGRAMS`) ; adoption runner `RUN-BKY-051` ; `MEM-WARN-ZERO` F2/F3.
+:etat: ✅ S-369 — catalogue **0.0.159** (bakery `0.0.51`), Central bundle `afc4b6f7`.
+:epic_suivant: `MEM-WARN-ZERO` F2/F3 ; releases consommateurs.
 
-== Session 368 terminée — catalogue 0.0.158
+== Session 369 terminée — catalogue 0.0.159
 
-* `workspace-bom 0.0.157 → 0.0.158`, `document-plugin 0.0.35 → 0.0.36`,
-  `bakery-plugin 0.0.49 → 0.0.50` (toml JitPack + projection Central).
+* `workspace-bom 0.0.158 → 0.0.159`, `bakery-plugin 0.0.50 → 0.0.51`
+  (toml JitPack + projection Central).
 * `PlatformCatalogAlignmentTest` réalignée ; `verifyCatalogueChannels` +
   `verifyBomChannel` VERTS.
-* Publication Central bundle `32ed096d-f916-43f4-9f73-694e581bb8c5` ;
+* Publication Central bundle `afc4b6f7-bf05-4bda-8f6b-6f6fc45c4c83` ;
   propagation repo1 200 ; `RELEASE_PROTOCOL` mis à jour.
-* CI `runAllTests` `47149425919` : shard bakery rouge **préexistant** (dette
-  i18n), sans rapport ; la CI bakery est verte après réalignement des fakes.
-* Commits `b2a1333` + `5012f24`.
-* Rapport `.agents/sessions/368-catalogue-0.0.158-document-0.0.36-bakery-0.0.50.adoc`.
+* CI `runAllTests` `47252291790` VERTE (16 shards bakery inclus).
+* Rapport `.agents/sessions/369-catalogue-0.0.159-bakery-0.0.51.adoc`.
 
-== Mission S-369
+== Mission S-370
 
-1. Releases consommateurs de `0.0.158` (document `0.0.36`, bakery `0.0.50`,
-   runner `0.0.158`) — vérifier les pins.
-2. Préparer le catalogue `0.0.159` quand bakery `0.0.51`
-   (`BKY-VARIANT-BAKE-DIAGRAMS`) sera publié ; adoption runner `RUN-BKY-051`.
-3. `MEM-WARN-ZERO` F2/F3 (dette build scripts), si priorité pilote.
+1. Releases consommateurs de `0.0.159` (bakery `0.0.51`, runner `0.0.159`) —
+   vérifier les pins.
+2. `MEM-WARN-ZERO` F2 (`buildDir`) / F3 (`kotlinOptions`), si priorité pilote.
+3. Aucun changement de version N0 sans release consommateur associée.
 
 == Règles
 

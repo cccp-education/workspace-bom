@@ -1,0 +1,39 @@
+= Session 369 — Catalogue 0.0.159 : bakery-plugin 0.0.51 (BKY-VARIANT-BAKE-DIAGRAMS)
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: BKY-VARIANT-BAKE-DIAGRAMS (N0 propagation)
+
+== Contexte
+
+Session transverse pilotée depuis cheroliv.com (S-097). bakery `0.0.51` rend
+`bakeVariants`/`serve` fidèles aux diagrammes (US-1/2/3). Ordre DAG : le
+catalogue doit déclarer `bakery-plugin 0.0.51` **avant** que bakery ne publie
+(sa version self est dérivée de `ws.versions.bakery.plugin`).
+
+== Livré
+
+* `gradle/libs.versions.toml` : `workspace-bom 0.0.158 → 0.0.159`,
+  `bakery-plugin 0.0.50 → 0.0.51` ; projection `gradle/central/libs.versions.toml`
+  régénérée (`generateCentralCatalogue`) et vérifiée
+  (`verifyCatalogueChannels`, `verifyBomChannel`).
+* `PlatformCatalogAlignmentTest` réalignée (`workspace-bom` 0.0.159,
+  `bakery-plugin` 0.0.51).
+* **Publication Central** : BOM + catalog `0.0.159`, deployment nmcp
+  `afc4b6f7-bf05-4bda-8f6b-6f6fc45c4c83` (AUTOMATIC, PUBLISHED),
+  propagation repo1 200 (pom ×2 + toml).
+* Le catalogue publié déclare `bakery-plugin = "0.0.51"`.
+
+== Preuves
+
+* CI `runAllTests` `47252291790` **VERTE** (N0 contracts + 4 boroughs + 16
+  shards bakery + coverage).
+* repo1 : `workspace-bom/0.0.159` 200, `workspace-catalog/0.0.159` 200.
+* Publication du plugin consommateur : `bakery-plugin 0.0.51` (deployment
+  `671b1711-e3a2-44ff-9ec2-dead5bd77462`) ; runner `0.0.159` CI verte
+  `47254861621`.
+
+== Suivant
+
+* `MEM-WARN-ZERO` F2/F3 (dette build scripts) si priorité pilote.
+* Releases consommateurs suivantes : incrémenter le catalogue à chaque bump.
