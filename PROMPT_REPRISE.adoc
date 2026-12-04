@@ -1,24 +1,22 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 372
+:session: 373
 :date: 2026-12-04
-:etat: ✅ S-371 — catalogue **0.0.163** (plantuml 0.0.21), Central bundle `513938bb`.
+:etat: ✅ S-372 — catalogue **0.0.164** (plantuml 0.0.22), Central bundle `fbe0ed0e`.
 :epic_suivant: releases consommateurs ; `MEM-WARN-ZERO` F2/F3.
 
-== Session 371 terminée — catalogue 0.0.163
+== Session 372 terminée — catalogue 0.0.164
 
-* `workspace-bom 0.0.161 → 0.0.163`, `plantuml-plugin 0.0.20 → 0.0.21`
+* `workspace-bom 0.0.163 → 0.0.164`, `plantuml-plugin 0.0.21 → 0.0.22`
   (toml JitPack + projection Central).
 * `PlatformCatalogAlignmentTest` réalignée ; `verifyCatalogueChannels` +
   `verifyBomChannel` VERTS.
-* Central bundle `513938bb-e8c5-40b9-9a2c-72231f482ce3` ; propagation repo1 200.
-* **Incident** : `0.0.162` uploadé avec la projection Central stale — version
-  **sautée**, non consommée, jamais republiée.
-* Rapport `.agents/sessions/371-catalogue-0.0.163-plantuml-0.0.21.adoc`.
+* Central bundle `fbe0ed0e-30d8-4e78-aeb6-f352563f0185` ; propagation repo1 200.
+* Rapport `.agents/sessions/372-catalogue-0.0.164-plantuml-0.0.22.adoc`.
 
-== Mission S-372
+== Mission S-373
 
-1. Suivre les prochains catalogues/BOM ; aucun changement de version N0 sans
-   release consommateur associée.
+1. Suivre les prochains catalogues/BOM ; aucun changement N0 sans release
+   consommateur associée.
 2. `MEM-WARN-ZERO` F2/F3 si priorité pilote.
 
 == Règles
@@ -29,8 +27,6 @@
 
 == ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
 
-Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
-« Local = Build, Tests = CI » est **temporairement suspendue pour MEMPHIS** :
-les tests peuvent être exécutés en local (`.agents` contracts, `runAllTests` si
-nécessaire). Consigner les résultats locaux et re-passer la CI dès que le quota
-est rétabli.
+Le quota GitHub Actions est atteint. Jusqu'au rétablissement, les tests peuvent
+être exécutés en local (`.agents` contracts, `runAllTests` si nécessaire) ;
+consigner les résultats et re-passer la CI dès que le quota est rétabli.

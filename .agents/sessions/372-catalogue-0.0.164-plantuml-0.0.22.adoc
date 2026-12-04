@@ -1,0 +1,26 @@
+= Session 372 — Catalogue 0.0.164 : plantuml 0.0.22
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: PLT-SPLIT-SURFACES / C6
+
+== Livré
+
+* `gradle/libs.versions.toml` + `gradle/central/libs.versions.toml` :
+  `workspace-bom 0.0.163 → 0.0.164`, `plantuml-plugin 0.0.21 → 0.0.22`.
+* `PlatformCatalogAlignmentTest` réalignée ; `verifyCatalogueChannels` +
+  `verifyBomChannel` VERTS.
+* **Central** : BOM/catalog `0.0.164`, bundle
+  `fbe0ed0e-30d8-4e78-aeb6-f352563f0185` ; propagation repo1 200 ×2.
+* Commit `b00ee93`.
+
+== Preuves
+
+* Runner `0.0.164` : `buildEnvironment` résout plantuml `0.0.22`.
+* cheroliv.com : `0123` résolu (note multi-ligne), `0104` reste `PENDING`
+  (fournisseur) ; suites VERT 7m32s, bake VERT.
+* Rapport `.agents/sessions/372-catalogue-0.0.164-plantuml-0.0.22.adoc`.
+
+== Suivant
+
+* Releases consommateurs ; `MEM-WARN-ZERO` F2/F3 si priorité pilote.

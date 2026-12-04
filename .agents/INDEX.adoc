@@ -5,7 +5,9 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
-_Derniere mise a jour_ : 2026-12-04 (session S-**371** — **catalogue `0.0.163`** ✅ : `plantuml-plugin 0.0.21` (PLT-QUOTE-GUARD), toml JitPack + projection Central, `PlatformCatalogAlignmentTest` réalignée, Central bundle `513938bb`, propagation repo1 200. **`0.0.162` sauté** (projection Central stale, non consommé). Rapport `.agents/sessions/371-catalogue-0.0.163-plantuml-0.0.21.adoc`.)
+_Derniere mise a jour_ : 2026-12-04 (session S-**372** — **catalogue `0.0.164`** ✅ : `plantuml-plugin 0.0.22` (PLT-SPLIT-SURFACES), toml JitPack + projection Central, `PlatformCatalogAlignmentTest` réalignée, Central bundle `fbe0ed0e`, propagation repo1 200. Rapport `.agents/sessions/372-catalogue-0.0.164-plantuml-0.0.22.adoc`.)
+
+_Derniere mise a jour (anterieure) : 2026-12-04 (session S-**371** — **catalogue `0.0.163`** ✅ : `plantuml-plugin 0.0.21` (PLT-QUOTE-GUARD), toml JitPack + projection Central, `PlatformCatalogAlignmentTest` réalignée, Central bundle `513938bb`, propagation repo1 200. **`0.0.162` sauté** (projection Central stale, non consommé). Rapport `.agents/sessions/371-catalogue-0.0.163-plantuml-0.0.21.adoc`.)
 
 _Derniere mise a jour (anterieure) : 2026-12-04 (session S-**370** — **catalogue `0.0.161`** ✅ : `plantuml-plugin 0.0.20` (résidu ciblé + shield chemin) + `document-plugin 0.0.37` (source-fallback plantuml non-prose), toml JitPack + projection Central, Central bundle `9aeb2726-60aa-475b-97b8-f825366a50b2`, propagation repo1 200 ; CI `runAllTests` **verte** `47269415782`. Rapport `.agents/sessions/370-catalogue-0.0.161-plantuml-0.0.20-document-0.0.37.adoc`.)
 
