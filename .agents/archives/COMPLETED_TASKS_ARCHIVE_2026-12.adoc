@@ -72,3 +72,10 @@ Surveillance dérive wrapper ; adoption cat. 0.0.143 ; `Check · slider` préexi
 * Catalogue `0.0.145` (conventions `0.0.23`), bundle `e8660f87…`.
 * Purge `testLogging` 5 contrats ; import N0 ; assertion bakery `0.0.45`.
 * N0 contracts vert ; bakery i18n rouge préexistant.
+
+== Session 368 — 2026-12-04 — catalogue 0.0.158 (document 0.0.36, bakery 0.0.50)
+
+* BOM/catalog `0.0.158` : document `0.0.36` + bakery `0.0.50` ; Central bundle
+  `32ed096d` ; propagation repo1 200 ; `RELEASE_PROTOCOL` mis à jour.
+* CI `runAllTests` `47149425919` : shard bakery rouge préexistant (dette i18n).
+* Rapport `.agents/sessions/368-catalogue-0.0.158-document-0.0.36-bakery-0.0.50.adoc`.

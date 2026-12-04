@@ -1,0 +1,34 @@
+= Session 368 — catalogue 0.0.158 (document 0.0.36, bakery 0.0.50)
+
+:date: 2026-12-04
+:statut: CLOTUREE
+
+== Contexte
+
+Release transverse pilotée depuis cheroliv.com (S-096) : débloquer `vi/0122`
+(rebuild complet à bloc préservé `PENDING`) puis propager document + bakery.
+
+== Livré
+
+* `gradle/libs.versions.toml` : `workspace-bom 0.0.157 → 0.0.158`,
+  `document-plugin 0.0.35 → 0.0.36`, `bakery-plugin 0.0.49 → 0.0.50`.
+* `gradle/central/libs.versions.toml` régénéré (`generateCentralCatalogue`).
+* Garde `PlatformCatalogAlignmentTest` réalignée.
+* Publication **Central** : BOM/catalog `0.0.158`, bundle
+  `32ed096d-f916-43f4-9f73-694e581bb8c5`, propagation repo1 200.
+* `RELEASE_PROTOCOL.adoc` : entrée `0.0.158` (cheroliv S-096).
+
+== Preuves
+
+* `verifyCatalogueChannels` + `verifyBomChannel` VERTS ; `agent-contracts`
+  `compileTestKotlin` VERT.
+* CI `runAllTests` `47149425919` : échec **préexistant** du shard bakery (4 UT
+  dette i18n), sans rapport avec la release ; la CI bakery elle-même est verte.
+* Commits : `b2a1333` (release), `5012f24` (RELEASE_PROTOCOL).
+
+== Suite
+
+* `document 0.0.36` + `bakery 0.0.50` publiés et consommés par cheroliv.com via
+  le runner `0.0.158`.
+* Prochaine release attendue : `bakery 0.0.51` (`BKY-VARIANT-BAKE-DIAGRAMS`) +
+  catalogue `0.0.159`, adoption runner `RUN-BKY-051`.

@@ -1,33 +1,31 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 368
-:date: 2026-12-01
-:etat: ✅ S-367 — adoption conventions CNV-19, catalogue **0.0.151** (conventions `0.0.25`).
-:epic_suivant: adoption catalogue `0.0.151` par les consommateurs ; dette bakery i18n (autre session) ; `MEM-WARN-ZERO` F2/F3.
+:session: 369
+:date: 2026-12-04
+:etat: ✅ S-368 — catalogue **0.0.158** (document `0.0.36`, bakery `0.0.50`), Central bundle `32ed096d`.
+:epic_suivant: catalogue `0.0.159` (bakery `0.0.51`, `BKY-VARIANT-BAKE-DIAGRAMS`) ; adoption runner `RUN-BKY-051` ; `MEM-WARN-ZERO` F2/F3.
 
-== Session 367 terminée — adoption conventions + catalogue 0.0.151
+== Session 368 terminée — catalogue 0.0.158
 
-* Pins `education.cccp.build.*` des 10 contrats : `0.0.23 → 0.0.25`.
-* Catalogue **`0.0.151`** : `workspace-bom 0.0.150→0.0.151`,
-  `conventions-plugin 0.0.23→0.0.25` (commit `d46b3b4`, Central bundle
-  `5dd84dd7-03ed-4961-ba8a-cbe512636f91`, propagation 200).
-* Catalogue `0.0.145` (conventions `0.0.23`) : commit `6f18862`, bundle
-  `e8660f87-9b8a-4bf9-9a21-86969a5dc064`.
-* Purge `testLogging` (5 contrats) + import `TestExceptionFormat` orphelin
-  (`7f03ece`) + assertion bakery `0.0.45` (`72ef19a`).
-* `runAllTests` sur `72ef19a` : **N0 contracts VERT** ; shards bakery rouges
-  **préexistants** (i18n `405c310c`, session parallèle).
-* Rapport `.agents/sessions/367-conventions-adoption-catalogue-0.0.151.adoc`.
+* `workspace-bom 0.0.157 → 0.0.158`, `document-plugin 0.0.35 → 0.0.36`,
+  `bakery-plugin 0.0.49 → 0.0.50` (toml JitPack + projection Central).
+* `PlatformCatalogAlignmentTest` réalignée ; `verifyCatalogueChannels` +
+  `verifyBomChannel` VERTS.
+* Publication Central bundle `32ed096d-f916-43f4-9f73-694e581bb8c5` ;
+  propagation repo1 200 ; `RELEASE_PROTOCOL` mis à jour.
+* CI `runAllTests` `47149425919` : shard bakery rouge **préexistant** (dette
+  i18n), sans rapport ; la CI bakery est verte après réalignement des fakes.
+* Commits `b2a1333` + `5012f24`.
+* Rapport `.agents/sessions/368-catalogue-0.0.158-document-0.0.36-bakery-0.0.50.adoc`.
 
-== Prochaine session 368 — options
+== Mission S-369
 
-1. **Adoption catalogue `0.0.151`** par les consommateurs
-   (`workspaceCatalogVersion`/`workspaceBomVersion`) — optionnel, les pins
-   inline `0.0.25` suffisent.
-2. **Dette bakery i18n** (`405c310c`) — session bakery dédiée.
-3. **`MEM-WARN-ZERO`** : F2 `buildDir`, F3 `kotlinOptions`, gate statique.
-4. **`Check · slider`** : republier `slider-plugin 0.0.20` ou re-pin.
+1. Releases consommateurs de `0.0.158` (document `0.0.36`, bakery `0.0.50`,
+   runner `0.0.158`) — vérifier les pins.
+2. Préparer le catalogue `0.0.159` quand bakery `0.0.51`
+   (`BKY-VARIANT-BAKE-DIAGRAMS`) sera publié ; adoption runner `RUN-BKY-051`.
+3. `MEM-WARN-ZERO` F2/F3 (dette build scripts), si priorité pilote.
 
-== Règles dures
+== Règles
 
 * Local = Build, Tests = CI ; défaut canal `central`.
 * Un tag/commit = une version ; jamais republier.
