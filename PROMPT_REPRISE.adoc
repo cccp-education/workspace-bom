@@ -24,3 +24,11 @@
 * Local = Build, Tests = CI ; défaut canal `central`.
 * Un tag/commit = une version ; jamais republier.
 * Aucun secret commité ; zéro Python.
+
+== ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
+
+Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
+« Local = Build, Tests = CI » est **temporairement suspendue pour MEMPHIS** :
+les tests peuvent être exécutés en local (`./gradlew :agent-contracts:test`,
+`./gradlew runAllTests` si nécessaire). Consigner les résultats locaux dans le
+rapport de session et re-passer la CI dès que le quota est rétabli.
