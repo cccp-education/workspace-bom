@@ -5,7 +5,9 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
-_Derniere mise a jour_ : 2026-12-04 (session S-**369** — **catalogue `0.0.159`** ✅ : `bakery-plugin 0.0.51` (`BKY-VARIANT-BAKE-DIAGRAMS`), toml JitPack + projection Central, Central bundle `afc4b6f7-bf05-4bda-8f6b-6f6fc45c4c83`, propagation repo1 200 ; CI `runAllTests` **verte** `47252291790`. Rapport `.agents/sessions/369-catalogue-0.0.159-bakery-0.0.51.adoc`.)
+_Derniere mise a jour_ : 2026-12-04 (session S-**370** — **catalogue `0.0.161`** ✅ : `plantuml-plugin 0.0.20` (résidu ciblé + shield chemin) + `document-plugin 0.0.37` (source-fallback plantuml non-prose), toml JitPack + projection Central, Central bundle `9aeb2726-60aa-475b-97b8-f825366a50b2`, propagation repo1 200 ; CI `runAllTests` **verte** `47269415782`. Rapport `.agents/sessions/370-catalogue-0.0.161-plantuml-0.0.20-document-0.0.37.adoc`.)
+
+_Derniere mise a jour (anterieure) : 2026-12-04 (session S-**369** — **catalogue `0.0.159`** ✅ : `bakery-plugin 0.0.51` (`BKY-VARIANT-BAKE-DIAGRAMS`), toml JitPack + projection Central, Central bundle `afc4b6f7-bf05-4bda-8f6b-6f6fc45c4c83`, propagation repo1 200 ; CI `runAllTests` **verte** `47252291790`. Rapport `.agents/sessions/369-catalogue-0.0.159-bakery-0.0.51.adoc`.)
 
 _Derniere mise a jour (anterieure)_ : 2026-12-04 (session S-**368** — **catalogue `0.0.158`** ✅ : `document-plugin 0.0.36` + `bakery-plugin 0.0.50`, toml JitPack + projection Central, Central bundle `32ed096d-f916-43f4-9f73-694e581bb8c5`, propagation repo1 200, `RELEASE_PROTOCOL` mis à jour. Rapport `.agents/sessions/368-catalogue-0.0.158-document-0.0.36-bakery-0.0.50.adoc`.)
 _Derniere mise a jour (anterieure)_ : 2026-12-01 (session S-**366** — **catalogue `0.0.146`** ✅ (document-plugin **0.0.31**, conventions 0.0.23) : collision inter-sessions `0.0.145` gérée (bundle refusé, composant en cours de publication ailleurs), nouveau catalogue `0.0.146`, commit `b231d2a`, Central bundle `510c8090-b09d-4c42-8441-5ab2d4bfba05`, propagation repo1 200. Rapport `.agents/sessions/366-bom-0.0.146-document-0.0.31.adoc`.)

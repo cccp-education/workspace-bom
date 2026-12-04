@@ -74,6 +74,7 @@ les 2 (nmcp 1.5.0 agrège les publications du build racine).
 [cols="2,3,2"]
 |===
 | Release | Contenu | Bundle
+| 0.0.161 (cheroliv S-098) | **plantuml-plugin 0.0.20** (PLT-OUT-5 : résidu ciblé par langue, shield chemin) + **document-plugin 0.0.37** (source-fallback plantuml seulement sur surface traduisible). Convergence C6 `vi`/`ar`. | `9aeb2726` |
 | 0.0.159 (cheroliv S-097) | **bakery-plugin 0.0.51** (`BKY-VARIANT-BAKE-DIAGRAMS` : bake variantes fidèle + serve statique). Release pilotée cheroliv.com. | `afc4b6f7` |
 | 0.0.158 (cheroliv S-096) | **document-plugin 0.0.36** (rebuild complet à bloc source-fallback `PENDING`, delta strict) + **bakery-plugin 0.0.50**. Release pilotée cheroliv.com. | `32ed096d` |
 | 0.0.115 (S-316) | **video-kernel 0.7.0** (PUBLISH-ADAPTER-N1) + **youtube-auth-plugin 0.0.2** + **capsule 0.0.15** + **hyperframes 0.0.14** (US-7 parallaxe). | `0e74a6a8`

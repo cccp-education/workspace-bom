@@ -1,0 +1,35 @@
+= Session 370 — Catalogue 0.0.161 : plantuml 0.0.20 + document 0.0.37
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: C6 / PLT-OUT-5 / DOC-SOURCE-FALLBACK
+
+== Contexte
+
+Suite de S-369 (catalogue 0.0.159). La convergence C6 de cheroliv.com a révélé
+deux causes racines : `SourceLanguageResidue` (plantuml) rejetait les
+diacritiques natifs du vietnamien, et `TranslationSourceFallbackGuard`
+(document) traitait un arbre salt comme de la prose française.
+
+== Livré
+
+* `gradle/libs.versions.toml` : `workspace-bom 0.0.159 → 0.0.161`,
+  `plantuml-plugin 0.0.19 → 0.0.20`, `document-plugin 0.0.36 → 0.0.37`
+  (projection Central régénérée).
+* `PlatformCatalogAlignmentTest` réalignée ; `verifyCatalogueChannels` +
+  `verifyBomChannel` VERTS.
+* **Central** : BOM/catalog `0.0.161`, bundle
+  `9aeb2726-60aa-475b-97b8-f825366a50b2` (AUTOMATIC, PUBLISHED) ; propagation
+  repo1 200.
+
+== Preuves
+
+* CI `runAllTests` `47269415782` VERTE.
+* Consommateurs : plantuml `0.0.20` (bundle `6c45f172`), document `0.0.37`
+  (bundle `9c626f2f`), runner `0.0.161` (CI `47276533147` verte).
+* `runner buildEnvironment` : `plantuml-plugin:0.0.19 -> 0.0.20`,
+  `document-plugin:0.0.36 -> 0.0.37` via le force BOM (bakery 0.0.51 inchangé).
+
+== Suivant
+
+* Releases consommateurs suivantes ; garder le catalogue comme source unique.

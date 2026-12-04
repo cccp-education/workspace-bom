@@ -1,26 +1,23 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 370
+:session: 371
 :date: 2026-12-04
-:etat: ✅ S-369 — catalogue **0.0.159** (bakery `0.0.51`), Central bundle `afc4b6f7`.
-:epic_suivant: `MEM-WARN-ZERO` F2/F3 ; releases consommateurs.
+:etat: ✅ S-370 — catalogue **0.0.161** (plantuml 0.0.20, document 0.0.37), Central bundle `9aeb2726`.
+:epic_suivant: releases consommateurs ; `MEM-WARN-ZERO` F2/F3.
 
-== Session 369 terminée — catalogue 0.0.159
+== Session 370 terminée — catalogue 0.0.161
 
-* `workspace-bom 0.0.158 → 0.0.159`, `bakery-plugin 0.0.50 → 0.0.51`
-  (toml JitPack + projection Central).
+* `workspace-bom 0.0.159 → 0.0.161`, `plantuml-plugin 0.0.19 → 0.0.20`,
+  `document-plugin 0.0.36 → 0.0.37` (toml JitPack + projection Central).
 * `PlatformCatalogAlignmentTest` réalignée ; `verifyCatalogueChannels` +
-  `verifyBomChannel` VERTS.
-* Publication Central bundle `afc4b6f7-bf05-4bda-8f6b-6f6fc45c4c83` ;
-  propagation repo1 200 ; `RELEASE_PROTOCOL` mis à jour.
-* CI `runAllTests` `47252291790` VERTE (16 shards bakery inclus).
-* Rapport `.agents/sessions/369-catalogue-0.0.159-bakery-0.0.51.adoc`.
+  `verifyBomChannel` VERTS ; CI `runAllTests` `47269415782` VERTE.
+* Central bundle `9aeb2726-60aa-475b-97b8-f825366a50b2` ; propagation 200.
+* Rapport `.agents/sessions/370-catalogue-0.0.161-plantuml-0.0.20-document-0.0.37.adoc`.
 
-== Mission S-370
+== Mission S-371
 
-1. Releases consommateurs de `0.0.159` (bakery `0.0.51`, runner `0.0.159`) —
-   vérifier les pins.
-2. `MEM-WARN-ZERO` F2 (`buildDir`) / F3 (`kotlinOptions`), si priorité pilote.
-3. Aucun changement de version N0 sans release consommateur associée.
+1. Suivre les prochains catalogues/BOM ; aucun changement de version N0 sans
+   release consommateur associée.
+2. `MEM-WARN-ZERO` F2/F3 si priorité pilote.
 
 == Règles
 

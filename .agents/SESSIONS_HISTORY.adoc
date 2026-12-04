@@ -927,3 +927,5 @@ consommateurs inchangés (`sha256:03ead378…`).
 [2026-12-04] Session 368 — Catalogue 0.0.158 : `document-plugin 0.0.36` + `bakery-plugin 0.0.50`, toml JitPack + projection Central, `PlatformCatalogAlignmentTest` réalignée, Central bundle `32ed096d`, propagation repo1 200. Rapport `.agents/sessions/368-catalogue-0.0.158-document-0.0.36-bakery-0.0.50.adoc`.
 
 [2026-12-04] Session 369 — Catalogue 0.0.159 : `bakery-plugin 0.0.51` (BKY-VARIANT-BAKE-DIAGRAMS), toml JitPack + projection Central, `PlatformCatalogAlignmentTest` réalignée, Central bundle `afc4b6f7`, propagation repo1 200 ; CI `runAllTests` 47252291790 VERTE. Rapport `.agents/sessions/369-catalogue-0.0.159-bakery-0.0.51.adoc`.
+
+[2026-12-04] Session 370 — Catalogue 0.0.161 : `plantuml-plugin 0.0.20` + `document-plugin 0.0.37` (projection Central), `PlatformCatalogAlignmentTest` réalignée, Central bundle `9aeb2726`, propagation repo1 200 ; CI `runAllTests` 47269415782 VERTE. Rapport `.agents/sessions/370-catalogue-0.0.161-plantuml-0.0.20-document-0.0.37.adoc`.
