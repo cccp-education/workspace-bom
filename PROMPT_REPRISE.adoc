@@ -1,19 +1,19 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 373
+:session: 374
 :date: 2026-12-04
-:etat: ✅ S-372 — catalogue **0.0.164** (plantuml 0.0.22), Central bundle `fbe0ed0e`.
+:etat: ✅ S-373 — catalogue **0.0.165** (document 0.0.38), Central bundle `3b32441f`.
 :epic_suivant: releases consommateurs ; `MEM-WARN-ZERO` F2/F3.
 
-== Session 372 terminée — catalogue 0.0.164
+== Session 373 terminée — catalogue 0.0.165
 
-* `workspace-bom 0.0.163 → 0.0.164`, `plantuml-plugin 0.0.21 → 0.0.22`
+* `workspace-bom 0.0.164 → 0.0.165`, `document-plugin 0.0.37 → 0.0.38`
   (toml JitPack + projection Central).
 * `PlatformCatalogAlignmentTest` réalignée ; `verifyCatalogueChannels` +
   `verifyBomChannel` VERTS.
-* Central bundle `fbe0ed0e-30d8-4e78-aeb6-f352563f0185` ; propagation repo1 200.
-* Rapport `.agents/sessions/372-catalogue-0.0.164-plantuml-0.0.22.adoc`.
+* Central bundle `3b32441f-a517-4c41-9366-7ea480fd59fe` ; propagation repo1 200.
+* Rapport `.agents/sessions/373-catalogue-0.0.165-document-0.0.38.adoc`.
 
-== Mission S-373
+== Mission S-374
 
 1. Suivre les prochains catalogues/BOM ; aucun changement N0 sans release
    consommateur associée.
@@ -28,5 +28,4 @@
 == ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
 
 Le quota GitHub Actions est atteint. Jusqu'au rétablissement, les tests peuvent
-être exécutés en local (`.agents` contracts, `runAllTests` si nécessaire) ;
-consigner les résultats et re-passer la CI dès que le quota est rétabli.
+être exécutés en local ; consigner les résultats et re-passer la CI ensuite.

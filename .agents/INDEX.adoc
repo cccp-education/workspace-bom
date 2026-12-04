@@ -5,7 +5,9 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
-_Derniere mise a jour_ : 2026-12-04 (session S-**372** — **catalogue `0.0.164`** ✅ : `plantuml-plugin 0.0.22` (PLT-SPLIT-SURFACES), toml JitPack + projection Central, `PlatformCatalogAlignmentTest` réalignée, Central bundle `fbe0ed0e`, propagation repo1 200. Rapport `.agents/sessions/372-catalogue-0.0.164-plantuml-0.0.22.adoc`.)
+_Derniere mise a jour_ : 2026-12-04 (session S-**373** — **catalogue `0.0.165`** ✅ : `document-plugin 0.0.38` (prompt placeholders/parenthèses), toml JitPack + projection Central, Central bundle `3b32441f`, propagation repo1 200. Rapport `.agents/sessions/373-catalogue-0.0.165-document-0.0.38.adoc`.)
+
+_Derniere mise a jour (anterieure) : 2026-12-04 (session S-**372** — **catalogue `0.0.164`** ✅ : `plantuml-plugin 0.0.22` (PLT-SPLIT-SURFACES), toml JitPack + projection Central, `PlatformCatalogAlignmentTest` réalignée, Central bundle `fbe0ed0e`, propagation repo1 200. Rapport `.agents/sessions/372-catalogue-0.0.164-plantuml-0.0.22.adoc`.)
 
 _Derniere mise a jour (anterieure) : 2026-12-04 (session S-**371** — **catalogue `0.0.163`** ✅ : `plantuml-plugin 0.0.21` (PLT-QUOTE-GUARD), toml JitPack + projection Central, `PlatformCatalogAlignmentTest` réalignée, Central bundle `513938bb`, propagation repo1 200. **`0.0.162` sauté** (projection Central stale, non consommé). Rapport `.agents/sessions/371-catalogue-0.0.163-plantuml-0.0.21.adoc`.)
 

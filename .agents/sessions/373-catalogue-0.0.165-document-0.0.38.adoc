@@ -1,0 +1,18 @@
+= Session 373 — Catalogue 0.0.165 : document 0.0.38
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: C6 / prompt document
+
+== Livré
+
+* `workspace-bom 0.0.164 → 0.0.165`, `document-plugin 0.0.37 → 0.0.38`
+  (toml JitPack + projection Central).
+* `PlatformCatalogAlignmentTest` réalignée ; `verifyCatalogueChannels` +
+  `verifyBomChannel` VERTS.
+* Central bundle `3b32441f-a517-4c41-9366-7ea480fd59fe` ; propagation repo1 200.
+* Commit `9afc2d5`.
+
+== Suivant
+
+* Releases consommateurs ; `MEM-WARN-ZERO` F2/F3.
