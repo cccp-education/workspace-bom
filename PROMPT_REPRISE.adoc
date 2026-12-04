@@ -1,19 +1,21 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 371
+:session: 372
 :date: 2026-12-04
-:etat: ✅ S-370 — catalogue **0.0.161** (plantuml 0.0.20, document 0.0.37), Central bundle `9aeb2726`.
+:etat: ✅ S-371 — catalogue **0.0.163** (plantuml 0.0.21), Central bundle `513938bb`.
 :epic_suivant: releases consommateurs ; `MEM-WARN-ZERO` F2/F3.
 
-== Session 370 terminée — catalogue 0.0.161
+== Session 371 terminée — catalogue 0.0.163
 
-* `workspace-bom 0.0.159 → 0.0.161`, `plantuml-plugin 0.0.19 → 0.0.20`,
-  `document-plugin 0.0.36 → 0.0.37` (toml JitPack + projection Central).
+* `workspace-bom 0.0.161 → 0.0.163`, `plantuml-plugin 0.0.20 → 0.0.21`
+  (toml JitPack + projection Central).
 * `PlatformCatalogAlignmentTest` réalignée ; `verifyCatalogueChannels` +
-  `verifyBomChannel` VERTS ; CI `runAllTests` `47269415782` VERTE.
-* Central bundle `9aeb2726-60aa-475b-97b8-f825366a50b2` ; propagation 200.
-* Rapport `.agents/sessions/370-catalogue-0.0.161-plantuml-0.0.20-document-0.0.37.adoc`.
+  `verifyBomChannel` VERTS.
+* Central bundle `513938bb-e8c5-40b9-9a2c-72231f482ce3` ; propagation repo1 200.
+* **Incident** : `0.0.162` uploadé avec la projection Central stale — version
+  **sautée**, non consommée, jamais republiée.
+* Rapport `.agents/sessions/371-catalogue-0.0.163-plantuml-0.0.21.adoc`.
 
-== Mission S-371
+== Mission S-372
 
 1. Suivre les prochains catalogues/BOM ; aucun changement de version N0 sans
    release consommateur associée.
@@ -29,6 +31,6 @@
 
 Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
 « Local = Build, Tests = CI » est **temporairement suspendue pour MEMPHIS** :
-les tests peuvent être exécutés en local (`./gradlew :agent-contracts:test`,
-`./gradlew runAllTests` si nécessaire). Consigner les résultats locaux dans le
-rapport de session et re-passer la CI dès que le quota est rétabli.
+les tests peuvent être exécutés en local (`.agents` contracts, `runAllTests` si
+nécessaire). Consigner les résultats locaux et re-passer la CI dès que le quota
+est rétabli.

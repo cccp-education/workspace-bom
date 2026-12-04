@@ -1,0 +1,37 @@
+= Session 371 — Catalogue 0.0.163 : plantuml 0.0.21
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: PLT-QUOTE-GUARD / C6
+
+== Contexte
+
+La release `plantuml-plugin 0.0.21` (garde d'équilibre des guillemets) doit être
+déclarée dans le catalogue/BOM pour que le runner et les sites la résolvent.
+
+== Livré
+
+* `gradle/libs.versions.toml` + `gradle/central/libs.versions.toml` :
+  `workspace-bom 0.0.161 → 0.0.163`, `plantuml-plugin 0.0.20 → 0.0.21`.
+* `PlatformCatalogAlignmentTest` réalignée (plantuml `0.0.21`, BOM `0.0.163`).
+* `verifyCatalogueChannels` + `verifyBomChannel` VERTS.
+* **Central** : BOM/catalog `0.0.163`, bundle
+  `513938bb-e8c5-40b9-9a2c-72231f482ce3` ; propagation repo1 200 ×2.
+
+== Incident
+
+`0.0.162` a été uploadé **avant** la mise à jour de la projection
+`gradle/central/libs.versions.toml` : le catalogue servi portait encore
+`plantuml 0.0.20` / `workspace-bom 0.0.161`. La version est **sautée** (jamais
+republiée), `0.0.163` est la version servie et consommée.
+
+== Preuves
+
+* Runner `0.0.163` : `buildEnvironment` résout plantuml `0.0.21` et document
+  `0.0.37` via le force BOM.
+* Site cheroliv.com : 21/21 langues convergées, `bakeLocalSite` vert.
+* Commit `85201ab` ; rapport `.agents/sessions/371-catalogue-0.0.163-plantuml-0.0.21.adoc`.
+
+== Suivant
+
+* Releases consommateurs suivantes ; `MEM-WARN-ZERO` F2/F3 si priorité pilote.
