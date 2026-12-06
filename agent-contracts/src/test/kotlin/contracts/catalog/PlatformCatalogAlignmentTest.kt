@@ -32,7 +32,7 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml version workspace-bom matches platform version`() {
         assertEquals(
-            "0.0.165",
+            "0.0.166",
             tomlVersions["workspace-bom"],
             "workspace-bom = version du tag JitPack (CNV-17)",
         )
@@ -114,9 +114,9 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml bakery plugin version is aligned on the latest N2 release`() {
         assertEquals(
-            "0.0.51",
+            "0.0.52",
             tomlVersions["bakery-plugin"],
-            "bakery-plugin 0.0.51 (BKY-VARIANT-BAKE-DIAGRAMS: faithful variant bake + serve)",
+            "bakery-plugin 0.0.52 (config round-trip: site.yml no longer serialises derived OllamaConfig getters)",
         )
     }
 
