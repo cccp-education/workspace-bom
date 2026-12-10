@@ -1,0 +1,36 @@
+= Session 377 — MEMPHIS — clôtures `GBL-013-9` / `MEM-WARN-ZERO US-9` + gate US-7 (code)
+
+:date: 2026-12-10
+:statut: ✅ CLOTUREE (mesure + code conventions)
+
+== Objet
+
+Abattre les EPICs restants hors traduction : vérifier `GBL-013-9`, auditer
+`MEM-WARN-ZERO US-9` (F4), et livrer le code de `US-7` (gate statique).
+
+== GBL-013-9 ✅
+
+`./gradlew -p agent-contracts verifyCiPortabilityReport -PciRoot=<workspace>` :
+**28 unités, 20 portable, 1 exception (magic-stick ISO), 7 bloquées
+(privé/office), 0 violation**. Gate **locale** (cross-repo, non câblable au
+checkout isolé de la CI workspace-bom). Marqué ✅.
+
+== MEM-WARN-ZERO US-9 ✅ (F4 audit)
+
+Les 2 `resolvedConfiguration` (`codebase` `validateDependencies` → `doLast` ;
+`bakery` Saxon → `doFirst`) résolvent à l'**exécution**, pas au configuration
+time : pas une dépréciation, aucune migration. Marqué ✅.
+
+== MEM-WARN-ZERO US-7 — code livré, rollout pending
+
+`conventions-plugin` (cross-borough, session conventions S-068) :
+`DeprecatedBuildScriptAudit` (F1 `tasks.registering`/`by tasks.named`, F2
+`buildDir`, F3 `kotlinOptions` ; commentaires ignorés) +
+`VerifyNoDeprecatedBuildScriptsTask` câblé à `check` par la convention `lint` +
+8 tests fixtures. **Activation = release `conventions 0.0.26` + repin 21
+dépôts** (session rollout dédiée). F1/F2/F3 mesurés = 0 dans `foundry/public`.
+
+== Reste MEM-WARN-ZERO
+
+US-7 rollout (release+repin) ; US-8 `kotlinOptions` privé (`edster-app`,
+conditionnel). US-9 et GBL-013-9 sont clos.

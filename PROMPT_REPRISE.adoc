@@ -1,8 +1,19 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 377
+:session: 378
 :date: 2026-12-10
-:etat: ✅ S-376 — catalogue **0.0.171** (`document-plugin 0.0.42`), bundle `45b475d8`, propagation repo1 200.
-:epic_suivant: releases consommateurs ; `MEM-WARN-ZERO` US-7 (gate conventions).
+:etat: ✅ S-377 — `GBL-013-9` ✅, `MEM-WARN-ZERO US-9` ✅, `US-7` code livré (rollout conventions 0.0.26 + repin).
+:epic_suivant: `MEM-WARN-ZERO` US-7 rollout ; US-8 (privé, conditionnel) ; releases consommateurs.
+
+== Session 377 — clôtures + gate US-7 (code)
+
+* **GBL-013-9 ✅** : `verifyCiPortabilityReport` → 28 unités, 20 portable,
+  1 exception (magic-stick), 7 bloquées (privé/office), **0 violation** (gate
+  locale cross-repo).
+* **MEM-WARN-ZERO US-9 ✅** : les 2 `resolvedConfiguration` (codebase/bakery)
+  résolvent à l'exécution → pas de dépréciation.
+* **US-7** code livré dans `conventions-plugin` (`DeprecatedBuildScriptAudit` +
+  task + 8 tests + câblage `check`). Reste **rollout** (release 0.0.26 + repin).
+  Rapport `.agents/sessions/377-closures-gbl013-9-us9-us7-code.adoc`.
 
 == Session 376 — catalogue 0.0.171 (document 0.0.42)
 

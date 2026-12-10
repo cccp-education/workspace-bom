@@ -620,9 +620,9 @@ compilation soldés par `MEM-WARN-FREE`. Déclencheur : CI `codex-gradle` S-236
 | US-4 | `plantuml` — F1 | 2 | ✅ S-251 · CI `43357880558`
 | US-5 | F2 lot A `buildDir` → `layout.buildDirectory` : `workspace-bom` 7, `conventions` 3, `codebase` 2, `bakery` 2, `codex` 1 | 15 | ✅ S-375 · mesuré `\bbuildDir\b` (hors `buildDirectory`) = **0** dans `foundry/public` (les pins utilisent `layout.buildDirectory`)
 | US-6 | F2 lot B : `slider` 4, `plantuml-api` 2, `jhipster` buildSrc 1 | 7 | ✅ S-375 · mesuré = **0**
-| US-7 | Gate `verifyNoDeprecatedBuildScripts` (F1/F2) + fixtures + `check` | — | 🟡 reste (release `conventions-plugin` + repin 25 dépôts)
+| US-7 | Gate `verifyNoDeprecatedBuildScripts` (F1/F2) + fixtures + `check` | — | 🟡 **code livré S-377** (`conventions-plugin` : `DeprecatedBuildScriptAudit` + `VerifyNoDeprecatedBuildScriptsTask` + 8 tests + câblage `check`) — **rollout** = release `conventions 0.0.26` + repin 21 dépôts |
 | US-8 | F3 `kotlinOptions` → `compilerOptions` (privé `edster-app`, conditionnel) | 3 | 🟡 conditionnel
-| US-9 | F4 audit `resolvedConfiguration` (P3) | 2 | 🟡
+| US-9 | F4 audit `resolvedConfiguration` (P3) | 2 | ✅ S-376 — audit : `codebase` (`validateDependencies` → `doLast`) et `bakery` (Saxon → `doFirst`) résolvent à l'**exécution**, pas au configuration time → pas une dépréciation, aucune migration |
 |===
 
 *Mesure statique 2026-11-13* : F1 = **26** (codex 11, academy 10, conventions 3,
@@ -1471,7 +1471,7 @@ _Ce dépôt est **porteur du contrat** (`contracts.ci`, source set `test`) et du
 | Gate finale : `verifyCiPortability` sur les 28 unités + CI verte par vague +
   consignation des digests
 | 3
-| 🟡 À FAIRE
+| ✅ S-376 — `verifyCiPortabilityReport` : **28 unités, 20 portable, 1 exception (magic-stick ISO), 7 bloquées (privé/office), 0 violation** ; image `cccp-ci-base` digest `sha256:03ead378…` (S-280). Gate **locale** (cross-repo, non câblable au checkout isolé de la CI workspace-bom).
 |===
 
 == GBL-014 — canal de publication dual
