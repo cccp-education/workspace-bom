@@ -2,6 +2,14 @@
 :date: 2026-11-02
 :session: 338
 
+== Session 374 (2026-12-10) — catalogues 0.0.166 → 0.0.170
+
+Aucun test métier ajouté/supprimé. `PlatformCatalogAlignmentTest`
+(agent-contracts) réaligne les littéraux (`workspace-bom 0.0.166 → 0.0.170`,
+`bakery-plugin 0.0.52 → 0.0.53`, `document-plugin 0.0.39 → 0.0.41`) ;
+`verifyCatalogueChannels` + `verifyBomChannel` VERTS. CI GHA déclenchée sur les
+pushes (shard bakery `functional-shard-F` flaky sur le commit docs, rerun).
+
 == Session 373 (2026-12-04) — catalogue 0.0.165 (document 0.0.38)
 
 Aucun test métier ajouté/supprimé. `PlatformCatalogAlignmentTest` (agent-contracts)

@@ -1,5 +1,19 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 374 — 2026-12-10 — Catalogues 0.0.166 → 0.0.170
+
+=== Fait
+* `0.0.166` bakery `0.0.52` (`f083d65a`), `0.0.167` bakery `0.0.53`
+  (`37cfab05`), `0.0.168` document `0.0.39` (`1651d68c`), `0.0.169` document
+  `0.0.40` (`7e717ec7`), `0.0.170` document `0.0.41` (`b471d23f`).
+* Toml JitPack + projection Central, gardes catalogue/BOM VERTES, propagation
+  repo1 200 ; runner repinné.
+* Backlog S-105 (`21127d3`). Rapport
+  `.agents/sessions/374-catalogues-0.0.166-0.0.170.adoc`.
+
+=== Prochaine session
+* Releases consommateurs ; `MEM-WARN-ZERO` F2/F3.
+
 == Session 373 — 2026-12-04 — catalogue 0.0.165 (document 0.0.38)
 
 === Fait

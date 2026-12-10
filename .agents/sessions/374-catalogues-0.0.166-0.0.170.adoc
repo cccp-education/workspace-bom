@@ -1,0 +1,39 @@
+= Session 374 — Catalogues 0.0.166 → 0.0.170 (bakery + document)
+
+:date: 2026-12-10
+:statut: CLOTUREE
+:portee: MEMPHIS (N0) — BOM + catalog
+
+== Contexte
+
+Reprise cheroliv.com S-105 : le site a besoin de `bakery` corrigé
+(round-trip `site.yml`, garde refus) et de `document` corrigé (parser
+`[source]` indenté, politique de refus).
+
+== Livré
+
+[cols="1,3,2,2", options="header"]
+|===
+| Version | Contenu | Bundle | Propagation
+| 0.0.166 | `bakery-plugin 0.0.52` (round-trip `site.yml`) | `f083d65a` | repo1 200
+| 0.0.167 | `bakery-plugin 0.0.53` (garde refus) | `37cfab05` | repo1 200
+| 0.0.168 | `document-plugin 0.0.39` (parser `[source]` indenté) | `1651d68c` | repo1 200
+| 0.0.169 | `document-plugin 0.0.40` (refus → source PENDING) | `7e717ec7` | repo1 200
+| 0.0.170 | `document-plugin 0.0.41` (source-identique préservé toléré) | `b471d23f` | repo1 200
+|===
+
+* Chaque release : toml JitPack + projection Central (`generateCentralCatalogue`),
+  `PlatformCatalogAlignmentTest` réalignée, `verifyCatalogueChannels` +
+  `verifyBomChannel` VERTS, `publishToMavenLocal` + `publishAggregationToCentralPortal`.
+* Commits : `1cf8057`, `c5312aa`, `b231f84`, `981fd76`, `b8b85ee`.
+* Backlog S-105 (journal `Dernière mise à jour`) : commit `21127d3`.
+
+== Workflow
+
+`foundry/public` : publication via GitHub Actions / Central + Portal à partir de
+cette session ; les catalogues ci-dessus ont été publiés par nmcp local (avant la
+consigne). Aucun test local (compiles + gardes catalogue uniquement).
+
+== Reste
+
+Poursuite des releases consommateurs ; `MEM-WARN-ZERO` F2/F3.

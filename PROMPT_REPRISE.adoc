@@ -1,31 +1,29 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 374
-:date: 2026-12-04
-:etat: ✅ S-373 — catalogue **0.0.165** (document 0.0.38), Central bundle `3b32441f`.
-:epic_suivant: releases consommateurs ; `MEM-WARN-ZERO` F2/F3.
+:session: 375
+:date: 2026-12-10
+:etat: ✅ S-374 — catalogues **0.0.166 → 0.0.170** (bakery 0.0.52/0.0.53, document 0.0.39/0.0.40/0.0.41), propagation repo1 200.
+:epic_suivant: releases consommateurs ; MEM-WARN-ZERO F2/F3.
 
-== Session 373 terminée — catalogue 0.0.165
+== Session 374 terminée — catalogues 0.0.166 → 0.0.170
 
-* `workspace-bom 0.0.164 → 0.0.165`, `document-plugin 0.0.37 → 0.0.38`
-  (toml JitPack + projection Central).
-* `PlatformCatalogAlignmentTest` réalignée ; `verifyCatalogueChannels` +
-  `verifyBomChannel` VERTS.
-* Central bundle `3b32441f-a517-4c41-9366-7ea480fd59fe` ; propagation repo1 200.
-* Rapport `.agents/sessions/373-catalogue-0.0.165-document-0.0.38.adoc`.
+* 0.0.166 : `bakery-plugin 0.0.52` (round-trip `site.yml`) — bundle `f083d65a`.
+* 0.0.167 : `bakery-plugin 0.0.53` (garde refus) — bundle `37cfab05`.
+* 0.0.168 : `document-plugin 0.0.39` (parser `[source]` indenté) — bundle `1651d68c`.
+* 0.0.169 : `document-plugin 0.0.40` (refus → source PENDING) — bundle `7e717ec7`.
+* 0.0.170 : `document-plugin 0.0.41` (source-identique préservé) — bundle `b471d23f`.
+* Toml JitPack + projection Central, gardes `PlatformCatalogAlignmentTest` /
+  `verifyCatalogueChannels` / `verifyBomChannel` VERTS ; runner repinné.
+* Commits `1cf8057`, `c5312aa`, `b231f84`, `981fd76`, `b8b85ee` ; backlog
+  `21127d3`. Rapport `.agents/sessions/374-catalogues-0.0.166-0.0.170.adoc`.
 
-== Mission S-374
+== Prochaine session
 
-1. Suivre les prochains catalogues/BOM ; aucun changement N0 sans release
-   consommateur associée.
+1. Suivre les prochaines releases consommateurs (aucun changement N0 sans
+   release associée).
 2. `MEM-WARN-ZERO` F2/F3 si priorité pilote.
 
 == Règles
 
-* Local = Build, Tests = CI ; défaut canal `central`.
+* `foundry/public` : tests + publication via GitHub Actions, pas de tests locaux.
 * Un tag/commit = une version ; jamais republier.
 * Aucun secret commité ; zéro Python.
-
-== ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
-
-Le quota GitHub Actions est atteint. Jusqu'au rétablissement, les tests peuvent
-être exécutés en local ; consigner les résultats et re-passer la CI ensuite.
