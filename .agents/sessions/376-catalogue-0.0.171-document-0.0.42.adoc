@@ -1,0 +1,36 @@
+= Session 376 — MEMPHIS — catalogue `0.0.171` (document 0.0.42)
+
+:date: 2026-12-10
+:statut: CLOTUREE
+:portee: MEMPHIS (N0) — BOM + catalog
+
+== Contexte
+
+Débloquer le câblage `gemma4` (document + bakery) : `document 0.0.41` publié ne
+contient pas `ParseRepairPort`/`CodeTag`/`TranslationPlan` (US-2/US-3 + parse
+repair de S-303/S-304 sont dans HEAD, non publiés). Ordre DAG MEMPHIS-first.
+
+== Livré
+
+* `gradle/libs.versions.toml` (JitPack) + `gradle/central/libs.versions.toml`
+  (projection générée par `generateCentralCatalogue`) :
+  `workspace-bom 0.0.170 → 0.0.171`, `document-plugin 0.0.41 → 0.0.42`.
+* `PlatformCatalogAlignmentTest` réalignée (deux assertions : `0.0.171`,
+  `document-plugin 0.0.42`).
+* Publication nmcp locale : `publishToMavenLocal` +
+  `publishAggregationToCentralPortal` → bundle
+  `45b475d8-84a2-4134-b67d-07d7fbf896ae` (AUTOMATIC).
+* Propagation repo1 HTTP 200 : `workspace-bom:0.0.171` (POM/module),
+  `workspace-catalog:0.0.171` (POM/`.toml`).
+
+== CI
+
+`runAllTests` verte (`48499535764`, rerun après un `429` Maven Central
+transitoire sur un shard bakery — infra, pas de régression). Le job
+`N0 · contracts` (dont `PlatformCatalogAlignmentTest`) passe.
+
+== Suivant
+
+`document 0.0.42` publié (session document), `bakery`/`runner` repinnés sur
+`0.0.171`. Reste `MEM-WARN-ZERO` US-7 (gate statique conventions) en session
+dédiée.

@@ -1,8 +1,16 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 376
+:session: 377
 :date: 2026-12-10
-:etat: ✅ S-375 — `MEM-WARN-ZERO` F2/F3 mesurés SOLDÉS (0 occurrence `registering`/`buildDir`/`kotlinOptions` dans `foundry/public`) ; zéro code.
-:epic_suivant: `MEM-WARN-ZERO` US-7 (gate `verifyNoDeprecatedBuildScripts`) ; releases consommateurs.
+:etat: ✅ S-376 — catalogue **0.0.171** (`document-plugin 0.0.42`), bundle `45b475d8`, propagation repo1 200.
+:epic_suivant: releases consommateurs ; `MEM-WARN-ZERO` US-7 (gate conventions).
+
+== Session 376 — catalogue 0.0.171 (document 0.0.42)
+
+* Toml JitPack + projection Central : `workspace-bom 0.0.171`,
+  `document-plugin 0.0.42` ; `PlatformCatalogAlignmentTest` réalignée.
+* Publication nmcp locale (bundle `45b475d8`), repo1 200 (BOM + catalog).
+* Débloque le câblage `gemma4` : document 0.0.42 → bakery/runner repinnés.
+  Rapport `.agents/sessions/376-catalogue-0.0.171-document-0.0.42.adoc`.
 
 == Session 375 — vérification `MEM-WARN-ZERO` F2/F3
 
