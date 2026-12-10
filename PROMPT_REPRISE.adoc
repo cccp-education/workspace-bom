@@ -1,8 +1,17 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 375
+:session: 376
 :date: 2026-12-10
-:etat: ✅ S-374 — catalogues **0.0.166 → 0.0.170** (bakery 0.0.52/0.0.53, document 0.0.39/0.0.40/0.0.41), propagation repo1 200.
-:epic_suivant: releases consommateurs ; MEM-WARN-ZERO F2/F3.
+:etat: ✅ S-375 — `MEM-WARN-ZERO` F2/F3 mesurés SOLDÉS (0 occurrence `registering`/`buildDir`/`kotlinOptions` dans `foundry/public`) ; zéro code.
+:epic_suivant: `MEM-WARN-ZERO` US-7 (gate `verifyNoDeprecatedBuildScripts`) ; releases consommateurs.
+
+== Session 375 — vérification `MEM-WARN-ZERO` F2/F3
+
+* Re-mesure statique `foundry/public` : `tasks.registering`/`by tasks.named` = 0,
+  `\bbuildDir\b` (hors `buildDirectory`) = 0, `kotlinOptions` = 0.
+* **US-5/US-6 soldées** (migrations déjà faites, `layout.buildDirectory` partout).
+* Reste **US-7** : gate statique dans `conventions-plugin` (exige release +
+  repin des consommateurs → session dédiée).
+* BACKLOG + INDEX mis à jour. Zéro publication, zéro secret.
 
 == Session 374 terminée — catalogues 0.0.166 → 0.0.170
 

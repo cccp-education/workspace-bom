@@ -1,0 +1,37 @@
+= Session 375 — MEMPHIS — vérification `MEM-WARN-ZERO` F2/F3
+
+:date: 2026-12-10
+:statut: ✅ CLÔTURÉE (gouvernance + mesure, zéro code)
+
+== Objet
+
+Suite du cadrage `MEM-WARN-ZERO` (S-352) et de la clôture F1 (S-353). Les US-5
+(lot A `buildDir`) et US-6 (lot B `buildDir`) étaient annoncées « à faire » ;
+on re-mesure avant d'ouvrir une session de migration.
+
+== Mesure statique (`foundry/public`, `--include=*.kts`, hors `build/`)
+
+[cols="2,2,3", options="header"]
+|===
+| Famille | Motif | Occurrences
+| F1 | `tasks.registering` / `by tasks.named` | **0**
+| F2 | `\bbuildDir\b` (exclut `layout.buildDirectory`) | **0**
+| F3 | `kotlinOptions` | **0**
+|===
+
+Les dépôts `workspace-bom`, `conventions`, `codebase`, `bakery`, `codex`,
+`slider`, `plantuml`, `jhipster` utilisent `layout.buildDirectory` (API
+recommandée) : les migrations F2 sont **déjà faites**. F1 était soldée S-353.
+
+== Décision
+
+* **US-5 / US-6 ✅ SOLDÉES** (mesure `0`).
+* Reste uniquement **US-7** : gate statique `verifyNoDeprecatedBuildScripts`
+  dans `conventions-plugin` (scanner F1/F2/F3 + fixtures RED/GREEN + `check`).
+  Cette US exige une **release `conventions-plugin` + repin des 25 dépôts** →
+  session dédiée (cascade de publication).
+* US-8 (`kotlinOptions` privé `edster-app`) conditionnel ; US-9 (F4 audit) P3.
+
+== Portée
+
+Gouvernance + mesure. Zéro code modifié, zéro publication, zéro secret.

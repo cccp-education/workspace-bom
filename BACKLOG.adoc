@@ -617,9 +617,9 @@ compilation soldés par `MEM-WARN-FREE`. Déclencheur : CI `codex-gradle` S-236
 | US-2 | `academy` — F1 | 10 | ✅ S-029 · CI `43357288198`
 | US-3 | `conventions` — F1 | 3 | ✅ S-044 · CI `43357877552`
 | US-4 | `plantuml` — F1 | 2 | ✅ S-251 · CI `43357880558`
-| US-5 | F2 lot A `buildDir` → `layout.buildDirectory` : `workspace-bom` 7, `conventions` 3, `codebase` 2, `bakery` 2, `codex` 1 | 15 | 🟡
-| US-6 | F2 lot B : `slider` 4, `plantuml-api` 2, `jhipster` buildSrc 1 | 7 | 🟡
-| US-7 | Gate `verifyNoDeprecatedBuildScripts` (F1/F2) + fixtures + `check` | — | 🟡
+| US-5 | F2 lot A `buildDir` → `layout.buildDirectory` : `workspace-bom` 7, `conventions` 3, `codebase` 2, `bakery` 2, `codex` 1 | 15 | ✅ S-375 · mesuré `\bbuildDir\b` (hors `buildDirectory`) = **0** dans `foundry/public` (les pins utilisent `layout.buildDirectory`)
+| US-6 | F2 lot B : `slider` 4, `plantuml-api` 2, `jhipster` buildSrc 1 | 7 | ✅ S-375 · mesuré = **0**
+| US-7 | Gate `verifyNoDeprecatedBuildScripts` (F1/F2) + fixtures + `check` | — | 🟡 reste (release `conventions-plugin` + repin 25 dépôts)
 | US-8 | F3 `kotlinOptions` → `compilerOptions` (privé `edster-app`, conditionnel) | 3 | 🟡 conditionnel
 | US-9 | F4 audit `resolvedConfiguration` (P3) | 2 | 🟡
 |===
@@ -628,6 +628,12 @@ compilation soldés par `MEM-WARN-FREE`. Déclencheur : CI `codex-gradle` S-236
 plantuml 2), F2 = **28** (9 fichiers), F3 = **3** (privé), F4 = 2.
 Hors périmètre mesuré non déprécié : `configurations.all` (11),
 `sourceSets.getByName` (65).
+
+*Re-mesure 2026-12-10 (S-375)* : `tasks.registering`/`by tasks.named` = **0**,
+`\bbuildDir\b` (hors `buildDirectory`) = **0**, `kotlinOptions` = **0** dans
+`foundry/public`. Les migrations F1/F2 sont donc terminées : **seul reste l'US-7
+(gate statique)**, qui exige une release `conventions-plugin` + repin des
+consommateurs (session dédiée).
 
 '''
 == EPIC PUB — Publication Maven Central
