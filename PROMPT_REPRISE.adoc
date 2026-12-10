@@ -1,8 +1,16 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 378
+:session: 379
 :date: 2026-12-10
-:etat: ✅ S-377 — `GBL-013-9` ✅, `MEM-WARN-ZERO US-9` ✅, `US-7` code livré (rollout conventions 0.0.26 + repin).
-:epic_suivant: `MEM-WARN-ZERO` US-7 rollout ; US-8 (privé, conditionnel) ; releases consommateurs.
+:etat: ✅ S-378 — catalogue `0.0.172` (conventions 0.0.26) + `MEM-WARN-ZERO US-7` **rollout terminé**.
+:epic_suivant: `MEM-WARN-ZERO US-8` (privé, conditionnel) ; releases consommateurs ; `MEM-WARN-ZERO` clôturable côté public.
+
+== Session 378 — catalogue 0.0.172 + rollout US-7
+
+* `workspace-bom 0.0.172`, `conventions-plugin 0.0.26` ; `PlatformCatalogAlignmentTest`
+  réalignée (garde locale VERT) ; catalogue publié, repo1 200, déclare 0.0.26.
+* **US-7 rollout terminé** : `conventions 0.0.26` publiée + 36 fichiers / 23
+  dépôts repinnés. Gate `verifyNoDeprecatedBuildScripts` actif (F1/F2/F3 = 0).
+* `MEM-WARN-ZERO` : US-7 ✅, US-9 ✅, GBL-013-9 ✅ → reste US-8 (privé).
 
 == Session 377 — clôtures + gate US-7 (code)
 

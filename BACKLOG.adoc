@@ -620,7 +620,7 @@ compilation soldés par `MEM-WARN-FREE`. Déclencheur : CI `codex-gradle` S-236
 | US-4 | `plantuml` — F1 | 2 | ✅ S-251 · CI `43357880558`
 | US-5 | F2 lot A `buildDir` → `layout.buildDirectory` : `workspace-bom` 7, `conventions` 3, `codebase` 2, `bakery` 2, `codex` 1 | 15 | ✅ S-375 · mesuré `\bbuildDir\b` (hors `buildDirectory`) = **0** dans `foundry/public` (les pins utilisent `layout.buildDirectory`)
 | US-6 | F2 lot B : `slider` 4, `plantuml-api` 2, `jhipster` buildSrc 1 | 7 | ✅ S-375 · mesuré = **0**
-| US-7 | Gate `verifyNoDeprecatedBuildScripts` (F1/F2) + fixtures + `check` | — | 🟡 **code livré S-377** (`conventions-plugin` : `DeprecatedBuildScriptAudit` + `VerifyNoDeprecatedBuildScriptsTask` + 8 tests + câblage `check`) — **rollout** = release `conventions 0.0.26` + repin 21 dépôts |
+| US-7 | Gate `verifyNoDeprecatedBuildScripts` (F1/F2/F3) + fixtures + `check` | — | ✅ S-377/S-378 — code (conventions `DeprecatedBuildScriptAudit` + task + 8 tests) + **rollout** `conventions 0.0.26` (Central `b7e18a08` + Portal) + repin 36 fichiers/23 dépôts + catalogue `0.0.172` (repo1 200). Gate actif, F1/F2/F3 = 0 |
 | US-8 | F3 `kotlinOptions` → `compilerOptions` (privé `edster-app`, conditionnel) | 3 | 🟡 conditionnel
 | US-9 | F4 audit `resolvedConfiguration` (P3) | 2 | ✅ S-376 — audit : `codebase` (`validateDependencies` → `doLast`) et `bakery` (Saxon → `doFirst`) résolvent à l'**exécution**, pas au configuration time → pas une dépréciation, aucune migration |
 |===

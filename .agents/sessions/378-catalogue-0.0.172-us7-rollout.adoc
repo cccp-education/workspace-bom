@@ -1,0 +1,27 @@
+= Session 378 — MEMPHIS — catalogue 0.0.172 + rollout `MEM-WARN-ZERO US-7`
+
+:date: 2026-12-10
+:statut: ✅ CLOTUREE
+:portee: MEMPHIS (catalogue) + rollout cross-borough (conventions)
+
+== Livré
+
+* `gradle/libs.versions.toml` (JitPack) + projection Central :
+  `workspace-bom 0.0.171 → 0.0.172`, `conventions-plugin 0.0.25 → 0.0.26`.
+* `PlatformCatalogAlignmentTest` réalignée (0.0.172 / 0.0.26) ; garde vérifiée en
+  local `-p agent-contracts test --tests '*PlatformCatalogAlignmentTest'` →
+  **BUILD SUCCESSFUL**.
+* Publication nmcp `publishAggregationToCentralPortal` BUILD SUCCESSFUL ;
+  propagation repo1 **200** ; catalogue publié déclare `conventions-plugin =
+  "0.0.26"`, `workspace-bom = "0.0.172"`.
+
+== Rollout US-7 (détail dans conventions S-069)
+
+`conventions 0.0.26` (Central bundle `b7e18a08` + Portal) → 36 fichiers / 23
+dépôts repinnés → gate `verifyNoDeprecatedBuildScripts` actif chez `lint` 0.0.26.
+F1/F2/F3 mesurés = 0.
+
+== Etat MEM-WARN-ZERO
+
+* US-1→US-7, US-9, GBL-013-9 : ✅. US-8 (`kotlinOptions` privé `edster-app`) :
+  conditionnel (hors public). EPIC clôturable côté public.
