@@ -193,7 +193,7 @@ class CiShellAuditTest {
                   - name: Validate Firebase config
                     run: |
                       ./gradlew -s --no-daemon \
-                        -PsiteName=cheroliv.com \
+                        -PsiteName=cccp.education \
                         validateFirebaseConfig || echo "non-fatal"
             """.trimIndent()
 
@@ -213,7 +213,7 @@ class CiShellAuditTest {
                     continue-on-error: true
                     run: |
                       ./gradlew -s --no-daemon \
-                        -PsiteName=cheroliv.com \
+                        -PsiteName=cccp.education \
                         validateFirebaseConfig || echo "non-fatal"
             """.trimIndent()
 
