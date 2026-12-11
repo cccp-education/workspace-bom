@@ -37,6 +37,21 @@ _Dernière mise à jour (antérieure) : 2026-10-31 (S-318 — **backlog transver
 _Dernière mise à jour (antérieure) : 2026-10-31 (S-317 — **cache CI commun au dépôt** (`setup-common-cache`/`save-common-cache` + `setup-ollama` repris, `setup-gradle cache-disabled`) + **builds N0 testés en CI** (`n0-contracts` : foojay 0.9.0→0.10.0, `jvmToolchain(25)`, tests dérivés corrigés) + **EPIC MEM-CI-CONSISTENCY clos** (garde `verifyCrossBoroughPins` US-3/US-5, US-4 `?: ""` ×12, US-2 JDK 25 ×8 workflows) + **CI-1.4 ✅** (`llm-ollama`, `qwen3:0.6b`, 11466) + **MEM-3.5 ✅** (`i18n_contracts.feature` 9/9) + **PLT-DIAGRAM-OWNERSHIP clos** (déjà publié S-280) + **BOM/catalog 0.0.116** (bundle `f4ca1a51`, `vibecoding-contracts 0.0.1` ajouté). CI verte `41248941480` 24/24. Précédent S-307 : BOM/catalog 0.0.101 document 0.0.25 + bakery 0.0.28.)
 
 '''
+== 🟡 EPIC MEM-CAT-ASCIIDOC-KERNEL — publier/cataloguer `asciidoc-kernel` (N1)
+
+*Contexte* : nouveau N1 `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/`
+(contrat reader neutre, adapters AsciidoctorJ/asciidoc-kmp), version initiale
+`0.1.0`. Le catalogue/BOM doit déclarer l'artefact pour les consommateurs
+(`hyperframes`, `document`) — ordre DAG N0 → N1 → N2.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Description | Pts | Statut
+| MEM-AK-1 | Déclarer `asciidoc-kernel = "0.1.0"` dans les tomls JitPack + Central (BOM/catalogue `0.0.177`) | 1 | 🟡 À FAIRE
+| MEM-AK-2 | Publier le noyau `0.1.0` (Central + Portal) puis vérifier le POM importe le BOM courant | 1 | 🟡 À FAIRE
+| *Total* | | *2* |
+|===
+
 == ✅ EPIC MEM-CI-SHARD — sharding CI cross-borough (S-297 → S-299)
 
 _Origine_ : le job `runAllTests` (« Cross-borough check 13 boroughs ») était
