@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 :session: 380
 :date: 2026-12-10
-:etat: 🟡 S-379 — catalogue **0.0.173** (`document-plugin 0.0.43`) uploadé (bundle `34e2a2ce`) mais **propagation Central en cours/retardée** (>30 min) ; US-8 (edster) PARKÉ.
+:etat: ✅ S-379 — catalogue **0.0.173** (`document-plugin 0.0.43`) **publié** (bundle `34e2a2ce`, repo1 200) ; US-8 (edster) PARKÉ.
 :epic_suivant: dès que repo1 sert `0.0.173`, repin document `0.0.43` ; sinon re-publier/investiguer le bundle.
 
 == Session 379 — catalogue 0.0.173 (en vol)
