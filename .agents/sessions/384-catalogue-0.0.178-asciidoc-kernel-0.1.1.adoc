@@ -1,0 +1,30 @@
+= Session 384 — catalogue `0.0.178` (asciidoc-kernel 0.1.1 + hyperframes 0.0.19)
+
+:date: 2026-12-11
+:borough: MEMPHIS
+:epic: MEM-CAT-ASCIIDOC-KERNEL (MEM-AK-2 ✅)
+
+== Mission
+
+Servir le noyau `asciidoc-kernel 0.1.1` (POM importe le BOM + normalisation des
+titres) et `hyperframes-plugin 0.0.19` dans le catalogue.
+
+== Livré
+
+* Toml JitPack : `workspace-bom 0.0.177 → 0.0.178`,
+  `asciidoc-kernel 0.1.0 → 0.1.1`, `hyperframes-plugin 0.0.18 → 0.0.19`.
+* Projection Central régénérée (`generateCentralCatalogue`) ;
+  `PlatformCatalogAlignmentTest` ré-alignée (`0.0.178`).
+* Publication Central (bundle `2103f484-fd1c-42ed-a1be-b48fa1ff2870`),
+  propagation repo1 200 (`workspace-bom/0.0.178` + `workspace-catalog/0.0.178`).
+
+== MEM-AK-2 ✅
+
+Le POM `asciidoc-kernel:0.1.1` importe `workspace-bom` (vérifié dans
+`~/.m2` et sur Central) ; le noyau a été publié en S-002 côté kernel
+(bundle `e995903b`).
+
+== Suivi
+
+Consommateur `hyperframes-plugin 0.0.19` publié Central + Portal depuis le même
+commit/tag (session Watts 070).

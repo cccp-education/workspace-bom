@@ -945,3 +945,5 @@ consommateurs inchangés (`sha256:03ead378…`).
 [2026-12-04] Session 373 — Catalogue 0.0.165 : `document-plugin 0.0.38` (prompt placeholders/parenthèses/notes), toml JitPack + projection Central, Central bundle `3b32441f`, propagation repo1 200. Rapport `.agents/sessions/373-catalogue-0.0.165-document-0.0.38.adoc`.
 
 [2026-12-11] Session 383 — Catalogue 0.0.177 : `asciidoc-kernel 0.1.0` (MEM-AK-1 ✅) + `hyperframes-plugin 0.0.18`, projection Central, BOM `api(bom.asciidoc.kernel)`, `PlatformCatalogAlignmentTest` réalignée, Central bundle `9cad6efb`, propagation repo1 200. Rapport `.agents/sessions/383-catalogue-0.0.177-asciidoc-kernel-hyperframes.adoc`.
+
+[2026-12-11] Session 384 — Catalogue 0.0.178 : `asciidoc-kernel 0.1.1` (POM importe le BOM, MEM-AK-2 ✅) + `hyperframes-plugin 0.0.19`, projection Central, `PlatformCatalogAlignmentTest` réalignée, Central bundle `2103f484`, propagation repo1 200. Rapport `.agents/sessions/384-catalogue-0.0.178-asciidoc-kernel-0.1.1.adoc`.

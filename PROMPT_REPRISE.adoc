@@ -1,8 +1,17 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 384
+:session: 385
 :date: 2026-12-11
-:etat: ✅ S-383 — catalogue **0.0.177** (`asciidoc-kernel 0.1.0` + `hyperframes-plugin 0.0.18`) publié (bundle `9cad6efb`, repo1 200) ; MEM-AK-1 ✅.
-:epic_suivant: MEM-AK-2 (POM du noyau importe le BOM → noyau 0.1.1) ; suivre les releases consommateurs.
+:etat: ✅ S-384 — catalogue **0.0.178** (`asciidoc-kernel 0.1.1` + `hyperframes-plugin 0.0.19`) publié (bundle `2103f484`, repo1 200) ; MEM-AK-2 ✅ (POM noyau importe le BOM).
+:epic_suivant: suivre les releases consommateurs ; mémoire `asciidoc-kernel` (US-6 document côté noyau).
+
+== Session 384 — catalogue 0.0.178 (asciidoc-kernel 0.1.1 + hyperframes 0.0.19)
+
+* Toml JitPack : `workspace-bom 0.0.178`, `asciidoc-kernel 0.1.1`,
+  `hyperframes-plugin 0.0.19` ; Central régénéré ; `PlatformCatalogAlignmentTest`
+  ré-alignée (`0.0.178`).
+* Central bundle `2103f484`, propagation repo1 200. MEM-AK-2 ✅ (POM `0.1.1`
+  importe `workspace-bom`).
+* Rapport `.agents/sessions/384-catalogue-0.0.178-asciidoc-kernel-0.1.1.adoc`.
 
 == Session 383 — catalogue 0.0.177 (asciidoc-kernel + hyperframes 0.0.18)
 
