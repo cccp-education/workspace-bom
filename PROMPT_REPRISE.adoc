@@ -1,8 +1,19 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 379
+:session: 380
 :date: 2026-12-10
-:etat: ✅ S-378 — catalogue `0.0.172` (conventions 0.0.26) + `MEM-WARN-ZERO US-7` **rollout terminé**.
-:epic_suivant: `MEM-WARN-ZERO US-8` (privé, conditionnel) ; releases consommateurs ; `MEM-WARN-ZERO` clôturable côté public.
+:etat: 🟡 S-379 — catalogue **0.0.173** (`document-plugin 0.0.43`) uploadé (bundle `34e2a2ce`) mais **propagation Central en cours/retardée** (>30 min) ; US-8 (edster) PARKÉ.
+:epic_suivant: dès que repo1 sert `0.0.173`, repin document `0.0.43` ; sinon re-publier/investiguer le bundle.
+
+== Session 379 — catalogue 0.0.173 (en vol)
+
+* Toml : `workspace-bom 0.0.173`, `document-plugin 0.0.43` ; garde catalogue
+  réalignée (test local VERT) ; US-8 edster **PARKÉ** (hors priorité).
+* `publishAggregationToCentralPortal` BUILD SUCCESSFUL (bundle `34e2a2ce`) ;
+  artefacts locaux présents (`~/.m2` 0.0.173 + `.asc`).
+* **Blocage transitoire** : `repo1` renvoie 404 sur `workspace-catalog/bom 0.0.173`
+  après >30 min (délai Central). document 0.0.43 non publié tant que non servi.
+  Reprise : `curl repo1 …/0.0.173`. Le repin document (settings/build/toml →
+  0.0.173/0.0.43) a été **annulé** (arbre propre).
 
 == Session 378 — catalogue 0.0.172 + rollout US-7
 
