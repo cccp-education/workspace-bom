@@ -1,13 +1,23 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 382
+:session: 383
 :date: 2026-12-11
-:etat: ✅ S-381 — catalogue **0.0.175** (`conventions-plugin 0.0.27`, document 0.0.44, bakery 0.0.54) publié (bundle `b13d016f`) ; garde catalogue corrigée.
-:epic_suivant: suivre les releases consommateurs ; US-8 (edster) PARKÉ.
+:etat: ✅ S-382 — catalogue **0.0.176** (`kotlin 2.5.0`, conventions 0.0.28, document 0.0.44, bakery 0.0.54) publié (repo1 200) ; `runAllTests` verte.
+:epic_suivant: suivre les releases consommateurs ; évaluation asciidoc-kmp (contrat reader).
+
+== Session 382 — catalogue 0.0.176 (Kotlin 2.5.0)
+
+* Toml JitPack + Central : `workspace-bom 0.0.176`, `kotlin = 2.5.0`,
+  `conventions-plugin = 0.0.28` ; 10 contrats N0 alignés Kotlin 2.5.0 +
+  pins conventions `0.0.28`.
+* `PlatformCatalogAlignmentTest` (`0.0.176` / `0.0.28`) ; `verifyCatalogueChannels`
+  + `verifyBomChannel` VERTS ; publication Central + `publishToMavenLocal` ;
+  propagation repo1 200.
+* `runAllTests` VERTE (re-run après propagation Kotlin 2.5.0).
+* Rapport `.agents/sessions/382-catalogue-0.0.176-kotlin-2.5.0.adoc`.
 
 == Session 381 — catalogue 0.0.175 (reprise rollout 0.0.27)
 
-* `PlatformCatalogAlignmentTest` : `conventions-plugin 0.0.26 → 0.0.27`
-  (compatibilité `plugin-publish` à la publication).
+* `PlatformCatalogAlignmentTest` : `conventions-plugin 0.0.26 → 0.0.27`.
 * `verifyCatalogueChannels` + `verifyBomChannel` VERTS ; publication Central
   bundle `b13d016f-ec95-4487-89b4-19427c331f68` ; `publishToMavenLocal` 0.0.175.
 * `conventions-plugin 0.0.27` déjà servi Central + Portal (pas de republication).

@@ -1,0 +1,28 @@
+= Session 382 — Catalogue 0.0.176 (Kotlin 2.5.0 + conventions 0.0.28)
+
+:date: 2026-12-11
+:statut: CLÔTURÉE
+
+== Livré
+
+* Toml JitPack + projection Central : `workspace-bom 0.0.176`,
+  `kotlin = 2.5.0`, `conventions-plugin = 0.0.28` ; `document-plugin 0.0.44`
+  et `bakery-plugin 0.0.54` inchangés.
+* Contrats N0 : tous les `gradle/libs.versions.toml` (`agent-contracts`,
+  `codebase-contracts`, `catalog-contracts`, `i18n-contracts`,
+  `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`,
+  `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`) alignés
+  `kotlin = 2.5.0` ; pins `education.cccp.build.*` `0.0.27 → 0.0.28`.
+* `PlatformCatalogAlignmentTest` : `workspace-bom 0.0.176`,
+  `conventions-plugin 0.0.28`.
+* `verifyCatalogueChannels` + `verifyBomChannel` VERTS.
+* Publication Central du catalogue **0.0.176** (propagation repo1 200) +
+  `publishToMavenLocal`.
+* `runAllTests` VERTE après re-run (échec initial : 429/propagation Kotlin
+  2.5.0).
+
+== Notes
+
+* Le catalogue 0.0.176 est la source de vérité Kotlin 2.5.0 ; les
+  consommateurs restent libres de leur pin catalogue, le plugin Kotlin 2.5.0
+  étant fourni par `conventions-plugin 0.0.28` et leurs tomls locaux.
