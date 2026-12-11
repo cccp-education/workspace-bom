@@ -47,10 +47,16 @@ _Dernière mise à jour (antérieure) : 2026-10-31 (S-317 — **cache CI commun 
 [cols="1,4,1,2", options="header"]
 |===
 | US | Description | Pts | Statut
-| MEM-AK-1 | Déclarer `asciidoc-kernel = "0.1.0"` dans les tomls JitPack + Central (BOM/catalogue `0.0.177`) | 1 | 🟡 À FAIRE
-| MEM-AK-2 | Publier le noyau `0.1.0` (Central + Portal) puis vérifier le POM importe le BOM courant | 1 | 🟡 À FAIRE
+| MEM-AK-1 | Déclarer `asciidoc-kernel = "0.1.0"` dans les tomls JitPack + Central (BOM/catalogue `0.0.177`) | 1 | ✅ S-383
+| MEM-AK-2 | Publier le noyau `0.1.0` (Central + Portal) puis vérifier le POM importe le BOM courant | 1 | 🟡 publication Central ✅ S-001 (bundle `faacb4ce`) ; import BOM dans le POM à faire
 | *Total* | | *2* |
 |===
+
+*Session S-383* : catalogue `0.0.177` déclare `asciidoc-kernel 0.1.0` +
+`hyperframes-plugin 0.0.18` (prérequis de la release hyperframes) ;
+`generateCentralCatalogue` + `verifyCatalogueChannels` + `verifyBomChannel`
+VERTS ; Central bundle `9cad6efb`, propagation repo1 200. Reste MEM-AK-2
+« POM du noyau importe le BOM » (nécessite une release noyau `0.1.1`).
 
 == ✅ EPIC MEM-CI-SHARD — sharding CI cross-borough (S-297 → S-299)
 

@@ -5,6 +5,8 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour_ : 2026-12-11 (session S-**383** — **catalogue `0.0.177`** ✅ : `asciidoc-kernel 0.1.0` (MEM-AK-1) + `hyperframes-plugin 0.0.18`, projection Central, BOM `api(bom.asciidoc.kernel)`, Central bundle `9cad6efb`, propagation repo1 200. Rapport `.agents/sessions/383-catalogue-0.0.177-asciidoc-kernel-hyperframes.adoc`.)_
+
 _Derniere mise a jour_ : 2026-12-10 (session S-**374** — **catalogues 0.0.166 → 0.0.170** : bakery `0.0.52/0.0.53`, document `0.0.39/0.0.40/0.0.41`, propagation repo1 200 ; runner repinné. Rapport `.agents/sessions/374-catalogues-0.0.166-0.0.170.adoc`.)_
 
 _Derniere mise a jour (anterieure)_ : 2026-12-04 (session S-**373** — **catalogue `0.0.165`** ✅ : `document-plugin 0.0.38` (prompt placeholders/parenthèses), toml JitPack + projection Central, Central bundle `3b32441f`, propagation repo1 200. Rapport `.agents/sessions/373-catalogue-0.0.165-document-0.0.38.adoc`.)

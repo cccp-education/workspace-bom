@@ -145,6 +145,7 @@ dependencies {
 
         // ── Shared N1 libraries (education.cccp) — noyau vidéo neutre ────────
         api(bom.video.kernel)
+        api(bom.asciidoc.kernel)
         api(bom.youtube.auth.plugin)
 
         // ── Force resolution (koog 26.0.2-1 vs testcontainers 17.0.0) ─────────
@@ -503,6 +504,7 @@ fun centralCoordinate(coordinate: String): String {
         group == "com.github.cccp-education.workspace-bom" -> "education.cccp:$artifact"
         group == "com.github.cccp-education.conventions-gradle" -> "education.cccp.build:$artifact"
         group == "com.github.cccp-education" && artifact == "video-kernel-gradle" -> "education.cccp:video-kernel"
+        group == "com.github.cccp-education" && artifact == "asciidoc-kernel-gradle" -> "education.cccp:asciidoc-kernel"
         group == "com.github.cccp-education" && artifact == "api-key-pool-gradle" -> "education.cccp:api-key-pool"
         else -> "education.cccp:$artifact"
     }

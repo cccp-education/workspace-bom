@@ -1,8 +1,18 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 383
+:session: 384
 :date: 2026-12-11
-:etat: ✅ S-382 — catalogue **0.0.176** (`kotlin 2.5.0`, conventions 0.0.28, document 0.0.44, bakery 0.0.54) publié (repo1 200) ; `runAllTests` verte.
-:epic_suivant: suivre les releases consommateurs ; évaluation asciidoc-kmp (contrat reader).
+:etat: ✅ S-383 — catalogue **0.0.177** (`asciidoc-kernel 0.1.0` + `hyperframes-plugin 0.0.18`) publié (bundle `9cad6efb`, repo1 200) ; MEM-AK-1 ✅.
+:epic_suivant: MEM-AK-2 (POM du noyau importe le BOM → noyau 0.1.1) ; suivre les releases consommateurs.
+
+== Session 383 — catalogue 0.0.177 (asciidoc-kernel + hyperframes 0.0.18)
+
+* Toml JitPack : `workspace-bom 0.0.177`, `hyperframes-plugin 0.0.18`,
+  `asciidoc-kernel 0.1.0` + entrée `[libraries]` ; Central régénéré
+  (`education.cccp:asciidoc-kernel`) ; BOM `api(bom.asciidoc.kernel)`.
+* `generateCentralCatalogue` + `verifyCatalogueChannels` + `verifyBomChannel`
+  VERTS ; Central bundle `9cad6efb`, propagation repo1 200.
+* `PlatformCatalogAlignmentTest` ré-alignée (`0.0.177`).
+* Rapport `.agents/sessions/383-catalogue-0.0.177-asciidoc-kernel-hyperframes.adoc`.
 
 == Session 382 — catalogue 0.0.176 (Kotlin 2.5.0)
 

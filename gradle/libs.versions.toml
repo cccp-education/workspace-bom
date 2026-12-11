@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.176"
+workspace-bom = "0.0.177"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.5.0"
@@ -54,7 +54,7 @@ planner-plugin = "0.0.2"
 slider-plugin = "0.0.20"
 plantuml-plugin = "0.0.22"
 readme-plugin = "0.0.2"
-hyperframes-plugin = "0.0.17"
+hyperframes-plugin = "0.0.18"
 graphify-plugin = "0.0.5"
 dashboard-plugin = "0.0.8"
 api-key-pool-plugin = "0.0.2"
@@ -64,6 +64,8 @@ conventions-plugin = "0.0.28"
 # ── Shared libraries (education.cccp, N1) ─────────────────────────────────────
 video-kernel = "0.9.2"
 youtube-auth-plugin = "v0.0.4"
+# MEM-AK-1 — engine-neutral AsciiDoc reader kernel (published Central).
+asciidoc-kernel = "0.1.0"
 
 # ── PDF/Extraction ────────────────────────────────────────────────────────────
 asciidoctorj = "3.0.1"
@@ -293,6 +295,7 @@ i18n-contracts = { module = "com.github.cccp-education.workspace-bom:i18n-contra
 pipeline-contracts = { module = "com.github.cccp-education.workspace-bom:pipeline-contracts", version.ref = "pipeline-contracts" }
 runtime-contracts = { module = "com.github.cccp-education.workspace-bom:runtime-contracts", version.ref = "runtime-contracts" }
 video-kernel = { module = "com.github.cccp-education:video-kernel-gradle", version.ref = "video-kernel" }
+asciidoc-kernel = { module = "com.github.cccp-education:asciidoc-kernel-gradle", version.ref = "asciidoc-kernel" }
 youtube-auth-plugin = { module = "com.github.cccp-education.video-kernel-gradle:youtube-auth-plugin", version.ref = "youtube-auth-plugin" }
 mapstruct = { module = "org.mapstruct:mapstruct", version.ref = "mapstruct" }
 

@@ -943,3 +943,5 @@ consommateurs inchangés (`sha256:03ead378…`).
 [2026-12-04] Session 372 — Catalogue 0.0.164 : `plantuml-plugin 0.0.22` (PLT-SPLIT-SURFACES), toml JitPack + projection Central, `PlatformCatalogAlignmentTest` réalignée, Central bundle `fbe0ed0e`, propagation repo1 200. Rapport `.agents/sessions/372-catalogue-0.0.164-plantuml-0.0.22.adoc`.
 
 [2026-12-04] Session 373 — Catalogue 0.0.165 : `document-plugin 0.0.38` (prompt placeholders/parenthèses/notes), toml JitPack + projection Central, Central bundle `3b32441f`, propagation repo1 200. Rapport `.agents/sessions/373-catalogue-0.0.165-document-0.0.38.adoc`.
+
+[2026-12-11] Session 383 — Catalogue 0.0.177 : `asciidoc-kernel 0.1.0` (MEM-AK-1 ✅) + `hyperframes-plugin 0.0.18`, projection Central, BOM `api(bom.asciidoc.kernel)`, `PlatformCatalogAlignmentTest` réalignée, Central bundle `9cad6efb`, propagation repo1 200. Rapport `.agents/sessions/383-catalogue-0.0.177-asciidoc-kernel-hyperframes.adoc`.
