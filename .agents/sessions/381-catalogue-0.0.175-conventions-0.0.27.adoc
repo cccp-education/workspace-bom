@@ -1,0 +1,31 @@
+= Session 381 — Catalogue 0.0.175 (conventions-plugin 0.0.27)
+
+:date: 2026-12-11
+:statut: CLÔTURÉE
+
+== Contexte
+
+Reprise du rollout `conventions-plugin 0.0.27` laissé inachevé par une session
+concurrente : les 36 consommateurs et le toml étaient repinnés, le tag
+`v0.0.27` poussé et publié (Central + Portal), mais le catalogue `0.0.175`
+n'était pas publié et la garde `PlatformCatalogAlignmentTest` attendait encore
+`0.0.26`.
+
+== Livré
+
+* Garde `PlatformCatalogAlignmentTest` : `conventions-plugin` `0.0.26 → 0.0.27`
+  (justification : compatibilité `plugin-publish` imposée à la publication).
+* `verifyCatalogueChannels` + `verifyBomChannel` VERTS.
+* Publication Central du catalogue **0.0.175** : bundle
+  `b13d016f-ec95-4487-89b4-19427c331f68`, propagation repo1 attendue.
+* `publishToMavenLocal` 0.0.175.
+* Contenu : `workspace-bom 0.0.175`, `conventions-plugin 0.0.27`,
+  `document-plugin 0.0.44`, `bakery-plugin 0.0.54`.
+
+== Notes
+
+* `conventions-plugin 0.0.27` était déjà servi Central (`education.cccp.build`)
+  + Portal (créé 12:21:21) ; la tentative de republication a été refusée
+  « already exists » (attendu, pas de republication).
+* Le run CI `48787132788` (commit sans la garde corrigée) a été annulé ; le run
+  de clôture repart du commit corrigé.

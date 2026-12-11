@@ -1,8 +1,17 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 381
+:session: 382
 :date: 2026-12-11
-:etat: ✅ S-380 — catalogue **0.0.174** (`document-plugin 0.0.44` + `bakery-plugin 0.0.54`) publié (bundle `1e87ad84`, repo1 200) ; CI `runAllTests` verte.
+:etat: ✅ S-381 — catalogue **0.0.175** (`conventions-plugin 0.0.27`, document 0.0.44, bakery 0.0.54) publié (bundle `b13d016f`) ; garde catalogue corrigée.
 :epic_suivant: suivre les releases consommateurs ; US-8 (edster) PARKÉ.
+
+== Session 381 — catalogue 0.0.175 (reprise rollout 0.0.27)
+
+* `PlatformCatalogAlignmentTest` : `conventions-plugin 0.0.26 → 0.0.27`
+  (compatibilité `plugin-publish` à la publication).
+* `verifyCatalogueChannels` + `verifyBomChannel` VERTS ; publication Central
+  bundle `b13d016f-ec95-4487-89b4-19427c331f68` ; `publishToMavenLocal` 0.0.175.
+* `conventions-plugin 0.0.27` déjà servi Central + Portal (pas de republication).
+* Rapport `.agents/sessions/381-catalogue-0.0.175-conventions-0.0.27.adoc`.
 
 == Session 380 — catalogue 0.0.174
 

@@ -5,6 +5,8 @@ _Date creation : 2026-06-02_
 |=== 
 | # | Date | Type | Sujet | Score
 
+| S-381 | 2026-12-11 | release / DAG | **catalogue `0.0.175`** (reprise rollout `conventions-plugin 0.0.27`) : garde `PlatformCatalogAlignmentTest` réalignée ; bundle `b13d016f`, `publishToMavenLocal` ; `0.0.27` déjà Central + Portal. Rapport `.agents/sessions/381-catalogue-0.0.175-conventions-0.0.27.adoc`. | 9/10 |
+
 | S-380 | 2026-12-11 | release / DAG | **catalogue `0.0.174`** : `document-plugin 0.0.44` (US-6 commentaires de code) + `bakery-plugin 0.0.54` (parse-repair opt-in) ; bundle `1e87ad84`, repo1 200 ×2 ; `PlatformCatalogAlignmentTest`/`verifyCatalogueChannels`/`verifyBomChannel` VERTS ; `runAllTests` re-run verte `48778553905`. Rapport `.agents/sessions/380-catalogue-0.0.174-document-bakery.adoc`. | 9/10 |
 
 | S-374 | 2026-12-10 | release / DAG | **catalogues `0.0.166` → `0.0.170`** : bakery `0.0.52` (round-trip `site.yml`) / `0.0.53` (garde refus), document `0.0.39` (parser `[source]` indenté) / `0.0.40` / `0.0.41` (politique refus) ; bundles `f083d65a`, `37cfab05`, `1651d68c`, `7e717ec7`, `b471d23f` ; propagation repo1 200 ; runner repinné. Rapport `.agents/sessions/374-catalogues-0.0.166-0.0.170.adoc`. | 9/10 |

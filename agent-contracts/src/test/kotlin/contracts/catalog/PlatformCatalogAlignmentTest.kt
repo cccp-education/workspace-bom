@@ -78,9 +78,9 @@ class PlatformCatalogAlignmentTest {
             )
         }
         assertEquals(
-            "0.0.26",
+            "0.0.27",
             tomlVersions["conventions-plugin"],
-            "conventions-plugin 0.0.26 (MEM-WARN-ZERO US-7 verifyNoDeprecatedBuildScripts)",
+            "conventions-plugin 0.0.27 (plugin-publish compatibility enforced on publish)",
         )
     }
 
