@@ -1,0 +1,31 @@
+= Session 385 — catalogue `0.0.180` (alignement dashboard 0.0.9)
+
+:date: 2026-12-11
+:borough: MEMPHIS
+:epic: alignement BOM (derniers fixes propagés)
+
+== Mission
+
+Aligner le catalogue/BOM sur le dernier consommateur publié : `dashboard-plugin
+0.0.9` (GBL-002-3, exposition distribution). `0.0.179` (session parallèle,
+`document-plugin 0.0.45`) est conservé ; `0.0.180` ajoute `dashboard 0.0.9` et
+reste résolvable (document `0.0.45` désormais propagé).
+
+== Livré
+
+* Toml JitPack : `workspace-bom = 0.0.179 → 0.0.180`,
+  `dashboard-plugin = 0.0.8 → 0.0.9` (le reste inchangé : `document 0.0.45`,
+  `hyperframes 0.0.19`, `asciidoc-kernel 0.1.1`, `bakery 0.0.54`,
+  `conventions 0.0.28`).
+* Projection Central régénérée ; `PlatformCatalogAlignmentTest` ré-alignée
+  (`0.0.180`).
+* Publication Central (bundle `c2062d04-780f-4887-8c4b-ef2a2e0b50ea`) ;
+  propagation repo1 à vérifier (`workspace-bom/0.0.180` +
+  `workspace-catalog/0.0.180`).
+
+== Suivi
+
+* Consumers alignés : runner (0.0.179 → 0.0.180), hyperframes
+  (0.0.178 → 0.0.180), dashboard plugin (`ws` pin → 0.0.180).
+* Le kernel `0.1.1` reste sur son POM publié (import `workspace-bom:0.0.178`) —
+  artefact immuable ; le catalogue `0.0.180` le déclare `0.1.1`.

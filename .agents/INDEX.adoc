@@ -5,6 +5,8 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour_ : 2026-12-11 (session S-**385** — **catalogue `0.0.180`** ✅ : `dashboard-plugin 0.0.9` (alignement BOM, GBL-002-3), reste document `0.0.45` / hyperframes `0.0.19` / asciidoc-kernel `0.1.1`, `PlatformCatalogAlignmentTest` ré-alignée, Central bundle `c2062d04`. Rapport `.agents/sessions/385-catalogue-0.0.180-dashboard-0.0.9.adoc`.)_
+
 _Derniere mise a jour_ : 2026-12-11 (session S-**384** — **catalogue `0.0.178`** ✅ : `asciidoc-kernel 0.1.1` + `hyperframes-plugin 0.0.19`, MEM-AK-2 ✅ (POM noyau importe le BOM), Central bundle `2103f484`, propagation repo1 200. Rapport `.agents/sessions/384-catalogue-0.0.178-asciidoc-kernel-0.1.1.adoc`.)_
 
 _Derniere mise a jour_ : 2026-12-11 (session S-**383** — **catalogue `0.0.177`** ✅ : `asciidoc-kernel 0.1.0` (MEM-AK-1) + `hyperframes-plugin 0.0.18`, projection Central, BOM `api(bom.asciidoc.kernel)`, Central bundle `9cad6efb`, propagation repo1 200. Rapport `.agents/sessions/383-catalogue-0.0.177-asciidoc-kernel-hyperframes.adoc`.)_
