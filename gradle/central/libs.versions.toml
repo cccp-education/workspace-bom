@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.178"
+workspace-bom = "0.0.179"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.5.0"
@@ -87,7 +87,7 @@ runtime-contracts = "0.0.136"
 ocr-contracts = "0.0.136"
 plantuml-contracts = "0.0.136"
 catalog-contracts = "0.0.136"
-document-plugin = "0.0.44"
+document-plugin = "0.0.45"
 
 # ── Docker / Infrastructure ───────────────────────────────────────────────────
 docker-java = "3.7.0"
