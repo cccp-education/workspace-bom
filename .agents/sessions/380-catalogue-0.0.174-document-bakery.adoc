@@ -1,0 +1,25 @@
+= Session 380 — Catalogue 0.0.174 (document 0.0.44 + bakery 0.0.54)
+
+:date: 2026-12-11
+:statut: CLÔTURÉE
+
+== Livré
+
+* `gradle/libs.versions.toml` + `gradle/central/libs.versions.toml` :
+  `workspace-bom 0.0.174`, `document-plugin 0.0.44`, `bakery-plugin 0.0.54`.
+* `PlatformCatalogAlignmentTest` réalignée (3 valeurs + justifications).
+* `verifyCatalogueChannels` + `verifyBomChannel` VERTS.
+* Publication Central : bundle `1e87ad84-b3dd-46c5-8e07-e31025b2f162`,
+  propagation repo1 200 (`workspace-bom` + `workspace-catalog` 0.0.174).
+* `publishToMavenLocal` 0.0.174 (débloque les builds locaux des consommateurs).
+
+== Preuves
+
+* CI `runAllTests` `48778553905` re-run VERTE (le premier run a échoué sur
+  `document-plugin:0.0.44` pas encore propagé — transitoire).
+* Les consommateurs `document 0.0.44` et `bakery 0.0.54` sont servis (POM 200).
+
+== Note
+
+* Ordre DAG : catalogue déclare les versions avant publication des artefacts,
+  puis document → bakery → runner. Aucun secret, zéro Python.

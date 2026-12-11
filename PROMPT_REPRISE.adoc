@@ -1,8 +1,20 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 380
-:date: 2026-12-10
-:etat: ✅ S-379 — catalogue **0.0.173** (`document-plugin 0.0.43`) **publié** (bundle `34e2a2ce`, repo1 200) ; US-8 (edster) PARKÉ.
-:epic_suivant: dès que repo1 sert `0.0.173`, repin document `0.0.43` ; sinon re-publier/investiguer le bundle.
+:session: 381
+:date: 2026-12-11
+:etat: ✅ S-380 — catalogue **0.0.174** (`document-plugin 0.0.44` + `bakery-plugin 0.0.54`) publié (bundle `1e87ad84`, repo1 200) ; CI `runAllTests` verte.
+:epic_suivant: suivre les releases consommateurs ; US-8 (edster) PARKÉ.
+
+== Session 380 — catalogue 0.0.174
+
+* Toml JitPack + projection Central : `workspace-bom 0.0.174`,
+  `document-plugin 0.0.44` (US-6 commentaires de code), `bakery-plugin 0.0.54`
+  (parse-repair opt-in). `PlatformCatalogAlignmentTest` réalignée.
+* `verifyCatalogueChannels` + `verifyBomChannel` VERTS ; publication nmcp
+  bundle `1e87ad84-b3dd-46c5-8e07-e31025b2f162`, repo1 200 ×2 ;
+  `publishToMavenLocal` 0.0.174.
+* CI `runAllTests` `48778553905` re-run VERTE (premier run : 429/404 transitoire
+  sur document 0.0.44 avant propagation).
+* Rapport `.agents/sessions/380-catalogue-0.0.174-document-bakery.adoc`.
 
 == Session 379 — catalogue 0.0.173 (en vol)
 
