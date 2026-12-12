@@ -98,7 +98,7 @@ class PlatformCatalogAlignmentTest {
         assertEquals(
             "0.0.23",
             tomlVersions["plantuml-plugin"],
-            "plantuml-plugin 0.0.23 (S-107 evaluateSyntax + diagram repair) "
+            "plantuml-plugin 0.0.23 (S-107 evaluateSyntax + diagram repair)",
         )
     }
 
