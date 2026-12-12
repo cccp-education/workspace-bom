@@ -75,7 +75,7 @@ leur exclusion du rollout « dépendances sûres » S-388).
 | US | Description | Pts | Statut
 | BUMP-KLG-0 | Cadrage + révision S-388 (cible = BOM courante) | 1 | ✅ S-388
 | BUMP-KLG-1 | N0 MEMPHIS : BOM `langchain4j 1.22.0` / `koog 1.3.0` | 3 | ✅ S-281
-| BUMP-KLG-2 | N1 codebase : `koog 1.0.0 → 1.3.0` + `check` | 3 | 🟡 À FAIRE
+| BUMP-KLG-2 | N1 codebase : `koog 1.0.0 → 1.3.0` + `check` | 3 | ✅ S-388 (codebase `c8960ca`) |
 | BUMP-KLG-3 | N2 : codex, planner, slider, plantuml, readme, jhipster, newpipe, document (`langchain4j`/`beta`/`koog`) | 3 | 🟡 À FAIRE
 | *Total* | | *10* |
 |===
