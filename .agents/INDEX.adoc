@@ -5,6 +5,7 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+ _Derniere mise a jour_ : 2026-12-12 — catalogue `0.0.185` ✅ (`hyperframes-plugin 0.0.21`, Central `4d723cf6`, propagation 200) — prérequis release maintenance hyperframes.
 _Derniere mise a jour_ : 2026-12-12 (maintenance S-388 — **Workspace Gradle 9.9.4 + BOM `0.0.183`** : `conventions-plugin 0.0.29`, `assertj 3.27.7`, `deps-versions 0.52.0`, Central bundle `e07719fc`, propagation 200 ; rollout wrappers 9.9.4 + pins conventions 0.0.29 public/private hors edster ; **EPIC BUMP-KLG** enregistré + `BUMP-KLG-2` ✅ (codebase koog 1.3.0)  + `BUMP-KLG-3` ✅ (7 consommateurs langchain4j 1.22 / koog 1.3) + `MEM-WARN-ZERO` ✅ (F1/F2 = 0, gate actif, US-8 edster CADUQUE)._
 _Derniere mise a jour_ : 2026-12-11 (session S-**385** — **catalogue `0.0.180`** ✅ : `dashboard-plugin 0.0.9` (alignement BOM, GBL-002-3), reste document `0.0.45` / hyperframes `0.0.19` / asciidoc-kernel `0.1.1`, `PlatformCatalogAlignmentTest` ré-alignée, Central bundle `c2062d04`. Rapport `.agents/sessions/385-catalogue-0.0.180-dashboard-0.0.9.adoc`.)_
 
