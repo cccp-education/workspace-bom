@@ -32,7 +32,7 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml version workspace-bom matches platform version`() {
         assertEquals(
-            "0.0.183",
+            "0.0.184",
             tomlVersions["workspace-bom"],
             "workspace-bom = version du tag JitPack (CNV-17)",
         )
@@ -96,9 +96,9 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml plantuml plugin version is aligned on the latest N2 release`() {
         assertEquals(
-            "0.0.22",
+            "0.0.23",
             tomlVersions["plantuml-plugin"],
-            "plantuml-plugin 0.0.21 (PLT-QUOTE-GUARD unbalanced label never written)",
+            "plantuml-plugin 0.0.23 (S-107 evaluateSyntax + diagram repair) "
         )
     }
 
