@@ -1,0 +1,45 @@
+= Session 388 — clôture MEM-WARN-ZERO (F1/F2 = 0, gate actif)
+:session: 388
+:date: 2026-12-12
+:type: hygiène de build (clôture)
+:statut: TERMINÉE
+
+== Objet
+
+Clôturer l'EPIC transverse `MEM-WARN-ZERO` (zéro warning de dépréciation des
+build scripts Gradle/Kotlin DSL), ouvert S-352.
+
+== Re-mesure statique (2026-12-12)
+
+Périmètre : `foundry/public` + `foundry/private`, **hors `edster`/`edster-app`**
+(décision pilote « sauf edster »).
+
+[cols="2,2,3", options="header"]
+|===
+| Famille | Motif | Résultat
+| F1 | `tasks.registering` / `by tasks.named` | **0**
+| F2 | `\bbuildDir\b` (hors `buildDirectory`) | **0**
+| F3 | `kotlinOptions` | **0** hors `edster-app` (3, exclu)
+|===
+
+== Gate US-7 vérifiée active
+
+* `DeprecatedBuildScriptAudit` + `VerifyNoDeprecatedBuildScriptsTask` présents
+  dans `conventions-plugin` (`LintConventionsPlugin`).
+* Tâche `verifyNoDeprecatedBuildScripts` enregistrée, **câblée à `check`**.
+* Exécution réelle dans `hyperframes-plugin` (conventions 0.0.29, Gradle 9.9.4) :
+  `./gradlew verifyNoDeprecatedBuildScripts` → **BUILD SUCCESSFUL**.
+
+== Décisions
+
+* `US-8` (F3 `kotlinOptions` dans `edster-app`) → **CADUQUE** : dépôt privé
+  edster explicitement hors périmètre du pilote.
+* `US-9` (F4 `resolvedConfiguration`) déjà audité (S-376, exécution, pas
+  configuration) — aucune migration.
+* EPIC `MEM-WARN-ZERO` → **TERMINÉ**.
+
+== Preuves
+
+* Mesure statique F1/F2/F3 = 0 (hors edster).
+* Gate `verifyNoDeprecatedBuildScripts` exécutée et verte.
+* Aucun `@Suppress`/`-nowarn`/baseline introduit.

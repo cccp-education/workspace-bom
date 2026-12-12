@@ -1,6 +1,6 @@
 = CADRAGE — EPIC transverse MEM-WARN-ZERO : zéro warning de dépréciation des build scripts
 :date: 2026-11-13
-:statut: 🟡 OUVERT — cadrage (aucun code)
+:statut: ✅ TERMINÉ (S-388) — F1/F2 = 0, gate actif ; F3 = edster-app hors périmètre
 :porteur: MEMPHIS (workspace-bom) — EPIC transverse cross-borough
 :type: hygiène de build (iso-comportement)
 :origine: warn CI `codex-gradle` (session 236) — `tasks.registering` déprécié Gradle 9.6

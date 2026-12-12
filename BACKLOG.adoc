@@ -646,7 +646,7 @@ tautologiques **renforcées**, déprécation maison réduite (slider), Gradle
 typée. Rapport `.agents/sessions/329-xf-fp2-suite-warnings.adoc`.
 
 '''
-== 🟡 EPIC MEM-WARN-ZERO — zéro warning de dépréciation des build scripts (OUVERT S-352)
+== ✅ EPIC MEM-WARN-ZERO — zéro warning de dépréciation des build scripts — TERMINÉ (S-388)
 
 *Cadrage* : `.agents/CADRAGE_EPIC_MEM_WARN_ZERO.adoc`. *Porteur* : MEMPHIS.
 **Objet** : les dépréciations **Gradle/Kotlin DSL des build scripts** (`w: …
@@ -669,7 +669,7 @@ compilation soldés par `MEM-WARN-FREE`. Déclencheur : CI `codex-gradle` S-236
 | US-5 | F2 lot A `buildDir` → `layout.buildDirectory` : `workspace-bom` 7, `conventions` 3, `codebase` 2, `bakery` 2, `codex` 1 | 15 | ✅ S-375 · mesuré `\bbuildDir\b` (hors `buildDirectory`) = **0** dans `foundry/public` (les pins utilisent `layout.buildDirectory`)
 | US-6 | F2 lot B : `slider` 4, `plantuml-api` 2, `jhipster` buildSrc 1 | 7 | ✅ S-375 · mesuré = **0**
 | US-7 | Gate `verifyNoDeprecatedBuildScripts` (F1/F2/F3) + fixtures + `check` | — | ✅ S-377/S-378 — code (conventions `DeprecatedBuildScriptAudit` + task + 8 tests) + **rollout** `conventions 0.0.26` (Central `b7e18a08` + Portal) + repin 36 fichiers/23 dépôts + catalogue `0.0.172` (repo1 200). **Vérifié actif** (S-379) : tâche enregistrée + câblée à `check` + BUILD SUCCESSFUL dans `document`, `bakery`, `codebase`. F1/F2/F3 = 0 |
-| US-8 | F3 `kotlinOptions` → `compilerOptions` (privé `edster-app`, conditionnel) | 3 | 🅿️ PARKÉ (S-378) — hors priorité pilote (privé)
+| US-8 | F3 `kotlinOptions` → `compilerOptions` (privé `edster-app`, conditionnel) | 3 | ✅ CADUQUE (S-388) — edster hors périmètre pilote (« sauf edster ») |
 | US-9 | F4 audit `resolvedConfiguration` (P3) | 2 | ✅ S-376 — audit : `codebase` (`validateDependencies` → `doLast`) et `bakery` (Saxon → `doFirst`) résolvent à l'**exécution**, pas au configuration time → pas une dépréciation, aucune migration |
 |===
 
@@ -683,6 +683,12 @@ Hors périmètre mesuré non déprécié : `configurations.all` (11),
 `foundry/public`. Les migrations F1/F2 sont donc terminées : **seul reste l'US-7
 (gate statique)**, qui exige une release `conventions-plugin` + repin des
 consommateurs (session dédiée).
+
+*Clôture S-388 (2026-12-12)* : re-mesure F1/F2/F3 = **0** dans `public` +
+`private` (hors `edster`/`edster-app`) ; gate `verifyNoDeprecatedBuildScripts`
+exécutée avec succès (`hyperframes-plugin`, conventions `0.0.29`, Gradle
+`9.9.4`) et câblée à `check`. `US-8` (edster-app) **CADUQUE** (dépôt exclu par
+le pilote). **EPIC TERMINÉ.**
 
 '''
 == EPIC PUB — Publication Maven Central
