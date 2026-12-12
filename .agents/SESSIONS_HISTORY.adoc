@@ -5,6 +5,8 @@ _Date creation : 2026-06-02_
 |=== 
 | # | Date | Type | Sujet | Score
 
+| S-389 | 2026-12-12 | release / DAG | **catalogue `0.0.186`** : `asciidoc-kernel 0.1.2` (author text via `ParseResult.sourceText`) + `hyperframes-plugin 0.0.22` (garde KMP retirée, parité paragraphes) ; Central régénéré, `PlatformCatalogAlignmentTest` ré-alignée (`0.0.186`) ; publication Central AUTOMATIC, propagation repo1 200. Rapport `.agents/sessions/389-catalogue-0.0.186-asciidoc-kernel-0.1.2-hyperframes-0.0.22.adoc`. | 9/10 |
+
 | S-382 | 2026-12-11 | release / DAG | **catalogue `0.0.176`** : `kotlin 2.5.0`, `conventions-plugin 0.0.28`, document 0.0.44, bakery 0.0.54 ; 10 contrats N0 alignés Kotlin 2.5.0 ; garde `PlatformCatalogAlignmentTest`/`verifyCatalogueChannels`/`verifyBomChannel` VERTS ; publication Central + propagation 200 ; `runAllTests` re-run verte. Rapport `.agents/sessions/382-catalogue-0.0.176-kotlin-2.5.0.adoc`. | 9/10 |
 
 | S-381 | 2026-12-11 | release / DAG | **catalogue `0.0.175`** (reprise rollout `conventions-plugin 0.0.27`) : garde `PlatformCatalogAlignmentTest` réalignée ; bundle `b13d016f`, `publishToMavenLocal` ; `0.0.27` déjà Central + Portal. Rapport `.agents/sessions/381-catalogue-0.0.175-conventions-0.0.27.adoc`. | 9/10 |

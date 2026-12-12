@@ -1,134 +1,28 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 386
-:date: 2026-12-11
-:etat: ✅ S-385 — catalogue **0.0.180** (`dashboard-plugin 0.0.9`, `document 0.0.45`, `hyperframes 0.0.19`, `asciidoc-kernel 0.1.1`) publié (bundle `c2062d04`).
-:epic_suivant: suivre les releases consommateurs ; aligner runner / hyperframes / dashboard sur 0.0.180.
+:session: 390
+:date: 2026-12-12
+:etat: ✅ S-389 — catalogue **0.0.186** (`asciidoc-kernel 0.1.2` + `hyperframes-plugin 0.0.22`) publié (Central AUTOMATIC).
+:epic_suivant: suivre les releases consommateurs ; re-pin runner / dashboard selon besoin.
+
+== Session 389 — catalogue 0.0.186 (asciidoc-kernel 0.1.2 + hyperframes 0.0.22)
+
+* Toml JitPack : `workspace-bom 0.0.186`, `asciidoc-kernel 0.1.2`,
+  `hyperframes-plugin 0.0.22` ; Central régénéré ;
+  `PlatformCatalogAlignmentTest` ré-alignée (`0.0.186`).
+* Publication Central AUTOMATIC, propagation repo1 200 (bom + catalog).
+* Rapport `.agents/sessions/389-catalogue-0.0.186-asciidoc-kernel-0.1.2-hyperframes-0.0.22.adoc`.
+
+== Session 388 — maintenance transverse (clôture)
+
+* Workspace Gradle 9.9.4 + BOM 0.0.183 + conventions 0.0.29 ; EPIC BUMP-KLG et
+  MEM-WARN-ZERO clos.
 
 == Session 385 — catalogue 0.0.180 (dashboard 0.0.9)
 
-* Toml JitPack : `workspace-bom 0.0.180`, `dashboard-plugin 0.0.9` (reste
-  inchangé : document 0.0.45, hyperframes 0.0.19, asciidoc-kernel 0.1.1) ;
-  Central régénéré ; `PlatformCatalogAlignmentTest` ré-alignée (`0.0.180`).
-* Central bundle `c2062d04`, propagation repo1 à vérifier.
-* Rapport `.agents/sessions/385-catalogue-0.0.180-dashboard-0.0.9.adoc`.
+* `dashboard-plugin 0.0.9`, reste document/hyperframes/asciidoc-kernel.
 
-== Session 384 — catalogue 0.0.178 (asciidoc-kernel 0.1.1 + hyperframes 0.0.19)
+== ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
 
-* Toml JitPack : `workspace-bom 0.0.178`, `asciidoc-kernel 0.1.1`,
-  `hyperframes-plugin 0.0.19` ; Central régénéré ; `PlatformCatalogAlignmentTest`
-  ré-alignée (`0.0.178`).
-* Central bundle `2103f484`, propagation repo1 200. MEM-AK-2 ✅ (POM `0.1.1`
-  importe `workspace-bom`).
-* Rapport `.agents/sessions/384-catalogue-0.0.178-asciidoc-kernel-0.1.1.adoc`.
-
-== Session 383 — catalogue 0.0.177 (asciidoc-kernel + hyperframes 0.0.18)
-
-* Toml JitPack : `workspace-bom 0.0.177`, `hyperframes-plugin 0.0.18`,
-  `asciidoc-kernel 0.1.0` + entrée `[libraries]` ; Central régénéré
-  (`education.cccp:asciidoc-kernel`) ; BOM `api(bom.asciidoc.kernel)`.
-* `generateCentralCatalogue` + `verifyCatalogueChannels` + `verifyBomChannel`
-  VERTS ; Central bundle `9cad6efb`, propagation repo1 200.
-* `PlatformCatalogAlignmentTest` ré-alignée (`0.0.177`).
-* Rapport `.agents/sessions/383-catalogue-0.0.177-asciidoc-kernel-hyperframes.adoc`.
-
-== Session 382 — catalogue 0.0.176 (Kotlin 2.5.0)
-
-* Toml JitPack + Central : `workspace-bom 0.0.176`, `kotlin = 2.5.0`,
-  `conventions-plugin = 0.0.28` ; 10 contrats N0 alignés Kotlin 2.5.0 +
-  pins conventions `0.0.28`.
-* `PlatformCatalogAlignmentTest` (`0.0.176` / `0.0.28`) ; `verifyCatalogueChannels`
-  + `verifyBomChannel` VERTS ; publication Central + `publishToMavenLocal` ;
-  propagation repo1 200.
-* `runAllTests` VERTE (re-run après propagation Kotlin 2.5.0).
-* Rapport `.agents/sessions/382-catalogue-0.0.176-kotlin-2.5.0.adoc`.
-
-== Session 381 — catalogue 0.0.175 (reprise rollout 0.0.27)
-
-* `PlatformCatalogAlignmentTest` : `conventions-plugin 0.0.26 → 0.0.27`.
-* `verifyCatalogueChannels` + `verifyBomChannel` VERTS ; publication Central
-  bundle `b13d016f-ec95-4487-89b4-19427c331f68` ; `publishToMavenLocal` 0.0.175.
-* `conventions-plugin 0.0.27` déjà servi Central + Portal (pas de republication).
-* Rapport `.agents/sessions/381-catalogue-0.0.175-conventions-0.0.27.adoc`.
-
-== Session 380 — catalogue 0.0.174
-
-* Toml JitPack + projection Central : `workspace-bom 0.0.174`,
-  `document-plugin 0.0.44` (US-6 commentaires de code), `bakery-plugin 0.0.54`
-  (parse-repair opt-in). `PlatformCatalogAlignmentTest` réalignée.
-* `verifyCatalogueChannels` + `verifyBomChannel` VERTS ; publication nmcp
-  bundle `1e87ad84-b3dd-46c5-8e07-e31025b2f162`, repo1 200 ×2 ;
-  `publishToMavenLocal` 0.0.174.
-* CI `runAllTests` `48778553905` re-run VERTE (premier run : 429/404 transitoire
-  sur document 0.0.44 avant propagation).
-* Rapport `.agents/sessions/380-catalogue-0.0.174-document-bakery.adoc`.
-
-== Session 379 — catalogue 0.0.173 (en vol)
-
-* Toml : `workspace-bom 0.0.173`, `document-plugin 0.0.43` ; garde catalogue
-  réalignée (test local VERT) ; US-8 edster **PARKÉ** (hors priorité).
-* `publishAggregationToCentralPortal` BUILD SUCCESSFUL (bundle `34e2a2ce`) ;
-  artefacts locaux présents (`~/.m2` 0.0.173 + `.asc`).
-* **Blocage transitoire** : `repo1` renvoie 404 sur `workspace-catalog/bom 0.0.173`
-  après >30 min (délai Central). document 0.0.43 non publié tant que non servi.
-  Reprise : `curl repo1 …/0.0.173`. Le repin document (settings/build/toml →
-  0.0.173/0.0.43) a été **annulé** (arbre propre).
-
-== Session 378 — catalogue 0.0.172 + rollout US-7
-
-* `workspace-bom 0.0.172`, `conventions-plugin 0.0.26` ; `PlatformCatalogAlignmentTest`
-  réalignée (garde locale VERT) ; catalogue publié, repo1 200, déclare 0.0.26.
-* **US-7 rollout terminé** : `conventions 0.0.26` publiée + 36 fichiers / 23
-  dépôts repinnés. Gate `verifyNoDeprecatedBuildScripts` actif (F1/F2/F3 = 0).
-* `MEM-WARN-ZERO` : US-7 ✅, US-9 ✅, GBL-013-9 ✅ → reste US-8 (privé).
-
-== Session 377 — clôtures + gate US-7 (code)
-
-* **GBL-013-9 ✅** : `verifyCiPortabilityReport` → 28 unités, 20 portable,
-  1 exception (magic-stick), 7 bloquées (privé/office), **0 violation** (gate
-  locale cross-repo).
-* **MEM-WARN-ZERO US-9 ✅** : les 2 `resolvedConfiguration` (codebase/bakery)
-  résolvent à l'exécution → pas de dépréciation.
-* **US-7** code livré dans `conventions-plugin` (`DeprecatedBuildScriptAudit` +
-  task + 8 tests + câblage `check`). Reste **rollout** (release 0.0.26 + repin).
-  Rapport `.agents/sessions/377-closures-gbl013-9-us9-us7-code.adoc`.
-
-== Session 376 — catalogue 0.0.171 (document 0.0.42)
-
-* Toml JitPack + projection Central : `workspace-bom 0.0.171`,
-  `document-plugin 0.0.42` ; `PlatformCatalogAlignmentTest` réalignée.
-* Publication nmcp locale (bundle `45b475d8`), repo1 200 (BOM + catalog).
-* Débloque le câblage `gemma4` : document 0.0.42 → bakery/runner repinnés.
-  Rapport `.agents/sessions/376-catalogue-0.0.171-document-0.0.42.adoc`.
-
-== Session 375 — vérification `MEM-WARN-ZERO` F2/F3
-
-* Re-mesure statique `foundry/public` : `tasks.registering`/`by tasks.named` = 0,
-  `\bbuildDir\b` (hors `buildDirectory`) = 0, `kotlinOptions` = 0.
-* **US-5/US-6 soldées** (migrations déjà faites, `layout.buildDirectory` partout).
-* Reste **US-7** : gate statique dans `conventions-plugin` (exige release +
-  repin des consommateurs → session dédiée).
-* BACKLOG + INDEX mis à jour. Zéro publication, zéro secret.
-
-== Session 374 terminée — catalogues 0.0.166 → 0.0.170
-
-* 0.0.166 : `bakery-plugin 0.0.52` (round-trip `site.yml`) — bundle `f083d65a`.
-* 0.0.167 : `bakery-plugin 0.0.53` (garde refus) — bundle `37cfab05`.
-* 0.0.168 : `document-plugin 0.0.39` (parser `[source]` indenté) — bundle `1651d68c`.
-* 0.0.169 : `document-plugin 0.0.40` (refus → source PENDING) — bundle `7e717ec7`.
-* 0.0.170 : `document-plugin 0.0.41` (source-identique préservé) — bundle `b471d23f`.
-* Toml JitPack + projection Central, gardes `PlatformCatalogAlignmentTest` /
-  `verifyCatalogueChannels` / `verifyBomChannel` VERTS ; runner repinné.
-* Commits `1cf8057`, `c5312aa`, `b231f84`, `981fd76`, `b8b85ee` ; backlog
-  `21127d3`. Rapport `.agents/sessions/374-catalogues-0.0.166-0.0.170.adoc`.
-
-== Prochaine session
-
-1. Suivre les prochaines releases consommateurs (aucun changement N0 sans
-   release associée).
-2. `MEM-WARN-ZERO` F2/F3 si priorité pilote.
-
-== Règles
-
-* `foundry/public` : tests + publication via GitHub Actions, pas de tests locaux.
-* Un tag/commit = une version ; jamais republier.
-* Aucun secret commité ; zéro Python.
+Jusqu'au rétablissement, la règle « Local = Build, Tests = CI » est
+temporairement suspendue pour MEMPHIS (tests locaux consignés). Re-passer la CI
+dès que le quota est rétabli.

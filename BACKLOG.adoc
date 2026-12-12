@@ -47,8 +47,8 @@ _Dernière mise à jour (antérieure) : 2026-10-31 (S-317 — **cache CI commun 
 [cols="1,4,1,2", options="header"]
 |===
 | US | Description | Pts | Statut
-| MEM-AK-1 | Déclarer `asciidoc-kernel` dans les tomls JitPack + Central | 1 | ✅ S-383 (`0.1.0`) / S-384 (`0.1.1`)
-| MEM-AK-2 | Publier le noyau puis vérifier que le POM importe le BOM courant | 1 | ✅ S-384 — `asciidoc-kernel 0.1.1` POM importe `workspace-bom` 0.0.178 (bundle `e995903b` côté kernel)
+| MEM-AK-1 | Déclarer `asciidoc-kernel` dans les tomls JitPack + Central | 1 | ✅ S-383 (`0.1.0`) / S-384 (`0.1.1`) / S-389 (`0.1.2`)
+| MEM-AK-2 | Publier le noyau puis vérifier que le POM importe le BOM courant | 1 | ✅ S-384 — `0.1.1` POM importe `workspace-bom` 0.0.178 ; S-389 — `0.1.2` importe `workspace-bom` (bundle `2717a08e` côté kernel)
 | *Total* | | *2* |
 |===
 
@@ -61,6 +61,12 @@ VERTS ; Central bundle `9cad6efb`, propagation repo1 200. Reste MEM-AK-2
 *Session S-384* : catalogue `0.0.178` déclare `asciidoc-kernel 0.1.1` +
 `hyperframes-plugin 0.0.19` ; le POM `0.1.1` importe `workspace-bom` (MEM-AK-2 ✅).
 Central bundle `2103f484`, propagation repo1 200.
+
+*Session S-389* : catalogue `0.0.186` déclare `asciidoc-kernel 0.1.2` (author text
+via `ParseResult.sourceText`) + `hyperframes-plugin 0.0.22` (garde KMP retirée,
+parité paragraphes) ; `generateCentralCatalogue` + `verifyCatalogueChannels`
+(`CATALOGUE OK`) ; `PlatformCatalogAlignmentTest` ré-alignée (`0.0.186`) ;
+publication Central AUTOMATIC, propagation repo1 200 (bom + catalog).
 
 == ✅ EPIC BUMP-KLG — migration `langchain4j` / `langchain4j-beta` / `koog` (cross-borough) — TERMINÉ (S-388)
 

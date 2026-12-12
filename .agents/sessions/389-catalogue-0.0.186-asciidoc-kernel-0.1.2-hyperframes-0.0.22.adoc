@@ -1,0 +1,31 @@
+= Session 389 — catalogue `0.0.186` (asciidoc-kernel `0.1.2` + hyperframes `0.0.22`)
+
+:date: 2026-12-12
+:borough: MEMPHIS
+:epic: MEM-CAT-ASCIIDOC-KERNEL (MEM-AK-1/MEM-AK-2)
+
+== Mission
+
+Servir `asciidoc-kernel 0.1.2` (author text via `ParseResult.sourceText`) et
+`hyperframes-plugin 0.0.22` (garde KMP retirée, parité paragraphes) dans le
+catalogue/BOM, suite aux releases noyau (S-003) et hyperframes (Watts 076).
+
+== Livré
+
+* Toml JitPack : `workspace-bom 0.0.185 → 0.0.186`,
+  `asciidoc-kernel 0.1.1 → 0.1.2`, `hyperframes-plugin 0.0.21 → 0.0.22`.
+* Projection Central régénérée (`generateCentralCatalogue` ; `verifyCatalogueChannels`
+  → `CATALOGUE OK`).
+* `PlatformCatalogAlignmentTest` réalignée (`0.0.186`).
+* Publication Central AUTOMATIC (`publishToMavenLocal` + `publishAggregationToCentralPortal`),
+  propagation repo1 200 (`workspace-bom/0.0.186` + `workspace-catalog/0.0.186`).
+
+== Preuves
+
+* `generateCentralCatalogue` + `verifyCatalogueChannels` : `CATALOGUE OK`.
+* Propagation repo1 HTTP 200 (bom + catalog).
+* Consommateur hyperframes : build CI vert (après propagation), `0.0.22` publié.
+
+== Suivi
+
+* Prochain delta consommateurs selon releases ; aucune dette ouverte.

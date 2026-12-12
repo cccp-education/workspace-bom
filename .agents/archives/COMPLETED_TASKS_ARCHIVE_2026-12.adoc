@@ -138,3 +138,17 @@ Surveillance dérive wrapper ; adoption cat. 0.0.143 ; `Check · slider` préexi
   `32ed096d` ; propagation repo1 200 ; `RELEASE_PROTOCOL` mis à jour.
 * CI `runAllTests` `47149425919` : shard bakery rouge préexistant (dette i18n).
 * Rapport `.agents/sessions/368-catalogue-0.0.158-document-0.0.36-bakery-0.0.50.adoc`.
+
+== Session 389 — 2026-12-12 — catalogue 0.0.186 (asciidoc-kernel 0.1.2 + hyperframes 0.0.22)
+
+=== Fait
+
+* Toml JitPack : `workspace-bom 0.0.186`, `asciidoc-kernel 0.1.2`,
+  `hyperframes-plugin 0.0.22` ; Central régénéré ; `PlatformCatalogAlignmentTest`
+  ré-alignée (`0.0.186`).
+* Publication Central AUTOMATIC ; propagation repo1 200 (bom + catalog).
+
+=== Preuves
+
+* `generateCentralCatalogue` + `verifyCatalogueChannels` : `CATALOGUE OK`.
+* Rapport `.agents/sessions/389-catalogue-0.0.186-asciidoc-kernel-0.1.2-hyperframes-0.0.22.adoc`.
