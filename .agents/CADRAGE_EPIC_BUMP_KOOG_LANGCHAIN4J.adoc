@@ -108,3 +108,34 @@ réel, changement DSL. Publication Central = accord pilote explicite (Règle 2).
 
 Session S-229 : BUMP-KLG-0 ✅ (ce cadrage) + rattrapage gouvernance MEMPHIS
 (0.0.51→0.0.56 tracées). BUMP-KLG-1→3 à la demande.
+
+== Révision S-388 (2026-12-12) — cible = BOM courante `0.0.183`
+
+Depuis S-281, le BOM a progressé : `langchain4j 1.22.0`,
+`langchain4j-beta 1.22.0-beta32`, `koog 1.3.0`. Les cibles initiales de ce
+cadrage (1.20.0 / 1.2.0) sont **obsolètes**. La migration restante consiste à
+aligner les consommateurs encore épinglés sur la BOM courante.
+
+[cols="2,3,5", options="header"]
+|===
+| Dépendance | Cible (BOM 0.0.183) | Consommateurs divergents
+| `langchain4j` | `1.22.0` | codex `1.14.1`, jhipster `1.14.1`, newpipe `1.14.1`, planner `1.16.3`, plantuml `1.14.1`, readme `1.14.1`, slider `1.16.3`
+| `langchain4j-beta` | `1.22.0-beta32` | codex/jhipster/plantuml/readme `1.14.1-beta24`, slider `1.16.3-beta26`
+| `koog-agents` | `1.3.0` | codebase `1.0.0`, codex (racine) `1.0.0`, document `1.0.0`, planner `0.8.0`
+|===
+
+Déjà alignés : bakery (`langchain4j 1.22.0`), capsule/slider (`koog 1.3.0`),
+hyperframes (`1.22.0` / `1.3.0`).
+
+*Statut révisé des US* : BUMP-KLG-0 ✅ (ce cadrage, révisé S-388) ·
+BUMP-KLG-1 ✅ S-281 (BOM 1.22/1.3) · BUMP-KLG-2 🟡 (codebase koog) ·
+BUMP-KLG-3 🟡 (consommateurs N2, + jhipster/newpipe/document).
+
+*Risques inchangés* : split stable/beta (bump ensemble), API breaking
+(`ChatModel`/`OllamaChatModel`/`AiServices`/`TextSegment`), koog
+`forwardTo`/`AIAgentGraphStrategy`, zéro run LLM réel en CI.
+
+== Horizon (S-388)
+
+BUMP-KLG-2 (codebase, koog) puis BUMP-KLG-3 (consommateurs) par sessions
+courtes, `compileKotlin` + `check` par borough. Aucun contrat N0 impacté.

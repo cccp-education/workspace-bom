@@ -5,6 +5,7 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour_ : 2026-12-12 (maintenance S-388 — **Workspace Gradle 9.9.4 + BOM `0.0.183`** : `conventions-plugin 0.0.29`, `assertj 3.27.7`, `deps-versions 0.52.0`, Central bundle `e07719fc`, propagation 200 ; rollout wrappers 9.9.4 + pins conventions 0.0.29 public/private hors edster ; **EPIC BUMP-KLG** (langchain4j/koog) enregistré et révisé S-388.)_
 _Derniere mise a jour_ : 2026-12-11 (session S-**385** — **catalogue `0.0.180`** ✅ : `dashboard-plugin 0.0.9` (alignement BOM, GBL-002-3), reste document `0.0.45` / hyperframes `0.0.19` / asciidoc-kernel `0.1.1`, `PlatformCatalogAlignmentTest` ré-alignée, Central bundle `c2062d04`. Rapport `.agents/sessions/385-catalogue-0.0.180-dashboard-0.0.9.adoc`.)_
 
 _Derniere mise a jour_ : 2026-12-11 (session S-**384** — **catalogue `0.0.178`** ✅ : `asciidoc-kernel 0.1.1` + `hyperframes-plugin 0.0.19`, MEM-AK-2 ✅ (POM noyau importe le BOM), Central bundle `2103f484`, propagation repo1 200. Rapport `.agents/sessions/384-catalogue-0.0.178-asciidoc-kernel-0.1.1.adoc`.)_
