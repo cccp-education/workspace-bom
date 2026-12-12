@@ -116,7 +116,7 @@ class PlatformCatalogAlignmentTest {
         assertEquals(
             "0.0.55",
             tomlVersions["bakery-plugin"],
-            "bakery-plugin 0.0.55 (CHE-BAKERY-EXTRACT US-2 chrome rewrite) "
+            "bakery-plugin 0.0.55 (CHE-BAKERY-EXTRACT US-2 chrome rewrite)",
         )
     }
 
