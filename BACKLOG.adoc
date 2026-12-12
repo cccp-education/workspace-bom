@@ -62,7 +62,7 @@ VERTS ; Central bundle `9cad6efb`, propagation repo1 200. Reste MEM-AK-2
 `hyperframes-plugin 0.0.19` ; le POM `0.1.1` importe `workspace-bom` (MEM-AK-2 ✅).
 Central bundle `2103f484`, propagation repo1 200.
 
-== 🟡 EPIC BUMP-KLG — migration `langchain4j` / `langchain4j-beta` / `koog` (cross-borough)
+== ✅ EPIC BUMP-KLG — migration `langchain4j` / `langchain4j-beta` / `koog` (cross-borough) — TERMINÉ (S-388)
 
 _Cadrage_ : `.agents/CADRAGE_EPIC_BUMP_KOOG_LANGCHAIN4J.adoc` (révisé S-388).
 Le BOM `0.0.183` porte `langchain4j 1.22.0`, `langchain4j-beta 1.22.0-beta32`,
@@ -76,7 +76,7 @@ leur exclusion du rollout « dépendances sûres » S-388).
 | BUMP-KLG-0 | Cadrage + révision S-388 (cible = BOM courante) | 1 | ✅ S-388
 | BUMP-KLG-1 | N0 MEMPHIS : BOM `langchain4j 1.22.0` / `koog 1.3.0` | 3 | ✅ S-281
 | BUMP-KLG-2 | N1 codebase : `koog 1.0.0 → 1.3.0` + `check` | 3 | ✅ S-388 (codebase `c8960ca`) |
-| BUMP-KLG-3 | N2 : codex, planner, slider, plantuml, readme, jhipster, newpipe, document (`langchain4j`/`beta`/`koog`) | 3 | 🟡 À FAIRE
+| BUMP-KLG-3 | N2 : codex, planner, slider, plantuml, readme, jhipster, document (`langchain4j`/`beta`/`koog`) | 3 | ✅ S-388 (7 builds ; newpipe `mp3-organizer` pré-cassé hors scope) |
 | *Total* | | *10* |
 |===
 
