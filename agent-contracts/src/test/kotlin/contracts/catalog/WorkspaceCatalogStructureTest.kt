@@ -79,7 +79,7 @@ class WorkspaceCatalogStructureTest {
     @Test
     fun `document plugin is consumed versionless through the BOM (no consumer pin)`() {
         // MEM-CAT-2 — this test used to compare `document-plugin` against a LITERAL
-        // ("0.0.28", then "0.0.29"). It broke `main` twice on release days (S-339,
+        // ("0.0.29", then "0.0.29"). It broke `main` twice on release days (S-339,
         // S-341) because the literal has **no source of truth**: bakery no longer
         // pins `document` at all — it consumes it versionless through the
         // workspace BOM (doctrine D5, lazy adoption). The real cross-borough

@@ -1,7 +1,7 @@
 [versions]
 kotlin = "2.5.0"
 junit-platform = "1.14.3"
-assertj = "3.25.3"
+assertj = "3.27.7"
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

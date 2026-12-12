@@ -1,7 +1,7 @@
 [versions]
 kotlin = "2.5.0"
 junit-platform = "1.14.3"
-assertj = "3.25.3"
+assertj = "3.27.7"
 cucumber = "7.34.3"
 opencode-session-contracts = "0.0.136"
 i18n-contracts = "0.0.136"
