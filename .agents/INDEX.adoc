@@ -3,6 +3,8 @@
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
 
+_Derniere mise a jour_ : 2026-12-13 — **synchronisation backlog ↔ code** : HEAD code est à **`workspace-bom 0.0.202` + `bakery-plugin 0.0.65`** (bump d'une session parallèle capté dans la clôture S-398), **non publié** (repo1 404). La publication (`bakery 0.0.65` puis `workspace-bom`/`catalog 0.0.202` + tag `v0.0.202`) est **en attente**, ordre DAG. Piège : `git add -A` en clôture peut capturer les éditions d'une session voisine (arbre partagé) — préférer `git add <chemins>`.
+
 _Derniere mise a jour_ : 2026-12-13 — session **S-398** — **catalogue `0.0.201` + `capsule-plugin 0.0.24`** ✅ : toml source unique (`workspace-bom 0.0.201`, `capsule-plugin 0.0.24`), Central régénéré, `PlatformCatalogAlignmentTest` ré-alignée et verte en local (exception quota GitHub Actions), `verifyCatalogueChannels` + `verifyBomChannel` VERTES ; workspace-bom/catalog 0.0.201 publié Central (bundle `6a6a4bd5`, AUTOMATIC), propagation repo1 200 (catalogue déclare `capsule-plugin 0.0.24`, BOM le contraint), tag `v0.0.201`. Rapport `.agents/sessions/398-catalogue-0.0.201-capsule-0.0.24.adoc`._
 
 _Derniere mise a jour_ : 2026-12-13 — session **S-397c** — **catalogue `0.0.200` + `bakery-plugin 0.0.64`** ✅ (réparation de déclaration pendante après latence Central) : `0.0.199`/`0.0.63` servis après >30 min de `PUBLISHING` ; `0.0.200` (déclarant `bakery 0.0.64`) déjà accepté → **`bakery 0.0.64` publié** (bundle `2a71149a`) pour rester cohérent. Deux paires valides servies. Rapport `.agents/sessions/397b-catalogue-0.0.199-bakery-0.0.63.adoc` (addendum).

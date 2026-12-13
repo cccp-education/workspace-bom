@@ -50,3 +50,28 @@ mis >30 min).
 `generateCentralCatalogue` puis `verifyCatalogueChannels` + `verifyBomChannel`
 VERTS ; garde `PlatformCatalogAlignmentTest` 100 % PASSED en local (5 tâches,
 0 échec). Publication nmcp acceptée (bundle `6a6a4bd5`).
+
+== Addendum — déclaration `0.0.202` (bakery-plugin `0.0.65`) captée, publication en attente
+
+Constat de synchronisation (S-237/238) : entre la publication `0.0.201` et la
+clôture documentaire, une **session parallèle** a bumpé le toml source unique à
+`workspace-bom 0.0.202` + `bakery-plugin 0.0.65` (CHE-SITE-MODELS US-9c « shared
+mechanics »), régénéré la projection Central et ré-aligné
+`PlatformCatalogAlignmentTest` (`0.0.202`). Ces éditions se trouvaient dans
+l'arbre de travail partagé et ont été **captées par le `git add -A` de la
+clôture** (commit `d634d23`) — le contenu est cohérent (toml JitPack + Central +
+garde alignés sur `0.0.202` / `0.0.65`).
+
+*État réel à HEAD* : code = `0.0.202` / bakery `0.0.65` / capsule `0.0.24`.
+*Publication* : `workspace-bom`/`workspace-catalog` `0.0.202` **non servis**
+(repo1 HTTP 404), `bakery-plugin 0.0.65` **non servi** (404).
+**DAG non satisfait** : un BOM `0.0.202` ne doit être publié qu'**après** que
+`bakery-plugin 0.0.65` soit servi (un consommateur ne résout jamais une version
+non servie). La publication + tag `v0.0.202` incombent donc à la session
+propriétaire (bakery/catalogue), dans l'ordre bakery `0.0.65` → catalogue
+`0.0.202`. Aucune publication/tag n'a été faite ici pour ne pas violer l'ordre
+DAG ni racer la session parallèle.
+
+Piège de concurrence re-documenté : plusieurs sessions opencode partagent le
+**même arbre de travail** ; `git add -A` peut capturer les éditions d'une session
+voisine. Préférer `git add <chemins>` ciblé en clôture sur ce dépôt.

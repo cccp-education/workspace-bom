@@ -999,3 +999,9 @@ quota GitHub Actions), `verifyCatalogueChannels` + `verifyBomChannel` VERTES ;
 AUTOMATIC), propagation repo1 200 (catalogue déclare `capsule-plugin 0.0.24`,
 BOM le contraint), tag `v0.0.201`. Étape DAG aval de capsule S-236. Rapport
 `.agents/sessions/398-catalogue-0.0.201-capsule-0.0.24.adoc`.
+
+_Addendum S-398 (synchronisation backlog ↔ code)_ : HEAD code est à
+`workspace-bom 0.0.202` + `bakery-plugin 0.0.65` (bump d'une session parallèle
+capté par `git add -A` de la clôture) ; **non publié** (repo1 404). Publication +
+tag `v0.0.202` en attente, DAG : `bakery-plugin 0.0.65` d'abord. Piège concurrence :
+arbre de travail partagé → `git add <chemins>` ciblé en clôture.
