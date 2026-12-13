@@ -1,8 +1,19 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 400
+:session: 401
 :date: 2026-12-13
-:etat: ✅ S-399 catalogues **0.0.204** (`bakery-plugin 0.0.67`), **0.0.205** (`0.0.68`) puis **0.0.206** (`0.0.69`, HEAD vert) publiés (Central AUTOMATIC, propagation 200 ×3).
-:epic_suivant: poursuivre CHE-SITE-MODELS côté bakery/cheroliv (US-9f → catalogue `0.0.207`, US-9g → `0.0.208`) ; re-pin consommateurs selon besoin.
+:etat: ✅ S-400 catalogue **0.0.207** (`hyperframes-plugin 0.0.25`, intégration PR #4/#5) publié (Central AUTOMATIC bundle `bbf42789`, propagation repo1 200).
+:epic_suivant: poursuivre CHE-SITE-MODELS côté bakery/cheroliv (US-9f → catalogue `0.0.208`) ; re-pin consommateurs selon besoin.
+
+== Session 400 — catalogue 0.0.207 (hyperframes-plugin 0.0.25) (2026-12-13)
+
+* Tomls JitPack legacy + Central projeté : `workspace-bom 0.0.207`,
+  `hyperframes-plugin 0.0.25`.
+* Publication nmcp `workspace-bom` + `workspace-catalog` **0.0.207**
+  (bundle `bbf42789`, AUTOMATIC) ; propagation repo1 200 (BOM + catalogue).
+* Commit `76f5e63`. CI du commit rouge sur deux jobs **préexistants**
+  (`N0 contracts`/pipeline-contracts, `Check slider`), identiques au commit
+  `984a3be` ; publication non affectée.
+* Rapport `.agents/sessions/400-catalogue-0.0.207-hyperframes-0.0.25.adoc`.
 
 == Session 399 — catalogues 0.0.204 / 0.0.205 / 0.0.206 (2026-12-13)
 

@@ -1,0 +1,34 @@
+= Session 400 — catalogue 0.0.207 (hyperframes-plugin 0.0.25)
+:session: 400
+:date: 2026-12-13
+:type: release / DAG
+
+== Contexte
+
+Release consumer `hyperframes-plugin 0.0.25` (intégration PR #4/#5 : Fish/edge
+TTS, cache de prises failure-safe, WAV, blocs verbatim, drain CLI, ordre
+narration→render, `demo-gradle`). La version du plugin est dérivée du catalogue
+publié : le bump amont est un prérequis dur.
+
+== Fait
+
+* Tomls source unique : `workspace-bom 0.0.206 → 0.0.207` et
+  `hyperframes-plugin 0.0.24 → 0.0.25` (`gradle/libs.versions.toml` +
+  projection `gradle/central/libs.versions.toml`).
+* `publishToMavenLocal` VERT (signé) ; publication Central AUTOMATIC bundle
+  `bbf42789-9edb-4f41-814f-633348ef99eb`.
+* Propagation repo1 200 : `workspace-bom/0.0.207` POM +
+  `workspace-catalog/0.0.207` TOML (catalogue déclare `hyperframes-plugin
+  0.0.25`).
+* Commit `76f5e63` poussé sur `main`.
+
+== Point CI (préexistant)
+
+La CI du commit `76f5e63` est rouge sur `N0 · contracts` (`pipeline-contracts`,
+2 tests) et `Check · slider` (`Task 'check' not found`). Les mêmes jobs sont
+rouges au commit précédent `984a3be` : ils sont indépendants du bump de versions.
+La publication 0.0.207 est valide et consommée par la release hyperframes.
+
+== Suite
+
+Voir `hyperframes-gradle/hyperframes-plugin/.agents/sessions/082-release-0.0.25-pr-integration.adoc`.
