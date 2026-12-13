@@ -1,0 +1,37 @@
+= Rapport de session 399 — catalogues 0.0.204 et 0.0.205 (bakery-plugin 0.0.67/0.0.68)
+:session: 399
+:date: 2026-12-13
+:statut: CLOSE
+
+== Mission
+
+Publier les deux paires catalogue/BOM nécessaires aux releases bakery pilotées par
+les US du site cheroliv.com (CHE-SITE-MODELS US-9d-2 puis US-9e) : l'ordre DAG
+exige que le catalogue déclare `bakery-plugin` **avant** la publication du plugin.
+
+== Livré
+
+[cols="2,2,2,4"]
+|===
+| Version | bakery-plugin | Bundle Central nmcp | Preuve
+
+| `0.0.204`
+| `0.0.67`
+| `ce795f1e-8460-41eb-b0fc-ae8ddb2868c0`
+| catalogue 0.0.204 + BOM 0.0.204 repo1 **200**
+
+| `0.0.205`
+| `0.0.68`
+| `881f024e-f7fe-47ce-b16a-1dcc37c8e3ed`
+| catalogue 0.0.205 + BOM 0.0.205 repo1 **200**
+|===
+
+* Les deux tomls sont alignés (`gradle/libs.versions.toml` JitPack legacy +
+  `gradle/central/libs.versions.toml` projeté) ; `workspace-bom` = version du tag.
+* Publication `publishAggregationToCentralPortal -Pchannel=central` (AUTOMATIC).
+* Aucune autre version touchée.
+
+== Suite
+
+Le DAG est prêt pour les releases suivantes (US-9f → catalogue `0.0.206`, US-9g →
+`0.0.207`) et pour un re-pin des consommateurs qui suivent le catalogue.

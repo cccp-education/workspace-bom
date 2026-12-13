@@ -1,8 +1,17 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 399
+:session: 400
 :date: 2026-12-13
-:etat: ✅ S-398 catalogue **0.0.201** (`capsule-plugin 0.0.24`) publié ; S-398b **0.0.203** (`bakery-plugin 0.0.66`) publié — `0.0.202`/`bakery 0.0.65` également servis (propagation 200).
-:epic_suivant: suivre US-9d-2/US-9e côté bakery/cheroliv ; re-pin consommateurs (capsule `ws` catalogue) selon besoin ; prochain catalogue à la prochaine release.
+:etat: ✅ S-399 catalogues **0.0.204** (`bakery-plugin 0.0.67`) et **0.0.205** (`bakery-plugin 0.0.68`) publiés (Central AUTOMATIC, propagation 200).
+:epic_suivant: poursuivre CHE-SITE-MODELS côté bakery/cheroliv (US-9f → catalogue `0.0.206`, US-9g → `0.0.207`) ; re-pin consommateurs selon besoin.
+
+== Session 399 — catalogues 0.0.204 / 0.0.205 (bakery 0.0.67 / 0.0.68)
+
+* `gradle/libs.versions.toml` + `gradle/central/libs.versions.toml` alignés :
+  `workspace-bom 0.0.204`/`0.0.205`, `bakery-plugin 0.0.67`/`0.0.68`.
+* Publication nmcp `workspace-bom` + `workspace-catalog` **0.0.204**
+  (bundle `ce795f1e`) puis **0.0.205** (bundle `881f024e`), AUTOMATIC.
+* Propagation repo1 vérifiée (catalogue + BOM 200 pour les deux).
+* Rapport `.agents/sessions/399-catalogue-0.0.204-205-bakery-0.0.67-68.adoc`.
 
 == Session 398 — catalogue 0.0.201 (capsule-plugin 0.0.24)
 
