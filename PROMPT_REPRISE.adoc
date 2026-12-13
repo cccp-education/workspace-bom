@@ -1,8 +1,16 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 393
+:session: 394
 :date: 2026-12-13
-:etat: ✅ S-392 — catalogue **0.0.192** (`bakery-plugin 0.0.59`, CHE-BAKERY-EXTRACT US-6) publié (Central AUTOMATIC).
-:epic_suivant: suivre les releases consommateurs (bakery US-7/US-8, cheroliv.com) ; re-pin runner/dashboard selon besoin.
+:etat: ✅ S-393 — catalogue **0.0.193** (`bakery-plugin 0.0.60`, CHE-BAKERY-EXTRACT US-7a) publié (Central AUTOMATIC).
+:epic_suivant: suivre les releases consommateurs (bakery US-7b/US-8, cheroliv.com) ; re-pin runner/dashboard selon besoin.
+
+== Session 393 — catalogue 0.0.193 (bakery-plugin 0.0.60)
+
+* Toml source unique : `workspace-bom 0.0.193`, `bakery-plugin 0.0.60` ;
+  Central régénéré ; `PlatformCatalogAlignmentTest` ré-alignée (`0.0.193`,
+  assertion bakery `0.0.60`).
+* workspace-bom/catalog 0.0.193 publié Central (bundle `cd298671`).
+* Rapport `.agents/sessions/393-catalogue-0.0.193-bakery-0.0.60.adoc`.
 
 == Session 392 — catalogue 0.0.192 (bakery-plugin 0.0.59)
 

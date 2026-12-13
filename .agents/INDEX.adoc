@@ -3,6 +3,8 @@
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
 
+_Derniere mise a jour_ : 2026-12-13 — session **S-393** — **catalogue `0.0.193`** ✅ (`bakery-plugin 0.0.60`, CHE-BAKERY-EXTRACT US-7a) : toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée (`0.0.193` / `0.0.60`) ; **workspace-bom/catalog 0.0.193** Central bundle `cd298671` (AUTOMATIC). Rapport `.agents/sessions/393-catalogue-0.0.193-bakery-0.0.60.adoc`.
+
 _Derniere mise a jour_ : 2026-12-13 — session **S-392** — **catalogue `0.0.192`** ✅ (`bakery-plugin 0.0.59`, CHE-BAKERY-EXTRACT US-6) : toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée (`0.0.192` / `0.0.59`) ; **workspace-bom/catalog 0.0.192** Central bundle `ffd8bca2` (AUTOMATIC). Rapport `.agents/sessions/392-catalogue-0.0.192-bakery-0.0.59.adoc`.
 
 _Derniere mise a jour_ : 2026-12-13 — session **S-391** — **catalogue `0.0.191`** ✅ (`bakery-plugin 0.0.58`, CHE-BAKERY-EXTRACT US-5) : toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée (`0.0.191` / `0.0.58`) ; **workspace-bom/catalog 0.0.191** Central bundle `20e6718c` (AUTOMATIC), propagation repo1 200. Rapport `.agents/sessions/391-catalogue-0.0.191-bakery-0.0.58.adoc`.
