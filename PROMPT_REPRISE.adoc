@@ -1,8 +1,17 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 391
+:session: 392
 :date: 2026-12-13
-:etat: ✅ S-390 — catalogue **0.0.190** (`video-kernel 0.10.0`, HF-VOICE-PROVIDER A-1) publié (Central AUTOMATIC).
-:epic_suivant: suivre les releases consommateurs (A-2→A-5 capsule/hyperframes) ; re-pin runner/dashboard selon besoin.
+:etat: ✅ S-391 — catalogue **0.0.191** (`bakery-plugin 0.0.58`, CHE-BAKERY-EXTRACT US-5) publié (Central AUTOMATIC).
+:epic_suivant: suivre les releases consommateurs (bakery US-6/US-7/US-8, cheroliv.com) ; re-pin runner/dashboard selon besoin.
+
+== Session 391 — catalogue 0.0.191 (bakery-plugin 0.0.58)
+
+* Toml source unique : `workspace-bom 0.0.191`, `bakery-plugin 0.0.58` ;
+  Central régénéré ; `PlatformCatalogAlignmentTest` ré-alignée (`0.0.191`,
+  assertion bakery `0.0.58`).
+* workspace-bom/catalog 0.0.191 publié Central (bundle `20e6718c`),
+  propagation repo1 200 (bom + catalog).
+* Rapport `.agents/sessions/391-catalogue-0.0.191-bakery-0.0.58.adoc`.
 
 == Session 390 — catalogue 0.0.190 (video-kernel 0.10.0)
 

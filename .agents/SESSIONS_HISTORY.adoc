@@ -5,6 +5,8 @@ _Date creation : 2026-06-02_
 |=== 
 | # | Date | Type | Sujet | Score
 
+| S-391 | 2026-12-13 | release / DAG | **catalogue `0.0.191`** : `bakery-plugin 0.0.58` (CHE-BAKERY-EXTRACT US-5 — `bakery/langswitch`). Toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée (`0.0.191`, assertion bakery `0.0.58`). **workspace-bom/catalog 0.0.191** publié Central (bundle `20e6718c`, AUTOMATIC) ; propagation repo1 200 (bom + catalog). `agent-contracts:test` VERT, `verifyCatalogueChannels` VERT. Rapport `.agents/sessions/391-catalogue-0.0.191-bakery-0.0.58.adoc`. | 9/10 |
+
 | S-390 | 2026-12-13 | release / DAG | **catalogue `0.0.190`** : `video-kernel 0.10.0` (HF-VOICE-PROVIDER A-1 — `video.kernel.voice`). Toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée (`0.0.190`). **video-kernel 0.10.0** publié Central (bundle `d8d73b31`, AUTOMATIC) + tag `0.10.0` ; correctif Sonatype 130791 (`website`/`vcsUrl` = dépôt exact). **workspace-bom/catalog 0.0.190** publié Central (bundle `5719164f`, AUTOMATIC). DAG amont → aval respecté ; propagation repo1 en cours. Rapport `.agents/sessions/390-catalogue-0.0.190-video-kernel-0.10.0.adoc`. | 9/10 |
 
 | S-389 | 2026-12-12 | release / DAG | **catalogue `0.0.186`** : `asciidoc-kernel 0.1.2` (author text via `ParseResult.sourceText`) + `hyperframes-plugin 0.0.22` (garde KMP retirée, parité paragraphes) ; Central régénéré, `PlatformCatalogAlignmentTest` ré-alignée (`0.0.186`) ; publication Central AUTOMATIC, propagation repo1 200. Rapport `.agents/sessions/389-catalogue-0.0.186-asciidoc-kernel-0.1.2-hyperframes-0.0.22.adoc`. | 9/10 |

@@ -1,0 +1,42 @@
+= Session 391 — catalogue 0.0.191 : `bakery-plugin 0.0.58` (CHE-BAKERY-EXTRACT US-5)
+:date: 2026-12-13
+:borough: workspace-bom (MEMPHIS, N0)
+:score: 9/10
+
+== Mission
+
+Release DAG amont → aval : rendre `education.cccp:bakery-plugin:0.0.58`
+résoluble (mécanique du language switcher extraite du site cheroliv.com,
+US-5), puis la déclarer dans le catalogue/BOM MEMPHIS pour les consommateurs.
+
+== Livré
+
+. `gradle/libs.versions.toml` (source unique) : `workspace-bom 0.0.190 → 0.0.191`,
+  `bakery-plugin 0.0.57 → 0.0.58`.
+. `gradle/central/libs.versions.toml` régénéré (`generateCentralCatalogue`).
+. `PlatformCatalogAlignmentTest` ré-alignée : version attendue `0.0.191` et
+  assertion « latest N2 release » `0.0.58` (RED prouvé sur l'assertion bakery
+  avant réalignement) → `agent-contracts` `test` **VERT**.
+. `verifyCatalogueChannels` **VERT**.
+. **workspace-bom/catalog 0.0.191** publié Central (bundle
+  `20e6718c-321e-4651-a0a8-14c84712267d`, AUTOMATIC) ; propagation repo1 200
+  (`workspace-catalog` + `workspace-bom`).
+
+== DAG
+
+`bakery-plugin 0.0.58` (amont N2, session bakery S-300) → `workspace-bom 0.0.191`
+(déclare la version) → consommateur cheroliv.com (épinglé `0.0.58`). Ordre
+respecté : le catalogue déclare la version avant que bakery ne la publie
+(pratique établie S-294/S-390) ; propagation `bakery-plugin 0.0.58` HTTP 200
+(POM+JAR).
+
+== Gates
+
+* `agent-contracts:test` **VERT** (221 tests, 0 échec).
+* `verifyCatalogueChannels` **VERT** ; `publishToMavenLocal` VERT (signature GPG).
+* Exception temporaire tests locaux (quota GitHub Actions), consignée.
+
+== Suite
+
+Consommateurs : cheroliv.com (`bakery 0.0.58` adopté, `check` vert) ;
+US-6/US-7/US-8 du CHE-BAKERY-EXTRACT côté bakery (serve, repair|audit, config).
