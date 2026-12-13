@@ -3,6 +3,8 @@
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
 
+_Derniere mise a jour_ : 2026-12-13 — session **S-396b** — **catalogue `0.0.197`** ✅ (`bakery-plugin 0.0.62`, CHE-SITE-MODELS US-9a — `VariantLayout` complété) : Central bundle `d2477da5` (AUTOMATIC) ; `0.0.196` (video-kernel 0.11.0) appartient à une session parallèle. Rapport `.agents/sessions/396b-catalogue-0.0.197-bakery-0.0.62.adoc`._
+
 _Derniere mise a jour_ : 2026-12-13 — session **S-395** — **clôture EPIC CHE-BAKERY-EXTRACT** (gouvernance pure) : US-8 livrée côté site (S-112), catalogue/BOM `0.0.194` et bakery `0.0.61` inchangés. Rapport `.agents/sessions/395-che-bakery-epic-closure.adoc`._
 
 _Derniere mise a jour_ : 2026-12-13 — session **S-394** — **catalogue `0.0.194`** ✅ (`bakery-plugin 0.0.61`, CHE-BAKERY-EXTRACT US-7b) : toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée (`0.0.194` / `0.0.61`) ; **workspace-bom/catalog 0.0.194** Central bundle `70f085ac` (AUTOMATIC). Rapport `.agents/sessions/394-catalogue-0.0.194-bakery-0.0.61.adoc`.

@@ -14,6 +14,16 @@
   capsule 0.0.22 publié indépendamment (toml local).
 * Rapport `.agents/sessions/396-catalogue-0.0.195-capsule-hyperframes.adoc`.
 
+== Session 396b — catalogue 0.0.197 (bakery-plugin 0.0.62)
+
+* Toml source unique : `workspace-bom 0.0.197`, `bakery-plugin 0.0.62` ;
+  Central régénéré ; `PlatformCatalogAlignmentTest` ré-alignée (`0.0.197`,
+  assertion bakery `0.0.62`).
+* workspace-bom/catalog 0.0.197 publié Central (bundle `d2477da5`).
+* Piège sessions concurrentes : `0.0.196` pris par une session parallèle →
+  `0.0.197`.
+* Rapport `.agents/sessions/396b-catalogue-0.0.197-bakery-0.0.62.adoc`.
+
 == Session 395 — clôture EPIC CHE-BAKERY-EXTRACT
 
 * Gouvernance pure : US-8 livrée côté site (S-112), aucun changement de

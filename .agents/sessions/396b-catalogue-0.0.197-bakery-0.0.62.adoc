@@ -1,0 +1,41 @@
+= Session 396b — catalogue 0.0.197 : `bakery-plugin 0.0.62` (CHE-SITE-MODELS US-9a)
+:date: 2026-12-13
+:session: 396b
+:borough: workspace-bom (MEMPHIS, N0)
+:score: 9/10
+
+== Mission
+
+Rendre `education.cccp:bakery-plugin:0.0.62` résoluble (`VariantLayout` complété,
+US-9a) et la déclarer dans le catalogue/BOM.
+
+== Livré
+
+. `gradle/libs.versions.toml` (source unique) : `workspace-bom 0.0.196 → 0.0.197`,
+   `bakery-plugin 0.0.61 → 0.0.62`.
+. `gradle/central/libs.versions.toml` régénéré (`generateCentralCatalogue`).
+. `PlatformCatalogAlignmentTest` ré-alignée (`0.0.197`, assertion bakery
+   `0.0.62`) → `agent-contracts` `test` **VERT** ; `verifyCatalogueChannels`
+   **VERT**.
+. **workspace-bom/catalog 0.0.197** publié Central (bundle
+   `d2477da5-cdce-4af0-88cc-5c9ce0eb0bf0`, AUTOMATIC).
+
+== Incident de session concurrente (piège #25)
+
+`0.0.195` (capsule 0.0.22 + hyperframes 0.0.23) puis `0.0.196` (video-kernel
+0.11.0) ont été publiés par une session MEMPHIS parallèle **pendant** celle-ci ;
+un premier `publishAggregation` a échoué sur « `workspace-catalog:0.0.196` is
+currently being published in another deployment ». Résolution : **0.0.197**
+(version suivante libre), aucun chevauchement de coordonnées, commits
+concurrents intacts.
+
+== Gates
+
+* `agent-contracts:test` VERT ; `verifyCatalogueChannels` VERT ;
+   `publishToMavenLocal` VERT (signature GPG).
+* Exception temporaire tests locaux (quota GitHub Actions), consignée.
+
+== Suite
+
+Consommateurs : cheroliv.com (`bakery 0.0.62`, `check` vert 6m43s) ; US-9b
+(`i18n.mode`/`SiteModel`) côté bakery.
