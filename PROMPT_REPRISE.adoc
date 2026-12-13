@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 :session: 399
 :date: 2026-12-13
-:etat: ✅ S-398 — catalogue **0.0.201** (`capsule-plugin 0.0.24`) publié Central (bundle `6a6a4bd5`, propagation 200). ⚠️ HEAD code est déjà à **`0.0.202` / `bakery-plugin 0.0.65`** (bump concurrent capté) — **non publié** (repo1 404), publication + tag en attente (DAG : bakery 0.0.65 d'abord).
+:etat: ✅ S-398 catalogue **0.0.201** (`capsule-plugin 0.0.24`) publié ; S-398b **0.0.203** (`bakery-plugin 0.0.66`) publié — `0.0.202`/`bakery 0.0.65` également servis (propagation 200).
 :epic_suivant: **publier `bakery-plugin 0.0.65` puis catalogue `0.0.202`** (+ tag `v0.0.202`) — ordre DAG ; puis maintenance consommateurs (capsule re-pin `ws` catalogue). `GBL-002` distribution = N3 runner (déjà S-058).
 
 == Session 398 — catalogue 0.0.201 (capsule-plugin 0.0.24)
