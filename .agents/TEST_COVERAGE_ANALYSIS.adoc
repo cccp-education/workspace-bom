@@ -553,3 +553,12 @@ publication (bump catalogue metadata).
 conventions-plugin `0.0.25`, bakery-plugin `0.0.45` (dérive release parallèle),
 codebase-plugin `0.0.18`. Aucun autre test modifié (purge `testLogging` =
 configuration de tâche, pas de test).
+
+== Session 398 (2026-12-13) — catalogue 0.0.201
+
+`PlatformCatalogAlignmentTest` ré-alignée : `workspace-bom` attendu `0.0.201`
+(seul changement de test ; `capsule-plugin 0.0.24` n'est pas épinglé par nom,
+il reste couvert par l'assertion semver générique). Garde verte **en local**
+(`:agent-contracts:test`, 5 tâches, 0 échec) sous l'exception « quota GitHub
+Actions » du `PROMPT_REPRISE`. Aucun autre test modifié ; CI à re-jouer au
+rétablissement du quota.

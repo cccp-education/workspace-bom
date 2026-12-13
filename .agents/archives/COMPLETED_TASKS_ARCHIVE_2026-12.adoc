@@ -152,3 +152,15 @@ Surveillance dérive wrapper ; adoption cat. 0.0.143 ; `Check · slider` préexi
 
 * `generateCentralCatalogue` + `verifyCatalogueChannels` : `CATALOGUE OK`.
 * Rapport `.agents/sessions/389-catalogue-0.0.186-asciidoc-kernel-0.1.2-hyperframes-0.0.22.adoc`.
+
+== Session 398 — catalogue 0.0.201 (`capsule-plugin 0.0.24`)
+
+* Toml source unique : `workspace-bom 0.0.201`, `capsule-plugin 0.0.24` ;
+  projection Central régénérée (`generateCentralCatalogue`).
+* `PlatformCatalogAlignmentTest` ré-alignée (`0.0.201`) et verte en local
+  (exception quota GitHub Actions).
+* `verifyCatalogueChannels` (`CATALOGUE OK`) + `verifyBomChannel` (`BOM OK`).
+* `workspace-bom` + `workspace-catalog` 0.0.201 publiés Central (bundle
+  `6a6a4bd5`, AUTOMATIC), propagation repo1 200 ; catalogue déclare
+  `capsule-plugin 0.0.24`, BOM le contraint ; tag `v0.0.201`.
+* Rapport `.agents/sessions/398-catalogue-0.0.201-capsule-0.0.24.adoc`.
