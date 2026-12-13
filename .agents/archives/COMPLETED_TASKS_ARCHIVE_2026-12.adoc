@@ -1,5 +1,17 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 398b — 2026-12-13 — catalogue 0.0.203 (bakery-plugin 0.0.66)
+
+=== Fait
+* Toml `workspace-bom 0.0.203`, `bakery-plugin 0.0.66` ; Central régénéré ;
+  `PlatformCatalogAlignmentTest` ré-alignée ; `agent-contracts:test` VERT.
+* workspace-bom/catalog 0.0.203 publié Central (AUTOMATIC).
+* Sessions MEMPHIS parallèles : `0.0.201`/`0.0.202` (numérotation suffixée 398b).
+
+=== Prochaine session
+* Suivre US-9d-2/US-9e côté bakery/cheroliv ; re-pin consommateurs selon besoin.
+
+
 == Session 374 — 2026-12-10 — Catalogues 0.0.166 → 0.0.170
 
 === Fait
