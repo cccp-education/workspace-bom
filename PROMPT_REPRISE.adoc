@@ -18,6 +18,13 @@
   **deux invocations séparées** (sinon dépendance implicite Gradle 9.9.4).
 * Rapport `.agents/sessions/398-catalogue-0.0.201-capsule-0.0.24.adoc`.
 
+== Session 398b — catalogue 0.0.203 (bakery-plugin 0.0.66)
+
+* Toml : `workspace-bom 0.0.203`, `bakery-plugin 0.0.66` ; Central régénéré ;
+  garde ré-alignée (`agent-contracts:test` VERT, `verifyCatalogueChannels` VERT).
+* workspace-bom/catalog 0.0.203 publié Central.
+* Rapport `.agents/sessions/398b-catalogue-0.0.203-bakery-0.0.66.adoc`.
+
 == Session 397b — catalogue 0.0.199 (bakery-plugin 0.0.63)
 
 * Toml source unique : `workspace-bom 0.0.199`, `bakery-plugin 0.0.63` ;

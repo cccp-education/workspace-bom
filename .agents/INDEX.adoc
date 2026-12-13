@@ -2,6 +2,8 @@
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
+_Derniere mise a jour_ : 2026-12-13 — session **S-398b** — **catalogue `0.0.203`** ✅ (`bakery-plugin 0.0.66`, CHE-SITE-MODELS US-9d) : Central AUTOMATIC. Rapport `.agents/sessions/398b-catalogue-0.0.203-bakery-0.0.66.adoc`._
+
 
 _Derniere mise a jour_ : 2026-12-13 — **synchronisation backlog ↔ code** : HEAD code est à **`workspace-bom 0.0.202` + `bakery-plugin 0.0.65`** (bump d'une session parallèle capté dans la clôture S-398), **non publié** (repo1 404). La publication (`bakery 0.0.65` puis `workspace-bom`/`catalog 0.0.202` + tag `v0.0.202`) est **en attente**, ordre DAG. Piège : `git add -A` en clôture peut capturer les éditions d'une session voisine (arbre partagé) — préférer `git add <chemins>`.
 

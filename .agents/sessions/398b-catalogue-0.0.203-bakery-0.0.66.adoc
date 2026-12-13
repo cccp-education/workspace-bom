@@ -1,0 +1,29 @@
+= Session 398b — catalogue 0.0.203 : `bakery-plugin 0.0.66` (CHE-SITE-MODELS US-9d)
+:date: 2026-12-13
+:session: 398b
+:borough: workspace-bom (MEMPHIS, N0)
+:score: 9/10
+
+== Mission
+
+Rendre `education.cccp:bakery-plugin:0.0.66` résoluble (`ChromeTreeApplier`,
+US-9d) et la déclarer dans le catalogue/BOM.
+
+== Livré
+
+. `gradle/libs.versions.toml` : `workspace-bom 0.0.202 → 0.0.203`,
+   `bakery-plugin 0.0.65 → 0.0.66`.
+. Central régénéré ; `PlatformCatalogAlignmentTest` ré-alignée (`0.0.203`,
+   assertion bakery `0.0.66`) → `agent-contracts:test` VERT.
+. `verifyCatalogueChannels` VERT ; workspace-bom/catalog **0.0.203** publié
+   Central (AUTOMATIC).
+
+== Note sessions parallèles
+
+La session MEMPHIS concurrente a publié `0.0.201`/`0.0.202` pendant la chaîne
+US-9b/US-9c ; cette session utilise `0.0.203` et un numéro suffixé `S-398b`
+(précédents `396b`/`397b`/`397c`).
+
+== Suite
+
+US-9d (chrome tree) côté bakery ; prochains lots US-9d-2 (audits) / 9e (client).
