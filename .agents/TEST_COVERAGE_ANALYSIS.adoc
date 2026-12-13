@@ -2,6 +2,13 @@
 :date: 2026-11-02
 :session: 338
 
+== Session 392 (2026-12-13) — catalogue 0.0.192 (bakery-plugin 0.0.59)
+
+Aucun test métier ajouté/supprimé. `PlatformCatalogAlignmentTest` (agent-contracts)
+réaligne les littéraux (`workspace-bom 0.0.191 → 0.0.192`, assertion
+`bakery-plugin 0.0.59`) ; `agent-contracts:test` **VERT**, `verifyCatalogueChannels`
+VERT. Exception temporaire tests locaux (quota GitHub Actions).
+
 == Session 391 (2026-12-13) — catalogue 0.0.191 (bakery-plugin 0.0.58)
 
 Aucun test métier ajouté/supprimé. `PlatformCatalogAlignmentTest` (agent-contracts)

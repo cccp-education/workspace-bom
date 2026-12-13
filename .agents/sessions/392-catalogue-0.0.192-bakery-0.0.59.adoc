@@ -1,0 +1,36 @@
+= Session 392 — catalogue 0.0.192 : `bakery-plugin 0.0.59` (CHE-BAKERY-EXTRACT US-6)
+:date: 2026-12-13
+:borough: workspace-bom (MEMPHIS, N0)
+:score: 9/10
+
+== Mission
+
+Rendre `education.cccp:bakery-plugin:0.0.59` résoluble (serveur statique unique
+extrait du site cheroliv.com, US-6) et la déclarer dans le catalogue/BOM.
+
+== Livré
+
+. `gradle/libs.versions.toml` (source unique) : `workspace-bom 0.0.191 → 0.0.192`,
+  `bakery-plugin 0.0.58 → 0.0.59`.
+. `gradle/central/libs.versions.toml` régénéré (`generateCentralCatalogue`).
+. `PlatformCatalogAlignmentTest` ré-alignée (`0.0.192`, assertion bakery
+  `0.0.59`) → `agent-contracts` `test` **VERT** ; `verifyCatalogueChannels`
+  **VERT**.
+. **workspace-bom/catalog 0.0.192** publié Central (bundle
+  `ffd8bca2-7dce-44e8-abaa-395c609e0034`, AUTOMATIC).
+
+== DAG
+
+`bakery-plugin 0.0.59` (amont N2, session bakery S-301) → `workspace-bom 0.0.192`
+(déclare la version) → consommateur cheroliv.com (épinglé `0.0.59`).
+
+== Gates
+
+* `agent-contracts:test` VERT ; `verifyCatalogueChannels` VERT ;
+  `publishToMavenLocal` VERT (signature GPG).
+* Exception temporaire tests locaux (quota GitHub Actions), consignée.
+
+== Suite
+
+Consommateurs : cheroliv.com (`bakery 0.0.59`, `check` vert, `serve` réel
+200/200/404) ; US-7/US-8 du CHE-BAKERY-EXTRACT côté bakery.
