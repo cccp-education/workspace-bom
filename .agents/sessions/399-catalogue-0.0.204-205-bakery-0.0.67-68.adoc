@@ -35,3 +35,11 @@ exige que le catalogue déclare `bakery-plugin` **avant** la publication du plug
 
 Le DAG est prêt pour les releases suivantes (US-9f → catalogue `0.0.206`, US-9g →
 `0.0.207`) et pour un re-pin des consommateurs qui suivent le catalogue.
+
+== Addendum — catalogue `0.0.206` (`bakery-plugin 0.0.69`)
+
+Les releases `0.0.67`/`0.0.68` précédaient le commit ; deux correctifs non
+fonctionnels pour les sites ont suivi (style ktlint, type d'exception). Pour
+aligner l'artefact sur le HEAD vert, `0.0.206` (bundle `35b92d78`, AUTOMATIC,
+propagation repo1 200) déclare `bakery-plugin 0.0.69`, publié Central + Portal.
+Tag `v0.0.69` sur le commit vert `d0471465`.
