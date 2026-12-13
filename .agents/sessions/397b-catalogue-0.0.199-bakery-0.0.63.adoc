@@ -1,0 +1,39 @@
+= Session 397b — catalogue 0.0.199 : `bakery-plugin 0.0.63` (CHE-SITE-MODELS US-9b)
+:date: 2026-12-13
+:session: 397b
+:borough: workspace-bom (MEMPHIS, N0)
+:score: 9/10
+
+== Mission
+
+Rendre `education.cccp:bakery-plugin:0.0.63` résoluble (`i18n.mode`/`SiteModel`,
+US-9b) et la déclarer dans le catalogue/BOM.
+
+== Livré
+
+. `gradle/libs.versions.toml` (source unique) : `workspace-bom 0.0.198 → 0.0.199`,
+   `bakery-plugin 0.0.62 → 0.0.63`.
+. `gradle/central/libs.versions.toml` régénéré (`generateCentralCatalogue`).
+. `PlatformCatalogAlignmentTest` ré-alignée (`0.0.199`, assertion bakery
+   `0.0.63`) → `agent-contracts` `test` **VERT** ; `verifyCatalogueChannels`
+   **VERT**.
+. **workspace-bom/catalog 0.0.199** publié Central (bundle
+   `cddc4060-1c29-4311-af27-a122809d462a`, AUTOMATIC).
+
+== Piège sessions concurrentes (piège #25)
+
+`0.0.198` (video-kernel 0.11.1 + capsule 0.0.23) a été publié par une session
+MEMPHIS parallèle **pendant** celle-ci ; version suivante libre `0.0.199`,
+aucun chevauchement. Sessions suffixées `396b`/`397b` pour éviter la collision
+de numérotation.
+
+== Gates
+
+* `agent-contracts:test` VERT ; `verifyCatalogueChannels` VERT ;
+   `publishToMavenLocal` VERT (signature GPG).
+* Exception temporaire tests locaux (quota GitHub Actions), consignée.
+
+== Suite
+
+Consommateurs : cheroliv.com (pin `0.0.62`, inchangé — US-9b est un contrat
+bakery sans changement de comportement) ; US-9c (`i18n.shared`) côté bakery.
