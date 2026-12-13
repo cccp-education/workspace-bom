@@ -224,14 +224,10 @@ val bakeryShardTasks = listOf(
     "cucumberTestShardI18nMassPipeline"
 )
 
-// One entry of the `borough-check` CI matrix (`kind` discriminates a monolithic
-// `check` entry from a bakery shard entry).
-data class CiMatrixEntry(
-    val kind: String,
-    val borough: String,
-    val dir: String,
-    val task: String
-)
+// One entry of the `borough-check` CI matrix is a plain Map<String, String>
+// (`kind` discriminates a monolithic `check` entry from a bakery shard entry).
+// Plain maps keep the task action free of script-local types so the
+// Configuration Cache can serialize it.
 
 // ── verifyCiMatrixCoverage — anti "test fantôme" guard (pattern S-269, S-298) ──
 // The cross-borough checks are sharded in `.github/workflows/test.yml`, each entry
@@ -251,6 +247,9 @@ val verifyCiMatrixCoverage = tasks.register("verifyCiMatrixCoverage") {
     val expectedBoroughs = testableProjects.toMap()
     val shardedBorough = "bakery-gradle"
     val shardedDir = expectedBoroughs.getValue(shardedBorough)
+    // Copy the script-level list into a plain local so the task action never
+    // captures the script object (Configuration Cache requirement).
+    val shardTasks = bakeryShardTasks.toList()
     inputs.file(ciWorkflowFile)
     doLast {
         val text = workflow.readText()
@@ -265,23 +264,23 @@ val verifyCiMatrixCoverage = tasks.register("verifyCiMatrixCoverage") {
                     Regex("""(?m)^[ \t]*$key:[ \t]*"?([^\s"]+)""")
                         .find(block)?.groupValues?.get(1)
                         ?: error("matrix entry without `$key:` in $workflow")
-                CiMatrixEntry(
-                    kind = field("kind"),
-                    borough = field("borough"),
-                    dir = field("dir"),
-                    task = field("task")
+                mapOf(
+                    "kind" to field("kind"),
+                    "borough" to field("borough"),
+                    "dir" to field("dir"),
+                    "task" to field("task"),
                 )
             }
         check(entries.isNotEmpty()) {
             "No `kind:`/`borough:`/`dir:`/`task:` matrix entries found in $workflow"
         }
 
-        val checkEntries = entries.filter { it.kind == "check" }
-        val shardEntries = entries.filter { it.kind == "shard" }
+        val checkEntries = entries.filter { it.getValue("kind") == "check" }
+        val shardEntries = entries.filter { it.getValue("kind") == "shard" }
 
         // 1. `check` entries — exactly the non-sharded testable boroughs.
         val expectedCheckBoroughs = expectedBoroughs.keys - shardedBorough
-        val checkBoroughs = checkEntries.map { it.borough }
+        val checkBoroughs = checkEntries.map { it.getValue("borough") }
         check(checkBoroughs.size == checkBoroughs.toSet().size) {
             "Duplicate `check` entries in CI matrix: $checkBoroughs"
         }
@@ -289,31 +288,31 @@ val verifyCiMatrixCoverage = tasks.register("verifyCiMatrixCoverage") {
             "CI matrix `check` entries cover $checkBoroughs, expected $expectedCheckBoroughs"
         }
         checkEntries.forEach { entry ->
-            check(entry.task == "check") {
-                "CI `check` entry for ${entry.borough} must use task 'check', got '${entry.task}'"
+            check(entry.getValue("task") == "check") {
+                "CI `check` entry for ${entry.getValue("borough")} must use task 'check', got '${entry.getValue("task")}'"
             }
-            check(entry.dir == expectedBoroughs.getValue(entry.borough)) {
-                "CI matrix dir for ${entry.borough} is '${entry.dir}', " +
-                    "expected '${expectedBoroughs.getValue(entry.borough)}'"
+            check(entry.getValue("dir") == expectedBoroughs.getValue(entry.getValue("borough"))) {
+                "CI matrix dir for ${entry.getValue("borough")} is '${entry.getValue("dir")}', " +
+                    "expected '${expectedBoroughs.getValue(entry.getValue("borough"))}'"
             }
         }
 
         // 2. bakery `shard` entries — exhaustive and disjoint over `bakeryShardTasks`.
         check(shardEntries.isNotEmpty()) { "No CI `shard` entries found for $shardedBorough" }
         shardEntries.forEach { entry ->
-            check(entry.borough == shardedBorough) {
-                "CI `shard` entry '${entry.task}' targets '${entry.borough}', expected '$shardedBorough'"
+            check(entry.getValue("borough") == shardedBorough) {
+                "CI `shard` entry '${entry.getValue("task")}' targets '${entry.getValue("borough")}', expected '$shardedBorough'"
             }
-            check(entry.dir == shardedDir) {
-                "CI `shard` entry '${entry.task}' dir is '${entry.dir}', expected '$shardedDir'"
+            check(entry.getValue("dir") == shardedDir) {
+                "CI `shard` entry '${entry.getValue("task")}' dir is '${entry.getValue("dir")}', expected '$shardedDir'"
             }
         }
-        val shardTaskNames = shardEntries.map { it.task }
+        val shardTaskNames = shardEntries.map { it.getValue("task") }
         check(shardTaskNames.size == shardTaskNames.toSet().size) {
             "Duplicate CI `shard` tasks: $shardTaskNames"
         }
-        val missingShards = bakeryShardTasks.toSet() - shardTaskNames.toSet()
-        val unknownShards = shardTaskNames.toSet() - bakeryShardTasks.toSet()
+        val missingShards = shardTasks.toSet() - shardTaskNames.toSet()
+        val unknownShards = shardTaskNames.toSet() - shardTasks.toSet()
         check(missingShards.isEmpty()) { "CI matrix is missing bakery shard(s): $missingShards (test fantôme)" }
         check(unknownShards.isEmpty()) { "CI matrix references unknown bakery shard(s): $unknownShards" }
 
@@ -326,7 +325,7 @@ val verifyCiMatrixCoverage = tasks.register("verifyCiMatrixCoverage") {
         }
 
         // 4. no unknown borough anywhere, and every testable borough is covered.
-        val referencedBoroughs = entries.map { it.borough }.toSet()
+        val referencedBoroughs = entries.map { it.getValue("borough") }.toSet()
         val orphan = referencedBoroughs - expectedBoroughs.keys
         check(orphan.isEmpty()) { "CI matrix references unknown borough(s): $orphan" }
         val covered = checkBoroughs.toSet() +
@@ -335,7 +334,7 @@ val verifyCiMatrixCoverage = tasks.register("verifyCiMatrixCoverage") {
             "CI matrix coverage $covered != testable boroughs ${expectedBoroughs.keys}"
         }
 
-        logger.lifecycle(
+        println(
             "verifyCiMatrixCoverage OK — ${checkEntries.size} borough check(s), " +
                 "${shardEntries.size} $shardedBorough shard(s), 1 coverage job"
         )
