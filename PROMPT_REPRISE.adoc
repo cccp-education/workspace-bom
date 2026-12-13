@@ -1,8 +1,18 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 396
+:session: 397
 :date: 2026-12-13
-:etat: ✅ S-395 clôturée — **EPIC CHE-BAKERY-EXTRACT TERMINÉ** (US-8 site-only, S-112) ; catalogue/BOM `0.0.194` et bakery `0.0.61` inchangés.
-:epic_suivant: maintenance — releases consommateurs (re-pin runner/dashboard selon besoin) ; aucune US CHE-BAKERY attendue.
+:etat: ✅ S-396 — catalogue **0.0.195** (`capsule-plugin 0.0.22` + `hyperframes-plugin 0.0.23`) publié Central (bundle `e9d92fb0`).
+:epic_suivant: consolidation N1 `video-kernel 0.11.0` (VoiceMapping/QC/argv/seam) puis nouveau catalogue ; maintenance consommateurs.
+
+== Session 396 — catalogue 0.0.195 (capsule-plugin 0.0.22 + hyperframes-plugin 0.0.23)
+
+* Toml source unique : `workspace-bom 0.0.195`, `capsule-plugin 0.0.22`,
+  `hyperframes-plugin 0.0.23` ; Central régénéré ; `PlatformCatalogAlignmentTest`
+  ré-alignée (`0.0.195`).
+* workspace-bom/catalog 0.0.195 publié Central (bundle `e9d92fb0`) ; propagation 200.
+* DAG : hyperframes 0.0.23 dérive du catalogue (déclaré avant publication) ;
+  capsule 0.0.22 publié indépendamment (toml local).
+* Rapport `.agents/sessions/396-catalogue-0.0.195-capsule-hyperframes.adoc`.
 
 == Session 395 — clôture EPIC CHE-BAKERY-EXTRACT
 

@@ -5,6 +5,8 @@ _Date creation : 2026-06-02_
 |=== 
 | # | Date | Type | Sujet | Score
 
+| S-396 | 2026-12-13 | release / DAG | **catalogue `0.0.195`** : `capsule-plugin 0.0.22` + `hyperframes-plugin 0.0.23` (HF-VOICE-PROVIDER). Toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée (`0.0.195`). **workspace-bom/catalog 0.0.195** publié Central (bundle `e9d92fb0`, AUTOMATIC), propagation repo1 200. DAG : hyperframes 0.0.23 dérive du catalogue (déclaré avant publication) ; capsule 0.0.22 publié indépendamment (toml local, bundle `71b83bc6`). `contracts.catalog.*` + `verifyCatalogueChannels` VERTS. Rapport `.agents/sessions/396-catalogue-0.0.195-capsule-hyperframes.adoc`. | 9/10 |
+
 | S-395 | 2026-12-13 | gouvernance | **clôture EPIC CHE-BAKERY-EXTRACT** : US-8 livrée côté site (S-112), aucun changement de catalogue ni de bakery (`0.0.194` / `0.0.61`). Rapport `.agents/sessions/395-che-bakery-epic-closure.adoc`. | 9/10 |
 
 | S-394 | 2026-12-13 | release / DAG | **catalogue `0.0.194`** : `bakery-plugin 0.0.61` (CHE-BAKERY-EXTRACT US-7b — `bakery/i18n/variant`). Toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée (`0.0.194`, assertion bakery `0.0.61`). **workspace-bom/catalog 0.0.194** publié Central (bundle `70f085ac`, AUTOMATIC). `agent-contracts:test` VERT, `verifyCatalogueChannels` VERT. Rapport `.agents/sessions/394-catalogue-0.0.194-bakery-0.0.61.adoc`. | 9/10 |

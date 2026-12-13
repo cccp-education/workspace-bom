@@ -1,0 +1,32 @@
+= Session 396 — catalogue 0.0.195 : capsule-plugin 0.0.22 + hyperframes-plugin 0.0.23
+:date: 2026-12-13
+:borough: workspace-bom (MEMPHIS, N0)
+:score: 9/10
+
+== Mission
+
+Déclarer au catalogue les deux releases consommatrices de la vague voix
+(HF-VOICE-PROVIDER) : `capsule-plugin 0.0.22` + `hyperframes-plugin 0.0.23`.
+
+== Livré
+
+. `gradle/libs.versions.toml` : `workspace-bom 0.0.194 → 0.0.195`,
+  `capsule-plugin 0.0.21 → 0.0.22`, `hyperframes-plugin 0.0.22 → 0.0.23`.
+. `gradle/central/libs.versions.toml` régénéré ; `PlatformCatalogAlignmentTest`
+  ré-alignée (`0.0.195`).
+. Gardes VERTES : `contracts.catalog.*` (`PlatformCatalogAlignmentTest` +
+  `WorkspaceCatalogStructureTest` + `CrossBoroughPinsTest` + `N0ContractsGateTest`),
+  `verifyCatalogueChannels`, `publishToMavenLocal`.
+. Publication Central bundle `e9d92fb0-0a9e-4999-bb14-ed514faa94f4` (AUTOMATIC) ;
+  propagation repo1 `workspace-bom/catalog 0.0.195` HTTP 200.
+
+== DAG
+
+`hyperframes 0.0.23` dérive sa version du catalogue (`ws.versions.hyperframes.plugin`)
+→ MEMPHIS doit déclarer 0.0.23 AVANT sa publication (fait). `capsule 0.0.22` dérive
+de son toml local (publié indépendamment S-234, bundle `71b83bc6`).
+
+== Suite (phase 2, différée)
+
+Consolidation `video-kernel 0.11.0` → N1 (VoiceMapping/QC/argv/seam), puis nouveau
+catalogue + releases consolidées.
