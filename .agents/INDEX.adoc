@@ -3,6 +3,8 @@
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
 
+_Derniere mise a jour_ : 2026-12-13 — session **S-390** — **catalogue `0.0.190`** ✅ (`video-kernel 0.10.0`, HF-VOICE-PROVIDER A-1) : toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée ; **video-kernel 0.10.0** Central bundle `d8d73b31` + tag `0.10.0` ; **workspace-bom/catalog 0.0.190** Central bundle `5719164f` (AUTOMATIC). Rapport `.agents/sessions/390-catalogue-0.0.190-video-kernel-0.10.0.adoc`.
+
 _Derniere mise a jour_ : 2026-12-12 — session **S-389** — **catalogue `0.0.186`** ✅ (`asciidoc-kernel 0.1.2` + `hyperframes-plugin 0.0.22`) : Central AUTOMATIC, propagation repo1 200 (bom + catalog). Rapport `.agents/sessions/389-catalogue-0.0.186-asciidoc-kernel-0.1.2-hyperframes-0.0.22.adoc`.
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"

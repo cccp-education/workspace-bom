@@ -1,8 +1,16 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 390
-:date: 2026-12-12
-:etat: ✅ S-389 — catalogue **0.0.186** (`asciidoc-kernel 0.1.2` + `hyperframes-plugin 0.0.22`) publié (Central AUTOMATIC).
-:epic_suivant: suivre les releases consommateurs ; re-pin runner / dashboard selon besoin.
+:session: 391
+:date: 2026-12-13
+:etat: ✅ S-390 — catalogue **0.0.190** (`video-kernel 0.10.0`, HF-VOICE-PROVIDER A-1) publié (Central AUTOMATIC).
+:epic_suivant: suivre les releases consommateurs (A-2→A-5 capsule/hyperframes) ; re-pin runner/dashboard selon besoin.
+
+== Session 390 — catalogue 0.0.190 (video-kernel 0.10.0)
+
+* Toml source unique : `workspace-bom 0.0.190`, `video-kernel 0.10.0` ;
+  Central régénéré ; `PlatformCatalogAlignmentTest` ré-alignée (`0.0.190`).
+* video-kernel 0.10.0 publié Central (bundle `d8d73b31`) ; tag `0.10.0`.
+* workspace-bom/catalog 0.0.190 publié Central (bundle `5719164f`).
+* Rapport `.agents/sessions/390-catalogue-0.0.190-video-kernel-0.10.0.adoc`.
 
 == Session 389 — catalogue 0.0.186 (asciidoc-kernel 0.1.2 + hyperframes 0.0.22)
 
