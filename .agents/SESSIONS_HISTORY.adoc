@@ -5,6 +5,8 @@ _Date creation : 2026-06-02_
 |=== 
 | # | Date | Type | Sujet | Score
 
+| S-394 | 2026-12-13 | release / DAG | **catalogue `0.0.194`** : `bakery-plugin 0.0.61` (CHE-BAKERY-EXTRACT US-7b — `bakery/i18n/variant`). Toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée (`0.0.194`, assertion bakery `0.0.61`). **workspace-bom/catalog 0.0.194** publié Central (bundle `70f085ac`, AUTOMATIC). `agent-contracts:test` VERT, `verifyCatalogueChannels` VERT. Rapport `.agents/sessions/394-catalogue-0.0.194-bakery-0.0.61.adoc`. | 9/10 |
+
 | S-393 | 2026-12-13 | release / DAG | **catalogue `0.0.193`** : `bakery-plugin 0.0.60` (CHE-BAKERY-EXTRACT US-7a — `bakery/i18n/repair|audit`). Toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée (`0.0.193`, assertion bakery `0.0.60`). **workspace-bom/catalog 0.0.193** publié Central (bundle `cd298671`, AUTOMATIC). `agent-contracts:test` VERT, `verifyCatalogueChannels` VERT. Rapport `.agents/sessions/393-catalogue-0.0.193-bakery-0.0.60.adoc`. | 9/10 |
 
 | S-392 | 2026-12-13 | release / DAG | **catalogue `0.0.192`** : `bakery-plugin 0.0.59` (CHE-BAKERY-EXTRACT US-6 — `bakery/serve`). Toml source unique + Central régénéré + `PlatformCatalogAlignmentTest` ré-alignée (`0.0.192`, assertion bakery `0.0.59`). **workspace-bom/catalog 0.0.192** publié Central (bundle `ffd8bca2`, AUTOMATIC). `agent-contracts:test` VERT, `verifyCatalogueChannels` VERT. Rapport `.agents/sessions/392-catalogue-0.0.192-bakery-0.0.59.adoc`. | 9/10 |
