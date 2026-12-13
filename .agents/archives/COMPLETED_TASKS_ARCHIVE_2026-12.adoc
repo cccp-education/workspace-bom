@@ -176,3 +176,11 @@ Surveillance dérive wrapper ; adoption cat. 0.0.143 ; `Check · slider` préexi
   `6a6a4bd5`, AUTOMATIC), propagation repo1 200 ; catalogue déclare
   `capsule-plugin 0.0.24`, BOM le contraint ; tag `v0.0.201`.
 * Rapport `.agents/sessions/398-catalogue-0.0.201-capsule-0.0.24.adoc`.
+
+== Session 399 — 2026-12-13 — catalogues 0.0.204 / 0.0.205 / 0.0.206 (bakery 0.0.67 / 0.0.68 / 0.0.69)
+
+* Tomls JitPack legacy + Central projeté alignés ; publication nmcp AUTOMATIC
+  (bundles `ce795f1e`, `881f024e`, `35b92d78`), propagation repo1 200 ×3.
+* `0.0.206` déclare `bakery-plugin 0.0.69` publié depuis le HEAD vert (tag `v0.0.69`),
+  après deux correctifs non fonctionnels post-publication.
+* Rapport `.agents/sessions/399-catalogue-0.0.204-205-bakery-0.0.67-68.adoc`.

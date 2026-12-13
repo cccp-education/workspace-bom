@@ -2,7 +2,7 @@
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
-_Derniere mise a jour_ : 2026-12-13 — session **S-399** — **catalogues `0.0.204` + `0.0.205`** ✅ (`bakery-plugin 0.0.67` puis `0.0.68`, CHE-SITE-MODELS US-9d-2/US-9e) : Central AUTOMATIC, propagation repo1 200 ×2. Rapports `.agents/sessions/399-catalogue-0.0.204-205-bakery-0.0.67-68.adoc`._
+_Derniere mise a jour_ : 2026-12-13 — session **S-399** — **catalogues `0.0.204`, `0.0.205` + `0.0.206`** ✅ (`bakery-plugin 0.0.67`, `0.0.68`, `0.0.69` depuis le HEAD vert, CHE-SITE-MODELS US-9d-2/US-9e) : Central AUTOMATIC, propagation repo1 200 ×3. Rapport `.agents/sessions/399-catalogue-0.0.204-205-bakery-0.0.67-68.adoc`._
 
 _Derniere mise a jour_ : 2026-12-13 — session **S-398b** — **catalogue `0.0.203`** ✅ (`bakery-plugin 0.0.66`, CHE-SITE-MODELS US-9d) : Central AUTOMATIC. Rapport `.agents/sessions/398b-catalogue-0.0.203-bakery-0.0.66.adoc`._
 
