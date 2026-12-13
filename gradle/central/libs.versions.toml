@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.195"
+workspace-bom = "0.0.196"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.5.0"
@@ -54,7 +54,7 @@ planner-plugin = "0.0.2"
 slider-plugin = "0.0.20"
 plantuml-plugin = "0.0.23"
 readme-plugin = "0.0.2"
-hyperframes-plugin = "0.0.23"
+hyperframes-plugin = "0.0.24"
 graphify-plugin = "0.0.5"
 dashboard-plugin = "0.0.9"
 api-key-pool-plugin = "0.0.2"
@@ -62,7 +62,7 @@ codebase-plugin = "0.0.18"
 conventions-plugin = "0.0.29"
 
 # ── Shared libraries (education.cccp, N1) ─────────────────────────────────────
-video-kernel = "0.10.0"
+video-kernel = "0.11.0"
 youtube-auth-plugin = "0.0.4"
 # MEM-AK-1 — engine-neutral AsciiDoc reader kernel (published Central).
 asciidoc-kernel = "0.1.2"
