@@ -1,0 +1,22 @@
+= Session 395 — clôture de l'EPIC CHE-BAKERY-EXTRACT (gouvernance pure)
+:date: 2026-12-13
+:borough: workspace-bom (MEMPHIS, N0)
+score: 9/10
+
+== Mission
+
+Synchroniser la gouvernance MEMPHIS avec la fin de l'EPIC CHE-BAKERY-EXTRACT :
+l'US-8 a été livrée côté site (S-112) sans changement bakery, donc sans nouvelle
+entrée de catalogue. Dernières versions : bakery `0.0.61`, catalogue/BOM `0.0.194`.
+
+== Fait
+
+* Aucun changement de toml, aucune publication, aucun test (gouvernance pure).
+* `PROMPT_REPRISE` : épic suivant = suivi des consommateurs/maintenance (plus de
+  US CHE-BAKERY attendue côté catalogue).
+* `INDEX` / `SESSIONS_HISTORY` : ligne de clôture.
+
+== Rappel du DAG livré (US-1→US-8)
+
+catalogue `0.0.188`…`0.0.194` ; bakery `0.0.56`…`0.0.61` ; chaque version
+publiée Central (+ Portal pour le plugin) et consommée par cheroliv.com.

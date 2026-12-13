@@ -1,8 +1,14 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 395
+:session: 396
 :date: 2026-12-13
-:etat: ✅ S-394 — catalogue **0.0.194** (`bakery-plugin 0.0.61`, CHE-BAKERY-EXTRACT US-7b) publié (Central AUTOMATIC).
-:epic_suivant: suivre les releases consommateurs (bakery US-8, cheroliv.com) ; re-pin runner/dashboard selon besoin.
+:etat: ✅ S-395 clôturée — **EPIC CHE-BAKERY-EXTRACT TERMINÉ** (US-8 site-only, S-112) ; catalogue/BOM `0.0.194` et bakery `0.0.61` inchangés.
+:epic_suivant: maintenance — releases consommateurs (re-pin runner/dashboard selon besoin) ; aucune US CHE-BAKERY attendue.
+
+== Session 395 — clôture EPIC CHE-BAKERY-EXTRACT
+
+* Gouvernance pure : US-8 livrée côté site (S-112), aucun changement de
+  catalogue ni de bakery (`0.0.194` / `0.0.61`).
+* Rapport `.agents/sessions/395-che-bakery-epic-closure.adoc`.
 
 == Session 394 — catalogue 0.0.194 (bakery-plugin 0.0.61)
 
