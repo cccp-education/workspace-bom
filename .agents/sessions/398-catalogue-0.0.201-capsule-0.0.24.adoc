@@ -1,0 +1,52 @@
+= Session 398 — catalogue 0.0.201 (`capsule-plugin 0.0.24`)
+:date: 2026-12-13
+:borough: MEMPHIS (workspace-bom, N0)
+:score: 9/10
+
+== Mission
+
+Déclarer `capsule-plugin 0.0.24` au catalogue/BOM workspace — étape DAG aval de
+la consolidation QC `capsule.voice.*` → `video.kernel.voice.*` livrée en capsule
+S-236 (artefact `0.0.24` déjà servi par Maven Central : POM/JAR/marker HTTP 200).
+Étape de continuité de la session capsule S-237.
+
+== Livré
+
+. **Toml source unique** (`gradle/libs.versions.toml`) : `workspace-bom`
+   `0.0.200 → 0.0.201`, `capsule-plugin` `0.0.23 → 0.0.24`.
+. **Projection Central régénérée** : `./gradlew generateCentralCatalogue` →
+   `gradle/central/libs.versions.toml` (`education.cccp:capsule-plugin:0.0.24`).
+   Note : exécuter `generate` et `verify` dans **deux invocations séparées**
+   (sinon Gradle 9.9.4 signale une dépendance implicite
+   `verifyCatalogueChannels ⊃ generateCentralCatalogue` — pas un finding).
+. **Gardes vertes** : `verifyCatalogueChannels` (`CATALOGUE OK`) +
+   `verifyBomChannel` (`BOM OK`, aucune coordonnée `com.github.cccp-education`).
+. **`PlatformCatalogAlignmentTest` ré-alignée** (`workspace-bom` attendu
+   `0.0.201`) et **verte en local** (`:agent-contracts:test`, 5 tâches, 0 échec) —
+   exception « quota GitHub Actions » du `PROMPT_REPRISE` MEMPHIS (tests locaux
+   autorisés et consignés) ; CI GitHub à re-jouer au rétablissement du quota.
+. **Publication** `workspace-bom` + `workspace-catalog` **0.0.201** sur Maven
+   Central (nmcp `publishAggregationToCentralPortal`) — bundle
+   **`6a6a4bd5-7f20-4af1-b687-daad7eebd15f`** (AUTOMATIC, `maven` +
+   `workspaceCatalog` tous deux uploadés).
+. **Tag** annoté **`v0.0.201`** poussé (`main` `c470faf` + tag).
+
+== DAG
+
+`video-kernel 0.11.1` → `capsule-plugin 0.0.24` → **catalogue/BOM 0.0.201** →
+consommateurs (capsule re-pin `ws` catalogue `0.0.198 → 0.0.201` = maintenance
+consommateur ultérieure).
+
+== Propagation (vérifiée)
+
+`repo1.maven.org` sert **`workspace-bom 0.0.201`** (POM **200**) et
+**`workspace-catalog 0.0.201`** (`.module` **200**) ; le catalogue publié déclare
+`capsule-plugin = "0.0.24"` et le BOM contraint `education.cccp:capsule-plugin:0.0.24`.
+Latence Central ~2-3 min sur cette paire (les paires antérieures du jour avaient
+mis >30 min).
+
+== Gates (Local = Build ; tests = exception quota MEMPHIS)
+
+`generateCentralCatalogue` puis `verifyCatalogueChannels` + `verifyBomChannel`
+VERTS ; garde `PlatformCatalogAlignmentTest` 100 % PASSED en local (5 tâches,
+0 échec). Publication nmcp acceptée (bundle `6a6a4bd5`).

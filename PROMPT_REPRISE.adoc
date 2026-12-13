@@ -1,8 +1,22 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 398
+:session: 399
 :date: 2026-12-13
-:etat: ✅ S-397 — catalogue **0.0.198** (`video-kernel 0.11.1` + `capsule-plugin 0.0.23`) publié Central (bundle `f2c11599`) ; S-397b : **0.0.199/0.0.63** puis **0.0.200/0.0.64** (latence Central, deux paires servies).
-:epic_suivant: consolidation QC capsule (`capsule.voice.*` → `video.kernel.voice.*`) → catalogue `capsule-plugin 0.0.24` ; maintenance consommateurs.
+:etat: ✅ S-398 — catalogue **0.0.201** (`capsule-plugin 0.0.24`) publié Central (bundle `6a6a4bd5`) ; propagation repo1 200 (BOM + catalog), le catalogue déclare `capsule-plugin 0.0.24`, le BOM le contraint.
+:epic_suivant: maintenance consommateurs (capsule re-pin `ws` catalogue `0.0.198 → 0.0.201`) ; surveiller `GBL-002` (distribution, côté capsule d'abord).
+
+== Session 398 — catalogue 0.0.201 (capsule-plugin 0.0.24)
+
+* Toml source unique : `workspace-bom 0.0.200 → 0.0.201`, `capsule-plugin
+  0.0.23 → 0.0.24` ; Central régénéré (`generateCentralCatalogue`) ;
+  `PlatformCatalogAlignmentTest` ré-alignée (`0.0.201`) et verte **en local**
+  (exception quota GitHub Actions).
+* Gardes `verifyCatalogueChannels` + `verifyBomChannel` VERTES ; publication
+  nmcp `workspace-bom` + `workspace-catalog` **0.0.201** (bundle `6a6a4bd5`,
+  AUTOMATIC) ; tag `v0.0.201`.
+* Propagation vérifiée : POM/`.module` 200 ; catalogue `capsule-plugin = 0.0.24`.
+* ⚠️ Piège : lancer `generateCentralCatalogue` et `verifyCatalogueChannels` en
+  **deux invocations séparées** (sinon dépendance implicite Gradle 9.9.4).
+* Rapport `.agents/sessions/398-catalogue-0.0.201-capsule-0.0.24.adoc`.
 
 == Session 397b — catalogue 0.0.199 (bakery-plugin 0.0.63)
 
