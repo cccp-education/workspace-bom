@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.194"
+workspace-bom = "0.0.195"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.5.0"
@@ -48,13 +48,13 @@ jetbrains-annotations = "26.0.2-1"
 
 # ── Plugin versions (published by education.cccp) ────────────────────────────
 bakery-plugin = "0.0.61"
-capsule-plugin = "0.0.21"
+capsule-plugin = "0.0.22"
 codex-plugin = "0.0.12"
 planner-plugin = "0.0.2"
 slider-plugin = "0.0.20"
 plantuml-plugin = "0.0.23"
 readme-plugin = "0.0.2"
-hyperframes-plugin = "0.0.22"
+hyperframes-plugin = "0.0.23"
 graphify-plugin = "0.0.5"
 dashboard-plugin = "0.0.9"
 api-key-pool-plugin = "0.0.2"
