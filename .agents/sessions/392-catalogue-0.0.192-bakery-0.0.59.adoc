@@ -34,3 +34,9 @@ extrait du site cheroliv.com, US-6) et la déclarer dans le catalogue/BOM.
 
 Consommateurs : cheroliv.com (`bakery 0.0.59`, `check` vert, `serve` réel
 200/200/404) ; US-7/US-8 du CHE-BAKERY-EXTRACT côté bakery.
+
+== CI
+
+* `runAllTests` **`49096516192` VERTE** après re-run : le premier passage a
+  échoué sur un **429 Too Many Requests** du miroir Central
+  (`workspace-catalog:0.0.192`), pas sur un échec de test.
