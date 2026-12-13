@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 :session: 398
 :date: 2026-12-13
-:etat: ✅ S-397 — catalogue **0.0.198** (`video-kernel 0.11.1` + `capsule-plugin 0.0.23`) publié Central (bundle `f2c11599`).
+:etat: ✅ S-397 — catalogue **0.0.198** (`video-kernel 0.11.1` + `capsule-plugin 0.0.23`) publié Central (bundle `f2c11599`) ; S-397b : **0.0.199/0.0.63** puis **0.0.200/0.0.64** (latence Central, deux paires servies).
 :epic_suivant: consolidation QC capsule (`capsule.voice.*` → `video.kernel.voice.*`) → catalogue `capsule-plugin 0.0.24` ; maintenance consommateurs.
 
 == Session 397b — catalogue 0.0.199 (bakery-plugin 0.0.63)
@@ -11,6 +11,7 @@
   assertion bakery `0.0.63`).
 * workspace-bom/catalog 0.0.199 publié Central (bundle `cddc4060`).
 * Sessions concurrentes : `0.0.198` pris par une session parallèle → `0.0.199`.
+* Puis `0.0.200`/`bakery 0.0.64` (bundle `2a71149a`) : latence Central, deux paires servies.
 * Rapport `.agents/sessions/397b-catalogue-0.0.199-bakery-0.0.63.adoc`.
 
 == Session 397 — catalogue 0.0.198 (video-kernel 0.11.1 + capsule-plugin 0.0.23)

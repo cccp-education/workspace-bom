@@ -3,7 +3,9 @@
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
 
-_Derniere mise a jour_ : 2026-12-13 — session **S-397b** — **catalogue `0.0.199`** ✅ (`bakery-plugin 0.0.63`, CHE-SITE-MODELS US-9b — `i18n.mode`/`SiteModel`) : Central bundle `cddc4060` (AUTOMATIC) ; `0.0.198` (video-kernel 0.11.1 + capsule 0.0.23) appartient à une session parallèle. Rapport `.agents/sessions/397b-catalogue-0.0.199-bakery-0.0.63.adoc`._
+_Derniere mise a jour_ : 2026-12-13 — session **S-397c** — **catalogue `0.0.200` + `bakery-plugin 0.0.64`** ✅ (réparation de déclaration pendante après latence Central) : `0.0.199`/`0.0.63` servis après >30 min de `PUBLISHING` ; `0.0.200` (déclarant `bakery 0.0.64`) déjà accepté → **`bakery 0.0.64` publié** (bundle `2a71149a`) pour rester cohérent. Deux paires valides servies. Rapport `.agents/sessions/397b-catalogue-0.0.199-bakery-0.0.63.adoc` (addendum).
+
+_Derniere mise a jour_ : 2026-12-13 — session **S-397b** — **catalogue `0.0.199`** ✅ (`bakery-plugin 0.0.63`, CHE-SITE-MODELS US-9b — `i18n.mode`/`SiteModel`) : Central bundle `cddc4060` (AUTOMATIC) ; `0.0.198` (video-kernel 0.11.1 + capsule 0.0.23) appartient à une session parallèle. Puis **`0.0.200`/`bakery 0.0.64`** (bundle `2a71149a`, latence Central : ne pas laisser de déclaration pendante) — deux paires valides servies. Rapport `.agents/sessions/397b-catalogue-0.0.199-bakery-0.0.63.adoc`._
 
 _Derniere mise a jour_ : 2026-12-13 — session **S-396b** — **catalogue `0.0.197`** ✅ (`bakery-plugin 0.0.62`, CHE-SITE-MODELS US-9a — `VariantLayout` complété) : Central bundle `d2477da5` (AUTOMATIC) ; `0.0.196` (video-kernel 0.11.0) appartient à une session parallèle. Rapport `.agents/sessions/396b-catalogue-0.0.197-bakery-0.0.62.adoc`._
 

@@ -37,3 +37,16 @@ de numérotation.
 
 Consommateurs : cheroliv.com (pin `0.0.62`, inchangé — US-9b est un contrat
 bakery sans changement de comportement) ; US-9c (`i18n.shared`) côté bakery.
+
+== Addendum — latence Central (0.0.199 servi, puis 0.0.200)
+
+* `0.0.199` (et `bakery 0.0.63`) sont restés en `PUBLISHING` **plus de 30 min**
+  (repo1 404), faisant échouer les CI sur « could not find
+  workspace-catalog:0.0.199 » ; ils ont finalement été servis (200).
+* Une seconde tentative avait poussé `0.0.200` (déclarant `bakery 0.0.64`) ;
+  pour ne pas laisser une déclaration pendante, `bakery-plugin 0.0.64` a été
+  publié (bundle `2a71149a`, catalogue `0.0.200`).
+* État final : deux paires valides et servies, `0.0.199`/`0.0.63` et
+  `0.0.200`/`0.0.64`. Commits : `7c7228e` (0.0.199) puis ce commit (0.0.200).
+* Leçon : ne pas re-tenter une version bloquée, prendre la suivante **et**
+  publier le consommateur déclaré.
