@@ -1,0 +1,31 @@
+= Session 397 — catalogue 0.0.198 : video-kernel 0.11.1 + capsule-plugin 0.0.23
+:date: 2026-12-13
+:borough: workspace-bom (MEMPHIS, N0)
+:score: 9/10
+
+== Mission
+
+Déclarer au catalogue la vague consolidation voix : `video-kernel 0.11.1`
+(reverse lookups VoiceMapping) et `capsule-plugin 0.0.23` (adoption N1 VoiceMapping).
+(`hyperframes-plugin 0.0.24` déjà déclaré en 0.0.196.)
+
+== Livré
+
+. `gradle/libs.versions.toml` : `workspace-bom 0.0.197 → 0.0.198`,
+  `video-kernel 0.11.0 → 0.11.1`, `capsule-plugin 0.0.22 → 0.0.23`.
+. Central régénéré ; `PlatformCatalogAlignmentTest` ré-alignée (`0.0.198`).
+. Guards VERTES (`contracts.catalog.PlatformCatalogAlignmentTest`,
+  `verifyCatalogueChannels`) ; `publishToMavenLocal`.
+. Publication Central bundle `f2c11599-8794-4a24-b743-9949744a24eb` (AUTOMATIC).
+
+== DAG
+
+`video-kernel 0.11.1` (patch) → catalogue `0.0.198` → capsule `0.0.23`
+(`ws` re-pin 0.0.198, video-kernel 0.11.1) ; hyperframes `0.0.24` (déjà déclaré).
+Propagation repo1 `video-kernel 0.11.1` + `workspace-bom 0.0.198` HTTP 200
+avant publication capsule (leçon S-305).
+
+== Suite
+
+Consolidation QC capsule (`capsule.voice.*` → `video.kernel.voice.*`) →
+catalogue déclarant `capsule-plugin 0.0.24`.

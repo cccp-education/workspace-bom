@@ -1,8 +1,17 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 397
+:session: 398
 :date: 2026-12-13
-:etat: ✅ S-396 — catalogue **0.0.195** (`capsule-plugin 0.0.22` + `hyperframes-plugin 0.0.23`) publié Central (bundle `e9d92fb0`).
-:epic_suivant: consolidation N1 `video-kernel 0.11.0` (VoiceMapping/QC/argv/seam) puis nouveau catalogue ; maintenance consommateurs.
+:etat: ✅ S-397 — catalogue **0.0.198** (`video-kernel 0.11.1` + `capsule-plugin 0.0.23`) publié Central (bundle `f2c11599`).
+:epic_suivant: consolidation QC capsule (`capsule.voice.*` → `video.kernel.voice.*`) → catalogue `capsule-plugin 0.0.24` ; maintenance consommateurs.
+
+== Session 397 — catalogue 0.0.198 (video-kernel 0.11.1 + capsule-plugin 0.0.23)
+
+* Toml source unique : `workspace-bom 0.0.198`, `video-kernel 0.11.1`,
+  `capsule-plugin 0.0.23` ; Central régénéré ; `PlatformCatalogAlignmentTest`
+  ré-alignée (`0.0.198`).
+* workspace-bom/catalog 0.0.198 publié Central (bundle `f2c11599`).
+* DAG : video-kernel 0.11.1 → catalogue → capsule 0.0.23 (ws re-pin).
+* Rapport `.agents/sessions/397-catalogue-0.0.198-video-kernel-0.11.1-capsule.adoc`.
 
 == Session 396 — catalogue 0.0.195 (capsule-plugin 0.0.22 + hyperframes-plugin 0.0.23)
 
