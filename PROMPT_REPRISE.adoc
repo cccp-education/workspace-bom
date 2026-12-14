@@ -1,8 +1,17 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 407
+:session: 408
 :date: 2026-12-14
-:etat: ✅ S-406 catalogue **0.0.213** (`asciidoc-kernel 0.1.5`) publié (Central AUTOMATIC bundle `7fe9a9d4`, propagation repo1 200 BOM + catalogue).
-:epic_suivant: US-9d-3 (repairs/reopen) + dette garde N0 (pins par release, verifyCatalogueChannels sous CC)
+:etat: ✅ S-407 catalogue **0.0.214** (`bakery-plugin 0.0.72`, US-9d-3) publié (Central AUTOMATIC bundle `1d99398f`, propagation repo1 200).
+:epic_suivant: US-9d-3 (adoption cheroliv, bloquée par la CI `office`) + dette garde N0 (pins par release, verifyCatalogueChannels sous CC)
+
+== Session 407 — catalogue 0.0.214 (bakery-plugin 0.0.72) (2026-12-14)
+
+* `workspace-bom 0.0.213 → 0.0.214`, `bakery-plugin 0.0.71 → 0.0.72` (US-9d-3 :
+  extraction `bakery.i18n.repair`/`audit`).
+* Projection Central régénérée (`CATALOGUE OK`) ; publication nmcp AUTOMATIC
+  bundle `1d99398f-efd1-4268-92c4-f5353ba63613`, propagation repo1 200
+  (~10 min) ; `PlatformCatalogAlignmentTest` réalignée et verte. Commit `4225eb5`.
+* Rapport `.agents/sessions/407-catalogue-0.0.214-bakery-0.0.72.adoc`.
 
 == Session 406 — catalogue 0.0.213 (asciidoc-kernel 0.1.5) (2026-12-14)
 

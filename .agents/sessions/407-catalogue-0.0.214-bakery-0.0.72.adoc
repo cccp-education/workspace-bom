@@ -1,0 +1,35 @@
+= Rapport de session 407 — catalogue `0.0.214` (`bakery-plugin 0.0.72`)
+:session: 407
+:date: 2026-12-14
+:statut: CLOSE
+:epic: MEM-CAT (source unique des versions) — release consommateur
+
+== Mission
+
+Déclarer et publier `bakery-plugin 0.0.72` (US-9d-3 : extraction des réparations
+`bakery.i18n.repair`/`audit`), prérequis de l'adoption cheroliv.com.
+
+== Livré
+
+* `gradle/libs.versions.toml` : `workspace-bom = 0.0.214`,
+  `bakery-plugin = 0.0.72`.
+* Projection Central régénérée (`generateCentralCatalogue`), `CATALOGUE OK`.
+* `PlatformCatalogAlignmentTest` réalignée (`0.0.214` / bakery `0.0.72`), verte
+  (`:agent-contracts:test`, `cleanTest`).
+* **Publication nmcp AUTOMATIC** bundle
+  `1d99398f-efd1-4268-92c4-f5353ba63613` ; propagation repo1 200
+  `workspace-catalog/0.0.214` (~10 min).
+* Commit `4225eb5`, pushé sur `main`.
+
+== Rappel procédural
+
+Les tâches `generateCentralCatalogue`/`verifyCatalogueChannels` ne sont pas
+cache-compatibles : `-Dorg.gradle.unsafe.isolated-projects=false
+--no-configuration-cache` (le mode `--configuration-cache-problems=warn` casse à
+la réutilisation, cf. S-404/S-405).
+
+== Suite
+
+Adoption cheroliv.com de `bakery 0.0.72` (délégations) dès que la CI `office`
+repart. CI de ce catalogue : `runAllTests` (jobs cross-borough) — voir le run du
+commit `4225eb5`.
