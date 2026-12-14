@@ -114,9 +114,9 @@ class PlatformCatalogAlignmentTest {
     @Test
     fun `toml bakery plugin version is aligned on the latest N2 release`() {
         assertEquals(
-            "0.0.66",
+            "0.0.70",
             tomlVersions["bakery-plugin"],
-            "bakery-plugin 0.0.66 (CHE-SITE-MODELS US-9d chrome tree)",
+            "bakery-plugin 0.0.70 (CHE-SITE-MODELS US-9f)",
         )
     }
 
