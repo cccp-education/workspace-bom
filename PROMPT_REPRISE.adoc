@@ -1,8 +1,23 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 408
+:session: 409
 :date: 2026-12-14
-:etat: ✅ S-407 catalogue **0.0.214** (`bakery-plugin 0.0.72`, US-9d-3) publié (Central AUTOMATIC bundle `1d99398f`, propagation repo1 200).
+:etat: ✅ S-408 catalogue **0.0.215** (`slider-plugin 0.0.24`) publié (Central AUTOMATIC bundle `da9d4e0b`, propagation repo1 200 BOM + catalogue).
 :epic_suivant: US-9d-3 (adoption cheroliv, bloquée par la CI `office`) + dette garde N0 (pins par release, verifyCatalogueChannels sous CC)
+
+== Session 408 — catalogue 0.0.215 (slider-plugin 0.0.24) (2026-12-14)
+
+* `workspace-bom 0.0.214 → 0.0.215`, `slider-plugin 0.0.23 → 0.0.24`
+  (maintenance slider S-097 : adoption `asciidoc-kernel 0.1.5`).
+* Projection Central régénérée (`generateCentralCatalogue`), `CATALOGUE OK` ;
+  publication nmcp AUTOMATIC bundle
+  `da9d4e0b-79af-4f7e-8682-42a9b7a711bf`, propagation repo1 200 (BOM POM +
+  catalogue toml/module, ~11 min) ; catalogue déclare `slider-plugin = 0.0.24`
+  + `asciidoc-kernel = 0.1.5`.
+* `PlatformCatalogAlignmentTest` réalignée (`0.0.215`) ; CI `runAllTests` verte
+  `49252600692` (commit `0326b3a`, après re-runs transitoires 429).
+* Concurrence : session parallèle S-407 (`0.0.214`, bakery 0.0.72) → slider prend
+  `0.0.215`.
+* Rapport `.agents/sessions/408-catalogue-0.0.215-slider-0.0.24.adoc`.
 
 == Session 407 — catalogue 0.0.214 (bakery-plugin 0.0.72) (2026-12-14)
 

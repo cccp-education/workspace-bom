@@ -1,0 +1,49 @@
+= Rapport de session 408 — catalogue `0.0.215` (`slider-plugin 0.0.24`)
+:session: 408
+:date: 2026-12-14
+:statut: CLOSE
+:epic: MEM-CAT (source unique des versions) — release consommateur
+
+== Mission
+
+Prérequis de la release N2 `slider-plugin 0.0.24` (maintenance : adoption
+`asciidoc-kernel 0.1.5`, session slider S-097) : déclarer la version dans la
+source unique et publier BOM + catalogue sur Maven Central (canal `central`).
+
+== Livré
+
+* `gradle/libs.versions.toml` : `workspace-bom = 0.0.214 → 0.0.215`,
+  `slider-plugin = 0.0.23 → 0.0.24`.
+* `gradle/central/libs.versions.toml` : projection régénérée
+  (`generateCentralCatalogue`) — `CATALOGUE OK` (JitPack + Central cohérents,
+  aucun mélange de coordonnées).
+* `PlatformCatalogAlignmentTest` réalignée : `workspace-bom = 0.0.215` ;
+  `compileTestKotlin` VERT (exécution en CI).
+* **Publication nmcp AUTOMATIC** bundle
+  `da9d4e0b-79af-4f7e-8682-42a9b7a711bf` ; propagation repo1 vérifiée 200 sur
+  `workspace-bom/0.0.215/workspace-bom-0.0.215.pom`,
+  `workspace-catalog/0.0.215/workspace-catalog-0.0.215.toml` et `.module`
+  (~11 min) ; le catalogue publié déclare `slider-plugin = "0.0.24"` et
+  `asciidoc-kernel = "0.1.5"`.
+* **CI `runAllTests` verte `49252600692`** (commit `0326b3a`).
+* Commit `0326b3a`, pushé sur `main`.
+
+== Concurrence
+
+* Une session MEMPHIS parallèle a publié **`0.0.214`** (`bakery-plugin 0.0.72`,
+  S-407) pendant notre travail → le catalogue slider prend **`0.0.215`**.
+* Le premier run CI a échoué sur 3 shards bakery en **`429 Too Many Requests`**
+  (`repo.maven.apache.org`) sur `workspace-catalog:0.0.214` — transitoire,
+  re-run vert. Aucun échec lié au bump.
+
+== Ordre DAG
+
+`slider-plugin 0.0.24` (CI `49248817081`, Central `e67b0906`, repo1 200) →
+catalogue `0.0.215` (cette session) → consommateur racine slider `0.0.24`
+(`help` VERT).
+
+== Suite
+
+* Aucun catalogue en attente.
+* Dette N0 : dériver `PlatformCatalogAlignmentTest` (pins par release) et rendre
+  `verifyCatalogueChannels` cache-compatible.

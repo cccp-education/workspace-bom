@@ -576,3 +576,11 @@ rétablissement du quota.
 (seul changement de test). `asciidoc-kernel 0.1.5` est couvert par l'assertion
 semver générique (pas de pin par nom). `compileTestKotlin` VERT en local ;
 preuve d'exécution = CI `runAllTests` verte `49245059322` (N0 contracts + boroughs).
+
+== Session 408 (2026-12-14) — catalogue 0.0.215 (slider-plugin 0.0.24)
+
+`PlatformCatalogAlignmentTest` ré-alignée : `workspace-bom` attendu `0.0.215`
+(seul changement de test). `slider-plugin 0.0.24` est couvert par l'assertion
+semver générique (pas de pin par nom). `compileTestKotlin` VERT en local ;
+preuve d'exécution = CI `runAllTests` verte `49252600692` (N0 contracts + boroughs,
+après re-runs transitoires `429`).
