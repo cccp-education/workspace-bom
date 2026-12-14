@@ -1,0 +1,63 @@
+= Rapport de session 409 — dette N0 : pins dérivés + gardes cache-compatibles
+:session: 409
+:date: 2026-12-14
+:statut: CLOSE
+:epic: MEM-CAT (source unique des versions) — dette de garde
+
+== Mission
+
+Résorber les deux dettes N0 documentées :
+1. `PlatformCatalogAlignmentTest` épinglait une version de release par test
+   (churn à chaque catalogue) ;
+2. `generateCentralCatalogue` / `verifyCatalogueChannels` / `verifyBomChannel`
+   n'étaient pas compatibles Configuration Cache (échec au stockage, corrigé en
+   session par `-Dorg.gradle.unsafe.isolated-projects=false
+   --no-configuration-cache`).
+
+== Livré — pins dérivés
+
+`agent-contracts/src/test/kotlin/contracts/catalog/PlatformCatalogAlignmentTest.kt`
+réécrit : **aucune version de release n'est épinglée**. Assertions dérivées du
+toml (source unique) :
+* `workspace-bom` est un release semver et la platform le dérive
+  (`version = libs.versions.workspace.bom.get()`) ;
+* les `*-contracts` partagent **une seule** version (CNV-17 D5), valeur dérivée
+  (plus de `0.0.136` en dur) ;
+* tous les `*-plugin` sont non vides et semver, **clé et version dérivées** (plus
+  de liste ni de `0.0.18`/`0.0.23`/`0.0.46`/`0.0.71`/`0.0.29` en dur) ; le préfixe
+  JitPack optionnel `v` est toléré (`v0.0.4`) ;
+* `epub3` est consommé via `libs.asciidoctorj.epub3` (plus de `2.2.0` en dur) ;
+* garde inchangée : aucun `api("education.cccp:…")` hardcodé dans la platform.
+
+La cohérence de *publication* (pins ≤ catalogue) reste couverte par
+`CrossBoroughPins`, la projection JitPack↔Central par `verifyCatalogueChannels`.
+
+== Livré — gardes cache-compatibles
+
+Nouveau `buildSrc/` (Java, aucune dépendance) :
+* `catalogue.CatalogueProjection` — logique pure de projection/audit (ex-top-level
+  fonctions du script, retirées) ;
+* `catalogue.GenerateCentralCatalogueTask`, `VerifyCatalogueChannelsTask`,
+  `VerifyBomChannelTask` — tâches typées (`RegularFileProperty`, `@Input`/
+  `@InputFile`, `@TaskAction`). Les catalogues des tâches de vérification sont
+  `@Internal` pour conserver le message actionnable « Missing … — run … ».
+
+Cause : une déclaration top-level d'un script Kotlin DSL est un membre de la
+classe de script ; référencée depuis une action de tâche, elle fait échouer la
+sérialisation du Configuration Cache (« cannot serialize Gradle script object
+references »). Une classe `buildSrc` n'a aucune référence de script.
+
+== Preuves
+
+* `./gradlew generateCentralCatalogue` (CC+IP par défaut) →
+  `Configuration cache entry stored`.
+* `./gradlew verifyCatalogueChannels` → `CATALOGUE OK`, CC stored.
+* `./gradlew verifyBomChannel` → `BOM OK`, CC stored.
+* `agent-contracts: compileTestKotlin` VERT ; exécution des tests = CI.
+* **CI `runAllTests` verte `49263634210`** (commit `3b2f728`).
+
+== Portée / non-modifié
+
+* `asciidoc-kmp` reste **opt-in** (`-Prevealjs.engine=kmp`) : aucune promotion.
+* Aucun bump de version, aucune publication : changement de garde/build uniquement.
+* `gradle/central/libs.versions.toml` inchangé (projection identique).

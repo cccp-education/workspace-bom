@@ -1,8 +1,22 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 409
+:session: 410
 :date: 2026-12-14
-:etat: ✅ S-408 catalogue **0.0.215** (`slider-plugin 0.0.24`) publié (Central AUTOMATIC bundle `da9d4e0b`, propagation repo1 200 BOM + catalogue).
-:epic_suivant: US-9d-3 (adoption cheroliv, bloquée par la CI `office`) + dette garde N0 (pins par release, verifyCatalogueChannels sous CC)
+:etat: ✅ S-409 dette N0 résorbée — `PlatformCatalogAlignmentTest` à pins dérivés (zéro version en dur) + gardes catalogue/ BOM **compatibles Configuration Cache** (`buildSrc` + tâches typées) ; CI verte `49263634210`.
+:epic_suivant: US-9d-3 (adoption cheroliv, bloquée par la CI `office`) ; aucun EPIC feature ouvert
+
+== Session 409 — dette N0 : pins dérivés + gardes cache-compatibles (2026-12-14)
+
+* `PlatformCatalogAlignmentTest` réécrit : `workspace-bom` semver dérivé, contrats
+  `*-contracts` à version unique dérivée, plugins `*-plugin` non vides/semver
+  dérivés (`v` optionnel), `epub3` via `libs.*` — **aucune version de release en
+  dur** (fin du churn à chaque catalogue).
+* `buildSrc` (`catalogue.CatalogueProjection` + 3 tâches typées) : fin de
+  l'échec Configuration Cache de `generateCentralCatalogue` /
+  `verifyCatalogueChannels` / `verifyBomChannel` (plus besoin de
+  `-Dorg.gradle.unsafe.isolated-projects=false --no-configuration-cache`).
+* Preuve : les 3 tâches stockent leur CC ; CI `runAllTests` verte `49263634210`
+  (commit `3b2f728`). Aucun bump, aucune publication.
+* Rapport `.agents/sessions/409-debt-n0-cache-safe-derived-pins.adoc`.
 
 == Session 408 — catalogue 0.0.215 (slider-plugin 0.0.24) (2026-12-14)
 

@@ -584,3 +584,15 @@ preuve d'exécution = CI `runAllTests` verte `49245059322` (N0 contracts + borou
 semver générique (pas de pin par nom). `compileTestKotlin` VERT en local ;
 preuve d'exécution = CI `runAllTests` verte `49252600692` (N0 contracts + boroughs,
 après re-runs transitoires `429`).
+
+== Session 409 (2026-12-14) — dette N0 : pins dérivés + gardes cache-compatibles
+
+`PlatformCatalogAlignmentTest` **réécrit** : les versions de release ne sont plus
+épinglées (fin du churn). Assertions dérivées du toml : `workspace-bom` semver
+dérivé + platform via `libs.versions.workspace.bom`, `*-contracts` à version
+unique dérivée (CNV-17 D5), `*-plugin` non vides/semver dérivés (préfixe `v`
+toléré), `epub3` via `libs.asciidoctorj.epub3`, zéro `education.cccp` hardcodé.
+Compile VERT ; preuve = CI `runAllTests` verte `49263634210` (N0 contracts +
+boroughs). Les 3 gardes catalogue/BOM stockent désormais leur Configuration
+Cache (buildSrc + tâches typées) — vérifié localement sur
+`generateCentralCatalogue`, `verifyCatalogueChannels`, `verifyBomChannel`.
