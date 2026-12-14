@@ -4,6 +4,8 @@
 :toc: left
 :sectnums:
 
+_Dernière mise à jour : 2026-12-14 (S-401 — **catalogue 0.0.208** : `bakery-plugin 0.0.70` (CHE-SITE-MODELS US-9f). Tomls alignés, publication nmcp AUTOMATIC bundle `4d7babf6`, propagation repo1 200 ; `0.0.207` (S-400, hyperframes 0.0.25) déjà servi. Rapport `.agents/sessions/401-catalogue-0.0.208-bakery-0.0.70.adoc`.)_
+
 _Dernière mise à jour : 2026-12-13 (S-400 — **catalogue 0.0.207** : `hyperframes-plugin 0.0.25` (intégration PR #4/#5 — Fish/edge TTS, cache failure-safe, WAV, blocs verbatim, drain CLI, ordre narration→render, demo-gradle). Tomls JitPack + Central alignés, publication nmcp AUTOMATIC bundle `bbf42789`, propagation repo1 200 (BOM + catalogue). CI du commit rouge sur deux jobs **préexistants** (`N0 contracts`, `Check slider`) identiques au commit précédent ; publication non affectée. Rapport `.agents/sessions/400-catalogue-0.0.207-hyperframes-0.0.25.adoc`.)_
 
 _Dernière mise à jour : 2026-12-13 (S-399 — **catalogues 0.0.204 → 0.0.206** : `bakery-plugin 0.0.67` (US-9d-2), `0.0.68` (US-9e) puis `0.0.69` publié depuis le HEAD vert. Tomls JitPack legacy + Central projeté alignés, publication nmcp AUTOMATIC (bundles `ce795f1e`, `881f024e`, `35b92d78`), propagation repo1 200 (catalogue + BOM ×3), tag `v0.0.69`. Rapport `.agents/sessions/399-catalogue-0.0.204-205-bakery-0.0.67-68.adoc`.)_

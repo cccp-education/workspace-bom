@@ -196,3 +196,9 @@ Surveillance dérive wrapper ; adoption cat. 0.0.143 ; `Check · slider` préexi
 * `0.0.206` déclare `bakery-plugin 0.0.69` publié depuis le HEAD vert (tag `v0.0.69`),
   après deux correctifs non fonctionnels post-publication.
 * Rapport `.agents/sessions/399-catalogue-0.0.204-205-bakery-0.0.67-68.adoc`.
+
+== Session 401 — 2026-12-14 — catalogue 0.0.208 (bakery-plugin 0.0.70)
+
+* Tomls alignés (`workspace-bom 0.0.208`, `bakery-plugin 0.0.70`), publication
+  nmcp AUTOMATIC bundle `4d7babf6`, propagation repo1 200.
+* Rapport `.agents/sessions/401-catalogue-0.0.208-bakery-0.0.70.adoc`.

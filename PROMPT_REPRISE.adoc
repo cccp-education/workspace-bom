@@ -1,8 +1,14 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 :session: 401
 :date: 2026-12-13
-:etat: ✅ S-400 catalogue **0.0.207** (`hyperframes-plugin 0.0.25`, intégration PR #4/#5) publié (Central AUTOMATIC bundle `bbf42789`, propagation repo1 200).
-:epic_suivant: poursuivre CHE-SITE-MODELS côté bakery/cheroliv (US-9f → catalogue `0.0.208`) ; re-pin consommateurs selon besoin.
+:etat: ✅ S-401 catalogue **0.0.208** (`bakery-plugin 0.0.70`, US-9f) publié (Central AUTOMATIC bundle `4d7babf6`, propagation repo1 200).
+:epic_suivant: US-9d-3 (repairs/reopen) → catalogue `0.0.209` ; re-pin consommateurs selon besoin.
+
+== Session 401 — catalogue 0.0.208 (bakery-plugin 0.0.70) (2026-12-14)
+
+* Tomls alignés (`workspace-bom 0.0.208`, `bakery-plugin 0.0.70`), publication
+  nmcp AUTOMATIC bundle `4d7babf6`, propagation repo1 200.
+* Rapport `.agents/sessions/401-catalogue-0.0.208-bakery-0.0.70.adoc`.
 
 == Session 400 — catalogue 0.0.207 (hyperframes-plugin 0.0.25) (2026-12-13)
 

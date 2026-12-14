@@ -1,0 +1,25 @@
+= Rapport de session 401 — catalogue 0.0.208 (bakery-plugin 0.0.70)
+:session: 401
+:date: 2026-12-14
+:statut: CLOSE
+
+== Mission
+
+Déclarer `bakery-plugin 0.0.70` (CHE-SITE-MODELS US-9f) dans une paire
+catalogue/BOM, prérequis DAG de la release bakery.
+
+== Livré
+
+* `gradle/libs.versions.toml` + `gradle/central/libs.versions.toml` :
+  `workspace-bom 0.0.208`, `bakery-plugin 0.0.70` (les autres versions inchangées,
+  dont `hyperframes-plugin 0.0.25` de la session S-400 concurrente).
+* Publication nmcp `workspace-bom` + `workspace-catalog` **0.0.208**
+  (bundle `4d7babf6-88ca-4e86-ad4e-721f4fa0e148`, AUTOMATIC) ;
+  propagation repo1 200 (catalogue + BOM).
+* `0.0.207` (S-400, hyperframes 0.0.25) était déjà servi au moment de la
+  tentative : 0.0.208 a été pris pour ne pas mélanger les deux releases.
+
+== Suite
+
+`bakery-plugin 0.0.70` publié Central + Portal (bundle `fb916a09`), tag `v0.0.70`.
+Prochain catalogue : US-9d-3 → `0.0.209`.
