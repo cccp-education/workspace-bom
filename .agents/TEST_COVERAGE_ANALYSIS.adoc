@@ -592,7 +592,8 @@ après re-runs transitoires `429`).
 dérivé + platform via `libs.versions.workspace.bom`, `*-contracts` à version
 unique dérivée (CNV-17 D5), `*-plugin` non vides/semver dérivés (préfixe `v`
 toléré), `epub3` via `libs.asciidoctorj.epub3`, zéro `education.cccp` hardcodé.
-Compile VERT ; preuve = CI `runAllTests` verte `49263634210` (N0 contracts +
-boroughs). Les 3 gardes catalogue/BOM stockent désormais leur Configuration
-Cache (buildSrc + tâches typées) — vérifié localement sur
-`generateCentralCatalogue`, `verifyCatalogueChannels`, `verifyBomChannel`.
+Compile VERT ; preuve = CI `runAllTests` verte `49266051856` (N0 contracts +
+boroughs). Les 3 gardes catalogue/BOM stockent puis réutilisent leur Configuration
+Cache (buildSrc + tâches typées) — vérifié localement **et** par la nouvelle étape
+CI `matrix-coverage` « Catalogue guards store and reuse the configuration cache »
+(`--rerun-tasks` → stored, puis second run → reused).

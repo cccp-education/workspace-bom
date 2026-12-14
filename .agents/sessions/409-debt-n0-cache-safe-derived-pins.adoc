@@ -55,6 +55,11 @@ references »). Une classe `buildSrc` n'a aucune référence de script.
 * `./gradlew verifyBomChannel` → `BOM OK`, CC stored.
 * `agent-contracts: compileTestKotlin` VERT ; exécution des tests = CI.
 * **CI `runAllTests` verte `49263634210`** (commit `3b2f728`).
+* **Garde CI anti-régression** : l'étape `matrix-coverage` « Catalogue guards
+  store and reuse the configuration cache » exécute les 3 tâches
+  (`--rerun-tasks`) puis une seconde fois, et exige
+  `Configuration cache entry reused`. Preuve CI **`49266051856`** (commit
+  `1021375`) : `stored` puis `reused` sur un runner propre.
 
 == Portée / non-modifié
 
