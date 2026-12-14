@@ -1,0 +1,19 @@
+= Rapport de session 411 — catalogue `0.0.217` (`bakery-plugin 0.0.74`)
+:session: 411
+:date: 2026-12-14
+:statut: CLOSE
+:epic: MEM-CAT — release consommateur (US-9g partie 2)
+
+== Livré
+
+* `workspace-bom = 0.0.217`, `bakery-plugin = 0.0.74` (tâches de réouverture :
+  frozen prose, broken/incomplete diagrams, refusals).
+* Projection Central régénérée (`CATALOGUE OK`) ; publication nmcp AUTOMATIC
+  bundle `e55848cf-2d78-4c89-83e2-fda793a4fbbf` ; propagation repo1 200
+  (~12 min) ; garde N0 dérivée verte.
+* Commit `5cd021b`.
+
+== Suite
+
+Bakery `0.0.74` publié (Central `0127ed05` + Portal, tag `v0.0.74`) ; runner
+`0.0.217`. Adoption cheroliv de `0.0.74` en session suivante.
