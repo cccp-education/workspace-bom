@@ -1,0 +1,27 @@
+= Rapport de session 410 — catalogue `0.0.216` (`bakery-plugin 0.0.73`)
+:session: 410
+:date: 2026-12-14
+:statut: CLOSE
+:epic: MEM-CAT — release consommateur (US-9g partie 1)
+
+== Livré
+
+* `workspace-bom = 0.0.216`, `bakery-plugin = 0.0.73` (tâches de maintenance des
+  variantes : `scanVariantDefects`/`repairVariantDefects`,
+  `scanCorruptedTranslations`/`purgeCorruptedTranslations`).
+* Projection Central régénérée (`CATALOGUE OK`) ; publication nmcp AUTOMATIC
+  bundle `df2cdc63-021e-4e46-9616-d7d1dc95c03f` ; propagation repo1 200
+  (BOM + catalogue `0.0.216`).
+* `PlatformCatalogAlignmentTest` (dérivée, aucune version épinglée) verte.
+* Commit `6f2b327`, pushé.
+
+== Constat
+
+Premier envoi nmcp resté >20 min en publication (le second envoi a été refusé :
+« currently being published in another deployment `df2cdc63` ») puis propagé.
+Classe d'incident « latence Central » (S-306/S-401), pas un échec.
+
+== Suite
+
+Bakery `0.0.73` publié (Central `f143ec5e` + Portal). Consommateurs : cheroliv
+(pin + wrappers runner), runner `0.0.216`.
