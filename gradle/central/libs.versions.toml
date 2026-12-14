@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.209"
+workspace-bom = "0.0.210"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.5.0"
@@ -51,7 +51,7 @@ bakery-plugin = "0.0.70"
 capsule-plugin = "0.0.24"
 codex-plugin = "0.0.12"
 planner-plugin = "0.0.2"
-slider-plugin = "0.0.21"
+slider-plugin = "0.0.22"
 plantuml-plugin = "0.0.23"
 readme-plugin = "0.0.2"
 hyperframes-plugin = "0.0.25"
@@ -65,7 +65,7 @@ conventions-plugin = "0.0.29"
 video-kernel = "0.11.1"
 youtube-auth-plugin = "0.0.4"
 # MEM-AK-1 — engine-neutral AsciiDoc reader kernel (published Central).
-asciidoc-kernel = "0.1.3"
+asciidoc-kernel = "0.1.4"
 
 # ── PDF/Extraction ────────────────────────────────────────────────────────────
 asciidoctorj = "3.0.1"
