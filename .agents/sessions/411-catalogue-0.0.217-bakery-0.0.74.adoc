@@ -17,3 +17,10 @@
 
 Bakery `0.0.74` publié (Central `0127ed05` + Portal, tag `v0.0.74`) ; runner
 `0.0.217`. Adoption cheroliv de `0.0.74` en session suivante.
+
+== Addendum — CI
+
+`runAllTests` `49284700097` (et `49268756600` pour `0.0.216`) étaient rouges sur
+le shard cross-borough **Bakery · functional-shard-B** (tests bakery hérités du
+HEAD). Après la réparation côté bakery (fallback `-P`, labels `@Internal`,
+suites reopen portées), **re-runs verts** : `49268756600` et `49284700097`.
