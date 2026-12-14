@@ -34,6 +34,12 @@ les 2 (nmcp 1.5.0 agrège les publications du build racine).
 . *Vérifier l'alignement* — `./gradlew :agent-contracts:test` VERT
    (`PlatformCatalogAlignmentTest` + `WorkspaceCatalogStructureTest` = gardes
    anti split-brain D10/D11a).
+   *Note S-409* : `PlatformCatalogAlignmentTest` est **dérivé** du toml (aucune
+   version de release épinglée) ; `generateCentralCatalogue`,
+   `verifyCatalogueChannels` et `verifyBomChannel` sont **cache-compatibles**
+   (tâches typées `buildSrc`) — plus besoin de
+   `-Dorg.gradle.unsafe.isolated-projects=false --no-configuration-cache` ni de
+   deux invocations séparées.
 . *Publier mavenLocal* — `./gradlew publishToMavenLocal` (2 artefacts signés :
    toml + pom + module du catalog, pom du BOM).
 . *Preuve de propagation (optionnelle, release avec bump plugin)* — consommateur
