@@ -471,151 +471,33 @@ signing {
 //   * Central (generated file, `education.cccp.*` / `education.cccp.build.*`).
 // `generateCentralCatalogue` materialises the Central projection; the checked-in
 // file is proven by `verifyCatalogueChannels` (drift + no coordinate mixing).
-val jitpackCatalogue = layout.projectDirectory.file("gradle/libs.versions.toml")
-val centralCatalogue = layout.projectDirectory.file("gradle/central/libs.versions.toml")
+// Pure projection logic and the task actions live in `buildSrc`
+// (`catalogue.*`): a top-level declaration in a Kotlin DSL script is a member
+// of the script class, so referencing it from a task action makes the
+// configuration cache fail ("cannot serialize Gradle script object
+// references"). A typed buildSrc task has no script reference.
 
-val moduleLine = Regex("""^(\s*[A-Za-z0-9_.-]+\s*=\s*\{\s*module\s*=\s*)"([^"]+)"(.*)$""")
-val versionLine = Regex("""^(\s*[A-Za-z0-9_.-]+\s*=\s*)"v(\d[^"]*)"(\s*)$""")
-
-fun transformSection(text: String, section: String, transform: (String) -> String): String {
-    val lines = text.lines().toMutableList()
-    var inside = false
-    for (index in lines.indices) {
-        val trimmed = lines[index].trim()
-        if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
-            inside = trimmed == "[$section]"
-            continue
-        }
-        if (inside && trimmed.isNotEmpty() && !trimmed.startsWith("#")) {
-            lines[index] = transform(lines[index])
-        }
-    }
-    return lines.joinToString("\n")
-}
-
-fun centralCoordinate(coordinate: String): String {
-    val parts = coordinate.split(":")
-    if (parts.size < 2) return coordinate
-    val group = parts[0]
-    val artifact = parts[1]
-    if (!group.startsWith("com.github.cccp-education")) return coordinate
-    return when {
-        group == "com.github.cccp-education.workspace-bom" -> "education.cccp:$artifact"
-        group == "com.github.cccp-education.conventions-gradle" -> "education.cccp.build:$artifact"
-        group == "com.github.cccp-education" && artifact == "video-kernel-gradle" -> "education.cccp:video-kernel"
-        group == "com.github.cccp-education" && artifact == "asciidoc-kernel-gradle" -> "education.cccp:asciidoc-kernel"
-        group == "com.github.cccp-education" && artifact == "api-key-pool-gradle" -> "education.cccp:api-key-pool"
-        else -> "education.cccp:$artifact"
-    }
-}
-
-fun projectCatalogue(text: String): String {
-    val versions = transformSection(text, "versions") { line ->
-        line.replace(versionLine) { match ->
-            "${match.groupValues[1]}\"${match.groupValues[2]}\"${match.groupValues[3]}"
-        }
-    }
-    return transformSection(versions, "libraries") { line ->
-        line.replace(moduleLine) { match ->
-            "${match.groupValues[1]}\"${centralCoordinate(match.groupValues[2])}\"${match.groupValues[3]}"
-        }
-    }
-}
-
-fun sectionText(text: String, section: String): String =
-    text.lines()
-        .dropWhile { it.trim() != "[$section]" }
-        .drop(1)
-        .takeWhile { !it.trim().startsWith("[") }
-        .joinToString("\n")
-
-fun moduleCoordinates(text: String): List<String> =
-    moduleLine.findAll(text).map { it.groupValues[2] }.toList()
-
-fun catalogueFindings(jitpackText: String, centralText: String): List<String> {
-    val findings = mutableListOf<String>()
-    if (projectCatalogue(jitpackText) != centralText) {
-        findings += "gradle/central/libs.versions.toml drifts from gradle/libs.versions.toml " +
-            "(run ./gradlew generateCentralCatalogue)"
-    }
-    val jitpackModules = moduleCoordinates(jitpackText)
-    val centralModules = moduleCoordinates(centralText)
-    jitpackModules.filter { it.startsWith("education.cccp") }.forEach {
-        findings += "JitPack catalogue contains a Central coordinate: $it"
-    }
-    centralModules.filter { it.startsWith("com.github.cccp-education") }.forEach {
-        findings += "Central catalogue contains a JitPack coordinate: $it"
-    }
-    if (sectionText(projectCatalogue(jitpackText), "versions") != sectionText(centralText, "versions")) {
-        findings += "the [versions] blocks of the two catalogues differ (single source violated)"
-    }
-    return findings
-}
-
-tasks.register("generateCentralCatalogue") {
+tasks.register<catalogue.GenerateCentralCatalogueTask>("generateCentralCatalogue") {
     group = "catalogue"
     description = "GBL-014-3 — projects the Central version catalog from the JitPack catalogue"
-    inputs.file(jitpackCatalogue)
-    outputs.file(centralCatalogue)
-    doLast {
-        val target = centralCatalogue.asFile
-        target.parentFile.mkdirs()
-        target.writeText(projectCatalogue(jitpackCatalogue.asFile.readText()))
-        println("CATALOGUE GENERATED: ${target.relativeTo(projectDir)}")
-    }
+    jitpackCatalogue.set(layout.projectDirectory.file("gradle/libs.versions.toml"))
+    centralCatalogue.set(layout.projectDirectory.file("gradle/central/libs.versions.toml"))
 }
 
-val verifyCatalogueChannels = tasks.register("verifyCatalogueChannels") {
+val verifyCatalogueChannels = tasks.register<catalogue.VerifyCatalogueChannelsTask>("verifyCatalogueChannels") {
     group = "verification"
     description = "GBL-014-3 — checks catalogue drift and forbids coordinate mixing between channels"
-    inputs.files(jitpackCatalogue, centralCatalogue)
-    outputs.upToDateWhen { false }
-    doLast {
-        if (!centralCatalogue.asFile.isFile) {
-            throw GradleException(
-                "Missing ${centralCatalogue.asFile.relativeTo(projectDir)} — " +
-                    "run ./gradlew generateCentralCatalogue"
-            )
-        }
-        val findings = catalogueFindings(
-            jitpackCatalogue.asFile.readText(),
-            centralCatalogue.asFile.readText(),
-        )
-        if (findings.isNotEmpty()) {
-            findings.forEach { println("  - $it") }
-            throw GradleException("${findings.size} catalogue channel finding(s)")
-        }
-        println("CATALOGUE OK: JitPack and Central projections are consistent and unmixed")
-    }
+    jitpackCatalogue.set(layout.projectDirectory.file("gradle/libs.versions.toml"))
+    centralCatalogue.set(layout.projectDirectory.file("gradle/central/libs.versions.toml"))
 }
 
-val verifyBomChannel = tasks.register("verifyBomChannel") {
+val verifyBomChannel = tasks.register<catalogue.VerifyBomChannelTask>("verifyBomChannel") {
     group = "verification"
     description =
         "GBL-014-3b — the generated BOM POM must only contain the selected channel's coordinates"
     dependsOn("generatePomFileForMavenPublication")
-    inputs.file(layout.buildDirectory.file("publications/maven/pom-default.xml"))
-    outputs.upToDateWhen { false }
-    doLast {
-        val pom = layout.buildDirectory.file("publications/maven/pom-default.xml")
-            .get().asFile.readText()
-        val dependencies = pom
-            .substringAfter("<dependencyManagement>")
-            .substringBefore("</dependencyManagement>")
-        val forbidden =
-            if (publicationChannel == "central") {
-                "com.github.cccp-education"
-            } else {
-                "education.cccp"
-            }
-        if (dependencies.contains(forbidden)) {
-            throw GradleException(
-                "BOM channel=$publicationChannel contains a forbidden '$forbidden' coordinate " +
-                    "in <dependencyManagement>"
-            )
-        }
-        println("BOM OK: channel=$publicationChannel, no '$forbidden' coordinate")
-    }
+    pom.set(layout.buildDirectory.file("publications/maven/pom-default.xml"))
+    channel.set(publicationChannel)
 }
 
 tasks.matching { it.name == "check" }.configureEach {

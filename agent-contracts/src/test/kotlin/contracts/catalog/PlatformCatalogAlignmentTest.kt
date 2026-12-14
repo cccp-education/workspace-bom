@@ -10,7 +10,12 @@ import kotlin.test.assertTrue
  *
  * Le toml `gradle/libs.versions.toml` est la source unique de vérité des versions.
  * La platform (root build.gradle.kts) doit consommer le toml via `libs.*` — jamais
- * hardcoder. Ce test vérifie l'alignement des valeurs clés partagées.
+ * hardcoder.
+ *
+ * Les assertions sont **dérivées** du toml : aucune version de release n'est
+ * épinglée en dur, donc une nouvelle release ne casse plus ce test. La cohérence
+ * de publication est couverte ailleurs : `CrossBoroughPins` (pins ≤ catalogue) et
+ * `verifyCatalogueChannels` (projection JitPack↔Central).
  */
 class PlatformCatalogAlignmentTest {
     private val repoRoot: File by lazy {
@@ -30,11 +35,11 @@ class PlatformCatalogAlignmentTest {
     }
 
     @Test
-    fun `toml version workspace-bom matches platform version`() {
-        assertEquals(
-            "0.0.215",
-            tomlVersions["workspace-bom"],
-            "workspace-bom = version du tag JitPack (CNV-17)",
+    fun `toml workspace-bom is a release derived by the platform`() {
+        val version = tomlVersions["workspace-bom"]
+        assertTrue(
+            version != null && SEMVER.matches(version),
+            "workspace-bom doit être une version release (pas de pin en dur) : $version",
         )
         assertTrue(
             platformScript.contains("version = libs.versions.workspace.bom.get()"),
@@ -56,98 +61,43 @@ class PlatformCatalogAlignmentTest {
     }
 
     @Test
-    fun `toml agent contracts versions aligned with published artifacts`() {
+    fun `all contracts share one release version`() {
         // CNV-17 (D5) — JitPack relabelle tous les modules à la version du tag :
-        // les versions par contrat sont abolies, tous les contrats portent la
-        // version du tag `workspace-bom`.
-        listOf(
-            "agent-contracts",
-            "codebase-contracts",
-            "i18n-contracts",
-            "llm-pool-contracts",
-            "opencode-session-contracts",
-            "pipeline-contracts",
-            "runtime-contracts",
-            "ocr-contracts",
-            "plantuml-contracts",
-        ).forEach { key ->
-            assertEquals(
-                "0.0.136",
-                tomlVersions[key],
-                "$key doit porter la version du tag workspace-bom (CNV-17 D5)",
-            )
-        }
+        // tous les contrats portent la même version. Le nombre n'est pas épinglé :
+        // il est dérivé du toml (source unique).
+        val contracts = tomlVersions.filterKeys { it.endsWith("-contracts") }
+        assertTrue(contracts.isNotEmpty(), "aucun contrat `*-contracts` dans le toml")
+        val distinct = contracts.values.toSet()
         assertEquals(
-            "0.0.29",
-            tomlVersions["conventions-plugin"],
-            "conventions-plugin 0.0.29 (Workspace Gradle 9.9.4)",
+            1,
+            distinct.size,
+            "les contrats doivent partager une seule version de tag (CNV-17 D5) : $contracts",
+        )
+        assertTrue(
+            SEMVER.matches(distinct.single()),
+            "version de contrats non semver : ${distinct.single()}",
         )
     }
 
     @Test
-    fun `toml codebase plugin version is the published S-264 release`() {
-        assertEquals(
-            "0.0.18",
-            tomlVersions["codebase-plugin"],
-            "codebase-plugin 0.0.18 (KOOG-PIPELINE-DEDUP BS-1 : squelette codebase.koog.pipeline N1)",
-        )
-    }
-
-    @Test
-    fun `toml plantuml plugin version is aligned on the latest N2 release`() {
-        assertEquals(
-            "0.0.23",
-            tomlVersions["plantuml-plugin"],
-            "plantuml-plugin 0.0.23 (S-107 evaluateSyntax + diagram repair)",
-        )
-    }
-
-    @Test
-    fun `toml document plugin version is aligned on the latest N2 release`() {
-        assertEquals(
-            "0.0.46",
-            tomlVersions["document-plugin"],
-            "document-plugin 0.0.46 (S-107 paragraph-as-list + toc::[] preservation)",
-        )
-    }
-
-    @Test
-    fun `toml bakery plugin version is aligned on the latest N2 release`() {
-        assertEquals(
-            "0.0.72",
-            tomlVersions["bakery-plugin"],
-            "bakery-plugin 0.0.72 (US-9d-3 repairs/reopen extraction)",
-        )
-    }
-
-    @Test
-    fun `toml plugin versions are non blank and semver like`() {
-        val plugins =
-            listOf(
-                "bakery-plugin",
-                "capsule-plugin",
-                "codex-plugin",
-                "planner-plugin",
-                "slider-plugin",
-                "plantuml-plugin",
-                "readme-plugin",
-                "hyperframes-plugin",
-                "graphify-plugin",
-                "api-key-pool-plugin",
-                "codebase-plugin",
-                "conventions-plugin",
-                "document-plugin",
-            )
-        plugins.forEach { key ->
-            val version = tomlVersions[key]
-            assertTrue(!version.isNullOrBlank(), "$key doit avoir une version dans le toml")
-            assertTrue(Regex("""\d+\.\d+\.\d+""").matches(version), "$key=$version doit être semver")
+    fun `all plugin versions are non blank and semver like`() {
+        // La liste est dérivée du toml (`*-plugin`) : aucune version ni aucun nom
+        // de plugin n'est épinglé, une nouvelle release n'exige aucune édition.
+        val plugins = tomlVersions.filterKeys { it.endsWith("-plugin") }
+        assertTrue(plugins.isNotEmpty(), "aucun `*-plugin` dans le toml")
+        plugins.forEach { (key, version) ->
+            assertTrue(version.isNotBlank(), "$key doit avoir une version dans le toml")
+            assertTrue(SEMVER.matches(version), "$key=$version doit être semver")
         }
     }
 
     @Test
-    fun `epub3 version aligned between toml and platform`() {
-        assertEquals("2.2.0", tomlVersions["asciidoctorj-epub3"], "asciidoctorj-epub3 (version réelle Central, alignée document-gradle)")
+    fun `epub3 is consumed through the catalog`() {
+        val version = tomlVersions["asciidoctorj-epub3"]
+        assertTrue(
+            version != null && SEMVER.matches(version),
+            "asciidoctorj-epub3 doit être déclaré en semver : $version",
+        )
         assertTrue(
             platformScript.contains("api(libs.asciidoctorj.epub3)"),
             "la platform doit consommer asciidoctorj-epub3 via le toml",
@@ -170,5 +120,10 @@ class PlatformCatalogAlignmentTest {
             }
         }
         return result
+    }
+
+    private companion object {
+        /** Release version, with the optional JitPack `v` tag prefix (`v0.0.4`). */
+        val SEMVER = Regex("""[vV]?\d+\.\d+\.\d+""")
     }
 }
