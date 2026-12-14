@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.214"
+workspace-bom = "0.0.215"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.5.0"
@@ -51,7 +51,7 @@ bakery-plugin = "0.0.72"
 capsule-plugin = "0.0.24"
 codex-plugin = "0.0.12"
 planner-plugin = "0.0.2"
-slider-plugin = "0.0.23"
+slider-plugin = "0.0.24"
 plantuml-plugin = "0.0.23"
 readme-plugin = "0.0.2"
 hyperframes-plugin = "0.0.25"
