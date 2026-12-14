@@ -69,6 +69,21 @@ jobs:
       - name: Verify the CI matrix covers every testable borough
         run: ./gradlew verifyCiMatrixCoverage --no-daemon
 
+      # S-409 — regression guard: the catalogue/BOM guards must be
+      # configuration-cache safe (store AND reuse). The first run forces the
+      # task actions to execute and stores the entry; the second must reuse it.
+      # Without the typed buildSrc tasks, the store failed ("cannot serialize
+      # Gradle script object references") and the workaround was
+      # -Dorg.gradle.unsafe.isolated-projects=false --no-configuration-cache.
+      - name: Catalogue guards store and reuse the configuration cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew generateCentralCatalogue verifyCatalogueChannels verifyBomChannel --rerun-tasks --no-daemon
+          second="$(./gradlew generateCentralCatalogue verifyCatalogueChannels verifyBomChannel --no-daemon)"
+          printf '%s\n' "$second"
+          printf '%s\n' "$second" | grep -F "Configuration cache entry reused"
+
       # ── CI-1.4 — Ollama (cached image + model) ────────────────────────────
       # Governance (AGENTS.adoc, « Exception CI/CD ») : ports dédiés 11466-11467,
       # modèle CI léger `qwen3:0.6b`, aucun secret. The composite action reused
