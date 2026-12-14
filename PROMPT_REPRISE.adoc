@@ -1,8 +1,20 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 403
+:session: 404
 :date: 2026-12-14
-:etat: ✅ S-403 catalogue **0.0.210** (`slider-plugin 0.0.22` + `asciidoc-kernel 0.1.4`) publié (Central AUTOMATIC bundle `9329cfc1`, CI verte `49205048123`).
-:epic_suivant: US-9d-3 (repairs/reopen) + dette garde N0 (pins libellés par release)
+:etat: ✅ S-404 catalogue **0.0.211** (`slider-plugin 0.0.23`) publié (Central AUTOMATIC bundle `c23446cf`, propagation repo1 200 BOM + catalogue).
+:epic_suivant: US-9d-3 (repairs/reopen) + dette garde N0 (pins par release, verifyCatalogueChannels sous CC)
+
+== Session 404 — catalogue 0.0.211 (slider-plugin 0.0.23) (2026-12-14)
+
+* Delta S-095 catalogué : `workspace-bom 0.0.210 → 0.0.211`,
+  `slider-plugin 0.0.22 → 0.0.23` ; tomls JitPack legacy + Central projeté
+  alignés (`CATALOGUE OK`).
+* Publication nmcp AUTOMATIC bundle `c23446cf`, propagation repo1 200 (BOM POM
+  + catalogue toml) ; BOM contraint `slider-plugin 0.0.23`.
+* `PlatformCatalogAlignmentTest` réalignée (`workspace-bom = 0.0.211`).
+* Découverte : `verifyCatalogueChannels` n'est pas cache-compatible (tâche
+  ad-hoc) — la vérification passe, seul le stockage CC échoue.
+* Rapport `.agents/sessions/404-catalogue-0.0.211-slider-0.0.23.adoc`.
 
 == Session 403 — catalogue 0.0.210 (slider-plugin 0.0.22 + asciidoc-kernel 0.1.4) (2026-12-14)
 

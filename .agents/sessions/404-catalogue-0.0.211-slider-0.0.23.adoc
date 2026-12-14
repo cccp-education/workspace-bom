@@ -1,0 +1,41 @@
+= Session 404 — catalogue `0.0.211` (slider-plugin 0.0.23)
+:date: 2026-12-14
+:borough: MEMPHIS (N0) — session pilotée depuis slider (S-096)
+:score: 9/10
+
+== Mission
+
+Cataloguer `slider-plugin 0.0.23` (delta S-095 : suppression du wiring gem,
+gardes de rendu, docs) avant la publication N2, ordre DAG N0 → N2.
+
+== Livré
+
+* Tomls source unique (JitPack legacy + Central projeté) :
+  `workspace-bom 0.0.210 → 0.0.211`, `slider-plugin 0.0.22 → 0.0.23`.
+* `generateCentralCatalogue` + `verifyCatalogueChannels` : `CATALOGUE OK`
+  (projection Central régénérée, coordonnées non mélangées).
+* Publication nmcp **AUTOMATIC**, bundle **`c23446cf-3dc8-4ba6-8e67-916eb1b0e682`**.
+* Propagation repo1 HTTP 200 : `workspace-bom-0.0.211.pom`,
+  `workspace-catalog-0.0.211.toml` ; le BOM contraint `slider-plugin 0.0.23`,
+  le catalogue le déclare.
+* `PlatformCatalogAlignmentTest` réalignée (`workspace-bom = 0.0.211`).
+
+== Ordre DAG
+
+`slider-plugin 0.0.23` (code CI verte `49209234611`) → catalogue `0.0.211`
+(publié avant le plugin) → Central bundle slider `45f7d3a3` + Portal.
+
+== Notes
+
+* `verifyCatalogueChannels` **échoue sous Configuration Cache + Isolated
+  Projects** (tâche ad-hoc capturant des références de script Gradle) : la
+  vérification elle-même imprime `CATALOGUE OK`, seul le stockage CC échoue.
+  Dette connue, hors périmètre de cette release.
+* Le POM `slider-plugin` n'importe pas le BOM (versions explicites), le BOM
+  reste le point d'alignement des consommateurs.
+
+== Suite
+
+* Aucun catalogue en attente.
+* Dette N0 : dériver `PlatformCatalogAlignmentTest` (pins libellés par release)
+  et rendre `verifyCatalogueChannels` cache-compatible.

@@ -210,3 +210,9 @@ propagation repo1 200). Garde N0 `PlatformCatalogAlignmentTest` réalignée.
 [2026-12-14] Session 403 — catalogue `0.0.210` : `slider-plugin 0.0.22` +
 `asciidoc-kernel 0.1.4` (chaîne asciidoc-kmp). Central AUTOMATIC bundle
 `9329cfc1`, CI verte `49205048123`.
+
+== Session 404 — 2026-12-14 — catalogue 0.0.211 (slider-plugin 0.0.23)
+
+* Tomls source unique 0.0.211 / slider 0.0.23 + Central projeté régénéré.
+* Central AUTOMATIC bundle `c23446cf` ; propagation repo1 200 (BOM + catalogue).
+* `PlatformCatalogAlignmentTest` réalignée ; `verifyCatalogueChannels` non cache-compatible (dette).
