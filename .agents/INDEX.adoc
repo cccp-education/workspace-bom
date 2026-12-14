@@ -2,6 +2,8 @@
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
+_Derniere mise a jour_ : 2026-12-14 — session **S-402** — **catalogue `0.0.209`** (`slider-plugin 0.0.21` + `asciidoc-kernel 0.1.3`) : tomls JitPack legacy + Central projeté alignés, Central AUTOMATIC bundle `2f549897`, propagation repo1 200 (BOM POM/module + catalogue toml). Dette N0 `PlatformCatalogAlignmentTest` (pin JitPack figé `0.0.203`) réalignée `0.0.209`. Rapport `.agents/sessions/402-catalogue-0.0.209-slider-asciidoc-kernel.adoc`._
+
 _Derniere mise a jour_ : 2026-12-14 — session **S-401** — **catalogue `0.0.208`** ✅ (`bakery-plugin 0.0.70`, CHE-SITE-MODELS US-9f) : tomls alignés, Central AUTOMATIC bundle `4d7babf6`, propagation repo1 200 (BOM + catalogue). `0.0.207` (hyperframes 0.0.25, S-400) était déjà servi. Rapport `.agents/sessions/401-catalogue-0.0.208-bakery-0.0.70.adoc`._
 
 _Derniere mise a jour_ : 2026-12-13 — session **S-400** — **catalogue `0.0.207`** ✅ (`hyperframes-plugin 0.0.25`) : tomls source unique alignés (JitPack legacy + Central projeté), Central AUTOMATIC bundle `bbf42789`, propagation repo1 200 (BOM + catalogue). Prérequis de la release hyperframes 0.0.25. Rapport `.agents/sessions/400-catalogue-0.0.207-hyperframes-0.0.25.adoc`._

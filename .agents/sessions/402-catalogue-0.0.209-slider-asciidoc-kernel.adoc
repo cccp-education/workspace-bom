@@ -1,0 +1,44 @@
+= Session 402 — catalogue `0.0.209` (slider-plugin 0.0.21 + asciidoc-kernel 0.1.3)
+:date: 2026-12-14
+:borough: MEMPHIS (N0) — session pilotée depuis slider (post-S-092)
+:score: 9/10
+
+== Mission
+
+Publier le catalogue qui déclare les artefacts issus de l'adoption
+`asciidoc-kernel` : `slider-plugin 0.0.21` et `asciidoc-kernel 0.1.3`, après la
+release N2 (S-091/S-092) et N1 (S-008).
+
+== Livré
+
+* Tomls **source unique** alignés (JitPack legacy + Central projeté) :
+  * `workspace-bom = 0.0.208 → 0.0.209`
+  * `slider-plugin = 0.0.20 → 0.0.21`
+  * `asciidoc-kernel = 0.1.2 → 0.1.3`
+* Publication nmcp **AUTOMATIC**, bundle **`2f549897-32eb-49a9-8ca9-3ce1f8107365`**.
+* Propagation repo1 vérifiée : `workspace-bom-0.0.209.pom` **200**,
+  `.module` **200**, `workspace-catalog-0.0.209.toml` **200** (03:24).
+* **Dette N0 réalignée** : `PlatformCatalogAlignmentTest` épinglait encore le tag
+  JitPack `0.0.203` (non mis à jour par les releases 0.0.204→0.0.208, ce qui
+  faisait échouer le job `N0 · contracts` sur `expected 0.0.203 but was 0.0.208`).
+  Réaligné `0.0.209` ; à remplacer durablement (JitPack abandonné) par une
+  assertion dérivée du toml.
+
+== Ordre DAG respecté
+
+N0 contrats/catalogue ← N1 `asciidoc-kernel 0.1.3` (S-008) ← N2
+`slider-plugin 0.0.21` (S-091/S-092, Central + Portal) ← catalogue `0.0.209`.
+
+== Gates
+
+* `publishToMavenLocal` + `publishAggregationToCentralPortal` (signés GPG) :
+  BUILD SUCCESSFUL ; propagation 200.
+* CI `runAllTests` : re-run après un échec **transitoire** `N0 · contracts`
+  (plugin `com.gradleup.nmcp.settings:1.5.0` non résolu — portail momentané) et
+  un shard bakery F (session parallèle). Preuve finale : run du commit.
+
+== Suite
+
+* Aucun catalogue à publier pour ces artefacts ; prochains releases suivront le
+  même DAG.
+* Dette : test d'alignement dérivé (retirer le pin JitPack obsolète).

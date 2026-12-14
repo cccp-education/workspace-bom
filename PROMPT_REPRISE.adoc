@@ -1,8 +1,17 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 401
-:date: 2026-12-13
-:etat: ✅ S-401 catalogue **0.0.208** (`bakery-plugin 0.0.70`, US-9f) publié (Central AUTOMATIC bundle `4d7babf6`, propagation repo1 200).
-:epic_suivant: US-9d-3 (repairs/reopen) → catalogue `0.0.209` ; re-pin consommateurs selon besoin.
+:session: 402
+:date: 2026-12-14
+:etat: ✅ S-402 catalogue **0.0.209** (`slider-plugin 0.0.21` + `asciidoc-kernel 0.1.3`) publié (Central AUTOMATIC bundle `2f549897`, propagation repo1 200 BOM + catalogue).
+:epic_suivant: US-9d-3 (repairs/reopen) + dette garde N0 (pin JitPack obsolète réeligné 0.0.209, à dériver)
+
+== Session 402 — catalogue 0.0.209 (slider-plugin 0.0.21 + asciidoc-kernel 0.1.3) (2026-12-14)
+
+* Tomls source unique alignés : `workspace-bom 0.0.209`, `slider-plugin 0.0.21`,
+  `asciidoc-kernel 0.1.3` ; publication nmcp AUTOMATIC bundle `2f549897`,
+  propagation repo1 200 (BOM POM/module + catalogue toml).
+* Dette N0 corrigée : `PlatformCatalogAlignmentTest` épinglait `0.0.203` (drift
+  204→208) → `0.0.209` ; à remplacer par une assertion dérivée (JitPack abandonné).
+* Rapport `.agents/sessions/402-catalogue-0.0.209-slider-asciidoc-kernel.adoc`.
 
 == Session 401 — catalogue 0.0.208 (bakery-plugin 0.0.70) (2026-12-14)
 
