@@ -33,9 +33,11 @@ N0 contrats/catalogue ← N1 `asciidoc-kernel 0.1.3` (S-008) ← N2
 
 * `publishToMavenLocal` + `publishAggregationToCentralPortal` (signés GPG) :
   BUILD SUCCESSFUL ; propagation 200.
-* CI `runAllTests` : re-run après un échec **transitoire** `N0 · contracts`
-  (plugin `com.gradleup.nmcp.settings:1.5.0` non résolu — portail momentané) et
-  un shard bakery F (session parallèle). Preuve finale : run du commit.
+* CI `runAllTests` : premier échec `N0 · contracts` dû à **deux pins figés**
+  oubliés par les releases 0.0.204→0.0.208 (`workspace-bom 0.0.203` puis
+  `bakery-plugin 0.0.66`), plus un échec transitoire de résolution du plugin
+  nmcp et un shard bakery F (session parallèle). Pins réalignés (`0.0.209`,
+  `0.0.70`) ; **CI verte `49199535196`** (N0 + Check · slider + bakery).
 
 == Suite
 
