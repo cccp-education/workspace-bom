@@ -1,8 +1,22 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 404
+:session: 405
 :date: 2026-12-14
-:etat: ✅ S-404 catalogue **0.0.211** (`slider-plugin 0.0.23`) publié (Central AUTOMATIC bundle `c23446cf`, propagation repo1 200 BOM + catalogue).
+:etat: ✅ S-405 catalogue **0.0.212** (`bakery-plugin 0.0.71`) publié (Central AUTOMATIC bundle `81feb678`, propagation repo1 200 BOM + catalogue).
 :epic_suivant: US-9d-3 (repairs/reopen) + dette garde N0 (pins par release, verifyCatalogueChannels sous CC)
+
+== Session 405 — catalogue 0.0.212 (bakery-plugin 0.0.71) (2026-12-14)
+
+* `workspace-bom 0.0.211 → 0.0.212`, `bakery-plugin 0.0.70 → 0.0.71` (tâches
+  `captureSiteStructure`/`verifySiteStructure`, modes de structure data-free).
+* Projection Central régénérée (`generateCentralCatalogue`), `CATALOGUE OK` ;
+  publication nmcp AUTOMATIC bundle `81feb678-167d-488d-831a-64e12f23c2d5`,
+  propagation repo1 200 (BOM POM + catalogue toml, ~8 min).
+* `PlatformCatalogAlignmentTest` réalignée (`0.0.212` / bakery `0.0.71`), verte.
+* Piège reconfirmé : `generateCentralCatalogue`/`verifyCatalogueChannels` non
+  CC-compatibles → `-Dorg.gradle.unsafe.isolated-projects=false
+  --no-configuration-cache` (`--configuration-cache-problems=warn` casse à la
+  réutilisation).
+* Rapport `.agents/sessions/405-catalogue-0.0.212-bakery-0.0.71.adoc`.
 
 == Session 404 — catalogue 0.0.211 (slider-plugin 0.0.23) (2026-12-14)
 

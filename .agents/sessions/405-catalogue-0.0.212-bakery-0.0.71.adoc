@@ -1,0 +1,55 @@
+= Rapport de session 405 — catalogue `0.0.212` (`bakery-plugin 0.0.71`)
+:session: 405
+:date: 2026-12-14
+:statut: CLOSE
+:epic: MEM-CAT (source unique des versions) — release consommateur
+
+== Mission
+
+Prérequis de la release `bakery-plugin 0.0.71` (tâches `captureSiteStructure` /
+`verifySiteStructure` absentes de `0.0.70`) : déclarer la version dans la source
+unique et publier BOM + catalogue sur Maven Central (canal `central`).
+
+== Livré
+
+* `gradle/libs.versions.toml` : `workspace-bom = 0.0.212`,
+  `bakery-plugin = 0.0.71`.
+* `gradle/central/libs.versions.toml` : projection régénérée
+  (`./gradlew generateCentralCatalogue`), `CATALOGUE OK` (JitPack et Central
+  cohérents, aucun mélange de coordonnées).
+* `PlatformCatalogAlignmentTest` réalignée : `workspace-bom = 0.0.212`,
+  `bakery-plugin = 0.0.71 (BKY-SITE-STRUCTURES SS-0..SS-6 + SS-8a)` ;
+  `:agent-contracts:test --tests contracts.catalog.PlatformCatalogAlignmentTest`
+  VERT.
+* **Publication nmcp AUTOMATIC** bundle
+  `81feb678-167d-488d-831a-64e12f23c2d5` ; propagation repo1 vérifiée 200 sur
+  `workspace-bom/0.0.212/workspace-bom-0.0.212.pom` et
+  `workspace-catalog/0.0.212/workspace-catalog-0.0.212.toml` (~8 min).
+* Commit `cd142a1`, pushé sur `main`.
+
+== Pièges / constats
+
+* **`generateCentralCatalogue` / `verifyCatalogueChannels` ne sont pas
+  cache-compatibles** (références de script Gradle), et le projet active
+  Configuration Cache **et** Isolated Projects : l'invocation doit passer
+  `-Dorg.gradle.unsafe.isolated-projects=false --no-configuration-cache`
+  (déjà consigné S-404, reconfirmé : `--configuration-cache-problems=warn`
+  échoue ensuite à la réutilisation — `Build_gradle.getCentralCatalogue()`
+  nul).
+* Les deux invocations (`generateCentralCatalogue` puis
+  `verifyCatalogueChannels`) restent séparées.
+
+== Suite
+
+Reprise CI du déploiement des sites (blocage facturation GitHub Actions sur
+`office`). Dette `JBakeTask` Configuration Cache côté runner (S-320 bakery).
+
+== Addendum CI
+
+`runAllTests` `49243720546` : 20/21 jobs verts, **`Bakery · functional-shard-E`
+rouge en 44 s** sur `Could not resolve education.cccp:workspace-catalog:0.0.212
+… Received status code 429` (rate-limit CDN Maven Central, transitoire — même
+classe que l'incident S-318). Le re-run a été annulé par la **session MEMPHIS
+concurrente** qui a publié le catalogue `0.0.213` (`asciidoc-kernel 0.1.5`,
+run `49245059322`). Preuve de non-régression conservée : la CI propre de bakery
+sur le commit de release est **verte** (`Test` `49243719591`, 18/18 jobs).
