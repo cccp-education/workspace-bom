@@ -206,3 +206,7 @@ Surveillance dérive wrapper ; adoption cat. 0.0.143 ; `Check · slider` préexi
 [2026-12-14] Session 402 — catalogue `0.0.209` : `slider-plugin 0.0.21` +
 `asciidoc-kernel 0.1.3` déclarés (Central AUTOMATIC bundle `2f549897`,
 propagation repo1 200). Garde N0 `PlatformCatalogAlignmentTest` réalignée.
+
+[2026-12-14] Session 403 — catalogue `0.0.210` : `slider-plugin 0.0.22` +
+`asciidoc-kernel 0.1.4` (chaîne asciidoc-kmp). Central AUTOMATIC bundle
+`9329cfc1`, CI verte `49205048123`.
