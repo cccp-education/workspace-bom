@@ -1,8 +1,23 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 405
+:session: 407
 :date: 2026-12-14
-:etat: ✅ S-405 catalogue **0.0.212** (`bakery-plugin 0.0.71`) publié (Central AUTOMATIC bundle `81feb678`, propagation repo1 200 BOM + catalogue).
+:etat: ✅ S-406 catalogue **0.0.213** (`asciidoc-kernel 0.1.5`) publié (Central AUTOMATIC bundle `7fe9a9d4`, propagation repo1 200 BOM + catalogue).
 :epic_suivant: US-9d-3 (repairs/reopen) + dette garde N0 (pins par release, verifyCatalogueChannels sous CC)
+
+== Session 406 — catalogue 0.0.213 (asciidoc-kernel 0.1.5) (2026-12-14)
+
+* `workspace-bom 0.0.212 → 0.0.213`, `asciidoc-kernel 0.1.4 → 0.1.5`
+  (adoption `asciidoc-kmp 0.3.0`, projection `InlineReplacement` → author text,
+  session asciidoc-kernel S-011).
+* Projection Central régénérée (`generateCentralCatalogue`), `CATALOGUE OK` +
+  `BOM OK` ; publication nmcp AUTOMATIC bundle
+  `7fe9a9d4-5f14-4d2a-a78d-ea5929c82fe0`, propagation repo1 200 (BOM POM +
+  catalogue toml/module, ~10 min) ; catalogue déclare `asciidoc-kernel = 0.1.5`.
+* `PlatformCatalogAlignmentTest` réalignée (`0.0.213`) ; CI `runAllTests` verte
+  `49245059322` (commit `c3d999f`).
+* Piège concurrence : run S-405 encore en file → notre run annulé ; annulé le
+  run obsolète puis `gh run rerun 49245059322` → vert.
+* Rapport `.agents/sessions/406-catalogue-0.0.213-asciidoc-kernel-0.1.5.adoc`.
 
 == Session 405 — catalogue 0.0.212 (bakery-plugin 0.0.71) (2026-12-14)
 

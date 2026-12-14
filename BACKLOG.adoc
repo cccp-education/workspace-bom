@@ -4,6 +4,8 @@
 :toc: left
 :sectnums:
 
+_Dernière mise à jour : 2026-12-14 (S-406 — **catalogue 0.0.213** : `asciidoc-kernel 0.1.5` (adoption `asciidoc-kmp 0.3.0`, `InlineReplacement` → author text, session asciidoc-kernel S-011). Tomls JitPack legacy + Central projeté alignés (`CATALOGUE OK` + `BOM OK`), publication nmcp AUTOMATIC bundle `7fe9a9d4`, propagation repo1 200 (BOM POM + catalogue toml/module). `PlatformCatalogAlignmentTest` réalignée `0.0.213` ; CI `runAllTests` verte `49245059322`. Rapport `.agents/sessions/406-catalogue-0.0.213-asciidoc-kernel-0.1.5.adoc`.)_
+
 _Dernière mise à jour : 2026-12-14 (S-402 — **catalogue 0.0.209** : `slider-plugin 0.0.21` (adoption asciidoc-kernel, grolifant retiré, IP réactivé) + `asciidoc-kernel 0.1.3` (runtime + converter embarqués). Tomls JitPack legacy + Central projeté alignés, publication nmcp AUTOMATIC bundle `2f549897`, propagation repo1 200 (BOM POM/module + catalogue toml). Dette N0 `PlatformCatalogAlignmentTest` (pin JitPack figé `0.0.203`, drift 204→208) réalignée `0.0.209`. Rapport `.agents/sessions/402-catalogue-0.0.209-slider-asciidoc-kernel.adoc`.)_
 
 _Dernière mise à jour : 2026-12-14 (S-401 — **catalogue 0.0.208** : `bakery-plugin 0.0.70` (CHE-SITE-MODELS US-9f). Tomls alignés, publication nmcp AUTOMATIC bundle `4d7babf6`, propagation repo1 200 ; `0.0.207` (S-400, hyperframes 0.0.25) déjà servi. Rapport `.agents/sessions/401-catalogue-0.0.208-bakery-0.0.70.adoc`.)_
@@ -47,7 +49,7 @@ _Dernière mise à jour (antérieure) : 2026-10-31 (S-318 — **backlog transver
 _Dernière mise à jour (antérieure) : 2026-10-31 (S-317 — **cache CI commun au dépôt** (`setup-common-cache`/`save-common-cache` + `setup-ollama` repris, `setup-gradle cache-disabled`) + **builds N0 testés en CI** (`n0-contracts` : foojay 0.9.0→0.10.0, `jvmToolchain(25)`, tests dérivés corrigés) + **EPIC MEM-CI-CONSISTENCY clos** (garde `verifyCrossBoroughPins` US-3/US-5, US-4 `?: ""` ×12, US-2 JDK 25 ×8 workflows) + **CI-1.4 ✅** (`llm-ollama`, `qwen3:0.6b`, 11466) + **MEM-3.5 ✅** (`i18n_contracts.feature` 9/9) + **PLT-DIAGRAM-OWNERSHIP clos** (déjà publié S-280) + **BOM/catalog 0.0.116** (bundle `f4ca1a51`, `vibecoding-contracts 0.0.1` ajouté). CI verte `41248941480` 24/24. Précédent S-307 : BOM/catalog 0.0.101 document 0.0.25 + bakery 0.0.28.)
 
 '''
-== 🟡 EPIC MEM-CAT-ASCIIDOC-KERNEL — publier/cataloguer `asciidoc-kernel` (N1)
+== ✅ EPIC MEM-CAT-ASCIIDOC-KERNEL — publier/cataloguer `asciidoc-kernel` (N1) — TERMINÉ (S-406)
 
 *Contexte* : nouveau N1 `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/`
 (contrat reader neutre, adapters AsciidoctorJ/asciidoc-kmp), version initiale
@@ -57,7 +59,7 @@ _Dernière mise à jour (antérieure) : 2026-10-31 (S-317 — **cache CI commun 
 [cols="1,4,1,2", options="header"]
 |===
 | US | Description | Pts | Statut
-| MEM-AK-1 | Déclarer `asciidoc-kernel` dans les tomls JitPack + Central | 1 | ✅ S-383 (`0.1.0`) / S-384 (`0.1.1`) / S-389 (`0.1.2`) / S-402 (`0.1.3`) / S-403 (`0.1.4`)
+| MEM-AK-1 | Déclarer `asciidoc-kernel` dans les tomls JitPack + Central | 1 | ✅ S-383 (`0.1.0`) / S-384 (`0.1.1`) / S-389 (`0.1.2`) / S-402 (`0.1.3`) / S-403 (`0.1.4`) / S-406 (`0.1.5`)
 | MEM-AK-2 | Publier le noyau puis vérifier que le POM importe le BOM courant | 1 | ✅ S-384 — `0.1.1` POM importe `workspace-bom` 0.0.178 ; S-389 — `0.1.2` importe `workspace-bom` (bundle `2717a08e` côté kernel)
 | *Total* | | *2* |
 |===
@@ -78,6 +80,13 @@ Central bundle `2103f484`, propagation repo1 200.
 `asciidoc-kernel 0.1.3` ; tomls JitPack legacy + Central projeté alignés,
 Central bundle `2f549897`, propagation repo1 200 (BOM POM/module + catalogue
 toml). `PlatformCatalogAlignmentTest` réalignée `0.0.209` (dette JitPack).
+
+*Session S-406* : catalogue `0.0.213` déclare `asciidoc-kernel 0.1.5` (adoption
+`asciidoc-kmp 0.3.0`, projection `InlineReplacement` → author text). Tomls
+JitPack legacy + Central projeté alignés (`CATALOGUE OK` + `BOM OK`), Central
+bundle `7fe9a9d4`, propagation repo1 200 (BOM POM + catalogue toml/module) ;
+`PlatformCatalogAlignmentTest` réalignée `0.0.213`, CI `runAllTests` verte
+`49245059322`.
 via `ParseResult.sourceText`) + `hyperframes-plugin 0.0.22` (garde KMP retirée,
 parité paragraphes) ; `generateCentralCatalogue` + `verifyCatalogueChannels`
 (`CATALOGUE OK`) ; `PlatformCatalogAlignmentTest` ré-alignée (`0.0.186`) ;

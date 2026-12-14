@@ -569,3 +569,10 @@ il reste couvert par l'assertion semver générique). Garde verte **en local**
 (`:agent-contracts:test`, 5 tâches, 0 échec) sous l'exception « quota GitHub
 Actions » du `PROMPT_REPRISE`. Aucun autre test modifié ; CI à re-jouer au
 rétablissement du quota.
+
+== Session 406 (2026-12-14) — catalogue 0.0.213 (asciidoc-kernel 0.1.5)
+
+`PlatformCatalogAlignmentTest` ré-alignée : `workspace-bom` attendu `0.0.213`
+(seul changement de test). `asciidoc-kernel 0.1.5` est couvert par l'assertion
+semver générique (pas de pin par nom). `compileTestKotlin` VERT en local ;
+preuve d'exécution = CI `runAllTests` verte `49245059322` (N0 contracts + boroughs).

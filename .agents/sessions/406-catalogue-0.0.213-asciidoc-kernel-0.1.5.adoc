@@ -1,0 +1,57 @@
+= Rapport de session 406 — catalogue `0.0.213` (`asciidoc-kernel 0.1.5`)
+:session: 406
+:date: 2026-12-14
+:statut: CLOSE
+:epic: MEM-CAT (source unique des versions) — release consommateur
+
+== Mission
+
+Prérequis de la release N1 `asciidoc-kernel 0.1.5` (adoption `asciidoc-kmp 0.3.0`
++ projection `InlineReplacement` → author text, session asciidoc-kernel S-011) :
+déclarer la version dans la source unique et publier BOM + catalogue sur Maven
+Central (canal `central`).
+
+== Livré
+
+* `gradle/libs.versions.toml` : `workspace-bom = 0.0.212 → 0.0.213`,
+  `asciidoc-kernel = 0.1.4 → 0.1.5`.
+* `gradle/central/libs.versions.toml` : projection régénérée
+  (`./gradlew generateCentralCatalogue`) — `CATALOGUE OK`, `BOM OK` (aucun
+  mélange de coordonnées, `education.cccp:asciidoc-kernel`).
+* `PlatformCatalogAlignmentTest` réalignée : `workspace-bom = 0.0.213` ;
+  `compileTestKotlin` VERT (test exécuté en CI).
+* **Publication nmcp AUTOMATIC** bundle
+  `7fe9a9d4-5f14-4d2a-a78d-ea5929c82fe0` ; propagation repo1 vérifiée 200 sur
+  `workspace-bom/0.0.213/workspace-bom-0.0.213.pom`,
+  `workspace-catalog/0.0.213/workspace-catalog-0.0.213.toml` et `.module`
+  (~10 min) ; le catalogue publié déclare `asciidoc-kernel = "0.1.5"`.
+* **CI `runAllTests` verte `49245059322`** (commit `c3d999f`).
+* Commit `c3d999f`, pushé sur `main`.
+
+== Pièges / constats
+
+* **`generateCentralCatalogue` / `verifyCatalogueChannels` ne sont pas
+  cache-compatibles** : l'invocation doit passer
+  `-Dorg.gradle.unsafe.isolated-projects=false --no-configuration-cache`
+  (reconfirmé ; le fichier Central est bien écrit, seul le stockage CC échoue).
+* **Run CI annulé par concurrence** : un run S-405 (`cd142a1`) était encore en
+  file sur `main` quand notre push est arrivé ; la règle `concurrency` a annulé
+  le nôtre (« higher priority waiting request »). Correctif : annuler le run
+  obsolète `49243720546` puis `gh run rerun 49245059322` → vert. Leçon : sur un
+  dépôt à CI cross-borough ~5 min, ne pas empiler deux pushes `main`.
+* `./gradlew build` du build racine échoue **en local** sur
+  `runTestsForApikeypoolgradle` (résolution JitPack legacy `api-key-pool-gradle`,
+  JitPack abandonné) — préexistant, hors périmètre ; la CI par borough reste la
+  preuve.
+
+== Ordre DAG
+
+`asciidoc-kernel 0.1.5` (CI verte `49242651177`, repo1 200) → catalogue `0.0.213`
+(cette session) → consommateurs (`hyperframes`/`document`, opt-in slider).
+
+== Suite
+
+* Consommateurs : bumper leur pin `workspace-catalog:0.0.213` s'ils veulent
+  `asciidoc-kernel 0.1.5` (aucun changement d'API publique).
+* US-9d-3 (repairs/reopen) + dette N0 : dériver `PlatformCatalogAlignmentTest`
+  et rendre `verifyCatalogueChannels` cache-compatible.
