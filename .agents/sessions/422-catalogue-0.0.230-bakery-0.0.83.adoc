@@ -1,0 +1,17 @@
+= Rapport de session 422 — catalogue `0.0.230` (`bakery-plugin 0.0.83`)
+:session: 422
+:date: 2026-12-15
+:statut: CLOSE
+:epic: MEM-CAT — release consommateur (SS-7-5 verifyBaked*)
+
+== Livré
+
+* `workspace-bom = 0.0.230`, `bakery-plugin = 0.0.83` (tâches `verifyBakedVariants`/
+  `verifyBakedDiagrams`).
+* Projection Central régénérée (`generateCentralCatalogue`) ; commit `095ce50`.
+* Publication nmcp AUTOMATIC ; propagation repo1 **200** (BOM + catalogue).
+
+== Suite
+
+* bakery `0.0.83` Central + Portal, tag `v0.0.83`.
+* Adoption cheroliv de `verifyBaked*` (SS-7-5) : différée (site inchangé).
