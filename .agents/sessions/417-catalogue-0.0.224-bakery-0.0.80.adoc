@@ -1,0 +1,22 @@
+= Rapport de session 417 — catalogue `0.0.224` (`bakery-plugin 0.0.80`)
+:session: 417
+:date: 2026-12-15
+:statut: CLOSE
+:epic: MEM-CAT — release consommateur (SS-7-4)
+
+== Livré
+
+* `workspace-bom = 0.0.224`, `bakery-plugin = 0.0.80` (socle du pipeline
+  d'apparence data-driven, S-329 bakery).
+* Projection Central régénérée (`generateCentralCatalogue`).
+* Commit `1cde6db` ; publication nmcp **AUTOMATIC** bundle
+  `80d63185-30a1-4c9f-9b00-754f7322a147` ; propagation repo1 **200** (BOM +
+  catalogue).
+
+== Suite
+
+* bakery `0.0.80` publié Central `df442895` + Portal, tag `v0.0.80`.
+* Adoption cheroliv S-129 : `appearance:` (5 passes) + `applySiteAppearance`,
+  **0 changed** (parité byte-identique).
+* runner N3 : pin catalogue `0..0.224→0.0.225` en cours dans une **session
+  parallèle** (`GBL-002-DIST-EXTRACT`) — non committée par cette session.
