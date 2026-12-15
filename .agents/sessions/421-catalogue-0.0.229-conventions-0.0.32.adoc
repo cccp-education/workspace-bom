@@ -1,0 +1,38 @@
+= Session 421 — catalogue/BOM 0.0.229 (conventions-plugin 0.0.32)
+:date: 2026-12-15
+:statut: ✅ TERMINÉ
+:duree: 1 session
+:epic: BOM-PROPAGATION (rollout workspace-bom)
+
+== Objectif
+
+Propager le rollout `conventions-plugin 0.0.32` dans `workspace-bom` : les 10
+contrats N0 adoptent `0.0.32` et le catalogue déclare `conventions-plugin 0.0.32`
+(au lieu de `0.0.29`), sous une nouvelle version BOM/catalogue `0.0.229`.
+
+== Changements
+
+* `gradle/libs.versions.toml` (source, projection JitPack) :
+  `workspace-bom 0.0.228 → 0.0.229`, `conventions-plugin 0.0.29 → 0.0.32`.
+* `gradle/central/libs.versions.toml` : régénéré par `generateCentralCatalogue`
+  (mêmes versions, coordonnées `education.cccp.build:conventions-plugin`).
+* 10 contrats N0 `build.gradle.kts` (i18n, pipeline, agent, runtime, ocr,
+  llm-pool, opencode-session, codebase, plantuml, catalog) :
+  `education.cccp.build.* version 0.0.31 → 0.0.32`.
+
+== Preuves
+
+* `generateCentralCatalogue` + `verifyCatalogueChannels` (`CATALOGUE OK`) +
+  `verifyBomChannel` + `publishToMavenLocal` **VERTS**.
+* CI `runAllTests` **verte `49559459416`** (commit `db36a64`).
+* Central bundle `fb26ae19-3657-4eae-82f8-d116c24e8ff6` (AUTOMATIC) ; propagation
+  repo1 : `workspace-bom:0.0.229` POM **200**, `workspace-catalog:0.0.229`
+  `.toml` **200**, metadata `<release>0.0.229`.
+
+== Notes
+
+* Le `buildSrc` actuator (`BumpConsumersTask`) aspiré en `3863f26` a été **retiré**
+  (`8fe4f99`) : la logique vit désormais dans le plugin indépendant
+  `conventions-plugin 0.0.32` (`bumpWorkspaceBomConsumers`).
+* EPIC BOM-PROPAGATION : capteur + actuator `conventions 0.0.32`, dogfood
+  `asciidoc`, rollout 23 dépôts, release `0.0.229` — voir conventions S-073.

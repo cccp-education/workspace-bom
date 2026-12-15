@@ -1,9 +1,18 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 419
+:session: 421
 :date: 2026-12-15
-:etat: ✅ S-418 catalogues **0.0.223** (video-kernel 0.11.2), **0.0.225** (capsule 0.0.25 + alias plugin `capsule`, bakery 0.0.80), **0.0.226** (capsule 0.0.26) publiés Central ; propagation repo1 200 ; gardes catalogue/BOM vertes.
+:etat: ✅ S-421 — catalogue/BOM **0.0.229** publié Central (bundle `fb26ae19`, repo1 POM+catalogue 200, metadata 0.0.229) : 10 contrats N0 adoptent `conventions-plugin 0.0.32` + catalogue `conventions-plugin 0.0.32` ; CI verte `49559459416` (EPIC BOM-PROPAGATION rollout ; `buildSrc` actuator retiré `8fe4f99`).
 :etat_precedent: S-409 dette N0 résorbée — `PlatformCatalogAlignmentTest` à pins dérivés (zéro version en dur) + gardes catalogue/BOM **cache-compatibles** (`buildSrc` + tâches typées) + **garde CI store/reuse** ; CI verte `49266051856`.
 :epic_suivant: suivre les prochains catalogues/BOM ; aucun EPIC feature ouvert.
+
+== Session 421 — catalogue/BOM 0.0.229 (conventions-plugin 0.0.32) (2026-12-15)
+
+* `workspace-bom 0.0.228 → 0.0.229`, `conventions-plugin 0.0.29 → 0.0.32`
+  (source toml + central régénéré) ; 10 contrats N0 `0.0.31 → 0.0.32`.
+* `verifyCatalogueChannels`/`verifyBomChannel`/`publishToMavenLocal` VERT ;
+  CI `49559459416` verte ; Central bundle `fb26ae19`, propagation repo1 200.
+* `buildSrc` actuator retiré (`8fe4f99`) — logique dans `conventions 0.0.32`.
+* Rapport `.agents/sessions/421-catalogue-0.0.229-conventions-0.0.32.adoc`.
 
 == Session 410 — catalogue 0.0.216 (bakery-plugin 0.0.73) (2026-12-14)
 
