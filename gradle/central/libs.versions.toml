@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.222"
+workspace-bom = "0.0.223"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.5.0"
@@ -62,7 +62,7 @@ codebase-plugin = "0.0.18"
 conventions-plugin = "0.0.29"
 
 # ── Shared libraries (education.cccp, N1) ─────────────────────────────────────
-video-kernel = "0.11.1"
+video-kernel = "0.11.2"
 youtube-auth-plugin = "0.0.4"
 # MEM-AK-1 — engine-neutral AsciiDoc reader kernel (published Central).
 asciidoc-kernel = "0.1.5"
