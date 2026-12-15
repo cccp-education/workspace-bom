@@ -500,28 +500,6 @@ val verifyBomChannel = tasks.register<catalogue.VerifyBomChannelTask>("verifyBom
     channel.set(publicationChannel)
 }
 
-// EPIC BOM-PROPAGATION — the actuator of the propagation loop. It rewrites the
-// single `workspaceCatalogVersion` pin across **migrated** sibling consumers
-// (those that derive their BOM platform + artefact version from the catalogue).
-// Dry-run by default; pass `-PbumpConsumers.apply=true` to write. It never runs
-// git: committing the change (and letting CI compile) stays explicit/reviewable.
-// Optional `-PbumpConsumers.root=<dir>` overrides the scanned root (default `..`).
-tasks.register<catalogue.BumpConsumersTask>("bumpConsumers") {
-    group = "catalogue"
-    description =
-        "EPIC BOM-PROPAGATION — rewrites the workspaceCatalogVersion pin in migrated consumers " +
-            "(dry-run unless -PbumpConsumers.apply=true)"
-    workspaceVersion.set(libs.versions.workspace.bom.get())
-    consumersRoot.set(
-        layout.projectDirectory.dir(
-            providers.gradleProperty("bumpConsumers.root").getOrElse(".."),
-        ),
-    )
-    applyChanges.set(
-        providers.gradleProperty("bumpConsumers.apply").getOrElse("false").toBoolean(),
-    )
-}
-
 tasks.matching { it.name == "check" }.configureEach {
     dependsOn(verifyCatalogueChannels, verifyBomChannel)
 }
