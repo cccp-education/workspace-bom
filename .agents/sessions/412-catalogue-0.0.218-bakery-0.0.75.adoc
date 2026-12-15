@@ -1,0 +1,20 @@
+= Rapport de session 412 — catalogue `0.0.218` (`bakery-plugin 0.0.75`)
+:session: 412
+:date: 2026-12-15
+:statut: CLOSE
+:epic: MEM-CAT — release consommateur (US-9g partie 3)
+
+== Livré
+
+* `workspace-bom = 0.0.218`, `bakery-plugin = 0.0.75` (nouvelle tâche
+  `reportConvergence` côté bakery).
+* Projection Central régénérée (`generateCentralCatalogue`) ; `verifyCatalogueChannels`
+  + `verifyBomChannel` OK.
+* Commit `bb87329` ; CI `runAllTests` verte `49447261967`.
+* Publication nmcp AUTOMATIC bundle `c29709d4-a1c4-448c-8963-8d3109619323` ;
+  propagation repo1 200 (BOM + catalogue `0.0.218`).
+
+== Suite
+
+Bakery `0.0.75` publié (Central `23167102` + Portal, tag `v0.0.75`) ; runner
+`0.0.218`. Adoption cheroliv de `reportConvergence` via le runner (S-121).
