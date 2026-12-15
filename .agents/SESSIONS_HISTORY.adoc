@@ -1035,3 +1035,7 @@ arbre de travail partagé → `git add <chemins>` ciblé en clôture.
 [2026-12-15] Session 415 — **catalogue `0.0.221`** (`bakery-plugin 0.0.78`, harnais golden) : CI `runAllTests` verte `49489332957` (re-run 429), publication nmcp AUTOMATIC bundle `c93100c1`, propagation repo1 200. Bakery `0.0.78` (Central + Portal).
 
 [2026-12-15] Session 416 — **catalogue `0.0.222`** (`bakery-plugin 0.0.79`, correctif `StackOverflow` du `TAG`) : CI `runAllTests` verte `49498270045`, publication nmcp AUTOMATIC bundle `e5c4bd00`, propagation repo1 200. Bakery `0.0.79` Central `0753bf86` + Portal (tag `v0.0.79`) ; runner `0.0.222`. Adoption cheroliv S-127. Rapport `.agents/sessions/415-416-catalogues-0.0.221-0.0.222.adoc`.
+
+[2026-12-15] Session 417 (session bakery parallèle) — **catalogue `0.0.224`** (`bakery-plugin 0.0.80`) : publication nmcp (le coordinate `0.0.224` était en cours dans un déploiement concurrent).
+
+[2026-12-15] Session 418 — **catalogues `0.0.223` / `0.0.225` / `0.0.226`** (GBL-002-DIST-EXTRACT, coordination bakery parallèle). `0.0.223` déclare `video-kernel 0.11.2` (bundle `57ddd47e`) ; `0.0.225` déclare `capsule-plugin 0.0.25` + alias plugin `capsule` + porte bakery `0.0.80` (bundle `e5c225c8`, car `0.0.224` pris par la session bakery) ; `0.0.226` déclare `capsule-plugin 0.0.26` (bundle `ef1f1f47`). Propagation repo1 BOM + catalogue 200 à chaque bump ; gardes `verifyCatalogueChannels`/`verifyBomChannel` VERTES. Rapport `.agents/sessions/418-catalogues-dist-extract.adoc`.

@@ -1,0 +1,40 @@
+= Session 418 — catalogues 0.0.223/0.0.225/0.0.226 (GBL-002-DIST-EXTRACT)
+:session: 418
+:date: 2026-12-15
+:borough: MEMPHIS
+:statut: TERMINÉE
+
+== Mission
+
+Publier les catalogues/BOM N0 nécessaires à l'EPIC GBL-002-DIST-EXTRACT
+(coordination avec la session bakery parallèle sur le même dépôt).
+
+== Livré
+
+[cols="1,2,2,3"]
+|===
+| Catalogue | Déclare | Bundle CENTRAL | Preuve
+
+| `0.0.223` | `video-kernel 0.11.2` | `57ddd47e-5e4c-4019-9298-4a5c58a75f3e` | repo1 BOM + catalogue 200
+| `0.0.225` | `capsule-plugin 0.0.25` (+ bakery 0.0.80) | `e5c225c8-2459-4a03-b5da-b77e0e591788` | repo1 BOM + catalogue 200
+| `0.0.226` | `capsule-plugin 0.0.26` | `ef1f1f47-b03f-4864-920d-8bc4ce68fb8a` | repo1 BOM + catalogue 200
+|===
+
+Ajout de l'alias `capsule = { id = "education.cccp.capsule" }` dans `[plugins]`
+des deux projections (0.0.225), pour la délégation runner.
+
+== Décisions / incident
+
+* `0.0.224` a été pris par la session bakery parallèle (`bakery 0.0.80`,
+  commit `1cde6db`) : le premier envoi de `0.0.224` a été rejeté
+  (« currently being published in another deployment »). Rebasé sur `0.0.225`.
+* `generateCentralCatalogue` puis `verifyCatalogueChannels` exécutés
+  séquentiellement (le run parallèle lisait un central encore stale → faux
+  findings).
+* `verifyCatalogueChannels` + `verifyBomChannel` VERTES à chaque bump.
+
+== Commits
+
+* `abf4828` — 0.0.223 (video-kernel 0.11.2).
+* `7f0117b` — 0.0.225 (capsule 0.0.25 + alias capsule, bakery 0.0.80).
+* `cc80020` — 0.0.226 (capsule 0.0.26).

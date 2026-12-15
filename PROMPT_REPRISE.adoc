@@ -1,9 +1,9 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 411
-:date: 2026-12-14
-:etat: ✅ S-410 catalogue **0.0.216** (`bakery-plugin 0.0.73`) publié (Central AUTOMATIC bundle `df2cdc63`, propagation repo1 200).
+:session: 419
+:date: 2026-12-15
+:etat: ✅ S-418 catalogues **0.0.223** (video-kernel 0.11.2), **0.0.225** (capsule 0.0.25 + alias plugin `capsule`, bakery 0.0.80), **0.0.226** (capsule 0.0.26) publiés Central ; propagation repo1 200 ; gardes catalogue/BOM vertes.
 :etat_precedent: S-409 dette N0 résorbée — `PlatformCatalogAlignmentTest` à pins dérivés (zéro version en dur) + gardes catalogue/BOM **cache-compatibles** (`buildSrc` + tâches typées) + **garde CI store/reuse** ; CI verte `49266051856`.
-:epic_suivant: US-9d-3 (adoption cheroliv, bloquée par la CI `office`) ; aucun EPIC feature ouvert
+:epic_suivant: suivre les prochains catalogues/BOM ; aucun EPIC feature ouvert.
 
 == Session 410 — catalogue 0.0.216 (bakery-plugin 0.0.73) (2026-12-14)
 
