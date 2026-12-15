@@ -1,0 +1,19 @@
+= Rapport de session 414 — catalogue `0.0.220` (`bakery-plugin 0.0.77`)
+:session: 414
+:date: 2026-12-15
+:statut: CLOSE
+:epic: MEM-CAT — release consommateur (SS-7-1)
+
+== Livré
+
+* `workspace-bom = 0.0.220`, `bakery-plugin = 0.0.77` (fix `verifySiteStructure`
+  : la source n'a pas de dossier variante).
+* Projection Central régénérée ; commit `90099bf` ; CI `runAllTests` verte
+  `49481252098` (re-run après flake `429` sur `Functional-shard-D`).
+* Publication nmcp AUTOMATIC bundle `95c14801-495c-4d77-8933-cdb98468fbd1` ;
+  propagation repo1 200.
+
+== Suite
+
+Bakery `0.0.77` (Central `f150740c` + Portal, tag `v0.0.77`) ; runner `0.0.220` ;
+cheroliv `site.model.yml` vérifié (S-126).
