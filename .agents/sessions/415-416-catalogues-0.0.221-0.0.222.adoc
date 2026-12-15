@@ -1,0 +1,22 @@
+= Rapport de sessions 415/416 — catalogues `0.0.221` (bakery `0.0.78`) et `0.0.222` (bakery `0.0.79`)
+:session: 415-416
+:date: 2026-12-15
+:statut: CLOSE
+:epic: MEM-CAT — releases consommateur (SS-7-2)
+
+== Livré
+
+* **S-415** — `workspace-bom = 0.0.221`, `bakery-plugin = 0.0.78` (harnais golden).
+  CI `runAllTests` verte `49489332957` (re-run après 429), publication nmcp
+  AUTOMATIC bundle `c93100c1`, propagation repo1 200.
+* **S-416** — `workspace-bom = 0.0.222`, `bakery-plugin = 0.0.79` (correctif
+  `StackOverflow` du `TAG`). CI `runAllTests` verte `49498270045`, publication
+  nmcp AUTOMATIC bundle `e5c4bd00`, propagation repo1 200.
+* Bakery `0.0.78` puis `0.0.79` publiés (Central + Portal, tag `v0.0.79`) ; runner
+  `0.0.221`/`0.0.222`. Adoption cheroliv S-127 (golden 10 208 pages, compare OK).
+
+== Note
+
+`0.0.78` a été publiée avec un `TAG` regex défectueux (overflow sur le bake réel) ;
+non republiable → corrigée en `0.0.79`. Le code de `0.0.79` est identique au run
+vert de la feature (seul le fix regex change).
