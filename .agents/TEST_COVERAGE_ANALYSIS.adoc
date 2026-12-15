@@ -597,3 +597,5 @@ boroughs). Les 3 gardes catalogue/BOM stockent puis réutilisent leur Configurat
 Cache (buildSrc + tâches typées) — vérifié localement **et** par la nouvelle étape
 CI `matrix-coverage` « Catalogue guards store and reuse the configuration cache »
 (`--rerun-tasks` → stored, puis second run → reused).
+
+_Sessions 417/418_ : catalogues uniquement (versions) — les gardes N0 (`PlatformCatalogAlignmentTest`) et `runAllTests` couvrent la cohérence ; CI vertes (ex. `49525618551`).
