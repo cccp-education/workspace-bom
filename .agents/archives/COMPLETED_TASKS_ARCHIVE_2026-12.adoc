@@ -220,3 +220,9 @@ propagation repo1 200). Garde N0 `PlatformCatalogAlignmentTest` réalignée.
 == Sessions 417/418 — 2026-12-15 — catalogues 0.0.224 / 0.0.225 / 0.0.226
 
 * `0.0.224` (bakery `0.0.80`, session concurrente) ; `0.0.225` (capsule `0.0.25`) ; `0.0.226` (capsule `0.0.26`) ; `0.0.223` (video-kernel `0.11.2`). Propagation repo1 200. Rapport `.agents/sessions/418-catalogues-dist-extract.adoc`.
+
+== Session 421 — 2026-12-15 — catalogue/BOM 0.0.229 (conventions 0.0.32)
+
+* `workspace-bom 0.0.228 → 0.0.229`, `conventions-plugin 0.0.29 → 0.0.32`, 10 contrats N0 `0.0.31 → 0.0.32` (central régénéré).
+* Publication nmcp AUTOMATIC bundle `fb26ae19`, propagation repo1 200 (metadata 0.0.229) ; CI verte `49559459416`.
+* `buildSrc` actuator retiré (`8fe4f99`). Rapport `.agents/sessions/421-catalogue-0.0.229-conventions-0.0.32.adoc`.
