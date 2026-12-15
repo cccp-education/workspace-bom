@@ -1,0 +1,20 @@
+= Rapport de session 420 — catalogue `0.0.228` (`bakery-plugin 0.0.82`)
+:session: 420
+:date: 2026-12-15
+:statut: CLOSE
+:epic: MEM-CAT — release consommateur (SS-7-4 pass `seo`)
+
+== Livré
+
+* `workspace-bom = 0.0.228`, `bakery-plugin = 0.0.82` (pass `seo` :
+  sitemap + robots data-driven).
+* Projection Central régénérée (`generateCentralCatalogue`) ; commit `3863f26`.
+* Publication nmcp **AUTOMATIC** bundle `c6557747-a83d-4213-830f-6b90ca9350c2` ;
+  propagation repo1 **200** (BOM + catalogue).
+
+== Suite
+
+* bakery `0.0.82` Central + Portal, tag `v0.0.82` ; adoption cheroliv S-132
+  (`seo` = 0 changed/44, 7 passes à 0) ; runner `0.0.228`.
+* Couverture d'apparence complète (8 surfaces) ; reste retrait complet des
+  appliers (SS-7-8).
