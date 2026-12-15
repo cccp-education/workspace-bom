@@ -1,0 +1,18 @@
+= Rapport de session 413 — catalogue `0.0.219` (`bakery-plugin 0.0.76`)
+:session: 413
+:date: 2026-12-15
+:statut: CLOSE
+:epic: MEM-CAT — release consommateur (CHE-DEPLOY-MINCE)
+
+== Livré
+
+* `workspace-bom = 0.0.219`, `bakery-plugin = 0.0.76` (domaine `bakery.i18n.deploy`).
+* Projection Central régénérée ; `verifyCatalogueChannels` + `verifyBomChannel` OK.
+* Commit `b82c704` ; CI `runAllTests` verte `49475115929`.
+* Publication nmcp AUTOMATIC bundle `527af9ac-91bd-4171-9cf7-0afcc74c29df` ;
+  propagation repo1 200 (BOM + catalogue).
+
+== Suite
+
+Bakery `0.0.76` publié (Central `0a0a15a9` + Portal, tag `v0.0.76`) ; runner
+`0.0.219`. Adoption cheroliv `DeploymentContract` mince (S-124).
