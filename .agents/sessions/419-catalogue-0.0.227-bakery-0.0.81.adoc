@@ -1,0 +1,19 @@
+= Rapport de session 419 — catalogue `0.0.227` (`bakery-plugin 0.0.81`)
+:session: 419
+:date: 2026-12-15
+:statut: CLOSE
+:epic: MEM-CAT — release consommateur (SS-7-4 chromeSurfaces)
+
+== Livré
+
+* `workspace-bom = 0.0.227`, `bakery-plugin = 0.0.81` (passe `chromeSurfaces`,
+  chrome×6 data-driven).
+* Projection Central régénérée (`generateCentralCatalogue`) ; commit `d2abf87`.
+* Publication nmcp **AUTOMATIC** bundle `569120bf-2572-4d31-bc83-431af5b0bd8b` ;
+  propagation repo1 **200** (BOM + catalogue).
+
+== Suite
+
+* bakery `0.0.81` Central `4188a345` + Portal, tag `v0.0.81`.
+* Adoption cheroliv S-131 : 8 surfaces, parité byte-identique
+  (`chromeSurfaces` = 0 changed/264) ; runner `0.0.227`.

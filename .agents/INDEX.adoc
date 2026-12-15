@@ -2,6 +2,7 @@
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
+_Derniere mise a jour_ : 2026-12-15 — session **S-419** — **catalogue `0.0.227`** (`bakery-plugin 0.0.81`, SS-7-4 `chromeSurfaces`) : `workspace-bom = 0.0.227`, projection Central régénérée, Central AUTOMATIC bundle `569120bf`, propagation repo1 200 (BOM + catalogue) ; commit `d2abf87`. Rapport `.agents/sessions/419-catalogue-0.0.227-bakery-0.0.81.adoc`._
 _Derniere mise a jour_ : 2026-12-15 — session **S-417** — **catalogue `0.0.224`** (`bakery-plugin 0.0.80`, SS-7-4 socle du pipeline d'apparence) : `workspace-bom = 0.0.224`, projection Central régénérée, Central AUTOMATIC bundle `80d63185`, propagation repo1 200 (BOM + catalogue) ; commit `1cde6db`. Rapport `.agents/sessions/417-catalogue-0.0.224-bakery-0.0.80.adoc`._
 _Derniere mise a jour_ : 2026-12-14 — session **S-411** — **catalogue `0.0.217`** (`bakery-plugin 0.0.74`, US-9g partie 2) : Central AUTOMATIC bundle `e55848cf`, propagation repo1 200 (~12 min) ; garde N0 dérivée verte ; commit `5cd021b`. Rapport `.agents/sessions/411-catalogue-0.0.217-bakery-0.0.74.adoc`._
 _Derniere mise a jour_ : 2026-12-14 — session **S-410** — **catalogue `0.0.216`** (`bakery-plugin 0.0.73`, US-9g partie 1) : `workspace-bom = 0.0.216`, Central AUTOMATIC bundle `df2cdc63`, propagation repo1 200 ; garde N0 dérivée verte ; commit `6f2b327`. Rapport `.agents/sessions/410-catalogue-0.0.216-bakery-0.0.73.adoc`._
