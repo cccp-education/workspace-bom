@@ -1,0 +1,72 @@
+= Session 423 — Cadrages transverses GBL-017 / GBL-018 / GBL-019
+:session: 423
+:date: 2026-12-16
+:epic: GBL-017 (`MEM-SOURCE-LOOP`), GBL-019 (`MEM-SMOKE-LIVRABLE`), GBL-018 (`CNV-20`, ABIDJAN)
+:statut: ✅ cadrages livrés (gouvernance pure, zéro code, zéro publication)
+
+== Contexte
+
+Demande pilote : « que manque-t-il dans notre boucle de dev ? » Puis arbitrages
+successifs : cadence de release soumise à la publication, tâches de gouvernance
+recopiées par borough, puis angle mort « CI vert / livrable cassé ». Trois EPICs
+transverses sont nés de cette revue, ordonnés :
+
+1. **GBL-017** — découpler la boucle de développement de la publication
+   (substitution par source, provenance, train).
+2. **GBL-018** — factoriser les gardes de gouvernance dans `conventions`
+   (`CNV-20`, même principe logique N0 / donnée au borough).
+3. **GBL-019** — smoke de livrable : fermer `USAGE` et `SIGNAL`.
+
+== Constats mesurés (journal)
+
+* **Cadence** : 86 versions de catalogue en 14 jours (`0.0.144` → `0.0.230`,
+  ≈ 6,1/j) ; ≈ 18 des 24 sessions `S-399`→`S-422` sont des bumps/publications ;
+  latence de propagation `> 30 min` (S-397c). Trois incidents *stale*
+  (codebase 0.0.16 sans `pages`, POM capsule → BOM 0.0.43, course `mavenLocal`).
+* **Duplication** : `*PluginPublicationTest` ≥ 8 copies, caractérisation de POM
+  ≥ 2, bloc `settings.gradle.kts` **57**, shards Cucumber **5**, dérivation de
+  version sur tous les N2.
+* **Angle mort** : six incidents « CI vert, livrable cassé » (S-220, S-100,
+  S-031, S-272, CAP-AUDIO/CAP-MP4, `plan.json` jamais exécuté).
+
+== Fait
+
+* **GBL-017** (`MEM-SOURCE-LOOP`, cadrage `CADRAGE_EPIC_GBL_017_BOUCLE_DEV_SOURCE.adoc`,
+  **rev 2**) : 13 décisions ; `sources.yml`/`sources.lock.yml` propriété de
+  `workspace-bom` ; parapluie composite **généré** (fermeture transitive,
+  `excludeGroup("education.cccp")` structurel) ; garde
+  `verifyNoPublicationInIntegrationMode` ; `surface.txt` + règle de non-bump ;
+  train de release.
+  **§15** : contrat de tâches Gradle (`workspaceAffected`/`Composite`/`Manifest`/
+  `Guards`/`Integration`/`Lock`/`Train`/`TrainResume`), bootstrap par
+  `build/workspace-composite` + `-I workspace-init.gradle.kts`, cache
+  `@CacheableTask` + `@OutputFile`, sonde de propagation unique, reprise
+  idempotente. **8 US ≈ 31 pts** (US-2 scindée en 2/2b).
+* **GBL-018** (`CNV-20`, owner ABIDJAN, cadrage
+  `conventions-plugin/.agents/CADRAGE_EPIC_CNV_20_GUARD_FACTORISATION.adoc`) :
+  3 vagues, **8 US ≈ 22 pts** ; V1 immédiate (`verifyPublishedPin`,
+  `verifyPublishedPom`, `printNextVersion`), V2 après GBL-017-2b/3, V3 verrou.
+  Distinct de `CNV-19` (dont `US-19.6` était CADUQUE au ROI).
+* **GBL-019** (`MEM-SMOKE-LIVRABLE`, cadrage `CADRAGE_EPIC_GBL_019_SMOKE_LIVRABLE.adoc`) :
+  9 décisions, propriétés d'usage par borough, anti-faux-vert, **8 US ≈ 23 pts** ;
+  3 pilotes (`document`, `capsule`, `codex`).
+* Backlogs synchronisés (racine, MEMPHIS, conventions), INDEX (roadmaps), 2
+  entrées d'historique. Amendement **GBL-017 D13** (aucune garde ad-hoc dans le
+  parapluie) et reclassement de `GBL-017-4`.
+
+== Preuves
+
+* `Asciidoctor.load_file` : 0 erreur / 0 warning sur tous les documents touchés
+  (dont `workspace-bom/.agents/INDEX.adoc` **réparé** : une table sans `|===`
+  d'ouverture, un délimiteur orphelin, un en-tête dupliqué, un `||` non échappé
+  — 5 sections réalignées, `MEM-SOURCE-LOOP` désormais rendu dans la Roadmap).
+* Gouvernance pure : zéro code, zéro test, zéro publication.
+
+== Reste
+
+* **GBL-017** : US-1 (manifeste + lock + gardes) — prochaine session.
+* **GBL-018/CNV-20** : V1 (US-1/2/3) exécutable en parallèle de GBL-017-1.
+* **GBL-019** : US-1 **livrée en code** côté `conventions-gradle` (session 074,
+  preuve CI au push) ; puis pilotes.
+* Publication : aucune dans cette session (le train n'existe pas encore, et
+  aucun artefact n'a changé).

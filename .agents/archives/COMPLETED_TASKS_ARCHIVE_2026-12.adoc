@@ -226,3 +226,19 @@ propagation repo1 200). Garde N0 `PlatformCatalogAlignmentTest` réalignée.
 * `workspace-bom 0.0.228 → 0.0.229`, `conventions-plugin 0.0.29 → 0.0.32`, 10 contrats N0 `0.0.31 → 0.0.32` (central régénéré).
 * Publication nmcp AUTOMATIC bundle `fb26ae19`, propagation repo1 200 (metadata 0.0.229) ; CI verte `49559459416`.
 * `buildSrc` actuator retiré (`8fe4f99`). Rapport `.agents/sessions/421-catalogue-0.0.229-conventions-0.0.32.adoc`.
+
+== Session 423 — 2026-12-16 — cadrages GBL-017 (rev 2), GBL-018/CNV-20, GBL-019
+
+=== Fait
+* **GBL-017** (`MEM-SOURCE-LOOP`) cadré en rev 2 : 13 décisions, contrat de
+  tâches Gradle §15, 8 US ≈ 31 pts. Amendement D13 (aucune garde ad-hoc dans le
+  parapluie).
+* **GBL-018** (`CNV-20`, ABIDJAN) cadré : 3 vagues, 8 US ≈ 22 pts.
+* **GBL-019** (`MEM-SMOKE-LIVRABLE`) cadré : 9 décisions, propriétés d'usage par
+  borough, 8 US ≈ 23 pts.
+* INDEX réparé (5 sections de tables réalignées) ; backlogs et roadmaps
+  synchronisés.
+
+=== Motif
+Les trois cadrages sont clos ; l'archivage évite qu'ils réapparaissent comme
+« à faire » dans les prochaines ouvertures de session.

@@ -2,6 +2,7 @@
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
+_Derniere mise a jour_ : 2026-12-16 — session **S-423** — **cadrages transverses GBL-017 / GBL-018 / GBL-019** (gouvernance pure, zéro code, zéro publication) : 3 EPICs, 23 US, ~76 pts. `MEM-SOURCE-LOOP` (GBL-017, rev 2 avec contrat de tâches Gradle §15), `MEM-SMOKE-LIVRABLE` (GBL-019), `CNV-20` (GBL-018, ABIDJAN). INDEX réparé (table « Sessions Recentes » sans ouverture + `||` non échappé → 5 sections réalignées). Rapports `.agents/sessions/423-gbl-017-018-019-cadrages.adoc`.
 _Derniere mise a jour_ : 2026-12-15 — session **S-422** — **catalogue `0.0.230`** (`bakery-plugin 0.0.83`, SS-7-5 `verifyBaked*`) : `workspace-bom = 0.0.230`, projection Central régénérée, propagation repo1 200 (BOM + catalogue) ; commit `095ce50`. Rapport `.agents/sessions/422-catalogue-0.0.230-bakery-0.0.83.adoc`._
 _Derniere mise a jour_ : 2026-12-15 — session **S-420** — **catalogue `0.0.228`** (`bakery-plugin 0.0.82`, SS-7-4 pass `seo`) : `workspace-bom = 0.0.228`, projection Central régénérée, Central AUTOMATIC bundle `c6557747`, propagation repo1 200 (BOM + catalogue) ; commit `3863f26`. Rapport `.agents/sessions/420-catalogue-0.0.228-bakery-0.0.82.adoc`._
 _Derniere mise a jour_ : 2026-12-15 — session **S-419** — **catalogue `0.0.227`** (`bakery-plugin 0.0.81`, SS-7-4 `chromeSurfaces`) : `workspace-bom = 0.0.227`, projection Central régénérée, Central AUTOMATIC bundle `569120bf`, propagation repo1 200 (BOM + catalogue) ; commit `d2abf87`. Rapport `.agents/sessions/419-catalogue-0.0.227-bakery-0.0.81.adoc`._
@@ -208,11 +209,13 @@ _Session en cours_ : —
 '''
 
 == Sessions Recentes
+| # | Date | Type | Sujet | Score
+|===
 | S-337 | 2026-11-01 | refactor DDD/FP + release DAG | **`XF-FP-3` TERMINÉ (3/3)** — **XF-FP3-3** capacité `TracedArticleTranslator` (fin du downcast, types publics, 2 tests) ; **XF-FP3-2** diagnostics du livre persistés (`BookValidationReports` par langue, seulement si findings) + seam `onPageTrace` sans état + `TranslatedBook` **mémoïsé** (fin de la double traduction des livres illustrés), 3 tests ; RED par compilation ×2. **Release** : BOM/catalog `0.0.120` → `document-plugin 0.0.28` → `bakery 0.0.120` (repo1 200 aux 3 maillons). CI code `41355439684` ✅. | 9/10 |
 
 | S-336 | 2026-11-01 | adoption lint (fin) | **`LINT-ADOPT-13` ✅ — `MEM-LINT-ADOPTION` TERMINÉ** : **1 748 violations → 0** (academy 645, dashboard 477, jhipster 394, api-key-pool 232), `.editorconfig` + `build.lint` 0.0.7 ; gate **gratuit** pour academy (4 tâches ktlint vues dans le log CI), **3 `lint.yml`** minimaux pour les autres (sans masquage, leçon S-335) ; `magic-stick` CADUQUE (0 Kotlin) ; 1 warning réel corrigé. CI `41351978322`/`41351986527`/`41351988639`/`41351987207` ✅. | 9/10 |
 
-| S-335 | 2026-11-01 | CI (P0) + release DAG | **`MEM-CI-GATE` : le gate N0 ne masque plus les échecs** — `set -eo pipefail` dans le `bash -c` parallèle (le `echo` final rendait le shell exit 0), garde `N0ContractsGateTest` (errexit + pas de `|| true`) et garde catalogue réparée (`agent-contracts 0.0.4`) ; RED prouvé, CI `41344806846` ✅ (N0 exécute réellement les gardes). **`PUB-3.13`** : BOM/catalog **0.0.119** (`b9bc83e1`) → `document-plugin **0.0.27**` (`c54a3c5f`) → `bakery` `0.0.119` (`document-plugin:0.0.27 by constraint`). Prochain delta document = 0.0.28. | 9/10 |
+| S-335 | 2026-11-01 | CI (P0) + release DAG | **`MEM-CI-GATE` : le gate N0 ne masque plus les échecs** — `set -eo pipefail` dans le `bash -c` parallèle (le `echo` final rendait le shell exit 0), garde `N0ContractsGateTest` (errexit + pas de `\|\| true`) et garde catalogue réparée (`agent-contracts 0.0.4`) ; RED prouvé, CI `41344806846` ✅ (N0 exécute réellement les gardes). **`PUB-3.13`** : BOM/catalog **0.0.119** (`b9bc83e1`) → `document-plugin **0.0.27**` (`c54a3c5f`) → `bakery` `0.0.119` (`document-plugin:0.0.27 by constraint`). Prochain delta document = 0.0.28. | 9/10 |
 
 | S-334 | 2026-11-01 | refactor DDD/FP | **`XF-FP3-1` ✅ — `DocumentTranslator` sans état** : `TranslationTrace` immuable retournée (3 entrées `…Outcome`), fin du champ ambient `currentTopLevelIndex`, `ContentTranslationService` propriétaire de son accumulateur (`ConcurrentLinkedQueue`, `drain…` conservé), `BatchDocumentTranslator` lit la trace. RED par compilation (2 prod + 5 test/BDD), **+4 tests** (2 passes sans fuite, admonition imbriquée, parallélisme 8/8). `8f55131`+`08a4915`, CI `41337263152`. Retrait d'API sans consommateur → `PUB-3.13` (document 0.0.27). | 9/10 |
 
@@ -241,10 +244,7 @@ _Session en cours_ : —
 | S-322 | 2026-11-01 | refactor + test design | **XB-FP : seam plantuml ✅ + tests purs (slider) ✅ + découplage source set ✅** — `KnowledgeGraphParser.parseEither` (`999a15d`, CI `41262059987`) ; `TaskDescriptionsI18nCatalogTest` matrice pure 24 clés × 10 langues + 1 smoke (`09c1ea7`, CI `41262144762`) ; source set `sharedTest`, shards BDD sans `compileFunctionalTestKotlin` (`04c018aa`, CI bakery `41262327823`/`41262327798`, preuve `--dry-run`). Reste XB-FP-6 bakery/graphify + mesure TestKit isolée. | 9/10 |
 
 
-|===
 | S-321 | 2026-11-01 | build + ci | **XB-FP-7 (1/2) : home TestKit hors `build/` + caché** — `org.gradle.testkit.dir = ~/.gradle-testkit` (bakery `926c1147`), `~/.gradle-testkit` dans le cache commun (`18345ad`). Mesure non concluante (run `41261199696` 8m34s contaminé par la CI bakery concurrente ; référence isolée S-320 = 5m12s). Reste : `XB-FP-6`, découplage source set, seam plantuml (autorisation tests requise). | 8/10 |
-
-| # | Date | Type | Sujet | Score
 
 | S-320 | 2026-11-01 | refactor + deps + ci | **XB-FP : adoption Arrow aux seams + Arrow 2.3.0 + BOM officiel `arrow-stack`**. Correction de cap (adoption, pas suppression) : reverts `a941593`/`a8e719a`/`6a29244`, `arrow-fx` restauré (`13d405b`). `workspace-bom` importe `io.arrow-kt:arrow-stack:2.3.0` (POM `<type>pom</type><scope>import</scope>` vérifié), BOM/catalog `0.0.117` (bundle `ea8bc702`, repo1 200 ×2). **XB-FP-1 mesuré isolé : 5m12s** (run `41257127568`, 21 jobs, coverage 63 s). **XB-FP-3** bakery `8ed6d84d`/`2953f951` ; **XB-FP-4** planner `4d8db65`/`5013280` ; **XB-FP-5** codebase `b30c232`/`0b8b9b0` + readme `67fceac`, plantuml seam différé. CI vertes bakery/codebase/readme/slider/plantuml. | 9/10 |
 
@@ -276,6 +276,7 @@ _Session en cours_ : —
 
 | S-216 | 2026-09-17 | pub/ops | **BOM/catalog 0.0.44 + graphify-plugin 0.0.4** — Demande dérivée (graphify S-027 : publier 0.0.4 exige le bump MEMPHIS, version dérivée du catalogue). *Baseline rouge à HEAD réparée* : `PlatformCatalogAlignmentTest` épinglait workspace-bom 0.0.36 (vs toml 0.0.43) et i18n-contracts 0.0.2 (vs toml 0.0.4, dérive S-217 LANG-22) → réalignées (piège #10). Toml : workspace-bom 0.0.43→0.0.44, graphify-plugin 0.0.3→0.0.4. Gates `contracts.catalog.*` VERT + mavenLocal VERT. Publication Central bundle `dbe3ef8e` (AUTOMATIC, repo1 HTTP 200), toml Central vérifié. Dette : gouvernance INDEX/HISTORY s'arrête à S-215 (releases 0.0.35→0.0.43 non tracées). | 10/10 |
 
+|===
 |===
 | # | Date | Type | Sujet | Score
 
@@ -382,6 +383,8 @@ _Session en cours_ : —
 | MEM-LINT-GATE | **Dette ktlint préexistante** (découverte S-323) — `ktlintCheck` rouge à HEAD chez bakery : 32 violations / 19 fichiers ; `check` jamais exécuté par le CI du borough | ✅ TERMINÉ S-324 (LINT-1/2/3) — dette résorbée, step `Lint (ktlint)` dans le job `unit` + garde de test | P2
 | MEM-LINT-ADOPTION | **Analyse statique pour tous les boroughs** — la convention `build.lint` n'était appliquée que par bakery + conventions ; ≈ 2 900 `.kt` sans gate sur 22 boroughs (audit S-325). 10 boroughs adoptés S-325→S-327 ; reste `LINT-ADOPT-13` (sans CI, différé) | 🟢 US-0→US-12 ✅ (S-325→S-327) — doc `CADRAGE_EPIC_MEM_LINT_ADOPTION.adoc` | P2
 | PUB | Publication Maven Central + Plugin Portal | 🔄 EN COURS (BOM 0.0.44 + catalog 0.0.44 + graphify 0.0.4 + dashboard 0.0.1 publiés ; 8 contrats N0 ; agent-contracts 0.0.3) | P0
+| MEM-SMOKE-LIVRABLE | **Smoke de livrable (GBL-019)** — la boucle s'arrête au build : `USAGE` et `SIGNAL` manquent, et le CI peut être vert avec un livrable cassé (S-220/S-031/S-272). Un smoke par borough : artefact final, **fixture réelle réduite** (avec un défaut du domaine), **LLM factice + binaires réels**, **propriété d'usage** (pages, durée, résolution, piste audio, EPUB VALID, jointure, plan exécuté) ; `report.json` → ALGER + SHA du lock. Mécanique N0 (`smokeTest` `@Tag("smoke")` exclue de `check`, patron `unitOllama`), assertion au borough ; 3 pilotes `document`/`capsule`/`codex` ; non bloquant puis promotion après 2 semaines vertes | CADRÉ (US-0 ✅ 2026-12-16) — 8 US ≈ 23 pts, US-1 bloquante (`conventions-gradle`) | P0
+| MEM-SOURCE-LOOP | **Boucle de dev découplée de la publication (GBL-017)** — substitution par source `includeBuild` (agnostique de la version → tue le stale) + train de release ; `sources.yml`/`sources.lock.yml`/`release.lock.yml` dans `workspace-bom`, parapluie composite généré (fermeture transitive), `excludeGroup("education.cccp")` structurel, `surface.txt` + règle de non-bump. Mesure : 86 versions de catalogue / 14 j, ≈ 18/24 sessions = bumps, latence > 30 min, 3 incidents *stale* | 🟡 CADRÉ (US-0 ✅ 2026-12-16, rev 2) — 8 US ~31 pts, ≈ 6 sessions, pilote `codebase`→`codex`, contrat de tâches §15 (`workspaceComposite`/`Guards`/`Integration`/`Train`) ; cadrage racine `CADRAGE_EPIC_GBL_017_BOUCLE_DEV_SOURCE.adoc` | P0
 |===
 
 == Publications Maven Central — Historique complet

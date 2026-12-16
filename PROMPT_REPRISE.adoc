@@ -1,9 +1,36 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 421
-:date: 2026-12-15
-:etat: ✅ S-421 — catalogue/BOM **0.0.229** publié Central (bundle `fb26ae19`, repo1 POM+catalogue 200, metadata 0.0.229) : 10 contrats N0 adoptent `conventions-plugin 0.0.32` + catalogue `conventions-plugin 0.0.32` ; CI verte `49559459416` (EPIC BOM-PROPAGATION rollout ; `buildSrc` actuator retiré `8fe4f99`).
-:etat_precedent: S-409 dette N0 résorbée — `PlatformCatalogAlignmentTest` à pins dérivés (zéro version en dur) + gardes catalogue/BOM **cache-compatibles** (`buildSrc` + tâches typées) + **garde CI store/reuse** ; CI verte `49266051856`.
-:epic_suivant: suivre les prochains catalogues/BOM ; aucun EPIC feature ouvert.
+:session: 424
+:date: 2026-12-16
+:etat: ✅ S-423 — **cadrages transverses GBL-017 (rev 2) / GBL-018 / GBL-019** : 3 EPICs, 23 US, ~76 pts ; `MEM-SOURCE-LOOP` (GBL-017, contrat de tâches Gradle §15), `MEM-SMOKE-LIVRABLE` (GBL-019), `CNV-20` (GBL-018, ABIDJAN) ; INDEX réparé ; zéro code, zéro publication.
+:etat_precedent: ✅ S-421 — catalogue/BOM **0.0.229** publié Central (bundle `fb26ae19`) : 10 contrats N0 adoptent `conventions-plugin 0.0.32` ; CI verte `49559459416`.
+:epic_actif: `MEM-SOURCE-LOOP` (GBL-017) — US-1 suivante ; `MEM-SMOKE-LIVRABLE` (GBL-019) — US-1 livrée côté `conventions-gradle` (preuve CI) ; `CNV-20` V1 parallélisable
+:epic_suivant: GBL-017-1 (`sources.yml` + `sources.lock.yml` + `verifySourceManifest`/`verifySourceRefsPinned`) ; puis GBL-017-2 (générateur) / 2b (exécution + pilote `codebase`→`codex`)
+
+== Session 423 — cadrages transverses GBL-017 / GBL-018 / GBL-019 (2026-12-16)
+
+* **GBL-017** (`MEM-SOURCE-LOOP`, rev 2) : découpler la boucle de la publication —
+  substitution par source `includeBuild` (agnostique de la version → tue le
+  *stale*), `sources.yml`/`sources.lock.yml` (provenance + base de diff),
+  parapluie composite **généré**, `excludeGroup("education.cccp")` structurel,
+  `surface.txt` + règle de non-bump, train de release. **§15** : contrat de tâches
+  Gradle (`workspaceAffected`/`Composite`/`Manifest`/`Guards`/`Integration`/
+  `Lock`/`Train`/`TrainResume`), cache `@CacheableTask` + `@OutputFile`, sonde
+  unique, reprise idempotente. 8 US ≈ 31 pts.
+* **GBL-018** (`CNV-20`, ABIDJAN) : factorisation des gardes de gouvernance
+  (pin ≥ 8 copies, POM ≥ 2, settings 57, shards Cucumber 5), *logique en N0 /
+  donnée au borough*, 3 vagues (V1 immédiate), 8 US ≈ 22 pts.
+* **GBL-019** (`MEM-SMOKE-LIVRABLE`) : la boucle s'arrête au build ; un smoke par
+  borough (fixture réelle réduite + LLM factice + binaires réels + **propriété
+  d'usage**), `report.json` → ALGER, 8 US ≈ 23 pts, 3 pilotes.
+* Amendements : **GBL-017 D13** (aucune garde ad-hoc dans le parapluie),
+  `GBL-017-4` reclassée, `GBL-017-2` scindée 2/2b.
+* INDEX **réparé** : table « Sessions Recentes » sans `|===` d'ouverture,
+  délimiteur orphelin, en-tête dupliqué, `||` non échappé (S-335) → 5 sections
+  réalignées ; `MEM-SOURCE-LOOP` rendu dans la Roadmap.
+* Preuve : `Asciidoctor.load_file` 0 erreur / 0 warning (sauf
+  `SESSIONS_HISTORY.adoc`, défaut pré-existant : table historique unique avec
+  en-tête dupliqué — suivi séparé).
+* Rapport `.agents/sessions/423-gbl-017-018-019-cadrages.adoc`.
 
 == Session 421 — catalogue/BOM 0.0.229 (conventions-plugin 0.0.32) (2026-12-15)
 

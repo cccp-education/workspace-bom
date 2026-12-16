@@ -4,6 +4,8 @@
 :toc: left
 :sectnums:
 
+_Dernière mise à jour : 2026-12-16 (**EPIC `MEM-SMOKE-LIVRABLE` créé — smoke de livrable, GBL-019** : la boucle s'arrête au build ; `USAGE` et `SIGNAL` manquent. Un smoke par borough — artefact final, fixture réelle réduite, LLM factice + binaires réels, **propriété d'usage** — et un `report.json` qui alimente ALGER et porte le SHA du lock. Mécanique en N0 (convention), assertion au borough. 3 pilotes (`document`, `capsule`, `codex`), 8 US ≈ 23 pts. Cadrage racine `CADRAGE_EPIC_GBL_019_SMOKE_LIVRABLE.adoc`.)_
+_Dernière mise à jour : 2026-12-16 (**EPIC `MEM-SOURCE-LOOP` créé — boucle de dev découplée de la publication, GBL-017** : cadrage transverse (zéro code, zéro publication). La boucle de dev est soumise au temps de publication de Maven Central — **86 versions de catalogue en 14 jours** (`0.0.144`→`0.0.230`), ≈ 18 des 24 sessions `S-399→S-422` = bumps, latence > 30 min, 3 incidents *stale*. Le manifeste de provenance (`sources.yml`) et le lock (`sources.lock.yml`) deviennent la **propriété de `workspace-bom`** (même autorité que le catalogue) ; 9 gardes, 8 US ~31 pts (contrat de tâches §15). Cadrage racine `CADRAGE_EPIC_GBL_017_BOUCLE_DEV_SOURCE.adoc`.)_
 _Dernière mise à jour : 2026-12-15 (S-421 — **catalogue/BOM `0.0.229`** : 10 contrats N0 adoptent `conventions-plugin 0.0.32` + catalogue `conventions-plugin 0.0.32` (avant `0.0.29`) ; publication nmcp AUTOMATIC bundle `fb26ae19`, propagation repo1 POM + catalogue 200 (metadata `0.0.229`) ; CI verte `49559459416`. EPIC BOM-PROPAGATION rollout ; `buildSrc` actuator retiré `8fe4f99`.)_
 _Dernière mise à jour : 2026-12-14 (S-409 — **dette N0 résorbée** : `PlatformCatalogAlignmentTest` à **pins dérivés** (zéro version de release en dur : `workspace-bom` semver dérivé, `*-contracts` unique dérivé, `*-plugin` non vides/semver dérivés avec `v` JitPack toléré) et gardes `generateCentralCatalogue`/`verifyCatalogueChannels`/`verifyBomChannel` **compatibles Configuration Cache** (`buildSrc` : `catalogue.CatalogueProjection` + tâches typées). Les 3 tâches stockent puis réutilisent leur CC ; **garde CI** `matrix-coverage` « store + reuse » ; CI `runAllTests` verte `49266051856` (commits `3b2f728`, `1021375`). Aucun bump, aucune publication ; `asciidoc-kmp` reste opt-in. Rapport `.agents/sessions/409-debt-n0-cache-safe-derived-pins.adoc`.)_
 
@@ -54,6 +56,184 @@ _Dernière mise à jour (antérieure) : 2026-10-31 (S-318 — **backlog transver
 _Dernière mise à jour (antérieure) : 2026-10-31 (S-317 — **cache CI commun au dépôt** (`setup-common-cache`/`save-common-cache` + `setup-ollama` repris, `setup-gradle cache-disabled`) + **builds N0 testés en CI** (`n0-contracts` : foojay 0.9.0→0.10.0, `jvmToolchain(25)`, tests dérivés corrigés) + **EPIC MEM-CI-CONSISTENCY clos** (garde `verifyCrossBoroughPins` US-3/US-5, US-4 `?: ""` ×12, US-2 JDK 25 ×8 workflows) + **CI-1.4 ✅** (`llm-ollama`, `qwen3:0.6b`, 11466) + **MEM-3.5 ✅** (`i18n_contracts.feature` 9/9) + **PLT-DIAGRAM-OWNERSHIP clos** (déjà publié S-280) + **BOM/catalog 0.0.116** (bundle `f4ca1a51`, `vibecoding-contracts 0.0.1` ajouté). CI verte `41248941480` 24/24. Précédent S-307 : BOM/catalog 0.0.101 document 0.0.25 + bakery 0.0.28.)
 
 '''
+== 🟡 EPIC MEM-SMOKE-LIVRABLE — smoke de livrable (GBL-019) — US-0 ✅
+
+*Contexte* : GBL-017 optimise `code → build → intégration` ; les étages **USAGE**
+et **SIGNAL** n'existent pas. Le CI prouve « rien n'est cassé », pas « ça
+produit ». Classe d'échec mesurée dans le journal : `generateCompositeContext`
+jamais exécuté (S-220), `LlmOcrEngine` mort (S-100), HyperFrames **1 s** avec un
+test qui assertait `durée > 0` (S-031), `codebase 0.0.16` sans `pages` (S-272),
+`NoOp` processors validant le câblage (CAP-AUDIO/CAP-MP4), `plan.json` jamais
+exécuté.
+
+*Pourquoi MEMPHIS* : le smoke est transverse (un par borough), il produit le
+`report.json` qui alimente ALGER, et il porte le SHA du lock — trois choses qui
+appartiennent au socle N0/cross-borough. L'US-1 (convention) est hébergée par
+`conventions-gradle` (ABIDJAN), comme GBL-018.
+
+*Décisions (D1→D9)* : mécanique en N0 / assertion au borough ; aucune nouvelle
+source set (`@Tag("smoke")` exclu de `check`, patron `unitOllama` S-279) ; zéro
+réseau + LLM factice mais **binaires réels** ; **fixture sale obligatoire** ;
+assertion d'usage ; non bloquant puis promotion ; `report.json` unique (écrit
+même en échec) ; garde `verifySmokeCoverage` ; 3 pilotes.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Contenu | Pts | Statut
+
+| GBL-019-0
+| Cadrage (diagnostic, 9 décisions, propriétés par borough, anti-faux-vert,
+  KPIs, risques)
+| 2
+| ✅ (2026-12-16)
+
+| GBL-019-1
+| Convention : `smokeTest` (`includeTags("smoke")`, exclue de `check`),
+  `SmokeReport`/`DeliverableCheck`, `report.json`, `verifySmokeCoverage`
+| 4
+| 🟡 À FAIRE (bloquant)
+
+| GBL-019-2
+| Pilote `document` : fixture (1 image manquante), PDF pages + TOC, EPUB VALID
+| 3
+| 🟡 À FAIRE
+
+| GBL-019-3
+| Pilote `capsule` : fixture 3 diapos, `ffprobe` durée/résolution/audio, sous-titre
+| 3
+| 🟡 À FAIRE
+
+| GBL-019-4
+| Pilote `codex` : fixture 3 pages (1 `[ILLISIBLE]`), jointure page + doute
+| 3
+| 🟡 À FAIRE
+
+| GBL-019-5
+| `report.json` → métriques ALGER + SHA du lock
+| 2
+| 🟡 À FAIRE
+
+| GBL-019-6
+| Rollout `slider`, `hyperframes`, `bakery`, `planner`, `codebase`, `training`
+| 5
+| 🟡 À FAIRE
+
+| GBL-019-7
+| Promotion en requis sur `main` après 2 semaines vertes
+| 1
+| 🟡 À FAIRE
+|===
+
+*Total* : 8 US, **≈ 23 pts**. Ordre : `0` → `1` → `2`/`3`/`4` (parallèle) →
+`5` → `6` → `7`.
+
+*KPIs (30 j)* : boroughs avec smoke 0 → ≥ 3 (puis 9) ; incidents « vert mais
+cassé » ≥ 6 → **0** ; durée ≤ 5 min/borough ; coût LLM **0 €** ; `report.json`
+ingéré ; 2 semaines vertes avant promotion.
+
+*Aucune publication, aucun smoke dans `check` avant US-7.*
+
+== 🟡 EPIC MEM-SOURCE-LOOP — boucle de développement découplée de la publication (GBL-017) — US-0 ✅
+
+*Contexte* : la boucle de développement est **soumise au temps de publication**.
+Un correctif interne (même invisible du consommateur) déclenche bump
+`workspace-bom` → publication BOM → attente de propagation repo1 → repin →
+build → publication du consommateur → nouvelle attente. Mesure sur le journal
+réel : **86 versions de catalogue en 14 jours** (`0.0.144` du 2026-12-01 →
+`0.0.230` du 2026-12-15, ≈ **6,1/jour**), **≈ 18 des 24 sessions** `S-399→S-422`
+sont des bumps/publications de catalogue, latence `> 30 min` (S-397c), et
+**3 incidents *stale*** documentés : `codebase-plugin 0.0.16` publié avant
+`DocumentChunk.pages` → CI codex rouge (S-272) ; POM `capsule 0.0.3` importait
+`workspace-bom:0.0.43` (S-165) ; course `mavenLocal` inter-sessions (S-226).
+
+*Pourquoi MEMPHIS porte l'EPIC* : `workspace-bom` est le seul artefact N0 sans
+dépendance amont, déjà propriétaire du **catalogue** (source unique des versions)
+et des gardes cross-borough (`verifyCrossBoroughPins`, `PlatformCatalogAlignmentTest`).
+La **provenance** (`sources.yml`) et la **résolution** (`sources.lock.yml`)
+rejoignent le catalogue sous la même autorité : « de quoi le workspace est fait »
+= versions + provenance + lock. Aucune inversion de DAG (N0 ne dépend de rien).
+
+*Vision — deux phrases* : (1) **aucun build de consommateur ne compile jamais
+contre un artefact interne de Central** → substitution par source `includeBuild`
+(la substitution automatique Gradle est **agnostique de la version** : un pin
+`0.0.17` reçoit la source `0.0.18` sans repin) ; (2) **aucune publication n'est
+déclenchée par une US** → train planifié.
+
+*Décisions (D1→D12), gardes, KPIs, options écartées* : voir le cadrage racine
+`CADRAGE_EPIC_GBL_017_BOUCLE_DEV_SOURCE.adoc` (document unique de référence ;
+pas de duplication ici).
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Contenu | Pts | Statut
+
+| GBL-017-0
+| Cadrage (diagnostic, vision, 13 décisions, architecture, gardes, train, KPIs,
+  contrat de tâches §15)
+| 2
+| ✅ (2026-12-16)
+
+| GBL-017-1
+| `sources.yml` + `sources.lock.yml` + `layer` dans `workspace-bom` ;
+  `verifySourceManifest` + `verifySourceRefsPinned`
+| 5
+| 🟡 À FAIRE
+
+| GBL-017-2
+| **Générateur du parapluie** (`workspaceComposite`) : `settings.gradle.kts` +
+  `build.gradle.kts` + `workspace-init.gradle.kts` dans `build/workspace-composite/` ;
+  `ws` re-pointé sur l'arbre de travail + `excludeGroup("education.cccp")`
+| 4
+| 🟡 À FAIRE (générateur)
+
+| GBL-017-2b
+| **Exécution d'intégration** (`workspaceAffected`, `workspaceGuards`,
+  `workspaceIntegration`, cache + reprise) ; `verifyNoRemoteInternalResolution` +
+  `verifyNoPublicationInIntegrationMode` ; pilote `codebase`→`codex`
+| 4
+| 🟡 À FAIRE (pilote)
+
+| GBL-017-3
+| Fermeture transitive + base de diff + matrice CI ;
+  `verifyLayerMonotonicity` + `verifyDagAcyclic`
+| 5
+| 🟡 À FAIRE
+
+| GBL-017-4
+| `surface.txt` par artefact + `verifyBumpMatchesSurface` ; règle de bump écrite
+| 4
+| 🟡 À FAIRE
+
+| GBL-017-5
+| Train : `release.lock.yml`, tags, publication groupée, propagation unique,
+  `verifyTrainLockMatchesTags`
+| 5
+| 🟡 À FAIRE
+
+| GBL-017-6
+| Gouvernance : `AGENTS.adoc` (« une session ne publie jamais »), checklists,
+  KPIs à 30 jours
+| 2
+| 🟡 À FAIRE
+|===
+
+*Total* : 8 US, **≈ 31 pts**. Ordre : `0` → `1` → `2` (générateur) → `2b`
+(exécution + pilote) → `3` → `4` → `5` → `6` ; `US-4` parallélisable avec `US-3`,
+`US-2` avec `US-4`.
+
+*Contrat de tâches* (§15 du cadrage) : `workspaceAffected` · `workspaceComposite` ·
+`workspaceManifest` · `workspaceGuards` (seul point d'entrée de `check`) ·
+`workspaceIntegration` · `workspaceLock` · `workspaceTrain` · `workspaceTrainResume` ;
+gardes `@CacheableTask` + rapport `@OutputFile` (preuve UP-TO-DATE) ; train
+`mustRunAfter` par couche, sonde de propagation unique, reprise idempotente.
+
+*KPIs (30 jours)* : catalogue/jour ≈ 6,1 → **≤ 1** ; incidents stale/404 ≥ 3 →
+**0** ; sessions publiantes ≈ 18/24 → **0** ; wall-clock CI d'intégration
+≤ 6 min ; sessions sans publication → ≈ 100 %.
+
+*Aucune publication dans cet EPIC* tant que le train (US-5) n'existe pas ;
+`workspace-bom` reste publié par le flux actuel jusqu'à US-5.
+
 == ✅ EPIC MEM-CAT-ASCIIDOC-KERNEL — publier/cataloguer `asciidoc-kernel` (N1) — TERMINÉ (S-406)
 
 *Contexte* : nouveau N1 `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/`
@@ -110,8 +290,8 @@ leur exclusion du rollout « dépendances sûres » S-388).
 | US | Description | Pts | Statut
 | BUMP-KLG-0 | Cadrage + révision S-388 (cible = BOM courante) | 1 | ✅ S-388
 | BUMP-KLG-1 | N0 MEMPHIS : BOM `langchain4j 1.22.0` / `koog 1.3.0` | 3 | ✅ S-281
-| BUMP-KLG-2 | N1 codebase : `koog 1.0.0 → 1.3.0` + `check` | 3 | ✅ S-388 (codebase `c8960ca`) |
-| BUMP-KLG-3 | N2 : codex, planner, slider, plantuml, readme, jhipster, document (`langchain4j`/`beta`/`koog`) | 3 | ✅ S-388 (7 builds ; newpipe `mp3-organizer` pré-cassé hors scope) |
+| BUMP-KLG-2 | N1 codebase : `koog 1.0.0 → 1.3.0` + `check` | 3 | ✅ S-388 (codebase `c8960ca`)
+| BUMP-KLG-3 | N2 : codex, planner, slider, plantuml, readme, jhipster, document (`langchain4j`/`beta`/`koog`) | 3 | ✅ S-388 (7 builds ; newpipe `mp3-organizer` pré-cassé hors scope)
 | *Total* | | *10* |
 |===
 
@@ -449,9 +629,9 @@ par `|| true` / `|| echo` (sauf step `continue-on-error: true`, explicite).
 
 | CI-GATE-2.1 | `set -euo pipefail` dans le step « Mock test A/B + persistence » — les deux `bash -n` (contrôle de syntaxe) ne peuvent **pas** échouer le job aujourd'hui (dernière commande = `bash scripts/test-persistence-mock.sh`) | `magic-stick/.github/workflows/build.yml:83` | ✅ S-339 (`32e9459`) — + SIGPIPE évité (`gradle tasks` redirigé)
 | CI-GATE-2.2 | `set -euo pipefail` dans les 2 steps de traduction — dernière commande = **rapport** (`cat \| python3 … print`, `echo "… complete"`) : 12 et 43 commandes masquées | `office/.github/workflows/translate-i18n-content.yml:71` et `:91` | ✅ S-339 (`a8ed5a95`) — résilience par article conservée
-| CI-GATE-2.3 | `set -euo pipefail` sur les 4 steps de déploiement (`cp`/`rm` masqués jusqu'au `./gradlew` final) | `office/.github/workflows/deploy-{cccp-education,i18n-site,magic-stick,talaria}.yml` | ✅ S-341 (`31d00ebc`) — + `curl \| sh` de l'install Ollama (statut de `sh` = 0 sur téléchargement vide) ; `ls \| head` redirigé (SIGPIPE) ; dégradations S-049 conservées (`if`/`continue`) |
+| CI-GATE-2.3 | `set -euo pipefail` sur les 4 steps de déploiement (`cp`/`rm` masqués jusqu'au `./gradlew` final) | `office/.github/workflows/deploy-{cccp-education,i18n-site,magic-stick,talaria}.yml` | ✅ S-341 (`31d00ebc`) — + `curl \| sh` de l'install Ollama (statut de `sh` = 0 sur téléchargement vide) ; `ls \| head` redirigé (SIGPIPE) ; dégradations S-049 conservées (`if`/`continue`)
 | CI-GATE-2.4 | `set -euo pipefail` sur les 4 steps d'installation (`apt-get update` + `install`) et les 4 restants (P3 : `edster` ×4, `bakery` website) | `capsule-gradle` (2 workflows), `edster`, `bakery-gradle` | ✅ S-340 — `capsule` `545f3cb` (CI `41372348607` ✅ 25/25, step install ×25 SUCCESS), `bakery` `34258b7e` (CI `41372235984` + `41372236161` ✅), `edster` `a143fb7` (statique : `/.github/` gitignoré, seul le template `__codebase__` est tracké)
-| CI-GATE-2.5 | Répliquer `CiShellAudit` là où c'est structurel — `office` concentre 6 findings (seuil « à 2 » : extraction éligible en module utilitaire partagé, **pas** en contrat N0) | `office` (+ `capsule`, `magic-stick`) | ✅ S-341 (`39301e3`) — **décision pilote : pas de port** (split-brain + `office` sans build JVM). Une seule implémentation, rendue **exécutable à la demande** (`./gradlew ciShellGatesReport -PciRoot=<workspace>`, JavaExec sur le domaine testé : **0 finding / 68 fichiers**) + **exemption fine de R2** par marqueur explicite `# ci-shell:allow-swallow` (2 tests unitaires) |
+| CI-GATE-2.5 | Répliquer `CiShellAudit` là où c'est structurel — `office` concentre 6 findings (seuil « à 2 » : extraction éligible en module utilitaire partagé, **pas** en contrat N0) | `office` (+ `capsule`, `magic-stick`) | ✅ S-341 (`39301e3`) — **décision pilote : pas de port** (split-brain + `office` sans build JVM). Une seule implémentation, rendue **exécutable à la demande** (`./gradlew ciShellGatesReport -PciRoot=<workspace>`, JavaExec sur le domaine testé : **0 finding / 68 fichiers**) + **exemption fine de R2** par marqueur explicite `# ci-shell:allow-swallow` (2 tests unitaires)
 |===
 
 _Note_ : la neutralisation `validateFirebaseConfig || echo "non-fatal …"` de
@@ -703,9 +883,9 @@ compilation soldés par `MEM-WARN-FREE`. Déclencheur : CI `codex-gradle` S-236
 | US-4 | `plantuml` — F1 | 2 | ✅ S-251 · CI `43357880558`
 | US-5 | F2 lot A `buildDir` → `layout.buildDirectory` : `workspace-bom` 7, `conventions` 3, `codebase` 2, `bakery` 2, `codex` 1 | 15 | ✅ S-375 · mesuré `\bbuildDir\b` (hors `buildDirectory`) = **0** dans `foundry/public` (les pins utilisent `layout.buildDirectory`)
 | US-6 | F2 lot B : `slider` 4, `plantuml-api` 2, `jhipster` buildSrc 1 | 7 | ✅ S-375 · mesuré = **0**
-| US-7 | Gate `verifyNoDeprecatedBuildScripts` (F1/F2/F3) + fixtures + `check` | — | ✅ S-377/S-378 — code (conventions `DeprecatedBuildScriptAudit` + task + 8 tests) + **rollout** `conventions 0.0.26` (Central `b7e18a08` + Portal) + repin 36 fichiers/23 dépôts + catalogue `0.0.172` (repo1 200). **Vérifié actif** (S-379) : tâche enregistrée + câblée à `check` + BUILD SUCCESSFUL dans `document`, `bakery`, `codebase`. F1/F2/F3 = 0 |
-| US-8 | F3 `kotlinOptions` → `compilerOptions` (privé `edster-app`, conditionnel) | 3 | ✅ CADUQUE (S-388) — edster hors périmètre pilote (« sauf edster ») |
-| US-9 | F4 audit `resolvedConfiguration` (P3) | 2 | ✅ S-376 — audit : `codebase` (`validateDependencies` → `doLast`) et `bakery` (Saxon → `doFirst`) résolvent à l'**exécution**, pas au configuration time → pas une dépréciation, aucune migration |
+| US-7 | Gate `verifyNoDeprecatedBuildScripts` (F1/F2/F3) + fixtures + `check` | — | ✅ S-377/S-378 — code (conventions `DeprecatedBuildScriptAudit` + task + 8 tests) + **rollout** `conventions 0.0.26` (Central `b7e18a08` + Portal) + repin 36 fichiers/23 dépôts + catalogue `0.0.172` (repo1 200). **Vérifié actif** (S-379) : tâche enregistrée + câblée à `check` + BUILD SUCCESSFUL dans `document`, `bakery`, `codebase`. F1/F2/F3 = 0
+| US-8 | F3 `kotlinOptions` → `compilerOptions` (privé `edster-app`, conditionnel) | 3 | ✅ CADUQUE (S-388) — edster hors périmètre pilote (« sauf edster »)
+| US-9 | F4 audit `resolvedConfiguration` (P3) | 2 | ✅ S-376 — audit : `codebase` (`validateDependencies` → `doLast`) et `bakery` (Saxon → `doFirst`) résolvent à l'**exécution**, pas au configuration time → pas une dépréciation, aucune migration
 |===
 
 *Mesure statique 2026-11-13* : F1 = **26** (codex 11, academy 10, conventions 3,
