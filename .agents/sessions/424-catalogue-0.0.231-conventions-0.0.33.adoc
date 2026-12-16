@@ -1,0 +1,46 @@
+= Session 424 — Catalogue `0.0.231` (`conventions-plugin 0.0.33`) — GBL-019
+:session: 424
+:date: 2026-12-16
+:epic: GBL-019 (MEM-SMOKE-LIVRABLE) — support N0 des pilotes
+:statut: ✅ TERMINÉ (catalogue publié, CI verte)
+
+== Contexte
+
+La convention `education.cccp.build.smoke` est publiée en `0.0.33`
+(`conventions-gradle`, session 075 : Central `e03fcf6e`, Portal, tag `v0.0.33`,
+propagation repo1 200 sur les 6 markers). Les trois pilotes GBL-019
+(`document`, `capsule`, `codex`) doivent la consommer : le catalogue N0 doit
+déclarer la version **avant** que les consommateurs ne la pinnent (ordre DAG,
+le catalogue est la source unique de versions).
+
+== Fait
+
+* `gradle/libs.versions.toml` : `conventions-plugin = "0.0.32" → "0.0.33"`,
+  `workspace-bom = "0.0.230" → "0.0.231"`.
+* Projection Central régénérée (`generateCentralCatalogue`) :
+  `gradle/central/libs.versions.toml` (module `education.cccp.build:conventions-plugin`).
+* **Aucun pin en dur à réaligner** : `PlatformCatalogAlignmentTest` **dérive**
+  ses assertions du toml (MEM-CAT-1) — vérifié vert localement (exception
+  MEMPHIS autorisée) : `:agent-contracts:test --tests "contracts.catalog.*"` →
+  `BUILD SUCCESSFUL`.
+* Publication **Central** : `publishAggregationToCentralPortal --no-daemon` →
+  bundle **`f551e476-6145-4321-b800-8703e3b518f2`** (AUTOMATIC), BOM +
+  catalogue dans le même bundle (même commit, même tag logique).
+* Commit `23757e0` — `build(bom): 0.0.231 — conventions-plugin 0.0.33 (GBL-019 smoke)`.
+
+== Preuves
+
+* CI workspace-bom run **`49823293835`** (commit `23757e0`) : **success**
+  (`runAllTests`, ~5-11 min).
+* Propagation repo1 HTTP 200 : `education/cccp/workspace-bom/0.0.231/*.pom` et
+  `education/cccp/workspace-catalog/0.0.231/*.pom`.
+* Markers `conventions-plugin 0.0.33` (Portal + Central, 6 ids) : **200**.
+
+== Écart assumé
+
+* **GBL-017-1 non commencée.** Le budget de session a été consommé par la
+  release bloquante (`0.0.33`, qui conditionnait les 3 pilotes) et par les trois
+  pilotes eux-mêmes. `GBL-017-1` (`sources.yml`, `sources.lock.yml`, domaine pur
+  `SourceManifest`/`SourceLock`, gardes `verifySourceManifest` /
+  `verifySourceRefsPinned`) reste **intacte** : aucune ligne écrite, aucun
+  fichier créé. Idem `CNV-20 V1` (qui exigeait une release `0.0.34`).

@@ -1,9 +1,10 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 424
+:session: 425
 :date: 2026-12-16
-:etat: ✅ S-423 — **cadrages transverses GBL-017 (rev 2) / GBL-018 / GBL-019** : 3 EPICs, 23 US, ~76 pts ; `MEM-SOURCE-LOOP` (GBL-017, contrat de tâches Gradle §15), `MEM-SMOKE-LIVRABLE` (GBL-019), `CNV-20` (GBL-018, ABIDJAN) ; INDEX réparé ; zéro code, zéro publication.
+:etat: ✅ S-424 — **catalogue `0.0.231`** (`conventions-plugin 0.0.33`, support GBL-019) : Central bundle `f551e476`, propagation repo1 200 (BOM + catalogue), CI `49823293835` verte. GBL-017-1 **non commencée** (budget).
+:etat_precedent: ✅ S-423 — **cadrages transverses GBL-017 (rev 2) / GBL-018 / GBL-019** : 3 EPICs, 23 US, ~76 pts ; `MEM-SOURCE-LOOP` (GBL-017, contrat de tâches Gradle §15), `MEM-SMOKE-LIVRABLE` (GBL-019), `CNV-20` (GBL-018, ABIDJAN) ; INDEX réparé ; zéro code, zéro publication.
 :etat_precedent: ✅ S-421 — catalogue/BOM **0.0.229** publié Central (bundle `fb26ae19`) : 10 contrats N0 adoptent `conventions-plugin 0.0.32` ; CI verte `49559459416`.
-:epic_actif: `MEM-SOURCE-LOOP` (GBL-017) — US-1 suivante ; `MEM-SMOKE-LIVRABLE` (GBL-019) — US-1 livrée côté `conventions-gradle` (preuve CI) ; `CNV-20` V1 parallélisable
+:epic_actif: `MEM-SOURCE-LOOP` (GBL-017) — US-1 **non commencée** ; `MEM-SMOKE-LIVRABLE` (GBL-019) — US-1 publiée (`conventions 0.0.33`) + **US-2/US-3/US-4 livrées** (`document`, `capsule`, `codex`) ; `CNV-20` V1 non commencée
 :epic_suivant: GBL-017-1 (`sources.yml` + `sources.lock.yml` + `verifySourceManifest`/`verifySourceRefsPinned`) ; puis GBL-017-2 (générateur) / 2b (exécution + pilote `codebase`→`codex`)
 
 == Session 423 — cadrages transverses GBL-017 / GBL-018 / GBL-019 (2026-12-16)
