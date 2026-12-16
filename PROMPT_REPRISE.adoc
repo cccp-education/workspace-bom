@@ -1,4 +1,38 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 425
+:session: 427
 :date: 2026-12-16
-:etat: ✅ S-425 — catalogue/BOM **0.0.232** (`capsule-plugin 0.0.27`, suite PR #3 merged + release capsule 0.0.27) : Central bundle `d3daf592`, PUBLISHING ; CI `runAllTests` déclenchée.
+:etat: ✅ S-426 — **GBL-017-1** : `sources.yml` (27 artefacts) + `sources.lock.yml` + convention `education.cccp.build.sources` (Kotlin, N0) appliquée et résolue depuis Central ; catalogue/BOM `0.0.233` (conventions `0.0.34`) ; CI verte `49857943608`.
+:etat_precedent: ✅ S-425 — catalogue/BOM `0.0.232` (`capsule-plugin 0.0.27`, suite PR #3 capsule).
+:epic_actif: `MEM-SOURCE-LOOP` (GBL-017) — US-1 ✅, US-2 (générateur) suivante.
+:epic_suivant: GBL-017-2 (`workspaceComposite`) ; CNV-20 release `0.0.35` + catalogue `0.0.234` + adoption pilote ; GBL-019 US-5/6/7.
+
+== Reste immédiat
+
+1. Confirmer la propagation repo1 de `workspace-bom` / `workspace-catalog`
+   `0.0.233` (bundle `a5f2341b`, PUBLISHING à la clôture).
+2. **GBL-017-2** : générateur de parapluie `workspaceComposite` (settings +
+   `workspace-init.gradle.kts` dans `build/workspace-composite/`, `ws` re-pointé
+   sur l'arbre de travail, `excludeGroup("education.cccp")`). Puis US-2b
+   (`workspaceAffected`/`workspaceGuards`/`workspaceIntegration` + pilote
+   `codebase`→`codex`).
+3. **CNV-20** : release `conventions-plugin 0.0.35` (US-1 `verifyPublishedPin` et
+   US-3 `printNextVersion` sont dans `main`, postérieurs à `0.0.34`) + catalogue
+   `0.0.234` + **adoption pilote** (codex ou bakery) en supprimant la copie
+   `*PluginPublicationTest`.
+4. **GBL-019** : `report.json` → ALGER (US-5), rollout smoke (US-6), promotion
+   (US-7).
+
+== Cadrages actifs
+
+* `CADRAGE_EPIC_GBL_017_BOUCLE_DEV_SOURCE.adoc` (racine, rev 2) — contrat de tâches §15.
+* `CADRAGE_EPIC_GBL_019_SMOKE_LIVRABLE.adoc` (racine) — US-1 ✅ côté conventions,
+  3 pilotes ✅ (`document`, `capsule`, `codex`).
+* `conventions-plugin/.agents/CADRAGE_EPIC_CNV_20_GUARD_FACTORISATION.adoc` (GBL-018).
+
+== Règles dures
+
+* Local = Build, Tests = CI (exception MEMPHIS : tests locaux tolérés, la CI
+  reste la preuve).
+* Ne pas toucher `foundry/private/**`, `office/**`, `configuration/`.
+* Aucune version dans `sources.yml` (D2) ; refs du lock = SHA ou tag, jamais une
+  branche (D3).

@@ -4,6 +4,7 @@
 :toc: left
 :sectnums:
 
+_Dernière mise à jour : 2026-12-16 (S-426 — **GBL-017-1 livrée** : `sources.yml` (27 artefacts) + `sources.lock.yml` + convention `education.cccp.build.sources` (Kotlin, N0, `verifySourceManifest`/`verifySourceRefsPinned`) appliquée et résolue depuis Central ; prototype `buildSrc` Java supprimé ; catalogue/BOM `0.0.233` (bundle `a5f2341b`) ; CI verte `49857943608`.)_
 _Dernière mise à jour : 2026-12-16 (**EPIC `MEM-SMOKE-LIVRABLE` créé — smoke de livrable, GBL-019** : la boucle s'arrête au build ; `USAGE` et `SIGNAL` manquent. Un smoke par borough — artefact final, fixture réelle réduite, LLM factice + binaires réels, **propriété d'usage** — et un `report.json` qui alimente ALGER et porte le SHA du lock. Mécanique en N0 (convention), assertion au borough. 3 pilotes (`document`, `capsule`, `codex`), 8 US ≈ 23 pts. Cadrage racine `CADRAGE_EPIC_GBL_019_SMOKE_LIVRABLE.adoc`.)_
 _Dernière mise à jour : 2026-12-16 (**EPIC `MEM-SOURCE-LOOP` créé — boucle de dev découplée de la publication, GBL-017** : cadrage transverse (zéro code, zéro publication). La boucle de dev est soumise au temps de publication de Maven Central — **86 versions de catalogue en 14 jours** (`0.0.144`→`0.0.230`), ≈ 18 des 24 sessions `S-399→S-422` = bumps, latence > 30 min, 3 incidents *stale*. Le manifeste de provenance (`sources.yml`) et le lock (`sources.lock.yml`) deviennent la **propriété de `workspace-bom`** (même autorité que le catalogue) ; 9 gardes, 8 US ~31 pts (contrat de tâches §15). Cadrage racine `CADRAGE_EPIC_GBL_017_BOUCLE_DEV_SOURCE.adoc`.)_
 _Dernière mise à jour : 2026-12-15 (S-421 — **catalogue/BOM `0.0.229`** : 10 contrats N0 adoptent `conventions-plugin 0.0.32` + catalogue `conventions-plugin 0.0.32` (avant `0.0.29`) ; publication nmcp AUTOMATIC bundle `fb26ae19`, propagation repo1 POM + catalogue 200 (metadata `0.0.229`) ; CI verte `49559459416`. EPIC BOM-PROPAGATION rollout ; `buildSrc` actuator retiré `8fe4f99`.)_
@@ -177,7 +178,7 @@ pas de duplication ici).
 | `sources.yml` + `sources.lock.yml` + `layer` dans `workspace-bom` ;
   `verifySourceManifest` + `verifySourceRefsPinned`
 | 5
-| 🟡 À FAIRE
+| ✅ (S-426, via convention `education.cccp.build.sources` 0.0.34)
 
 | GBL-017-2
 | **Générateur du parapluie** (`workspaceComposite`) : `settings.gradle.kts` +
@@ -217,7 +218,7 @@ pas de duplication ici).
 | 🟡 À FAIRE
 |===
 
-*Total* : 8 US, **≈ 31 pts**. Ordre : `0` → `1` → `2` (générateur) → `2b`
+*Total* : 8 US, **≈ 31 pts** — `US-1` ✅ S-426 (convention `sources` appliquée). Ordre : `0` → `1` → `2` (générateur) → `2b`
 (exécution + pilote) → `3` → `4` → `5` → `6` ; `US-4` parallélisable avec `US-3`,
 `US-2` avec `US-4`.
 

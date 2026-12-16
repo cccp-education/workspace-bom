@@ -242,3 +242,17 @@ propagation repo1 200). Garde N0 `PlatformCatalogAlignmentTest` réalignée.
 === Motif
 Les trois cadrages sont clos ; l'archivage évite qu'ils réapparaissent comme
 « à faire » dans les prochaines ouvertures de session.
+
+== Session 426 — 2026-12-16 — GBL-017-1 : provenance manifest + lock
+
+=== Fait
+* `sources.yml` (27 artefacts, provenance seule) + `sources.lock.yml` (vide).
+* Convention N0 `education.cccp.build.sources` (Kotlin) appliquée par le build
+  racine : `verifySourceManifest` + `verifySourceRefsPinned` dans `check`.
+* Prototype `buildSrc` Java supprimé (correction pilote).
+* Catalogue/BOM `0.0.233` (conventions `0.0.34`), bundle Central `a5f2341b`.
+* CI `runAllTests` verte `49857943608`.
+
+=== Motif
+US-1 de GBL-017 livrée et prouvée en CI ; l'archivage évite qu'elle réapparaisse
+comme « à faire ».

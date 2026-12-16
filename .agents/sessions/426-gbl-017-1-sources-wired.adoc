@@ -1,0 +1,50 @@
+= Session 426 — GBL-017-1 : manifeste de provenance câblé (convention N0)
+:session: 426
+:date: 2026-12-16
+:epic: GBL-017 (`MEM-SOURCE-LOOP`) — US-1
+:statut: ✅ livré, CI verte ; catalogue `0.0.233` en propagation
+
+== Contexte
+
+US-1 de GBL-017 : le workspace doit pouvoir dire **d'où vient** chaque artefact
+interne (repo, sous-répertoire, couche, mode) et **quel commit** a été intégré,
+sans jamais mettre de version dans le manifeste (le catalogue reste la seule
+source de versions). Premier jet refusé par le pilote (Java dans `buildSrc`) ;
+la logique a été réécrite **en Kotlin** dans `conventions-gradle`
+(`education.cccp.build.sources`), les **données** restant ici.
+
+== Fait
+
+* **`sources.yml`** — 27 artefacts internes (10 contrats N0 + `conventions`,
+  `api-key-pool`, `graphify`, `codebase` N1, les kernels N1, les plugins N2),
+  champs `group`, `name`, `layer`, `repo`, `subdir`, `mode`. **Aucune version.**
+* **`sources.lock.yml`** — vide (`artifacts: {}`) jusqu'au premier run vert ;
+  l'absence de lock signifie « tout est affecté », jamais un repli sur `main`.
+* Prototype `buildSrc` (Java) **supprimé** (commit `fbede26`).
+* Le build racine applique `id("education.cccp.build.sources") version "0.0.34"`
+  et exécute `verifySourceManifest` + `verifySourceRefsPinned` dans `check`,
+  **résolus depuis Central** (pas de `mavenLocal` requis).
+* Catalogue/BOM **`0.0.232 → 0.0.233`**, `conventions-plugin 0.0.33 → 0.0.34`,
+  projection Central régénérée, publication nmcp AUTOMATIC bundle
+  `a5f2341b-65da-4ad1-bdec-51b1b5cf85b4`.
+
+== Preuves
+
+* Local (Local = Build) : `SOURCES OK: 27 internal artefacts`,
+  `SOURCES LOCK OK: 0 pinned source(s)`, `generateCentralCatalogue` VERT.
+* CI `runAllTests` **verte `49857943608`** (commit `2ef6d7b`).
+* `conventions-plugin 0.0.34` : repo1 200 (`education.cccp.build`) + marker
+  `education.cccp.build.sources` 200.
+
+== Hors périmètre de cette US
+
+* `sources.yml` n'est pas encore **consommé** : le générateur de parapluie
+  (US-2), la fermeture transitive (US-3) et le train (US-5) restent à faire.
+* Aucune publication de consommateur, aucun rollout.
+
+== Reste immédiat
+
+* Confirmer la propagation repo1 de `workspace-bom`/`workspace-catalog`
+  `0.0.233` (bundle PUBLISHING à la clôture).
+* GBL-017-2 (générateur `workspaceComposite`) — prochaine US.
+* CNV-20 : release `conventions 0.0.35` puis adoption pilote.

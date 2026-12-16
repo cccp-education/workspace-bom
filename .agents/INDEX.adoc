@@ -2,6 +2,7 @@
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
+_Derniere mise a jour_ : 2026-12-16 — session **S-426** — **GBL-017-1 livrée** : `sources.yml` (27 artefacts, provenance seule) + `sources.lock.yml`, convention `education.cccp.build.sources` (Kotlin, N0 : `verifySourceManifest` + `verifySourceRefsPinned`) appliquée et résolue depuis Central, prototype `buildSrc` Java supprimé ; catalogue/BOM `0.0.233` (conventions `0.0.34`, bundle `a5f2341b`) ; CI `runAllTests` verte `49857943608`.
 _Derniere mise a jour_ : 2026-12-16 — session **S-425** — **catalogue/BOM `0.0.232`** (`capsule-plugin 0.0.27`, suite PR #3 fusionnée + release capsule 0.0.27) : Central AUTOMATIC bundle `d3daf592`, propagation vérifiée, commit `a01e967`.
 _Derniere mise a jour_ : 2026-12-16 — session **S-424** — **catalogue `0.0.231`** (`conventions-plugin 0.0.33`, support des 3 pilotes GBL-019) : Central bundle `f551e476`, BOM + catalogue dans le même bundle, propagation repo1 200, CI `49823293835` **verte** ; `PlatformCatalogAlignmentTest` vert (pins dérivés du toml, rien à réaligner en dur). GBL-017-1 et CNV-20 V1 **non commencées** (budget).
 
