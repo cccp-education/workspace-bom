@@ -1,0 +1,35 @@
+= Session 425 — Catalogue/BOM 0.0.232 (capsule-plugin 0.0.27)
+:session: 425
+:date: 2026-12-16
+:epic: maintenance N0 (suite release capsule 0.0.27)
+:statut: ✅ publié (AUTOMATIC, PUBLISHING)
+
+== Contexte
+
+Suite de la fusion de la PR #3 `capsule-gradle` et de la release
+`capsule-plugin 0.0.27` (session capsule S-240). Le catalogue N0 doit déclarer
+l'artefact avant que les consommateurs puissent le résoudre.
+
+== Fait
+
+* `workspace-bom 0.0.231 → 0.0.232` ; `capsule-plugin 0.0.26 → 0.0.27`
+  (`gradle/libs.versions.toml`).
+* Projection Central régénérée (`generateCentralCatalogue`) :
+  `education.cccp:capsule-plugin:0.0.27`.
+* `publishToMavenLocal` (signé) puis **Central** nmcp AUTOMATIC, bundle
+  `d3daf592-6998-4e42-84c7-4bb0344f6542` (PUBLISHING au moment de la clôture).
+* Commit `a01e967`.
+
+== Preuves
+
+* `generateCentralCatalogue` OK ; `workspace-bom`/`workspace-catalog` `0.0.232`
+  déclarent `capsule-plugin 0.0.27`.
+* Bundle Central `d3daf592…` ; propagation repo1 vérifiée par polling.
+* CI `runAllTests` déclenchée par le push.
+
+== Reste
+
+* Confirmer propagation repo1 (`workspace-bom` + `workspace-catalog` 0.0.232) et
+  conclusion CI.
+* Issues capsule #4–#7 (LUFS, consommateur kotlin-stdlib, Chromium, template
+  Remotion) à traiter.

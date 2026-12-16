@@ -2,6 +2,7 @@
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
+_Derniere mise a jour_ : 2026-12-16 — session **S-425** — **catalogue/BOM `0.0.232`** (`capsule-plugin 0.0.27`, suite PR #3 fusionnée + release capsule 0.0.27) : Central AUTOMATIC bundle `d3daf592`, propagation vérifiée, commit `a01e967`.
 _Derniere mise a jour_ : 2026-12-16 — session **S-424** — **catalogue `0.0.231`** (`conventions-plugin 0.0.33`, support des 3 pilotes GBL-019) : Central bundle `f551e476`, BOM + catalogue dans le même bundle, propagation repo1 200, CI `49823293835` **verte** ; `PlatformCatalogAlignmentTest` vert (pins dérivés du toml, rien à réaligner en dur). GBL-017-1 et CNV-20 V1 **non commencées** (budget).
 
 _Derniere mise a jour (S-423)_ : 2026-12-16 — session **S-423** — **cadrages transverses GBL-017 / GBL-018 / GBL-019** (gouvernance pure, zéro code, zéro publication) : 3 EPICs, 23 US, ~76 pts. `MEM-SOURCE-LOOP` (GBL-017, rev 2 avec contrat de tâches Gradle §15), `MEM-SMOKE-LIVRABLE` (GBL-019), `CNV-20` (GBL-018, ABIDJAN). INDEX réparé (table « Sessions Recentes » sans ouverture + `||` non échappé → 5 sections réalignées). Rapports `.agents/sessions/423-gbl-017-018-019-cadrages.adoc`.
