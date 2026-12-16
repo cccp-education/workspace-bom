@@ -256,3 +256,13 @@ Les trois cadrages sont clos ; l'archivage évite qu'ils réapparaissent comme
 === Motif
 US-1 de GBL-017 livrée et prouvée en CI ; l'archivage évite qu'elle réapparaisse
 comme « à faire ».
+
+== Session 427 — 2026-12-16 — catalogue 0.0.234 (conventions 0.0.35)
+
+=== Fait
+* `workspace-bom 0.0.233 → 0.0.234`, `conventions-plugin 0.0.35`.
+* Projection Central régénérée ; gardes de provenance vertes.
+* Central nmcp AUTOMATIC ; commit `de8f98b` ; CI verte `49863785034` (rerun).
+
+=== Motif
+Servir `conventions 0.0.35` au workspace ; l'archivage évite un faux « à faire ».

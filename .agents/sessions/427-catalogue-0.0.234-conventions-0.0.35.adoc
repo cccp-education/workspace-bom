@@ -1,0 +1,28 @@
+= Session 427 — Catalogue/BOM 0.0.234 (conventions 0.0.35)
+:session: 427
+:date: 2026-12-16
+:epic: maintenance N0 (suite release conventions 0.0.35)
+:statut: ✅ publié, CI verte
+
+== Fait
+
+* `workspace-bom 0.0.233 → 0.0.234` ; `conventions-plugin 0.0.34 → 0.0.35`.
+* Projection Central régénérée (`generateCentralCatalogue`).
+* Gardes de provenance vertes sur les données réelles :
+  `SOURCES OK: 27 internal artefacts`, `SOURCES LOCK OK: 0 pinned source(s)`.
+* `publishToMavenLocal` signé + **Central** nmcp AUTOMATIC.
+* Commit `de8f98b`.
+
+== Preuves
+
+* CI `runAllTests` **verte `49863785034`** après un **rerun** : le premier run a
+  échoué sur `Bakery · coverage (merged)` (`:compileFunctionalTestKotlin FAILED`
+  + `digest-mismatch` du cache commun) — incident **transitoire**, identique à la
+  classe 429/cache documentée ; aucun lien avec le catalogue (aucun code bakery
+  modifié).
+
+== Reste
+
+* Propagation repo1 de `0.0.234` (bundle PUBLISHING à la clôture).
+* Rollout `conventions 0.0.35` (seul codex y est).
+* GBL-017-2 (générateur de parapluie) — prochaine US.
