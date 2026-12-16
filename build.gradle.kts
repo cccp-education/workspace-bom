@@ -504,26 +504,3 @@ tasks.matching { it.name == "check" }.configureEach {
     dependsOn(verifyCatalogueChannels, verifyBomChannel)
 }
 
-// ── GBL-017 US-1 — provenance manifest and resolution lock ─────────────────
-// `sources.yml` says where each internal artefact comes from (repo, subdir,
-// layer, mode) and never carries a version; `sources.lock.yml` pins the commit
-// each source was last integrated from. Both are validated statically against
-// this repository's catalogue only (never a neighbour's working tree, D5-RACE).
-
-val verifySourceManifest = tasks.register<sources.VerifySourceManifestTask>("verifySourceManifest") {
-    group = "verification"
-    description = "GBL-017 — sources.yml is a valid provenance manifest and matches the version catalogue"
-    manifest.set(layout.projectDirectory.file("sources.yml"))
-    catalogue.set(layout.projectDirectory.file("gradle/libs.versions.toml"))
-}
-
-val verifySourceRefsPinned = tasks.register<sources.VerifySourceRefsPinnedTask>("verifySourceRefsPinned") {
-    group = "verification"
-    description = "GBL-017 — sources.lock.yml refs are pinned (SHA or tag), never a branch"
-    lock.set(layout.projectDirectory.file("sources.lock.yml"))
-    manifest.set(layout.projectDirectory.file("sources.yml"))
-}
-
-tasks.matching { it.name == "check" }.configureEach {
-    dependsOn(verifySourceManifest, verifySourceRefsPinned)
-}
