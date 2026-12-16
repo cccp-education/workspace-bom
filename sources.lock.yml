@@ -1,0 +1,7 @@
+version: 1
+# GBL-017 D3 — resolution lock: the commit each internal artefact's source was
+# last integrated from (the base of the affected-subgraph diff). Empty until the
+# first green integration run; an absent entry means "not integrated yet", and
+# an absent lock means "everything is affected" (never a silent fallback to main).
+# A ref is a 40-hex commit SHA or an annotated tag vX.Y.Z. A branch name is refused.
+artifacts: {}

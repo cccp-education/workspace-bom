@@ -1,0 +1,194 @@
+version: 1
+# GBL-017 D2 — provenance of the internal artefacts. NEVER a version here:
+# versions live in gradle/libs.versions.toml (single source of truth).
+# mode: source | artifact | auto   (GBL-017 D7)
+artifacts:
+  agent-contracts:
+    group: education.cccp
+    name: agent-contracts
+    layer: N0
+    repo: https://github.com/cccp-education/workspace-bom
+    subdir: agent-contracts
+    mode: auto
+  api-key-pool-plugin:
+    group: education.cccp
+    name: api-key-pool-plugin
+    layer: N0
+    repo: https://github.com/cccp-education/api-key-pool-gradle
+    subdir: api-key-pool-plugin
+    mode: auto
+  asciidoc-kernel:
+    group: education.cccp
+    name: asciidoc-kernel
+    layer: N1
+    repo: https://github.com/cccp-education/asciidoc-kernel-gradle
+    subdir: asciidoc-kernel-plugin
+    mode: auto
+  bakery-plugin:
+    group: education.cccp
+    name: bakery-plugin
+    layer: N2
+    repo: https://github.com/cccp-education/bakery-gradle
+    subdir: bakery-plugin
+    mode: auto
+  capsule-plugin:
+    group: education.cccp
+    name: capsule-plugin
+    layer: N2
+    repo: https://github.com/cccp-education/capsule-gradle
+    subdir: capsule-plugin
+    mode: auto
+  catalog-contracts:
+    group: education.cccp
+    name: catalog-contracts
+    layer: N0
+    repo: https://github.com/cccp-education/workspace-bom
+    subdir: catalog-contracts
+    mode: auto
+  codebase-contracts:
+    group: education.cccp
+    name: codebase-contracts
+    layer: N0
+    repo: https://github.com/cccp-education/workspace-bom
+    subdir: codebase-contracts
+    mode: auto
+  codebase-plugin:
+    group: education.cccp
+    name: codebase-plugin
+    layer: N1
+    repo: https://github.com/cccp-education/codebase-gradle
+    subdir: codebase-plugin
+    mode: auto
+  codex-plugin:
+    group: education.cccp
+    name: codex-plugin
+    layer: N2
+    repo: https://github.com/cccp-education/codex-gradle
+    subdir: codex-plugin
+    mode: auto
+  conventions-plugin:
+    group: education.cccp.build
+    name: conventions-plugin
+    layer: N0
+    repo: https://github.com/cccp-education/conventions-gradle
+    subdir: conventions-plugin
+    mode: auto
+  dashboard-plugin:
+    group: education.cccp
+    name: dashboard-plugin
+    layer: N2
+    repo: https://github.com/cccp-education/dashboard-gradle
+    subdir: dashboard-plugin
+    mode: auto
+  document-plugin:
+    group: education.cccp
+    name: document-plugin
+    layer: N2
+    repo: https://github.com/cccp-education/document-gradle
+    subdir: document-plugin
+    mode: auto
+  graphify-plugin:
+    group: education.cccp
+    name: graphify-plugin
+    layer: N0
+    repo: https://github.com/cccp-education/graphify-gradle
+    subdir: graphify-plugin
+    mode: auto
+  hyperframes-plugin:
+    group: education.cccp
+    name: hyperframes-plugin
+    layer: N2
+    repo: https://github.com/cccp-education/hyperframes-gradle
+    subdir: hyperframes-plugin
+    mode: auto
+  i18n-contracts:
+    group: education.cccp
+    name: i18n-contracts
+    layer: N0
+    repo: https://github.com/cccp-education/workspace-bom
+    subdir: i18n-contracts
+    mode: auto
+  llm-pool-contracts:
+    group: education.cccp
+    name: llm-pool-contracts
+    layer: N0
+    repo: https://github.com/cccp-education/workspace-bom
+    subdir: llm-pool-contracts
+    mode: auto
+  ocr-contracts:
+    group: education.cccp
+    name: ocr-contracts
+    layer: N0
+    repo: https://github.com/cccp-education/workspace-bom
+    subdir: ocr-contracts
+    mode: auto
+  opencode-session-contracts:
+    group: education.cccp
+    name: opencode-session-contracts
+    layer: N0
+    repo: https://github.com/cccp-education/workspace-bom
+    subdir: opencode-session-contracts
+    mode: auto
+  pipeline-contracts:
+    group: education.cccp
+    name: pipeline-contracts
+    layer: N0
+    repo: https://github.com/cccp-education/workspace-bom
+    subdir: pipeline-contracts
+    mode: auto
+  planner-plugin:
+    group: education.cccp
+    name: planner-plugin
+    layer: N2
+    repo: https://github.com/cccp-education/planner-gradle
+    subdir: planner-plugin
+    mode: auto
+  plantuml-contracts:
+    group: education.cccp
+    name: plantuml-contracts
+    layer: N0
+    repo: https://github.com/cccp-education/workspace-bom
+    subdir: plantuml-contracts
+    mode: auto
+  plantuml-plugin:
+    group: education.cccp
+    name: plantuml-plugin
+    layer: N2
+    repo: https://github.com/cccp-education/plantuml-gradle
+    subdir: plantuml-plugin
+    mode: auto
+  readme-plugin:
+    group: education.cccp
+    name: readme-plugin
+    layer: N2
+    repo: https://github.com/cccp-education/readme-gradle
+    subdir: readme-plugin
+    mode: auto
+  runtime-contracts:
+    group: education.cccp
+    name: runtime-contracts
+    layer: N0
+    repo: https://github.com/cccp-education/workspace-bom
+    subdir: runtime-contracts
+    mode: auto
+  slider-plugin:
+    group: education.cccp
+    name: slider-plugin
+    layer: N2
+    repo: https://github.com/cccp-education/slider-gradle
+    subdir: slider-plugin
+    mode: auto
+  video-kernel:
+    group: education.cccp
+    name: video-kernel
+    layer: N1
+    repo: https://github.com/cccp-education/video-kernel-gradle
+    subdir: video-kernel-plugin
+    mode: auto
+  youtube-auth-plugin:
+    group: education.cccp
+    name: youtube-auth-plugin
+    layer: N1
+    repo: https://github.com/cccp-education/video-kernel-gradle
+    subdir: youtube-auth-plugin
+    mode: auto
