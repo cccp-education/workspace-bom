@@ -1,6 +1,25 @@
 = TEST_COVERAGE_ANALYSIS — workspace-bom (MEMPHIS)
 :date: 2026-12-17
-:session: 429
+:session: 430
+
+== Session 430 (2026-12-17) — GBL-017-3/4/5
+
+**Nouvelles suites** (conventions, inchangé : directive « aucun `buildSrc` ») :
+
+* `WorkspaceGraphTest` — **6 tests** : arêtes par accesseur/coordonnée, un
+  commentaire n'est **pas** une arête, fermeture directionnelle (ne tire pas les
+  consommateurs d'une dépendance), la fermeture inclut les dépendances des
+  consommateurs, inversion de couche, cycle.
+* `WorkspaceTrainTest` — **3 tests** : lock (HEADs résolus, autres omis + warning),
+  ordre N0→N4 puis alias, refus d'une version absente du catalogue.
+* `WorkspaceSurfaceTest` — **4 tests** : surface inchangée, changement sans bump
+  (échec), changement avec bump, bump sans changement (warning).
+* `WorkspaceAffectedTest` — mis à jour : fermeture exposée et relue.
+
+Preuves : CI `conventions` verte (dispatch manuel `50069346176`) ; **preuve
+d'intégration réelle** : `codebase@HEAD^` ⇒ 24 builds / 11 plugins, gardes vertes,
+`:codex-plugin:compileKotlin` 4m01s ; lock réaligné ⇒ 0 affecté.
+
 
 == Session 429 (2026-12-17) — GBL-017-2b (exécution d'intégration)
 

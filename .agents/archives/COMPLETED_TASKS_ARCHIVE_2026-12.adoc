@@ -1,5 +1,28 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 430 — 2026-12-17 — GBL-017-3/4/5 + recadrage CI
+
+=== Fait
+* **US-3 ✅** : `WorkspaceGraph` (arêtes des build files, commentaires retirés,
+  fermeture directionnelle affectés → consommateurs → dépendances), `workspaceLock`
+  (27 refs), gardes de parapluie `verifyLayerMonotonicity`/`verifyDagAcyclic`.
+* **US-4 🟡** : `WorkspaceSurface` + `verifyBumpMatchesSurface` (génération des
+  `surface.txt` à faire).
+* **US-5 🟡** : `workspaceTrainPlan` + `release.lock.yml` (publication à faire).
+* **CI** : 25 workflows de validation convertis en `workflow_dispatch` ; doc,
+  `.agents/**`, `.github/**` hors CI ; déploiements filtrés ; `AGENTS.adoc` amendé.
+
+=== Preuves
+* `codebase@HEAD^` (lock simulé) ⇒ 1/27 affecté → **24 builds / 11 plugins**,
+  gardes vertes, `:codex-plugin:compileKotlin` 4m01s ; lock réaligné ⇒ 0 affecté.
+* Conversions CI : aucun run déclenché ; `conventions` CI verte (dispatch manuel
+  `50069346176`).
+* Releases `conventions 0.0.43 → 0.0.46` ; catalogue `0.0.245` non publié.
+
+=== Suite
+* US-5 réel (publication groupée + propagation), US-4 (`surface.txt`), US-3
+  (matrice CI), US-6 (gouvernance d'application).
+
 == Session 429 — 2026-12-17 — GBL-017-2b : exécution d'intégration + pilote
 
 === Fait

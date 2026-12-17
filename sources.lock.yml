@@ -1,7 +1,59 @@
 version: 1
 # GBL-017 D3 — resolution lock: the commit each internal artefact's source was
-# last integrated from (the base of the affected-subgraph diff). Empty until the
-# first green integration run; an absent entry means "not integrated yet", and
-# an absent lock means "everything is affected" (never a silent fallback to main).
+# last integrated from (the base of the affected-subgraph diff).
 # A ref is a 40-hex commit SHA or an annotated tag vX.Y.Z. A branch name is refused.
-artifacts: {}
+artifacts:
+  agent-contracts:
+    ref: cb076df833f9cebc0da681c736aea32a370d340b
+  api-key-pool-plugin:
+    ref: 4bb7dcbc35eca34f0b4cba7281730d4bc6c4c115
+  asciidoc-kernel:
+    ref: 54a608b2d0d6c83f6cfd898d7e1551e3ac0fab46
+  bakery-plugin:
+    ref: 3c7d58608db16ea890bdd23976920442d56910e5
+  capsule-plugin:
+    ref: 653644358785d705671fd1de7b28dafe56da224d
+  catalog-contracts:
+    ref: cb076df833f9cebc0da681c736aea32a370d340b
+  codebase-contracts:
+    ref: cb076df833f9cebc0da681c736aea32a370d340b
+  codebase-plugin:
+    ref: b72bf666b74604aedd299b0554887975a7f90a54
+  codex-plugin:
+    ref: 87bf3aaca71138cd9533bcc2bd4218536570219d
+  conventions-plugin:
+    ref: 02096db032da897712c354d9240190f0b4486212
+  dashboard-plugin:
+    ref: fd7a7d6c9ffdd74a3026839fc82286f330c5821f
+  document-plugin:
+    ref: cd722181f55e9a1477ba1458024abce080d7e85c
+  graphify-plugin:
+    ref: 0751cc621c50a57a80b55dd333377d585c16a110
+  hyperframes-plugin:
+    ref: a20fe3615c1db0eb0fca631ecba85078185f985c
+  i18n-contracts:
+    ref: cb076df833f9cebc0da681c736aea32a370d340b
+  llm-pool-contracts:
+    ref: cb076df833f9cebc0da681c736aea32a370d340b
+  ocr-contracts:
+    ref: cb076df833f9cebc0da681c736aea32a370d340b
+  opencode-session-contracts:
+    ref: cb076df833f9cebc0da681c736aea32a370d340b
+  pipeline-contracts:
+    ref: cb076df833f9cebc0da681c736aea32a370d340b
+  planner-plugin:
+    ref: d671faacbda7fd79332643fe4165f303c7fca791
+  plantuml-contracts:
+    ref: cb076df833f9cebc0da681c736aea32a370d340b
+  plantuml-plugin:
+    ref: 422f4c82604b8a48e5fe7fe955090024c9940d02
+  readme-plugin:
+    ref: e5a09dec19a841b20d644ad95cc95d09b803dd07
+  runtime-contracts:
+    ref: cb076df833f9cebc0da681c736aea32a370d340b
+  slider-plugin:
+    ref: 7a4d2ae70f17552b74b5cb9b8782f3388b2267df
+  video-kernel:
+    ref: e8f8c540a48cf6677bdb729b2219f607a3759940
+  youtube-auth-plugin:
+    ref: e8f8c540a48cf6677bdb729b2219f607a3759940

@@ -1,0 +1,64 @@
+= Session 430 — GBL-017-3/4/5 + recadrage CI/bumps
+:session: 430
+:date: 2026-12-17
+:epic: GBL-017 (`MEM-SOURCE-LOOP`) — US-3, US-4, US-5 (primitives) + revue CI
+:statut: 🟡 US-3 ✅ (fermeture/lock/gardes) · US-4 🟡 (garde + primitive) · US-5 🟡 (plan + lock) · **CI : 25 workflows manuels**
+
+== Revue CI (demande pilote)
+
+Voir la revue racine `CODE_REVIEW_CI_GOVERNANCE.adoc` (mesures, décisions, KPIs).
+Mesuré : `workspace-bom` 12 runs/jour, **37 % déclenchés par de la doc**, 28 %
+d'échecs transitoires, **687 min** en 5 j ; 82 % des commits 30 j = bumps ;
+`conventions` 8 releases en 48 h.
+
+Appliqué : **25 workflows de validation** convertis en `workflow_dispatch`
+(autorité + 23 boroughs), déploiements `push` filtrés (`paths-ignore` doc/agents/
+workflows), `AGENTS.adoc` amendé (CI manuelle, doc hors CI, bump=train),
+snapshot `configuration`. Les commits de conversion ne déclenchent **aucun run**.
+
+== US-3 — fermeture transitive réelle ✅
+
+* `WorkspaceGraph` — arêtes scannées dans les `build.gradle.kts`/`settings.gradle.kts`
+  (accesseurs `libs.*`/`ws.*` + coordonnées publiées), **commentaires retirés**
+  (un commentaire n'est pas une arête), fermeture **directionnelle** :
+  `intégrés = affectés + dépendants(affectés)`, puis `fermeture = intégrés +
+  dépendances(intégrés)` — un changement `codebase` intègre ses consommateurs
+  **et** leurs dépendances.
+* `workspaceAffected` publie `closure` + `edges` ; le parapluie se filtre sur la
+  fermeture (plus de plancher N0 approximatif).
+* Gardes **du parapluie** : `verifyLayerMonotonicity`, `verifyDagAcyclic`
+  (D13), en plus de `verifyNoRemoteInternalResolution`.
+* `workspaceLock` — écrit `sources.lock.yml` depuis les `.git` HEAD (base de diff).
+* **Preuve réelle** : lock simulé à `HEAD^` pour `codebase-plugin` → 1/27 affecté
+  → fermeture **24 builds / 11 plugins** → gardes vertes + `:codex-plugin:compileKotlin`
+  `BUILD SUCCESSFUL in 4m01s`. Puis lock réaligné (27 refs) → **0 affecté**
+  (état de repos).
+
+== US-4 — garde de surface 🟡
+
+`WorkspaceSurface.compare` (surface normalisée triée ; changement sans bump ⇒
+échec ; bump sans changement ⇒ warning) + tâche opt-in `verifyBumpMatchesSurface`
+(données : `surfaceCurrent`/`surfacePublished` + versions). **Reste** : générer
+`surface.txt` par borough (plugin ids, tâches, POM, signatures) — CNV-20.4.
+
+== US-5 — train (plan) 🟡
+
+`workspaceTrainPlan` — ordonne les artefacts N0→N4, écrit `release.lock.yml`
+(coordonnée, tag, ref) ; **ne publie jamais**. **Reste** : `workspaceTrain`
+(publication groupée + propagation unique), `verifyTrainLockMatchesTags`.
+
+== Incidents (tous trouvés par les gardes, corrigés)
+
+1. cycles fantômes depuis les **commentaires** ; 2. fermeture bidirectionnelle
+mélangée (tirait tous les consommateurs d'une dépendance) ; 3. `listOf()` non typé
+⇒ build généré non compilable sans arête ; 4. attributs de variante insuffisants
+(`bundling=external` cassa Guava ; ajout de `usage/category/libraryElements/
+targetJvmEnvironment`) ; 5. `api-key-pool` (nom ≠ rôle) ; 6. D8 ne voyait pas les
+tâches des builds inclus.
+
+== Releases
+
+`conventions 0.0.43 → 0.0.46` (une par correction de garde ; Central + Portal) —
+c'est encore **4 releases pour une vague d'US** : la règle « une release par US »
+(S-430) est désormais la cible, et US-5 doit supprimer ce coût par le train.
+Catalogue/BOM `0.0.245` **non publié** = candidat train.

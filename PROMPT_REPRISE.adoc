@@ -1,64 +1,40 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 430
+:session: 431
 :date: 2026-12-17
-:etat: ✅ S-429 — **GBL-017-2b livrée** : `workspaceAffected` (lock vs `.git` HEAD), parapluie **filtré** (affecté + plancher N0), `workspaceGuards` + `verifyNoRemoteInternalResolution` (substitution prouvée), `workspaceIntegration`, verrou D8 (publication) sur `startParameter` **et** le graphe, `gradle.properties` généré (jvmargs). **Pilote réel** : 16 builds, guards verts `2m10s`, `:codex-plugin:compileKotlin` `1m33s` **depuis la source**. Logique dans le plugin `education.cccp.build.sources` (`conventions 0.0.42`), **aucun `buildSrc`**. Catalogue `0.0.241` = **candidat train** (D12).
+:etat: ✅ S-430 — **US-3 livrée** (fermeture transitive directionnelle, lock, gardes de graphe) ; **US-4/US-5 🟡** (garde de surface + primitive ; plan de train) ; **CI recadrée** (25 workflows manuels, doc hors CI, bump=train — revue `CODE_REVIEW_CI_GOVERNANCE.adoc`).
 
-== Mission de la session (S-430) — GBL-017-3
+== Mission de la session (S-431) — GBL-017-4/5 (compléter)
 
-**Fermeture transitive réelle** : remplacer le plancher N0 + la sélection explicite
-par la fermeture depuis les pins (`surface`/dépendances) — `workspaceAffected`
-doit produire un sous-graphe **minimal et correct**. Puis : `sources.lock.yml`
-alimenté par un run vert (`workspaceLock`), **matrice CI** du sous-graphe
-(1 job par couche / par borough affecté), gardes `verifyLayerMonotonicity` +
-`verifyDagAcyclic` sur le graphe calculé.
+1. **US-5 train réel** : `workspaceTrain` (publication groupée N0→N4, sonde de
+   propagation unique, reprise `train-state.json`), `verifyTrainLockMatchesTags`.
+   C'est **lui** qui publie (D12) ; la session ne publie pas.
+2. **US-4 surface générée** : `surface.txt` par artefact (plugin ids, tâches, POM,
+   signatures publiques) + câblage `verifyBumpMatchesSurface` (CNV-20.4).
+3. **US-3 fin** : matrice CI du sous-graphe (1 job par couche/borough affecté) —
+   le parapluie sait exécuter, la CI doit le découper.
+4. Rollout : déploiements restants `paths-ignore` doc ; dispatch de validation
+   **uniquement** quand une US le mérite.
 
-Contrat de tâches : `CADRAGE_EPIC_GBL_017_BOUCLE_DEV_SOURCE.adoc` §15 (racine).
+== Règles actives (S-430)
 
-== Règle de structure (directive pilote S-428)
-
-**Aucun `buildSrc`.** La logique de build va dans le plugin existant
-`conventions-gradle` (`education.cccp.build.sources`) ; le borough ne porte que la
-**donnée** (chemins, extensions, publications). Toute tâche publiée déclare sa
-politique de cache (`validatePlugins` l'exige).
-
-== Ce qui marche (mesuré S-429)
-
-* `./gradlew -Pworkspace.affected=codebase-plugin,codex-plugin workspaceComposite`
-  → sous-graphe 16 builds / 5 plugins.
-* `./gradlew -p build/workspace-composite -I "$PWD/build/workspace-composite/workspace-init.gradle.kts" workspaceGuards`
-  → vert ; `:codex-plugin:compileKotlin` vert (codebase **source**).
-* D8 : `:codebase-plugin:publishToMavenLocal` refusé ; `-Pworkspace.mode=release`
-  accepté.
-* Sans `-Pworkspace.affected` et **lock vide** : 27 sources affectées → 28 builds
-  (le graphe complet **n'est pas** exécutable dans un daemon par défaut ; le
-  `gradle.properties` généré aide, mais US-3 doit réduire le sous-graphe).
-
-== Pièges à ne pas réapprendre
-
-1. `-P` de sélection **doit** être un `@Input` et la tâche doit toujours tourner
-   (les `.git` HEAD ne sont pas des inputs déclarables).
-2. Variantes shadowées (`shadowRuntimeElements`) ⇒ attribut `bundling=external`.
-3. Libs tierces de build logic sur le **Plugin Portal** ⇒ `gradlePluginPortal` dans
-   le DRM du parapluie (groupe `education.cccp` exclu partout).
-4. La sonde de résolution ne juge que le groupe interne (transitifs tiers attendus).
-5. `isPlugin` = **alias** (`-plugin`), jamais le nom d'artefact (`api-key-pool`).
-6. `-I` ne couvre pas les tâches des builds inclus : D8 lit aussi
-   `startParameter.taskNames`.
-7. `-I` se résout relativement à `-p` ⇒ chemin **absolu**.
+* **CI manuelle** : `gh workflow run test.yml --repo …` ; la doc ne déclenche rien.
+* **Aucun bump par session** ; un bump = changement de surface ; le train publie.
+* **Itération de build logic en local** (`publishToMavenLocal` + consommateur),
+  une release par US (la vague S-430 a coûté 4 releases : à corriger par le train).
+* Local = Build ; preuve = run CI déclenché à la demande, ou `Asciidoctor.load_file`
+  pour une session documentaire.
 
 == État GBL-017
 
-* US-0 ✅ S-423 · US-1 ✅ S-426 · US-2 ✅ S-428 · **US-2b ✅ S-429**.
-* Reste : US-3, US-4 (`surface.txt`), US-5 (train), US-6 (gouvernance).
+US-0 ✅ · US-1 ✅ · US-2 ✅ · US-2b ✅ · **US-3 ✅** ; US-4 🟡 (garde), US-5 🟡
+(plan), US-6 🟡 (gouvernance amorcée par la revue CI).
 
-== CI — déclenchement manuel (S-430)
+== Mesures à ne pas réapprendre
 
-`test.yml` ne se déclenche plus sur `push` : `gh workflow run test.yml --repo cccp-education/workspace-bom` (entrée `note`). La documentation (`.adoc`, `.agents/**`, `.github/**`) ne déclenche rien. Détail : `CODE_REVIEW_CI_GOVERNANCE.adoc` (racine).
-
-== Règles actives
-
-* **Zéro publication en session** (D12) ; seul un train publie. Bump sans
-  changement de surface interdit (D10). Exception assumée : releases `conventions`
-  nécessaires pour appliquer la convention.
-* Local = Build, Tests = CI (exception quota MEMPHIS pour les tests unitaires).
-* Clôture 8 étapes ; étape 7 = sections détaillées du BACKLOG + `grep` de contrôle.
+* Fermeture d'un changement `codebase` = **24 builds / 11 plugins** (ses
+  consommateurs). Un changement `codex` = 16 builds.
+* `verifyNoRemoteInternalResolution` est la preuve de complétude : s'il échoue,
+  la fermeture est incomplète (message explicite).
+* Variantes : sonde = usage/category/libraryElements/**bundling=external**/
+  **targetJvmEnvironment=standard-jvm** (sinon Guava/shadow ambigu).
+* `workspaceLock` réaligné (27 refs) → 0 affecté (repos) ; le lock est la base.
