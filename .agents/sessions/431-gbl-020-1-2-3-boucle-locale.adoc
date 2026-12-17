@@ -62,3 +62,16 @@ mais lente : `conventions 0.0.36→0.0.46` en 36 h, une release par itération. 
 * Aucune release supplémentaire (budget) : les nouvelles tâches sont consommées
   depuis la source (`-Pbuild.conventions=source`) ; CI `conventions` verte
   (dispatch `50082979854`).
+
+== Dernier chaînon (même session) — D20.5 ✅, D21.4 🟡
+
+* **D20.5 ✅** : `workspaceVerify` est chronométré ; `workspaceLoopReport`
+  (finalizedBy) écrit `build/workspace/loop-report.json` (`verifyMillis`, taille de
+  fermeture, sources pinnées). Premier échantillon réel : **1 410 ms** (à chaud).
+* **D21.4 🟡** : dispatch **scopé** — `conventions` `test.yml` expose
+  `scope: all | unit | build-logic` ; `workspace-bom` expose `scope: all | guards`
+  (le `matrix-coverage` reste, la matrice `borough-check`/`bakery-coverage` est
+  sautée). Preuve : run `50084834163` (`scope=unit`) vert.
+* Tests : échantillon de boucle (durée/null, fermeture, lock) ; run local scoped
+  `build.workspace` **9,8 s**.
+* Toujours **aucune release** : la convention est consommée en source.

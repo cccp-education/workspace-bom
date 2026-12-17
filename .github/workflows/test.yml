@@ -12,6 +12,14 @@ on:
         description: "Why this validation run (visible in the run)"
         required: false
         default: "manual validation"
+      scope:
+        description: "guards = governance guards only (fast); all = full matrix"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - guards
 
 # Cancel superseded runs on the same ref — saves runner-minutes on rapid pushes.
 concurrency:
@@ -175,6 +183,7 @@ jobs:
   # The mapping is otherwise the exact `testableProjects` of build.gradle.kts.
   borough-check:
     name: ${{ matrix.name }}
+    if: ${{ github.event.inputs.scope != 'guards' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -409,6 +418,7 @@ jobs:
   # covered (`e2eTest` was never part of bakery's `check`).
   bakery-coverage:
     name: "Bakery · coverage (merged)"
+    if: ${{ github.event.inputs.scope != 'guards' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: borough-check
