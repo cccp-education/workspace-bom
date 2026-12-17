@@ -12,7 +12,7 @@ artifacts:
     mode: auto
   api-key-pool-plugin:
     group: education.cccp
-    name: api-key-pool-plugin
+    name: api-key-pool
     layer: N0
     repo: https://github.com/cccp-education/api-key-pool-gradle
     subdir: api-key-pool-plugin

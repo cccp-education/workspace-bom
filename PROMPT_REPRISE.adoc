@@ -1,61 +1,60 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 429
+:session: 430
 :date: 2026-12-17
-:etat: ✅ S-428 — **GBL-017-2 livrée** : générateur `workspaceComposite` → `build/workspace-composite/` (settings + build + init) ; **aucun `buildSrc`** — logique dans le plugin existant `education.cccp.build.sources` (`conventions 0.0.36`), le borough ne porte que la donnée. Réel : 28 builds inclus / 15 plugins, `ws` re-pointé sur l'arbre de travail, `excludeGroup("education.cccp")` structurel, garde `taskGraph` publication. Catalogue `0.0.235` = **candidat train** (D12).
+:etat: ✅ S-429 — **GBL-017-2b livrée** : `workspaceAffected` (lock vs `.git` HEAD), parapluie **filtré** (affecté + plancher N0), `workspaceGuards` + `verifyNoRemoteInternalResolution` (substitution prouvée), `workspaceIntegration`, verrou D8 (publication) sur `startParameter` **et** le graphe, `gradle.properties` généré (jvmargs). **Pilote réel** : 16 builds, guards verts `2m10s`, `:codex-plugin:compileKotlin` `1m33s` **depuis la source**. Logique dans le plugin `education.cccp.build.sources` (`conventions 0.0.42`), **aucun `buildSrc`**. Catalogue `0.0.241` = **candidat train** (D12).
 
-== Mission de la session (S-429) — GBL-017-2b
+== Mission de la session (S-430) — GBL-017-3
 
-Exécution d'intégration : `workspaceAffected` (diff vs `sources.lock.yml`, absence
-de lock ⇒ tout affecté), `workspaceGuards` (agrégateur = seul point d'entrée de
-`check`), `workspaceIntegration` (guards + `:<plugin>:check` des boroughs
-affectés), cache + reprise ; gardes `verifyNoRemoteInternalResolution` et
-`verifyNoPublicationInIntegrationMode` ; **pilote `codebase` → `codex`** (prouver
-`pages` visible sans republication).
+**Fermeture transitive réelle** : remplacer le plancher N0 + la sélection explicite
+par la fermeture depuis les pins (`surface`/dépendances) — `workspaceAffected`
+doit produire un sous-graphe **minimal et correct**. Puis : `sources.lock.yml`
+alimenté par un run vert (`workspaceLock`), **matrice CI** du sous-graphe
+(1 job par couche / par borough affecté), gardes `verifyLayerMonotonicity` +
+`verifyDagAcyclic` sur le graphe calculé.
+
 Contrat de tâches : `CADRAGE_EPIC_GBL_017_BOUCLE_DEV_SOURCE.adoc` §15 (racine).
 
 == Règle de structure (directive pilote S-428)
 
-**Aucun `buildSrc`.** Toute logique de build va dans le **plugin existant**
-`conventions-gradle` (`education.cccp.build.*`) ; le borough ne porte que la
-**donnée** (chemins, publications, extensions). Les tâches publiées dans un
-plugin doivent déclarer leur politique de cache (`@CacheableTask` ou
-`@DisableCachingByDefault(because = …)`) — `validatePlugins` l'exige.
+**Aucun `buildSrc`.** La logique de build va dans le plugin existant
+`conventions-gradle` (`education.cccp.build.sources`) ; le borough ne porte que la
+**donnée** (chemins, extensions, publications). Toute tâche publiée déclare sa
+politique de cache (`validatePlugins` l'exige).
 
-== Mesures S-428 à ne pas réapprendre
+== Ce qui marche (mesuré S-429)
 
-1. **Le graphe complet (28 builds) n'est pas exécutable** : configurer tout le
-   workspace épuise le daemon par défaut (`MaxMetaspaceSize=384m`, 512 MiB heap)
-   → ~40 min à 99 % CPU puis `ExecutorWorker` en échec + hprof 700 Mo. US-2b doit
-   utiliser le **sous-graphe affecté** (fermeture US-3) et/ou relever
-   `org.gradle.jvmargs` (`-Xmx2g -XX:MaxMetaspaceSize=1g`).
-2. **`-I` se résout relativement à `-p`** : chemin **absolu** requis pour
-   `workspace-init.gradle.kts`.
-3. `workspaceComposite` est **hors `check`** (producteur, §15.2) et **toujours
-   régénéré** (`upToDateWhen { false }`) : jamais versionné, aucun drift.
-4. `generateCentralCatalogue` et `verifyCatalogueChannels` sont indépendants :
-   lancer la génération **avant** la vérification (sinon drift prévisible).
-5. `conventions 0.0.36` **publié** (Central + Portal) ; `workspace-bom`/catalogue
-   `0.0.235` **non publiés** (candidat train D12 — les consommateurs restent en
-   `0.0.234`/`0.0.35`).
+* `./gradlew -Pworkspace.affected=codebase-plugin,codex-plugin workspaceComposite`
+  → sous-graphe 16 builds / 5 plugins.
+* `./gradlew -p build/workspace-composite -I "$PWD/build/workspace-composite/workspace-init.gradle.kts" workspaceGuards`
+  → vert ; `:codex-plugin:compileKotlin` vert (codebase **source**).
+* D8 : `:codebase-plugin:publishToMavenLocal` refusé ; `-Pworkspace.mode=release`
+  accepté.
+* Sans `-Pworkspace.affected` et **lock vide** : 27 sources affectées → 28 builds
+  (le graphe complet **n'est pas** exécutable dans un daemon par défaut ; le
+  `gradle.properties` généré aide, mais US-3 doit réduire le sous-graphe).
+
+== Pièges à ne pas réapprendre
+
+1. `-P` de sélection **doit** être un `@Input` et la tâche doit toujours tourner
+   (les `.git` HEAD ne sont pas des inputs déclarables).
+2. Variantes shadowées (`shadowRuntimeElements`) ⇒ attribut `bundling=external`.
+3. Libs tierces de build logic sur le **Plugin Portal** ⇒ `gradlePluginPortal` dans
+   le DRM du parapluie (groupe `education.cccp` exclu partout).
+4. La sonde de résolution ne juge que le groupe interne (transitifs tiers attendus).
+5. `isPlugin` = **alias** (`-plugin`), jamais le nom d'artefact (`api-key-pool`).
+6. `-I` ne couvre pas les tâches des builds inclus : D8 lit aussi
+   `startParameter.taskNames`.
+7. `-I` se résout relativement à `-p` ⇒ chemin **absolu**.
 
 == État GBL-017
 
-* US-0 ✅ S-423 · US-1 ✅ S-426 (`sources.yml` + 2 gardes) · **US-2 ✅ S-428**.
-* Reste : US-2b (pilote), US-3 (fermeture + base de diff + matrice CI),
-  US-4 (`surface.txt` + règle de bump, tâche en `CNV-20.4`), US-5 (train),
-  US-6 (gouvernance « une session ne publie jamais »).
+* US-0 ✅ S-423 · US-1 ✅ S-426 · US-2 ✅ S-428 · **US-2b ✅ S-429**.
+* Reste : US-3, US-4 (`surface.txt`), US-5 (train), US-6 (gouvernance).
 
 == Règles actives
 
-* **Zéro publication en session** (GBL-017 D12) ; seul un train publie. Un bump
-  sans changement de surface est interdit (D10). Exception assumée S-428 :
-  `conventions 0.0.36` (la convention doit exister pour être appliquée).
-* Local = Build, Tests = CI — exception quota GitHub Actions pour MEMPHIS
-  (tests unitaires locaux autorisés, consigner).
+* **Zéro publication en session** (D12) ; seul un train publie. Bump sans
+  changement de surface interdit (D10). Exception assumée : releases `conventions`
+  nécessaires pour appliquer la convention.
+* Local = Build, Tests = CI (exception quota MEMPHIS pour les tests unitaires).
 * Clôture 8 étapes ; étape 7 = sections détaillées du BACKLOG + `grep` de contrôle.
-
-== Dettes connues (hors GBL-017)
-
-* `sources.local.yml` (surcharge gitignorée, invariant b) non implémenté.
-* CNV-20 V2 : settings plugin `education.cccp.build.workspace` (pluginManagement,
-  canal, catalogue, DRM) — le générateur y migrera si la convention grandit.

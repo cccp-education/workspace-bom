@@ -1,5 +1,36 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 429 — 2026-12-17 — GBL-017-2b : exécution d'intégration + pilote
+
+=== Fait
+* `workspaceAffected` : diff `sources.lock.yml` vs `.git` HEAD (lecteur pur
+  `GitHead`, refs lâches + packées, aucun process) ; lock vide ⇒ tout affecté ;
+  `-Pworkspace.affected` explicite ; rapport `build/workspace/affected.json`.
+* Parapluie **filtré** : affecté + plancher N0 (16 builds / 5 plugins au pilote) ;
+  `gradle.properties` généré (`-Xmx2g -XX:MaxMetaspaceSize=1g`).
+* `workspaceGuards` + `verifyNoRemoteInternalResolution` (sonde `internalProbe`,
+  `bundling=external`, chaque coordonnée interne = composant projet) ;
+  `workspaceIntegration` (guards + `:check` des boroughs affectés).
+* D8 : refus sur `startParameter.taskNames` ET sur le graphe ; échappatoire
+  `-Pworkspace.mode=release` vérifiée.
+* Données : `api-key-pool-plugin` → `name: api-key-pool` (coordonnée publiée) ;
+  `isPlugin` dérivé de l'alias.
+
+=== Preuves
+* `workspaceGuards` (16 builds) : vert 2m10s ; `:codex-plugin:compileKotlin`
+  1m33s **depuis la source** (sans republication).
+* D8 : `:codebase-plugin:publishToMavenLocal` refusé (`--dry-run`) ; accepté en
+  `release`. CI conventions vertes `50041901350`→`50051381083`.
+
+=== Réleases
+* `conventions 0.0.37 → 0.0.42` (Central + Portal, commits CI verts) ;
+  catalogue/BOM `0.0.241` **non publié** = candidat train (D12).
+
+=== Suite
+* US-3 : fermeture transitive réelle, lock alimenté par un run vert, matrice CI
+  du sous-graphe, `verifyLayerMonotonicity` + `verifyDagAcyclic`.
+
+
 == Session 428 — 2026-12-17 — GBL-017-2 : générateur du parapluie composite
 
 === Fait

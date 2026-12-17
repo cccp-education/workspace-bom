@@ -1,6 +1,28 @@
 = TEST_COVERAGE_ANALYSIS — workspace-bom (MEMPHIS)
-:date: 2026-11-02
-:session: 338
+:date: 2026-12-17
+:session: 429
+
+== Session 429 (2026-12-17) — GBL-017-2b (exécution d'intégration)
+
+**Nouvelles suites** (dans `conventions`, conformément à la directive S-428) :
+
+* `src/test/kotlin/build/workspace/WorkspaceAffectedTest.kt` — **6 tests** :
+  lecture d'une ref lâche et d'une ref packée (sans process `git`), lock vide ⇒
+  tout affecté, source déplacée vs stable, HEAD illisible ⇒ conservateur,
+  sélection explicite validée, aller-retour JSON du rapport.
+* `WorkspaceCompositeTest` — **+2 tests** : rôle du plugin porté par l'**alias**
+  (`api-key-pool` sans suffixe `-plugin`), attribut `bundling` de la sonde.
+* `WorkspaceCompositeFunctionalTest` — **+1 test** : `workspaceGuards` exécutée
+  dans un vrai composite et `verifyNoRemoteInternalResolution` verte quand la
+  source substitue la coordonnée.
+
+Preuves : CI `conventions` vertes (`50041901350`, `50044905721`, `50046710104`,
+`50049058501`, `50051381083`) ; **pilote réel** : `workspaceGuards` 2m10s,
+`:codex-plugin:compileKotlin` 1m33s dans le composite 16 builds ; D8 refusé sur
+`:codebase-plugin:publishToMavenLocal` (`--dry-run`) et accepté en
+`-Pworkspace.mode=release`.
+
+Aucun test des contrats N0 modifié ; aucune couverture publiée affectée.
 
 == Session 428 (2026-12-17) — GBL-017-2 (`workspaceComposite`)
 

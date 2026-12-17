@@ -1,0 +1,102 @@
+= Session 429 — GBL-017-2b : exécution d'intégration et pilote `codebase` → `codex`
+:session: 429
+:date: 2026-12-17
+:epic: GBL-017 (`MEM-SOURCE-LOOP`) — US-2b
+:statut: ✅ livré (sous-graphe réel : guards verts, codex compilé depuis la source) — catalogue `0.0.241` = candidat train (D12)
+
+== Contexte
+
+US-2b devait rendre le parapluie **exécutable** : `workspaceAffected`,
+`workspaceGuards`, `workspaceIntegration`, la garde `verifyNoRemoteInternalResolution`,
+le verrou D8 (aucune publication) et le **pilote `codebase` → `codex`**. La
+directive de structure de S-428 (aucun `buildSrc`, logique dans le plugin
+existant) s'applique : tout est dans `education.cccp.build.sources`.
+
+== Fait (conventions, `0.0.37` → `0.0.42`)
+
+* **`workspaceAffected`** — diff `sources.lock.yml` vs `.git` HEAD de chaque
+  source. Lecteur pur `GitHead` (HEAD symbolique, ref lâche, `packed-refs`,
+  **aucun process `git`**). Lock vide ⇒ **tout est affecté** (D3, jamais de repli
+  sur `main`) ; HEAD illisible ⇒ affecté (conservateur) ; sélection explicite
+  `-Pworkspace.affected=a,b` (porte de sortie US-2b, la fermeture est US-3).
+  Rapport `build/workspace/affected.json` (`affected` + détail par artefact).
+* **Parapluie filtré** — `workspaceComposite` consomme `affected.json` (input
+  optionnel) : sous-graphe affecté **+ plancher N0** (contrats, kernels, `conventions`).
+  Pilote : **16 builds** (au lieu de 28), **5 plugins**.
+* **Quatrième fichier généré*** — `gradle.properties` (`-Xmx2g`,
+  `MaxMetaspaceSize=1g`) : la mesure S-428 (metaspace par défaut épuisé) devient
+  une propriété du produit, pas une consigne orale.
+* **`verifyNoRemoteInternalResolution`** (D6, garde du parapluie) — configuration
+  sonde `internalProbe` + **attribut `bundling=external`** (variantes shadowées
+  tierces) ; résout **chaque coordonnée interne** et exige un
+  `ProjectComponentIdentifier` (aucune coordonnée `education.cccp.*` depuis un
+  dépôt distant). Filtre sur le groupe interne : les transitifs tiers sont attendus.
+* **`workspaceGuards`** (agrégateur) et **`workspaceIntegration`** (guards +
+  `:check` des boroughs affectés) générés ; `check` n'a pas été touché.
+* **D8 renforcé** — le script d'init refuse désormais (a) toute tâche **demandée**
+  dont le nom commence par `publish` (les tâches des builds inclus ne sont pas
+  toutes dans le graphe racine à `whenReady`) et (b) les `publish*` du graphe.
+  Échappatoire `-Pworkspace.mode=release` préservée et vérifiée.
+* Tests : **6 unit** `WorkspaceAffected` (refs lâches/packées, lock vide, moved,
+  no-git, explicite, round-trip JSON) + 2 unit `WorkspaceComposite` supplémentaires
+  (rôle du plugin porté par l'**alias** — `api-key-pool` ; attribut bundling) +
+  **1 fonctionnel** exécutant `workspaceGuards` dans un vrai composite.
+
+Données corrigées : `sources.yml` déclarait `api-key-pool-plugin` alors que la
+coordonnée publiée est `education.cccp:api-key-pool` (bug de provenance US-1,
+révélé par la garde). `isPlugin` est donc dérivé de l'**alias** (le rôle), jamais
+du nom d'artefact.
+
+== Pilote (preuves)
+
+* `workspaceGuards` dans le parapluie **16 builds** :
+  `BUILD SUCCESSFUL in 2m10s`, `:verifyNoRemoteInternalResolution` exécutée
+  (toutes les coordonnées internes substituées par la source).
+* `:codex-plugin:compileKotlin` dans le même composite : **BUILD SUCCESSFUL in
+  1m33s** — codex compile **contre codebase depuis la source** (sans
+  republication), dépendances N0 (contrats) également substituées.
+* D8 : `:codebase-plugin:publishToMavenLocal` ⇒
+  `GBL-017 D8 — publication is forbidden in integration mode:
+  [:codebase-plugin:publishToMavenLocal]. Pass -Pworkspace.mode=release…` ;
+  avec `-Pworkspace.mode=release` ⇒ accepté.
+* Garde seule (sonde) sur un projet scratch : refuse `publishToMavenLocal`
+  (action corrective nommée), accepte en mode `release`.
+
+== Incidents de session (itératifs, tous corrigés et republiés)
+
+1. `-Pworkspace.affected` était `@Internal` ⇒ UP-TO-DATE silencieux (le filtrage
+   était ignoré) ; devenu `@Input`, et la tâche s'exécute toujours (les HEAD ne
+   sont pas des inputs déclarables).
+2. Variante ambiguë `runtimeElements` / `shadowRuntimeElements` (ktlint-gradle) ⇒
+   attribut `bundling=external` sur la sonde.
+3. Libs tierces des builds inclus (compatibility-plugin, ktlint) servies par le
+   **Plugin Portal** ⇒ `gradlePluginPortal` ajouté au DRM, groupe interne exclu là
+   aussi.
+4. La sonde comptait **tous** les transitifs comme « internes » ⇒ filtre sur
+   `education.cccp`.
+5. `api-key-pool` : nom d'artefact ≠ rôle de plugin ⇒ `isPlugin` sur l'alias.
+6. D8 ne voyait pas les tâches des builds inclus ⇒ seconde porte sur
+   `startParameter.taskNames`.
+
+== Reste
+
+* **US-3** : fermeture transitive réelle (remplacer le plancher N0 + la sélection
+  explicite), `sources.lock.yml` alimenté par un run vert, matrice CI du
+  sous-graphe, `verifyLayerMonotonicity` + `verifyDagAcyclic`.
+* US-4 (`surface.txt`), US-5 (train), US-6 (gouvernance).
+* `sources.local.yml` (surcharge gitignorée) toujours non implémenté.
+
+== Gouvernance
+
+* Releases `conventions 0.0.37 → 0.0.42` (Central + Portal, depuis des commits CI
+  verts) : la convention doit exister pour être appliquée. Catalogue/BOM
+  `0.0.241` **non publié** ⇒ **candidat train** (D12).
+* **Surface consommateur modifiée ? oui** (`sources` : +`workspaceAffected`,
+  parapluie filtré, gardes) ⇒ train candidat.
+
+== Commits
+
+* `conventions-gradle` : `cf46c57`, `e31405f`, `6146818`, `857b3bc`, `8e6b9b8`,
+  `3af4bf6`, `80ed8e7`, `ca450a3` (0.0.37→0.0.42).
+* `workspace-bom` : commit de clôture (plugin 0.0.42, catalogue 0.0.241,
+  `sources.yml` corrigé).

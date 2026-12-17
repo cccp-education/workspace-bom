@@ -4,6 +4,7 @@
 :toc: left
 :sectnums:
 
+_Dernière mise à jour : 2026-12-17 (S-429 — **GBL-017-2b livrée** : exécution d'intégration + pilote `codebase`→`codex`. `workspaceAffected` (diff `sources.lock.yml` vs `.git` HEAD via `GitHead` pur ; lock vide ⇒ tout ; `-Pworkspace.affected` explicite), parapluie **filtré** (affecté + plancher N0 : 16 builds / 5 plugins), `gradle.properties` généré (`-Xmx2g -XX:MaxMetaspaceSize=1g`), `workspaceGuards` + `verifyNoRemoteInternalResolution` (sonde `bundling=external` ; chaque coordonnée interne = composant projet), `workspaceIntegration`, D8 sur `startParameter.taskNames` + graphe (échappatoire `release` prouvée). **Pilote** : guards verts 2m10s, `:codex-plugin:compileKotlin` 1m33s depuis la source ; `api-key-pool` corrigé dans `sources.yml`. Releases `conventions 0.0.37→0.0.42` ; catalogue `0.0.241` **non publié** = candidat train (D12).)_
 _Dernière mise à jour : 2026-12-17 (S-428 — **GBL-017-2 livrée** : générateur du parapluie composite `workspaceComposite` — `sources.yml` + catalogue Central projeté → `build/workspace-composite/` (`settings.gradle.kts` : `includeBuild` par source, `ws` re-pointé sur l'arbre de travail, `mavenCentral { excludeGroup("education.cccp") }` ; `build.gradle.kts` : agrégateur `workspaceIntegration`, aucune logique métier ; `workspace-init.gradle.kts` : garde `taskGraph`, `publish*` interdit en mode intégration). **Aucun `buildSrc`** (directive pilote) : logique migrée dans le plugin existant `education.cccp.build.sources` (`conventions 0.0.36` — tâches catalogue portées en Kotlin + `workspaceComposite`, 4+11 unit + 2 fonctionnels, CI verte `50031654394`). Réel : **28 builds inclus / 15 plugins**. Découvertes reportées à US-2b : le graphe complet n'est pas configurable dans le daemon par défaut (`MaxMetaspaceSize=384m`), `-I` se résout relativement à `-p`.)_
 _Dernière mise à jour : 2026-12-16 (S-426 — **GBL-017-1 livrée** : `sources.yml` (27 artefacts) + `sources.lock.yml` + convention `education.cccp.build.sources` (Kotlin, N0, `verifySourceManifest`/`verifySourceRefsPinned`) appliquée et résolue depuis Central ; prototype `buildSrc` Java supprimé ; catalogue/BOM `0.0.233` (bundle `a5f2341b`) ; CI verte `49857943608`.)_
 _Dernière mise à jour : 2026-12-16 (**EPIC `MEM-SMOKE-LIVRABLE` créé — smoke de livrable, GBL-019** : la boucle s'arrête au build ; `USAGE` et `SIGNAL` manquent. Un smoke par borough — artefact final, fixture réelle réduite, LLM factice + binaires réels, **propriété d'usage** — et un `report.json` qui alimente ALGER et porte le SHA du lock. Mécanique en N0 (convention), assertion au borough. 3 pilotes (`document`, `capsule`, `codex`), 8 US ≈ 23 pts. Cadrage racine `CADRAGE_EPIC_GBL_019_SMOKE_LIVRABLE.adoc`.)_
@@ -135,7 +136,7 @@ ingéré ; 2 semaines vertes avant promotion.
 
 *Aucune publication, aucun smoke dans `check` avant US-7.*
 
-== 🟡 EPIC MEM-SOURCE-LOOP — boucle de développement découplée de la publication (GBL-017) — US-0 ✅, US-1 ✅, US-2 ✅
+== 🟡 EPIC MEM-SOURCE-LOOP — boucle de développement découplée de la publication (GBL-017) — US-0 ✅, US-1 ✅, US-2 ✅, US-2b ✅
 
 *Contexte* : la boucle de développement est **soumise au temps de publication**.
 Un correctif interne (même invisible du consommateur) déclenche bump
@@ -186,14 +187,14 @@ pas de duplication ici).
   `build.gradle.kts` + `workspace-init.gradle.kts` dans `build/workspace-composite/` ;
   `ws` re-pointé sur l'arbre de travail + `excludeGroup("education.cccp")`
 | 4
-| ✅ TERMINÉ (S-428 — logique dans `conventions 0.0.36`, aucun `buildSrc`, 28 builds / 15 plugins ; catalogue `0.0.235` = candidat train)
+| ✅ TERMINÉ (S-428 — logique dans `conventions`, aucun `buildSrc`, 28 builds / 15 plugins)
 
 | GBL-017-2b
 | **Exécution d'intégration** (`workspaceAffected`, `workspaceGuards`,
   `workspaceIntegration`, cache + reprise) ; `verifyNoRemoteInternalResolution` +
   `verifyNoPublicationInIntegrationMode` ; pilote `codebase`→`codex`
 | 4
-| 🟡 À FAIRE (pilote)
+| ✅ TERMINÉ (S-429 — 16 builds / 5 plugins, guards verts, codex compilé depuis la source ; cache + reprise restent en US-3)
 
 | GBL-017-3
 | Fermeture transitive + base de diff + matrice CI ;
@@ -220,7 +221,7 @@ pas de duplication ici).
 |===
 
 *Total* : 8 US, **≈ 31 pts** — `US-1` ✅ S-426 (convention `sources` appliquée),
-`US-2` ✅ S-428 (générateur `workspaceComposite`). Ordre : `0` → `1` → `2` (générateur) → `2b`
+`US-2` ✅ S-428 (générateur `workspaceComposite`), `US-2b` ✅ S-429 (exécution + pilote). Ordre : `0` → `1` → `2` (générateur) → `2b`
 (exécution + pilote) → `3` → `4` → `5` → `6` ; `US-4` parallélisable avec `US-3`,
 `US-2` avec `US-4`.
 
