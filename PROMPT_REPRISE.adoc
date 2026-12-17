@@ -15,6 +15,15 @@
 4. Rollout : déploiements restants `paths-ignore` doc ; dispatch de validation
    **uniquement** quand une US le mérite.
 
+== Mode source de la build logic (GBL-020 D20.1, S-431)
+
+`./gradlew … -Pbuild.conventions=source` : `workspace-bom` consomme `conventions`
+depuis `../conventions-gradle` (`pluginManagement.includeBuild`, substitution
+agnostique de la version — **aucune publication, aucun bump**). Les gardes
+échouent volontairement si `CI=true` ou si `workspace.mode=release`. Défaut :
+`release`. Preuve S-431 : sonde de code visible seulement en mode source.
+
+
 == Règles actives (S-430)
 
 * **CI manuelle** : `gh workflow run test.yml --repo …` ; la doc ne déclenche rien.
