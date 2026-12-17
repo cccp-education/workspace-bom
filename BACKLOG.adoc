@@ -1851,7 +1851,7 @@ devenue la primitive d'itération. Cadrage racine
 | US | Contenu | Pts | Statut
 
 | GBL-020-0 | Cadrage (constats, options A→E, décisions) | 2 | ✅ (2026-12-17)
-| GBL-020-1 | **Mode source** : `settings.gradle.kts` conditionnel (`-Pbuild.conventions=source`) + garde « jamais en CI/train » | 3 | 🟡 À FAIRE
+| GBL-020-1 | **Mode source** : `settings.gradle.kts` conditionnel (`-Pbuild.conventions=source`), substitution agnostique de la version, gardes CI/train, rollback trivial | 3 | ✅ (S-431) · reste : test TestKit de la garde (020-3)
 | GBL-020-2 | **`workspaceVerify`** : fixture 2 builds + gardes + compile (≤ 10 s) | 3 | 🟡 À FAIRE
 | GBL-020-3 | **Golden tests** des 3 fixtures générées (contenu + TestKit) | 3 | 🟡 À FAIRE
 | GBL-020-4 | **Tests scoped** (`-Ptest.scope`), amendement `AGENTS.adoc` | 2 | 🟡 À FAIRE

@@ -1,5 +1,23 @@
 @file:Suppress("UnstableApiUsage")
 
+// GBL-020 D20.1 — build-logic loop: consume the conventions plugin from the
+// working tree instead of a published artefact. Off by default; NEVER in CI or a
+// train (guarded). Release mode keeps the literal version declared by the build.
+val buildConventions = providers.gradleProperty("build.conventions").getOrElse("release")
+require(buildConventions == "release" || buildConventions == "source") {
+    "Unknown build.conventions '$buildConventions' (expected 'release' or 'source')"
+}
+if (buildConventions == "source") {
+    check(System.getenv("CI") != "true") {
+        "build.conventions=source is forbidden in CI: the authoritative build must use a published plugin"
+    }
+    check(providers.gradleProperty("workspace.mode").getOrElse("integration") != "release") {
+        "build.conventions=source is forbidden in a train (workspace.mode=release)"
+    }
+    pluginManagement.includeBuild("../conventions-gradle/conventions-plugin")
+}
+
+
 pluginManagement {
     repositories {
         mavenLocal()
