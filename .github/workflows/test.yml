@@ -90,6 +90,18 @@ jobs:
           printf '%s\n' "$second"
           printf '%s\n' "$second" | grep -F "Configuration cache entry reused"
 
+      # GBL-020 D20.1 — the source mode must never leak into a CI: the guard in
+      # settings.gradle.kts refuses `-Pbuild.conventions=source` when CI=true.
+      - name: Source mode is refused in CI
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ./gradlew help -Pbuild.conventions=source --no-daemon; then
+            echo "::error::build.conventions=source must be refused in CI"
+            exit 1
+          fi
+          echo "source mode correctly refused"
+
       # GBL-017 US-2 — the umbrella generator and the catalogue projection live in
       # the `education.cccp.build.sources` plugin (no buildSrc, pilot directive
       # S-428); their unit + functional tests run in the conventions-gradle CI.

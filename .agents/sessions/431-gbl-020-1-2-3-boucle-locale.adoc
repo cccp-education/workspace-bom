@@ -1,0 +1,46 @@
+= Session 431 — GBL-020 D20.1/D20.2/D20.3 : la boucle locale
+:session: 431
+:date: 2026-12-17
+:epic: GBL-020 (`MEM-LOCAL-LOOP`) — mode source + porte locale + goldens
+:statut: ✅ livré — itération **sans publication** prouvée (3 s), CI conventions verte
+
+== Contexte
+
+Décision pilote : « je m'aligne sur tes recommandations ». La boucle était correcte
+mais lente : `conventions 0.0.36→0.0.46` en 36 h, une release par itération. Cadrage
+`CADRAGE_EPIC_GBL_020_021_BOUCLE_LOCALE_ET_BUDGET_RELEASE.adoc` (US-1→5).
+
+== Fait
+
+* **D20.1 — mode source ✅** : `workspace-bom/settings.gradle.kts` accepte
+  `-Pbuild.conventions=source` → `pluginManagement.includeBuild("../conventions-gradle/conventions-plugin")`.
+  Substitution **agnostique de la version** (le `version "0.0.47"` reste la version
+  publiée) ; gardes : refus si `CI=true`, refus si `workspace.mode=release` ;
+  défaut `release`. **Preuve** : sonde temporaire dans la tâche source visible
+  uniquement en mode source (puis retirée).
+* **D20.2 — `workspaceVerify` ✅** : `prepareWorkspaceVerify` écrit un fixture jetable
+  (autorité factice + 2 sources, une **arête interne** réelle) et y rend le
+  parapluie ; `workspaceVerify` (nested build) exécute `workspaceGuards` +
+  `:consumer-plugin:classes`. **Mesuré : 3 s à chaud** (22 s à froid), zéro
+  publication, zéro CI.
+* **D20.3 — goldens + garde ✅ (partiel assumé)** : goldens de contenu pour les
+  deux artefacts générés **sans chemin absolu** (`workspace-init.gradle.kts`,
+  `gradle.properties`) ; scénarios fonctionnels compilés pour « sans arête » et
+  « avec arête » ; la garde du mode source est **assertée en CI**
+  (`source mode is refused in CI`). Reste : goldens byte des `settings`/`build`
+  (chemins absolus → normalisation), rattaché à 020-5.
+* `AGENTS.adoc` documente le mode source ; `PROMPT_REPRISE` porte la commande.
+
+== Preuves
+
+* `./gradlew workspaceVerify -Pbuild.conventions=source` : **3 s** (chaud).
+* `./gradlew workspaceVerify` (plugin **publié** 0.0.47 depuis mavenLocal) : **3 s**.
+* CI `conventions` verte (dispatch manuel `50078965425`) ; releases `0.0.47`.
+* Catalogue `0.0.246` (conventions `0.0.47`) **non publié** = candidat train (D21).
+* Gardes du mode source : `CI=true` ⇒ refus ; `-Pworkspace.mode=release` ⇒ refus.
+
+== Suite
+
+* 020-4 : `-Ptest.scope` (unit/FT ciblés locaux) + garde de durée.
+* 020-5 : KPIs de boucle + goldens normalisés.
+* 021-1/2 : budget de release + train réel (une publication par US/vague).
