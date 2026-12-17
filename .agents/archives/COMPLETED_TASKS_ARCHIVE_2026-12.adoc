@@ -1,5 +1,11 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 432 — 2026-12-17 — attente de propagation : sonde, surface, candidats
+
+* `awaitPropagation` (porte de train, POM 200) ; `printSurface` partagé + baseline `surface.txt` ; `ci/train-candidates.sh`. 
+* **Incident** : `conventions 0.0.44/45/47/48` non servies (uploads `-q`, agrégations concurrentes) ; leçon « jamais `-q` ».
+
+
 == Session 430 — 2026-12-17 — GBL-017-3/4/5 + recadrage CI
 
 === Fait
