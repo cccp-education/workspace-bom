@@ -1,5 +1,39 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 428 — 2026-12-17 — GBL-017-2 : générateur du parapluie composite
+
+=== Fait
+* `workspaceComposite` : `sources.yml` + catalogue Central projeté →
+  `build/workspace-composite/` (settings + build + init).
+* `settings.gradle.kts` : `includeBuild` par source, `ws` re-pointé sur l'arbre de
+  travail, `mavenCentral { content { excludeGroup("education.cccp") } }`, pas de
+  `mavenLocal`. `build.gradle.kts` : `workspaceIntegration` (aucune logique métier).
+  `workspace-init.gradle.kts` : garde `taskGraph` — `publish*` interdit.
+* Mode `source`/`auto`/`artifact` (D7) ; autorité toujours incluse (D5).
+* **Aucun `buildSrc`** (directive pilote) : `buildSrc` supprimé ; logique migrée
+  dans le plugin existant `education.cccp.build.sources` (`conventions 0.0.36`),
+  portage Kotlin des 4 tâches catalogue + `workspaceComposite` ; 4 + 11 unit +
+  2 fonctionnels (CI conventions verte `50031654394`) ; CC + Isolated Projects.
+* Réel : 28 builds inclus (27 artefacts + autorité), 15 plugins.
+
+=== Décisions
+* Génération **hors `check`** (producteur, §15.2) et toujours régénérée (§15.1).
+* **Logique dans le plugin, donnée au borough** (GBL-018) ; `validatePlugins`
+  impose une politique de cache explicite sur chaque tâche publiée.
+* `conventions 0.0.36` publié (nécessaire pour appliquer la convention) ;
+  catalogue/BOM `0.0.235` **non publié** = **candidat train** (D12).
+
+=== Découvertes (US-2b)
+* Configurer les 28 builds épuise le daemon par défaut (`MaxMetaspaceSize=384m`) →
+  exécuter le **sous-graphe affecté** (US-3) et/ou relever `org.gradle.jvmargs`.
+* `-I` est résolu relativement à `-p` → chemin absolu requis.
+* `generateCentralCatalogue` et `verifyCatalogueChannels` sont indépendants :
+  générer **avant** de vérifier.
+
+=== Suite
+* US-2b : `workspaceAffected`, `workspaceGuards`, `workspaceIntegration`, cache +
+  reprise, pilote `codebase` → `codex` (preuve `pages` sans republication).
+
 == Session 400 — 2026-12-13 — catalogue 0.0.207 (hyperframes-plugin 0.0.25)
 
 === Fait

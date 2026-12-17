@@ -2,6 +2,34 @@
 :date: 2026-11-02
 :session: 338
 
+== Session 428 (2026-12-17) — GBL-017-2 (`workspaceComposite`)
+
+**Nouvelles suites** (dans `conventions-gradle`, pas dans le borough — directive
+pilote « aucun `buildSrc` ») :
+
+* `src/test/kotlin/build/workspace/WorkspaceCompositeTest.kt` — **11 tests** sur
+  la logique du générateur :
+  * dérivation des includes : `<racine>/<repo>/<subdir>`, autorité en tête et
+    **unique** même quand ses contrats sont déclarés, noms de build uniques ;
+  * `mode` : `source` absent ⇒ finding, `auto` absent ⇒ warning + skip,
+    `artifact` exclu (échappatoire de bisect) ;
+  * rendu : `excludeGroup("education.cccp")`, `create("ws")` depuis l'arbre de
+    travail, **pas** de `mavenLocal`, ordre autorité → sources,
+    `workspaceIntegration` câblé aux **plugins** seulement, garde `publish*` de
+    l'init, déterminisme ;
+  * une erreur du `SourceManifest` est remontée en finding (un seul parseur).
+* `src/test/kotlin/build/catalogue/CatalogueProjectionTest.kt` — **4 tests**
+  (projection JitPack→Central, idempotence, drift, mélange de coordonnées).
+* `src/functionalTest/kotlin/build/workspace/WorkspaceCompositeFunctionalTest.kt`
+  — **2 tests** (génération réelle des 3 fichiers, réutilisation du Configuration
+  Cache).
+
+Preuve : CI `conventions-gradle` **verte `50031654394`** (unit + functional +
+Cucumber + `validatePlugins`). Aucune suite du borough ajoutée ; le CI
+`runAllTests` de `workspace-bom` ne porte plus d'étape `buildSrc`.
+
+Aucun test des contrats N0 modifié ; aucune couverture publiée affectée.
+
 == Session 398b (2026-12-13) — catalogue 0.0.203 (bakery-plugin 0.0.66)
 
 Aucun test métier ajouté/supprimé. `PlatformCatalogAlignmentTest` (agent-contracts)

@@ -1,0 +1,123 @@
+= Session 428 — GBL-017-2 : générateur du parapluie composite (`workspaceComposite`)
+:session: 428
+:date: 2026-12-17
+:epic: GBL-017 (`MEM-SOURCE-LOOP`) — US-2
+:statut: ✅ livré (générateur seul, aucune exécution du parapluie) — **aucun `buildSrc`** ; catalogue/BOM `0.0.235` = candidat train (D12)
+
+== Contexte
+
+US-2 de GBL-017 : le workspace doit pouvoir **produire** un build composite
+jetable où chaque artefact interne est substitué par sa **source** (D1), sans
+jamais compiler contre Central. US-1 (S-426) a livré la provenance
+(`sources.yml` + `sources.lock.yml`) et ses deux gardes ; US-2 livre le
+**générateur** (`workspaceComposite`) et ses trois fichiers. L'exécution du
+parapluie (`workspaceAffected`/`workspaceGuards`/`workspaceIntegration`, pilote
+`codebase`→`codex`) reste US-2b.
+
+== Directive pilote (correction en cours de session)
+
+Premier jet : logique dans `workspace-bom/buildSrc`. **Refusé** — « je ne veux
+pas de dossier buildSrc et les tâches doivent être mises dans le plugin
+directement », puis « le code dans buildSrc est à migrer vers son plugin qui lui
+va bien et existant ». Réalisé : `buildSrc` **supprimé**, toute la logique
+migrée dans le plugin **existant** `education.cccp.build.sources`
+(`conventions-gradle`), le borough ne portant plus que la **donnée** (chemins,
+publications). Aucun nouveau plugin : l'id existant est élargi.
+
+== Fait — `conventions-gradle` (version `0.0.36`)
+
+`education.cccp.build.sources` devient la convention de l'**autorité workspace** :
+
+* `build/catalogue/` — port Kotlin du code Java de `buildSrc` :
+  `CatalogueProjection` (JitPack → Central, `v` retiré, coordonnées projetées) +
+  `generateCentralCatalogue` (`@CacheableTask`), `verifyCatalogueChannels` et
+  `verifyBomChannel` (`@DisableCachingByDefault`). Gardes câblées à `check`.
+* `build/workspace/` — `WorkspaceComposite` (modèle pur `plan` + 3 renderers
+  déterministes) et `GenerateWorkspaceCompositeTask`. Le manifeste est lu avec le
+  **`SourceManifest` strict déjà présent** dans le plugin : un seul parseur, un
+  seul vocabulaire, zéro duplication.
+* `SourcesConventionsExtension` — chemins de l'autorité (`manifest`, `lock`,
+  `jitpackCatalogue`, `centralCatalogue`, `workspaceRoot`, `compositeOutput`,
+  `bomPom`) ; le canal reste la propriété GBL-014 (`-Pchannel`, défaut `central`).
+* Tests : **4 unit** (projection catalogue) + **11 unit** (parapluie) + **2
+  fonctionnels** (génération réelle, réutilisation du Configuration Cache).
+
+Sémantique du générateur (inchangée, D1→D9) :
+
+* dérivation `<racine>/<repo>/<subdir>` (aucun chemin stocké — invariant b) ;
+  `mode: source` absent → **finding**, `auto` absent → warning + skip,
+  `artifact` exclu (D7) ; autorité toujours incluse et en tête (D5) ;
+* `settings.gradle.kts` : `includeBuild` par source, `mavenCentral { content {
+  excludeGroup("education.cccp") } }` (D6, structurel — **pas** de `mavenLocal`,
+  course S-226), `create("ws") { from(files(<arbre de travail>)) }` (D9) ;
+* `build.gradle.kts` : agrégateur minimal, `workspaceIntegration` câblé au
+  `:check` des **plugins** inclus (contrats = pas de check de borough) ;
+* `workspace-init.gradle.kts` : garde `taskGraph` (D8) — `publish*` interdit en
+  `workspace.mode=integration`, action corrective nommée.
+
+== Fait — `workspace-bom`
+
+* `buildSrc/` **supprimé** (`git rm -r`, 5 fichiers).
+* `build.gradle.kts` : applique `education.cccp.build.sources 0.0.36` ; les
+  registrations `catalogue.*` et `workspaceComposite` disparaissent (le plugin
+  les fournit) ; il ne reste que la donnée et les publications. Net : −66 lignes.
+* Catalogue `0.0.234 → 0.0.235`, `conventions-plugin 0.0.35 → 0.0.36`, projection
+  Central régénérée par la tâche du plugin (`CATALOGUE OK`).
+* `.github/workflows/test.yml` : l'étape « buildSrc tests » est retirée (les
+  tests vivent désormais dans le CI de `conventions-gradle`, qui les exécute).
+
+Résultat réel : **28 builds inclus** (27 artefacts + autorité), **15 plugins**,
+3 fichiers générés **byte-identiques** au premier jet (digests `c8793fae`,
+`53cb989d`, `6c5b1957`).
+
+== Preuves
+
+* `conventions-gradle` CI **verte** `50031654394` (commit `aff69db`, 4m29s) :
+  `validatePlugins` (politique de cache), unit + functional + Cucumber.
+* `workspaceComposite` sur le workspace réel (via le plugin publié) :
+  `WORKSPACE COMPOSITE OK: 28 included build(s) (15 plugin(s))` ;
+  `SOURCES OK: 27`, `SOURCES LOCK OK`, `CATALOGUE OK`, `BOM OK: channel=central`.
+* 2ᵉ run : `Configuration cache entry reused` avec
+  `org.gradle.unsafe.isolated-projects=true`.
+* `conventions-plugin 0.0.36` publié (mavenLocal + Central nmcp + Portal,
+  bundle à consigner à la clôture ; propagation repo1 en cours).
+* `workspace-bom` CI : voir clôture (run attaché au commit).
+
+== Découvertes reportées à US-2b (mesurées)
+
+1. **Le graphe complet n'est pas exécutable** : configurer les 28 builds inclus
+   épuise le daemon par défaut (`MaxMetaspaceSize=384m`) → ~40 min à 99 % CPU
+   puis `ExecutorWorker` en échec + hprof 700 Mo (supprimé). US-2b doit borner au
+   **sous-graphe affecté** (fermeture US-3) et/ou relever `org.gradle.jvmargs`
+   (`-Xmx2g -XX:MaxMetaspaceSize=1g`). C'est la mesure qui justifie le design
+   « sous-graphe affecté », pas « tout ».
+2. **`-I` est résolu relativement à `-p`** : la commande de §15.1 doit utiliser un
+   chemin **absolu**.
+3. `validatePlugins` impose une **politique de cache explicite** à toute tâche
+   publiée dans un plugin (`@CacheableTask` ou `@DisableCachingByDefault(because=…)`)
+   — une tâche qui n'existait qu'en `buildSrc` n'était pas validée.
+
+== Hors périmètre / reste
+
+* US-2b : `workspaceAffected`, `workspaceGuards`, `workspaceIntegration`, cache +
+  reprise, **pilote `codebase`→`codex`**.
+* `sources.local.yml` (surcharge gitignorée, invariant b) : non implémenté.
+* `affected.json` non consommé (US-2b) ; sans lock, tout est affecté (D3).
+* **Publication BOM/catalog `0.0.235`** : **non publiée** — candidat **train**
+  (D12). Les consommateurs restent servis par `0.0.234` (conventions `0.0.35`) ;
+  seul `workspace-bom` épingle `0.0.36` (littéral, comme tous les boroughs).
+
+== Gouvernance
+
+* `conventions 0.0.36` est la seule publication nécessaire (la convention doit
+  exister pour être appliquée) ; elle a été produite depuis le commit CI vert.
+* **Surface consommateur modifiée ? oui** (`education.cccp.build.sources` gagne
+  3 tâches de catalogue + `workspaceComposite`, description élargie) → le
+  catalogue `0.0.235` qui la déclare est **candidat train**.
+
+== Commits
+
+* `conventions-gradle` : `bc68a96` (logique + tests), `aff69db` (annotations de
+  cache exigées par `validatePlugins`).
+* `workspace-bom` : commit de clôture (buildSrc supprimé, plugin 0.0.36, catalogue
+  0.0.235).

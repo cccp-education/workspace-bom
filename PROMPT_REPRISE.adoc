@@ -1,4 +1,61 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 428
-:date: 2026-12-16
-:etat: ✅ S-427 — catalogue/BOM **0.0.234** (`conventions-plugin 0.0.35`, CNV-20 US-1/US-3) : projection Central régénérée, gardes de provenance vertes, Central AUTOMATIC ; CI verte `49863785034` (rerun après un incident cache bakery transitoire).
+:session: 429
+:date: 2026-12-17
+:etat: ✅ S-428 — **GBL-017-2 livrée** : générateur `workspaceComposite` → `build/workspace-composite/` (settings + build + init) ; **aucun `buildSrc`** — logique dans le plugin existant `education.cccp.build.sources` (`conventions 0.0.36`), le borough ne porte que la donnée. Réel : 28 builds inclus / 15 plugins, `ws` re-pointé sur l'arbre de travail, `excludeGroup("education.cccp")` structurel, garde `taskGraph` publication. Catalogue `0.0.235` = **candidat train** (D12).
+
+== Mission de la session (S-429) — GBL-017-2b
+
+Exécution d'intégration : `workspaceAffected` (diff vs `sources.lock.yml`, absence
+de lock ⇒ tout affecté), `workspaceGuards` (agrégateur = seul point d'entrée de
+`check`), `workspaceIntegration` (guards + `:<plugin>:check` des boroughs
+affectés), cache + reprise ; gardes `verifyNoRemoteInternalResolution` et
+`verifyNoPublicationInIntegrationMode` ; **pilote `codebase` → `codex`** (prouver
+`pages` visible sans republication).
+Contrat de tâches : `CADRAGE_EPIC_GBL_017_BOUCLE_DEV_SOURCE.adoc` §15 (racine).
+
+== Règle de structure (directive pilote S-428)
+
+**Aucun `buildSrc`.** Toute logique de build va dans le **plugin existant**
+`conventions-gradle` (`education.cccp.build.*`) ; le borough ne porte que la
+**donnée** (chemins, publications, extensions). Les tâches publiées dans un
+plugin doivent déclarer leur politique de cache (`@CacheableTask` ou
+`@DisableCachingByDefault(because = …)`) — `validatePlugins` l'exige.
+
+== Mesures S-428 à ne pas réapprendre
+
+1. **Le graphe complet (28 builds) n'est pas exécutable** : configurer tout le
+   workspace épuise le daemon par défaut (`MaxMetaspaceSize=384m`, 512 MiB heap)
+   → ~40 min à 99 % CPU puis `ExecutorWorker` en échec + hprof 700 Mo. US-2b doit
+   utiliser le **sous-graphe affecté** (fermeture US-3) et/ou relever
+   `org.gradle.jvmargs` (`-Xmx2g -XX:MaxMetaspaceSize=1g`).
+2. **`-I` se résout relativement à `-p`** : chemin **absolu** requis pour
+   `workspace-init.gradle.kts`.
+3. `workspaceComposite` est **hors `check`** (producteur, §15.2) et **toujours
+   régénéré** (`upToDateWhen { false }`) : jamais versionné, aucun drift.
+4. `generateCentralCatalogue` et `verifyCatalogueChannels` sont indépendants :
+   lancer la génération **avant** la vérification (sinon drift prévisible).
+5. `conventions 0.0.36` **publié** (Central + Portal) ; `workspace-bom`/catalogue
+   `0.0.235` **non publiés** (candidat train D12 — les consommateurs restent en
+   `0.0.234`/`0.0.35`).
+
+== État GBL-017
+
+* US-0 ✅ S-423 · US-1 ✅ S-426 (`sources.yml` + 2 gardes) · **US-2 ✅ S-428**.
+* Reste : US-2b (pilote), US-3 (fermeture + base de diff + matrice CI),
+  US-4 (`surface.txt` + règle de bump, tâche en `CNV-20.4`), US-5 (train),
+  US-6 (gouvernance « une session ne publie jamais »).
+
+== Règles actives
+
+* **Zéro publication en session** (GBL-017 D12) ; seul un train publie. Un bump
+  sans changement de surface est interdit (D10). Exception assumée S-428 :
+  `conventions 0.0.36` (la convention doit exister pour être appliquée).
+* Local = Build, Tests = CI — exception quota GitHub Actions pour MEMPHIS
+  (tests unitaires locaux autorisés, consigner).
+* Clôture 8 étapes ; étape 7 = sections détaillées du BACKLOG + `grep` de contrôle.
+
+== Dettes connues (hors GBL-017)
+
+* `sources.local.yml` (surcharge gitignorée, invariant b) non implémenté.
+* CNV-20 V2 : settings plugin `education.cccp.build.workspace` (pluginManagement,
+  canal, catalogue, DRM) — le générateur y migrera si la convention grandit.

@@ -84,12 +84,9 @@ jobs:
           printf '%s\n' "$second"
           printf '%s\n' "$second" | grep -F "Configuration cache entry reused"
 
-      # GBL-017 US-2 — the umbrella generator lives in `buildSrc` (a product
-      # local to the authority, never published: a session never publishes, D12).
-      # A normal build only *jars* buildSrc, so its unit tests would be invisible
-      # (test fantôme, S-269) without this explicit run.
-      - name: buildSrc tests (umbrella generator)
-        run: ./gradlew -p buildSrc test --no-daemon
+      # GBL-017 US-2 — the umbrella generator and the catalogue projection live in
+      # the `education.cccp.build.sources` plugin (no buildSrc, pilot directive
+      # S-428); their unit + functional tests run in the conventions-gradle CI.
 
       # ── CI-1.4 — Ollama (cached image + model) ────────────────────────────
       # Governance (AGENTS.adoc, « Exception CI/CD ») : ports dédiés 11466-11467,
