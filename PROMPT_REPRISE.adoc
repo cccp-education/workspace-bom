@@ -17,8 +17,9 @@
 
 == Mode source de la build logic (GBL-020 D20.1, S-431)
 
-Le train du 2026-12-17 a publié `conventions 0.0.48` et le catalogue `0.0.247`, `workspaceVerify`, `workspaceAffected`, `workspaceTrainPlan`, `printSurface` existent
-désormais aussi en mode défaut (0.0.48). Le mode source reste préféré pour
+Le train du 2026-12-17 a publié `conventions 0.0.48` et le catalogue `0.0.247`.
+`workspaceVerify`, `workspaceAffected`, `workspaceTrainPlan` et `printSurface`
+existent désormais aussi en mode défaut. Le mode source reste préféré pour
 itérer sans publication : `-Pbuild.conventions=source`.
 
 `./gradlew … -Pbuild.conventions=source` : `workspace-bom` consomme `conventions`
