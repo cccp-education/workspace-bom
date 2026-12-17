@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 :session: 431
 :date: 2026-12-17
-:etat: ✅ S-431 — **GBL-020 D20.1/2/3** : mode source (`-Pbuild.conventions=source`, itération **sans publication**), `workspaceVerify` (fixture + gardes + compile, **3 s**), goldens + refus du mode source en CI. ✅ S-430 — **US-3 livrée** (fermeture transitive directionnelle, lock, gardes de graphe) ; **US-4/US-5 🟡** (garde de surface + primitive ; plan de train) ; **CI recadrée** (25 workflows manuels, doc hors CI, bump=train — revue `CODE_REVIEW_CI_GOVERNANCE.adoc`).
+:etat: ✅ S-431 — **GBL-020 D20.1→D20.4** (source, `workspaceVerify` 3 s, goldens, tests scoped), **D20.5 🟡** (`ci/loop-kpi.sh`), **D21.1 ✅** (budget), **D21.2 🟡** (`verifyTrainLockMatchesTags`). ✅ S-431 — **GBL-020 D20.1/2/3** : mode source (`-Pbuild.conventions=source`, itération **sans publication**), `workspaceVerify` (fixture + gardes + compile, **3 s**), goldens + refus du mode source en CI. ✅ S-430 — **US-3 livrée** (fermeture transitive directionnelle, lock, gardes de graphe) ; **US-4/US-5 🟡** (garde de surface + primitive ; plan de train) ; **CI recadrée** (25 workflows manuels, doc hors CI, bump=train — revue `CODE_REVIEW_CI_GOVERNANCE.adoc`).
 
 == Mission de la session (S-431) — GBL-017-4/5 (compléter)
 

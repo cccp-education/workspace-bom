@@ -44,3 +44,21 @@ mais lente : `conventions 0.0.36→0.0.46` en 36 h, une release par itération. 
 * 020-4 : `-Ptest.scope` (unit/FT ciblés locaux) + garde de durée.
 * 020-5 : KPIs de boucle + goldens normalisés.
 * 021-1/2 : budget de release + train réel (une publication par US/vague).
+
+== Suite immédiate (même session) — 020-4/5, 021-1/2
+
+* **D20.4 ✅** : `-Ptest.scope=<préfixe>` dans `conventions` — scope obligatoire,
+  wildcard refusé, échec si aucun test ne correspond (`isFailOnNoMatchingTests`) ;
+  les suites complètes restent en CI. `AGENTS.adoc` amendé.
+* **D20.5 🟡** : `ci/loop-kpi.sh [jours]` mesure tags, commits de plomberie, lock,
+  runs CI (push/manuel/doc) ; **goldens normalisés** de `settings`/`build` livrés
+  (fixture avec arête). Reste : instrumentation de la **durée** de boucle.
+* **D21.1 ✅** : budget écrit dans `AGENTS.adoc` (une release par US/vague ;
+  `conventions` ≤ 1/semaine hors train ; catalogue ≤ 1/jour ; un run CI par US) +
+  `ci/loop-kpi.sh` pour la mesure.
+* **D21.2 🟡** : `WorkspaceTrain.verifyLock` + `verifyTrainLockMatchesTags`
+  (lock vs tags poussés + refs `to-resolve`) avec tests ; **publication groupée,
+  reprise et propagation restent à faire**.
+* Aucune release supplémentaire (budget) : les nouvelles tâches sont consommées
+  depuis la source (`-Pbuild.conventions=source`) ; CI `conventions` verte
+  (dispatch `50082979854`).

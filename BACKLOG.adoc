@@ -1854,8 +1854,8 @@ devenue la primitive d'itération. Cadrage racine
 | GBL-020-1 | **Mode source** : `settings.gradle.kts` conditionnel (`-Pbuild.conventions=source`), substitution agnostique de la version, gardes CI/train, rollback trivial | 3 | ✅ (S-431) · reste : test TestKit de la garde (020-3)
 | GBL-020-2 | **`workspaceVerify`** : fixture (autorité + 2 sources avec arête) + gardes + compile, nested build (3 s à chaud) | 3 | ✅ (S-431)
 | GBL-020-3 | **Goldens + garde** : `workspace-init`/`gradle.properties`, scénarios compilés (sans/avec arête), refus du mode source en CI | 3 | ✅ (S-431, partiel : goldens normalisés de `settings`/`build` restants)
-| GBL-020-4 | **Tests scoped** (`-Ptest.scope`), amendement `AGENTS.adoc` | 2 | 🟡 À FAIRE
-| GBL-020-5 | **KPIs de boucle** (édition→preuve, releases/US) | 2 | 🟡 À FAIRE
+| GBL-020-4 | **Tests scoped** (`-Ptest.scope`, wildcard refusé, échec sans match) | 2 | ✅ (S-431)
+| GBL-020-5 | **KPIs de boucle** : `ci/loop-kpi.sh` + goldens normalisés ; durée à instrumenter | 2 | 🟡 (S-431)
 |===
 
 == 🟡 EPIC MEM-RELEASE-BUDGET — budget de release (GBL-021) — S-431
@@ -1869,8 +1869,8 @@ budgets (`conventions` ≤ 1/semaine hors train, catalogue ≤ 1/jour) ; CI scop
 | US | Contenu | Pts | Statut
 
 | GBL-021-0 | Cadrage | 1 | ✅ (2026-12-17)
-| GBL-021-1 | **Budget de release** écrit + rappel de clôture | 2 | 🟡 À FAIRE
-| GBL-021-2 | **Train réel** (`workspaceTrain`, reprise, propagation, `verifyTrainLockMatchesTags`) | 5 | 🟡 À FAIRE
+| GBL-021-1 | **Budget de release** écrit (AGENTS) + `ci/loop-kpi.sh` | 2 | ✅ (S-431)
+| GBL-021-2 | **Train réel** : `verifyTrainLockMatchesTags` ✅ ; publication groupée + reprise + propagation **à faire** | 5 | 🟡 (S-431)
 | GBL-021-3 | **Surface générée** par borough (complète GBL-017-4 / CNV-20.4) | 3 | 🟡 À FAIRE
 | GBL-021-4 | **CI scopée** (entrées `scope`) + garde de budget | 2 | 🟡 À FAIRE
 |===
