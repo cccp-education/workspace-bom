@@ -75,3 +75,20 @@ mais lente : `conventions 0.0.36→0.0.46` en 36 h, une release par itération. 
 * Tests : échantillon de boucle (durée/null, fermeture, lock) ; run local scoped
   `build.workspace` **9,8 s**.
 * Toujours **aucune release** : la convention est consommée en source.
+
+== Train & surface (GBL-021 D21.2/D21.3, même session)
+
+* **D21.2 🟡** : `workspaceTrainPlan` écrit aussi `build/workspace/release-runbook.md`
+  (un bloc par artefact, N0→N4, repo/subdir/coordonnée/ref + commandes de
+  publication Central/Portal) — plan reviewable **avant** toute publication ;
+  `verifyTrainLockMatchesTags` (lock vs tags poussés) + tests ; publication
+  groupée/reprise/propagation restent à exécuter (train).
+* **D21.3 🟡** : `printSurface` (convention `publishing`) écrit `build/surface.txt`
+  (coordonnée, plugin ids, publications, tâches, triés) — base de
+  `verifyBumpMatchesSurface` ; la **donnée par borough** reste à produire.
+* `verifyLock` corrigé (l'alias est indenté ; le `trim` l'effaçait — attrapé par le
+  test).
+* Preuve locale (source) : `workspaceTrainPlan` → 27 artefacts ordonnés + runbook ;
+  `workspaceVerify` vert ; `test -Ptest.scope=build` **285 tests, 0 échec**.
+* **Aucune release** : les défauts de la CI/train résolvent encore `0.0.47` ; le
+  prochain train publiera la version qui embarque ces tâches.

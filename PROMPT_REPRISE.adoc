@@ -17,6 +17,11 @@
 
 == Mode source de la build logic (GBL-020 D20.1, S-431)
 
+**Tant que le prochain train n a pas publié** (0.0.48+), les tâches de boucle
+(`workspaceVerify`, `workspaceAffected`, `workspaceTrainPlan`, `printSurface`)
+n existent qu en **mode source** : `-Pbuild.conventions=source`. En mode
+defaut (`release`), la convention publiée est `0.0.47`.
+
 `./gradlew … -Pbuild.conventions=source` : `workspace-bom` consomme `conventions`
 depuis `../conventions-gradle` (`pluginManagement.includeBuild`, substitution
 agnostique de la version — **aucune publication, aucun bump**). Les gardes

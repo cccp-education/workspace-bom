@@ -1871,6 +1871,6 @@ budgets (`conventions` ≤ 1/semaine hors train, catalogue ≤ 1/jour) ; CI scop
 | GBL-021-0 | Cadrage | 1 | ✅ (2026-12-17)
 | GBL-021-1 | **Budget de release** écrit (AGENTS) + `ci/loop-kpi.sh` | 2 | ✅ (S-431)
 | GBL-021-2 | **Train réel** : `verifyTrainLockMatchesTags` ✅ ; publication groupée + reprise + propagation **à faire** | 5 | 🟡 (S-431)
-| GBL-021-3 | **Surface générée** par borough (complète GBL-017-4 / CNV-20.4) | 3 | 🟡 À FAIRE
+| GBL-021-3 | **Surface** : `printSurface` (coordonnée, plugin ids, publications, tâches) + garde ; **donnée par borough à produire** | 3 | 🟡 (S-431)
 | GBL-021-4 | **CI scopée** : entrées `scope` (`conventions` all/unit/build-logic, `workspace-bom` all/guards) ; rollout aux autres workflows à faire | 2 | 🟡 (S-431)
 |===
