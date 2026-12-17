@@ -2,6 +2,21 @@
 
 == Session 432 — 2026-12-17 — attente de propagation : sonde, surface, candidats
 
+=== Fait
+* `awaitPropagation` : sonde unique de train (repo1, POM 200, `propagation.json`),
+  read-only, timeout/base surchargeables, tests purs.
+* `printSurface` partagé `publishing`+`sources` ; surface **sans version** ;
+  baseline `surface.txt` de l'autorité.
+* `ci/train-candidates.sh` : catalogue vs tag local vs HTTP.
+
+=== Découverte
+* `conventions 0.0.44/45/47/48` **non servies** (Central s'arrête à 0.0.46) ;
+  catalogue 0.0.247 404. Uploads `-q` + agrégations concurrentes.
+  Leçon : jamais `-q` ; la sonde est la porte de fin de train.
+
+
+== Session 432 — 2026-12-17 — attente de propagation : sonde, surface, candidats
+
 * `awaitPropagation` (porte de train, POM 200) ; `printSurface` partagé + baseline `surface.txt` ; `ci/train-candidates.sh`. 
 * **Incident** : `conventions 0.0.44/45/47/48` non servies (uploads `-q`, agrégations concurrentes) ; leçon « jamais `-q` ».
 
