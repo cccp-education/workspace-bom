@@ -79,9 +79,12 @@ Résultat réel : **28 builds inclus** (27 artefacts + autorité), **15 plugins*
   `SOURCES OK: 27`, `SOURCES LOCK OK`, `CATALOGUE OK`, `BOM OK: channel=central`.
 * 2ᵉ run : `Configuration cache entry reused` avec
   `org.gradle.unsafe.isolated-projects=true`.
-* `conventions-plugin 0.0.36` publié (mavenLocal + Central nmcp + Portal,
-  bundle à consigner à la clôture ; propagation repo1 en cours).
-* `workspace-bom` CI : voir clôture (run attaché au commit).
+* `conventions-plugin 0.0.36` publié (mavenLocal + Central nmcp + Portal) ;
+  propagation repo1 **200** sur `conventions-plugin-0.0.36.pom` + `.jar` et sur le
+  marker `education/cccp/build/sources/education.cccp.build.sources.gradle.plugin/0.0.36`.
+* `workspace-bom` CI `runAllTests` **verte `50035326894`** (commit `0c3fc8a`,
+  22/22 jobs) — le step « catalogue guards store and reuse » exerce désormais les
+  tâches fournies par le plugin (et non un `buildSrc`).
 
 == Découvertes reportées à US-2b (mesurées)
 
@@ -119,5 +122,6 @@ Résultat réel : **28 builds inclus** (27 artefacts + autorité), **15 plugins*
 
 * `conventions-gradle` : `bc68a96` (logique + tests), `aff69db` (annotations de
   cache exigées par `validatePlugins`).
-* `workspace-bom` : commit de clôture (buildSrc supprimé, plugin 0.0.36, catalogue
-  0.0.235).
+* `workspace-bom` : `340e9ef` (premier jet, `buildSrc`), `0c3fc8a` (clôture —
+  `buildSrc` supprimé, plugin `0.0.36`, catalogue `0.0.235`) ; CI verte
+  `50035326894`.
