@@ -92,3 +92,21 @@ mais lente : `conventions 0.0.36→0.0.46` en 36 h, une release par itération. 
   `workspaceVerify` vert ; `test -Ptest.scope=build` **285 tests, 0 échec**.
 * **Aucune release** : les défauts de la CI/train résolvent encore `0.0.47` ; le
   prochain train publiera la version qui embarque ces tâches.
+
+== Train exécuté (GBL-021 D21.2, même session)
+
+Train **manuel** exécuté depuis le runbook (2 artefacts à surface changée, pas 27) :
+
+. `conventions 0.0.48` : bump, CI manuelle verte `50087908246`, `publishToMavenLocal`
+   + Central (nmcp) + Portal, **tag `v0.0.48`** poussé.
+. `workspace-bom` catalogue/BOM **0.0.247** (déclare `conventions 0.0.48`),
+   projection Central régénérée, `publishToMavenLocal` + Central, **tag `v0.0.247`**.
+. Mode **release** vérifié localement : `workspaceVerify` → fixture 3 builds,
+   **1 694 ms**, `loop-report.json` écrit (la convention publiée porte bien les
+   nouvelles tâches).
+. Propagation repo1 : en cours à la clôture (polling ; consigner statut).
+
+Le **budget** est respecté : une release `conventions` pour la vague (0.0.48), un
+catalogue (0.0.247), deux tags ; pas de publication par correction. Reste (D21.2) :
+la tâche `workspaceTrain` (publication groupée + reprise + sonde de propagation
+unique) — le runbook reste le mode opératoire.
