@@ -1,0 +1,52 @@
+= Session 432 — attente de propagation : sonde, surface, candidats train
+:session: 432
+:date: 2026-12-17
+:epic: GBL-021 (`MEM-RELEASE-BUDGET`) — D21.2/D21.3 + revue
+:statut: ✅ livré — **la sonde a trouvé un défaut réel** (versions non servies)
+
+== Contexte
+
+Attente de la propagation Central de `conventions 0.0.48` / catalogue `0.0.247`.
+Trois chantiers indépendants de la publication (décision pilote).
+
+== Fait
+
+* **`awaitPropagation` (D21.2)** — sonde **unique** de train : lit
+  `release.lock.yml` (ou `-Pworkspace.propagation.coordinates=g:a:v,…`), interroge
+  `repo1` (POM) jusqu'à 200 ou timeout, écrit `build/workspace/propagation.json`,
+  échoue avec le détail. `PropagationProbe` pur (parse lock/coordonnées, URLs
+  Maven, résumé) + tests. Timeout/intervalle/base surchargeables.
+* **`printSurface` partagé (D21.3)** — `SurfaceTaskRegistrar` utilisé par
+  `publishing` **et** `sources` (l'autorité n'applique pas `publishing`) ; surface
+  **sans version** (`artifact: group:name`) donc un bump n'est pas un changement
+  de surface ; seuls les groupes de tâches du workspace (built-ins exclus).
+  Baseline `surface.txt` de l'autorité committée (43 lignes).
+* **`ci/train-candidates.sh` (D21.2/D21.3)** — pour chaque artefact : version du
+  catalogue Central, tag local, preuve HTTP repo1. Sortie markdown.
+
+== Découverte (la sonde fait son travail)
+
+`awaitPropagation` sur `education.cccp.build:conventions-plugin:0.0.47` → **404**.
+Inventaire repo1 : les versions servies s'arrêtent à **0.0.46** ; **0.0.44, 0.0.45,
+0.0.47, 0.0.48 ne sont pas servies**. Cause probable : publications lancées avec
+`-q` et sortie masquée — un upload 0.0.48 est **encore en cours/dupliqué**
+(`Nmcp: deployment has failed: ... currently being published in another deployment
+(13dd57a4-…)`). `ci/train-candidates.sh` le montre désormais en une commande.
+
+*Leçon* : **jamais de publication avec `-q`** ; toujours consigner bundle + statut ;
+`awaitPropagation` est la porte obligatoire de fin de train (D21.2).
+
+== Preuves / état
+
+* `ci/train-candidates.sh` → 1 seul 404 : `conventions-plugin 0.0.48` (les autres
+  27 répondent 200) ; `youtube-auth-plugin` corrigé dans le script (le toml source
+  porte `v0.0.4`, la projection Central `0.0.4`).
+* Tests scoped locaux : `build.workspace` et `build.publishing` verts.
+* Propagation `0.0.48`/`0.0.247` : **en cours** à la clôture (bundle `f1ded7c4`
+  refusé en doublon ; déploiement `13dd57a4` en vol).
+
+== Suite
+
+* Attendre/valider `0.0.48` puis relancer `awaitPropagation` (preuve 200).
+* Si le déploiement en vol échoue : ré-uploader **sans `-q`**, consigner le bundle.
+* Prochain train : `conventions 0.0.49` (sonde + surface partagée) + catalogue.
