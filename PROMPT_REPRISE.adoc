@@ -51,6 +51,10 @@ politique de cache (`validatePlugins` l'exige).
 * US-0 ✅ S-423 · US-1 ✅ S-426 · US-2 ✅ S-428 · **US-2b ✅ S-429**.
 * Reste : US-3, US-4 (`surface.txt`), US-5 (train), US-6 (gouvernance).
 
+== CI — déclenchement manuel (S-430)
+
+`test.yml` ne se déclenche plus sur `push` : `gh workflow run test.yml --repo cccp-education/workspace-bom` (entrée `note`). La documentation (`.adoc`, `.agents/**`, `.github/**`) ne déclenche rien. Détail : `CODE_REVIEW_CI_GOVERNANCE.adoc` (racine).
+
 == Règles actives
 
 * **Zéro publication en session** (D12) ; seul un train publie. Bump sans

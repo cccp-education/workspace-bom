@@ -1,11 +1,17 @@
 name: runAllTests
 
 on:
-  push:
-    branches: [main, master]
-  pull_request:
-    branches: [main, master]
+  # CI governance (S-430, GBL-017 D12): validation is a MANUAL act, never a side effect
+  # of a commit. A push used to launch 22 jobs on docs/.agents commits (37% of the runs,
+  # zero signal), burning the loop and starving the runner pool.
+  #   gh workflow run test.yml --repo cccp-education/workspace-bom
+  # Deploy/publish workflows keep push triggers, filtered by paths.
   workflow_dispatch:
+    inputs:
+      note:
+        description: "Why this validation run (visible in the run)"
+        required: false
+        default: "manual validation"
 
 # Cancel superseded runs on the same ref — saves runner-minutes on rapid pushes.
 concurrency:
