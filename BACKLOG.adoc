@@ -1837,3 +1837,40 @@ Catalogue **0.0.151** publié (Central bundle `5dd84dd7-03ed-4961-ba8a-cbe512636
 propagation 200) : `workspace-bom 0.0.151`, `conventions-plugin 0.0.25`.
 Contrats alignés `0.0.25` ; purge `testLogging` ; N0 contracts vert.
 Dette bakery i18n (`405c310c`) hors périmètre MEMPHIS (session bakery).
+
+== 🟡 EPIC MEM-LOCAL-LOOP — boucle locale de la build logic (GBL-020) — S-431
+
+*Contexte* : la boucle est **correcte** (substitution par source, gardes, lock) mais
+**lente** : `conventions 0.0.36→0.0.46` en 36 h, 8 défauts découverts par la
+dernière porte, ~10-20 min et **une release par itération**. La publication est
+devenue la primitive d'itération. Cadrage racine
+`CADRAGE_EPIC_GBL_020_021_BOUCLE_LOCALE_ET_BUDGET_RELEASE.adoc`.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Contenu | Pts | Statut
+
+| GBL-020-0 | Cadrage (constats, options A→E, décisions) | 2 | ✅ (2026-12-17)
+| GBL-020-1 | **Mode source** : `settings.gradle.kts` conditionnel (`-Pbuild.conventions=source`) + garde « jamais en CI/train » | 3 | 🟡 À FAIRE
+| GBL-020-2 | **`workspaceVerify`** : fixture 2 builds + gardes + compile (≤ 10 s) | 3 | 🟡 À FAIRE
+| GBL-020-3 | **Golden tests** des 3 fixtures générées (contenu + TestKit) | 3 | 🟡 À FAIRE
+| GBL-020-4 | **Tests scoped** (`-Ptest.scope`), amendement `AGENTS.adoc` | 2 | 🟡 À FAIRE
+| GBL-020-5 | **KPIs de boucle** (édition→preuve, releases/US) | 2 | 🟡 À FAIRE
+|===
+
+== 🟡 EPIC MEM-RELEASE-BUDGET — budget de release (GBL-021) — S-431
+
+*Contexte* : 175/226 commits de bump en 30 j ; itération par publication. Décisions :
+une release par US ; **le train publie** (D12) ; la surface gate le bump (D10) ;
+budgets (`conventions` ≤ 1/semaine hors train, catalogue ≤ 1/jour) ; CI scopée.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Contenu | Pts | Statut
+
+| GBL-021-0 | Cadrage | 1 | ✅ (2026-12-17)
+| GBL-021-1 | **Budget de release** écrit + rappel de clôture | 2 | 🟡 À FAIRE
+| GBL-021-2 | **Train réel** (`workspaceTrain`, reprise, propagation, `verifyTrainLockMatchesTags`) | 5 | 🟡 À FAIRE
+| GBL-021-3 | **Surface générée** par borough (complète GBL-017-4 / CNV-20.4) | 3 | 🟡 À FAIRE
+| GBL-021-4 | **CI scopée** (entrées `scope`) + garde de budget | 2 | 🟡 À FAIRE
+|===
