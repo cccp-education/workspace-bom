@@ -506,3 +506,25 @@ tasks.matching { it.name == "check" }.configureEach {
     dependsOn(verifyCatalogueChannels, verifyBomChannel)
 }
 
+// ── GBL-017 US-2 — the composite umbrella (a product, never a source) ─────────
+// `sources.yml` (provenance) + the channel-projected catalogue produce a
+// throwaway composite build in `build/workspace-composite/`: every internal
+// artefact is substituted by its source (D1), Central is declared without
+// `education.cccp` (D6), and the `ws` catalogue is re-pointed on this working
+// tree (D9). No remote checkout, no publication, no build of the umbrella here:
+// US-2 emits the product, US-2b runs it.
+//
+// Deliberately outside `check` (contract §15.2 — `check` depends only on
+// `workspaceGuards`); the umbrella is always regenerated, so it cannot drift.
+tasks.register<workspace.GenerateWorkspaceCompositeTask>("workspaceComposite") {
+    group = "workspace"
+    description =
+        "GBL-017 US-2 — generates build/workspace-composite (settings, build, init) from sources.yml"
+    manifest.set(layout.projectDirectory.file("sources.yml"))
+    catalogue.set(layout.projectDirectory.file("gradle/central/libs.versions.toml"))
+    workspaceRoot.set(layout.projectDirectory.dir(".."))
+    outputDirectory.set(layout.buildDirectory.dir("workspace-composite"))
+    // §15.1 — always regenerated, never versioned: no staleness possible.
+    outputs.upToDateWhen { false }
+}
+
