@@ -1,0 +1,87 @@
+= Cadrage — Alignement Kotlin vs Gradle embarqué (suite #2 de S-244)
+:date: 2026-12-18
+:statut: PROPOSITION (décision pilote requise)
+:portee: transverse (conventions + MEMPHIS + tous les plugins publics)
+
+== Contexte
+
+L'issue capsule #5 a révélé un conflit entre le Kotlin **publié** par le
+workspace (`2.5.0`) et le Kotlin **embarqué** par Gradle 9.9.4 (`2.4.21`,
+`gradle-9.9.4/lib/kotlin-stdlib-2.4.21.jar`). Un consommateur `.kts` ne pouvait
+plus charger un plugin qui forçait `kotlin-stdlib 2.5.0`.
+
+Le correctif immédiat (capsule 0.0.28, codebase S-292) supprime la **contrainte**
+publiée : `kotlin-stdlib` en `compileOnly`, BOM non publiée, stdlib exclu des
+dépendances transitives. Les deux reproductions consommateur
+(Gradle 9.9.4 + Kotlin 2.4.21, `build.gradle.kts`) sont vertes.
+
+Il reste une question de **politique** : le bytecode des plugins est compilé
+avec Kotlin 2.5.0 et porte donc une `@Metadata` `mv=[2,5,0]`, lue par le
+compilateur Kotlin DSL 2.4.21 de Gradle. Empiriquement accepté aujourd'hui,
+mais non garanti par contrat.
+
+== Mesures
+
+* Gradle 9.9.4 → `kotlin-stdlib-2.4.21.jar` (embarqué).
+* Workspace `[versions].kotlin = "2.5.0"` (MEMPHIS).
+* `capsule-plugin 0.0.28` et `codebase-plugin 0.0.19` (source) : `compileOnly`
+  stdlib ; `@Metadata mv=[2,5,0]` ; consommation `.kts` 2.4.21 **verte**.
+* `graphify-plugin 0.0.5`, `slider`, etc. publient encore `kotlin-stdlib-jdk8`
+  (non corrigés) → même classe de bug pour leurs consommateurs.
+
+== Options
+
+[cols="1,4,3,3", options="header"]
+|===
+| Option | Description | Avantages | Inconvénients
+
+| A — Aligner le workspace sur 2.4.21
+| `[versions].kotlin = "2.4.21"` partout (catalogue, wrappers, conventions).
+| Métadonnée et stdlib strictement alignés sur Gradle 9.9.4 ; zéro risque de
+  lecture de métadonnée.
+| Perte des nouveautés 2.5 ; changement transverse massif ; dépend du Kotlin
+  embarqué de la version Gradle ciblée (à refaire à chaque montée Gradle).
+
+| B — Métadonnée 2.4 pour les plugins
+| Garder le compilateur 2.5, mais `languageVersion/apiVersion = 2.4` +
+  `-Xmetadata-version=2.4.0` dans la convention `gradle-plugin` (s'applique
+  aux plugins publiés).
+| Métadonnée lisible par 2.4 ; garde l'outillage 2.5 ; interdit les API stdlib
+  2.5-only dans les plugins (garde-fou).
+| Changement dans `conventions-gradle` + release + rollout ; à valider que le
+  flag `-Xmetadata-version` reste supporté.
+
+| C — Statu quo prouvé
+| Conserver 2.5.0 et se reposer sur la tolérance de lecture 2.4.21 (vérifiée
+  par les deux reproductions).
+| Zéro changement ; livré et testé.
+| Non contractuel : une future version Gradle/Kotlin pourrait être plus stricte ;
+  ne corrige pas les plugins non traités (graphify, slider…).
+
+| D — Rollout `compileOnly` stdlib
+| Appliquer le correctif #5 à **tous** les plugins publics (graphify, slider,
+  plantuml, bakery, …).
+| Supprime la contrainte publiée partout ; bénéfice immédiat pour tout `.kts`.
+| Plusieurs releases (train) ; ne règle pas la métadonnée (option B).
+|===
+
+== Recommandation
+
+. **Court terme — C + D** : le statu quo est prouvé par reproduction ; généraliser
+  le `compileOnly` stdlib (D) aux plugins restants lors du prochain train.
+. **Moyen terme — B** : ajouter dans la convention `gradle-plugin` la
+  `languageVersion/apiVersion = 2.4` + `-Xmetadata-version=2.4.0`, avec un test
+  consommateur (Gradle 9.9.4 + Kotlin 2.4.21) comme porte d'acceptation.
+. **Ne pas faire A** sauf si le workspace décide de cibler explicitement le
+  Kotlin embarqué de Gradle 9.9.4 comme plancher de compatibilité.
+
+== Porte d'acceptation
+
+Un consommateur `build.gradle.kts` avec `kotlin("jvm") version "2.4.21"`,
+Gradle 9.9.4, appliquant le plugin publié, doit exécuter `help` et `tasks --all`.
+C'est exactement la reproduction utilisée pour capsule #5 et codebase S-292.
+
+== Statut
+
+Proposition — **aucun code ni version modifié**. La décision appartient au
+pilote (GBL-022). La mise en œuvre de B ou D passe par un train.
