@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 437
+:session: 438
 :date: 2026-12-18
-:etat: ✅ S-437 — **train `0.0.250`** : catalogue/BOM 0.0.250 + vague stdlib (codex 0.0.13, document 0.0.47, plantuml 0.0.24, hyperframes 0.0.26, youtube-auth 0.0.6, container-provision 0.0.2, bakery 0.0.84) publiée Central + Portal ; propagation 28/28 ; lock/tags 28/28.
+:etat: ✅ S-438 — **GBL-019 US-5** (smoke → ALGER + `versions.plugin/lockSha`) et **GBL-021-4** (CI scopée : codex/document `guardsTest`, container-provision `all|unit`) ; CI vertes. Le train `0.0.250` de S-437 reste publié (28/28).
 
 == Fait en S-437 (vague stdlib — issue #5)
 
@@ -60,9 +60,24 @@ GBL-017 : US-0→US-6 ✅. CNV-20 : V1 publiée `0.0.49` (`verifyPublishedPin`,
 `verifyPublishedPom`, `printNextVersion`) ; V2 `verifyBumpMatchesSurface` ✅,
 `verifyShardCoverage` ✅ ; reste `CNV-20.6`/`CNV-20.7`.
 
+== Clôture S-438
+
+* GBL-019 US-5 : `writeSmokeReport` écrit `versions.plugin/pluginVersion/lockSha`
+  (source conventions) ; ALGER ingère `**/build/smoke/report.json` et affiche la
+  carte smoke. Les champs s'activent à la prochaine release de `conventions`.
+* GBL-021-4 : `scope=guards` codex/document via une tâche `guardsTest`
+  Jupiter-only (le moteur Cucumber Suite ignore `--tests`) ; container-provision
+  `scope=all|unit` + smoke Ollama 11466 (CP-5). Reste plantuml/bakery/hyperframes/
+  video-kernel/slider.
+* CI : conventions `50282307610` ✅, container-provision `50282325477` ✅,
+  codex `50283425333` ✅, document `50283431480` ✅, workspace-bom re-run
+  `50284188234`.
+
 == Mesures à ne pas réapprendre
 
 * L'ordre DAG mord : document ne compile pas avant plantuml (BOM 0.0.250 le
   contraint) ; bakery dépend de document/plantuml.
 * `container-provision` 0.0.2 a mis ~16 min à propager (le dernier publié).
 * Le tag `v0.0.5` de youtube-auth est un vestige JitPack : ne jamais le réutiliser.
+* Un `--tests` sur `test` ne filtre pas les `@Suite` Cucumber (moteur Suite) :
+  une tâche `Test` dédiée avec `includeEngines("junit-jupiter")` est requise.

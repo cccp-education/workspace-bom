@@ -1,0 +1,39 @@
+= Session 438 — GBL-019 US-5 (smoke → ALGER) + GBL-021-4 (CI scopée)
+:session: 438
+:borough: MEMPHIS — workspace-bom
+:date: 2026-12-18
+
+== Mission
+Traiter deux restes du backlog : brancher `report.json` sur ALGER (GBL-019-5) et
+poursuivre le rollout de la CI scopée (GBL-021-4), après le train 0.0.250.
+
+== GBL-019 US-5 — smoke → ALGER + SHA du lock
+
+* **Conventions** (`education.cccp.build.smoke`, source) : `writeSmokeReport`
+  alimente désormais `versions.plugin`, `versions.pluginVersion` et
+  `versions.lockSha` (priorité `-Psmoke.lockSha` > `smoke { lockSha }` >
+  `GITHUB_SHA`). +1 FT (`report carries the plugin and the lock sha`).
+* **ALGER** : `SmokeSummary` + `SmokeReportReader` (tolérant), ingestion
+  `**/build/smoke/report.json` dans `dashboard-data.json`, carte « Smoke
+  livrable (GBL-019) » (PASS/FAIL, plugin, durée, lock court) ; repli du plugin
+  sur le segment `*-gradle` du chemin pour les rapports antérieurs. 3 tests
+  (reader, crawl, renderer).
+* **Activation** : les champs `plugin`/`lockSha` n'apparaîtront dans les
+  rapports qu'à la prochaine release de `conventions` (0.0.50, décision pilote :
+  pas de release dédiée). L'ingestion ALGER fonctionne dès maintenant.
+
+== GBL-021-4 — CI scopée
+
+* `codex` / `document` : `scope=guards`, servi par une tâche `guardsTest`
+  **Jupiter-only** (`includeEngines("junit-jupiter")`) — le moteur Cucumber Suite
+  ignore `--tests` et exécutait tous les BDD (constat CI). Les jobs lourds
+  (`smoke`, `functional`, `bdd`, `publish-local`) sont `if scope != 'guards'`.
+* `container-provision` : nouveau workflow `test.yml` (`scope=all|unit`) +
+  smoke Ollama `qwen3:0.6b` sur 11466 (CP-5).
+* Reste : plantuml, bakery, hyperframes, video-kernel, slider.
+
+== Preuves CI
+* conventions `50282307610` ✅ ; container-provision `50282325477` ✅ (check +
+  Ollama) ; codex `guards` `50283425333` ✅ ; document `guards` `50283431480` ✅.
+* workspace-bom `50282331027` : seul `Check · dashboard` rouge (ktlint, 2
+  fichiers neufs + lint) → corrigé, re-run `50284188234`.

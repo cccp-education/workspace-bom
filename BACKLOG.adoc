@@ -95,27 +95,27 @@ même en échec) ; garde `verifySmokeCoverage` ; 3 pilotes.
 | Convention : `smokeTest` (`includeTags("smoke")`, exclue de `check`),
   `SmokeReport`/`DeliverableCheck`, `report.json`, `verifySmokeCoverage`
 | 4
-| 🟡 À FAIRE (bloquant)
+| ✅ (0.0.49 — convention livrée, non publiée dans l'artefact de S-438)
 
 | GBL-019-2
 | Pilote `document` : fixture (1 image manquante), PDF pages + TOC, EPUB VALID
 | 3
-| 🟡 À FAIRE
+| ✅ (pilote livré)
 
 | GBL-019-3
 | Pilote `capsule` : fixture 3 diapos, `ffprobe` durée/résolution/audio, sous-titre
 | 3
-| 🟡 À FAIRE
+| ✅ (pilote livré)
 
 | GBL-019-4
 | Pilote `codex` : fixture 3 pages (1 `[ILLISIBLE]`), jointure page + doute
 | 3
-| 🟡 À FAIRE
+| ✅ (pilote livré)
 
 | GBL-019-5
 | `report.json` → métriques ALGER + SHA du lock
 | 2
-| 🟡 À FAIRE
+| ✅ (S-438 — `versions.plugin/pluginVersion/lockSha` + ingestion ALGER ; les champs s'activent avec la prochaine release de `conventions`)
 
 | GBL-019-6
 | Rollout `slider`, `hyperframes`, `bakery`, `planner`, `codebase`, `training`
@@ -1870,9 +1870,9 @@ budgets (`conventions` ≤ 1/semaine hors train, catalogue ≤ 1/jour) ; CI scop
 
 | GBL-021-0 | Cadrage | 1 | ✅ (2026-12-17)
 | GBL-021-1 | **Budget de release** écrit (AGENTS) + `ci/loop-kpi.sh` | 2 | ✅ (S-431)
-| GBL-021-2 | **Train** : plan + runbook + `verifyTrainLockMatchesTags` ✅ ; train **exécuté manuellement** (conventions 0.0.48 + catalogue 0.0.247, tags) ; reste la tâche `workspaceTrain` (groupée + reprise + sonde) ; train de la vague `0.0.248` exécuté manuellement (S-434) | 5 | 🟡 (S-434)
+| GBL-021-2 | **Train** : plan + runbook + `verifyTrainLockMatchesTags` ✅ ; train **exécuté manuellement** (conventions 0.0.48 + catalogue 0.0.247, tags) ; reste la tâche `workspaceTrain` (groupée + reprise + sonde) ; trains `0.0.248` (S-434), `0.0.249` (S-436) et `0.0.250` (S-437) exécutés manuellement ; la tâche `workspaceTrain` groupée reste | 5 | 🟡 (S-437)
 | GBL-021-3 | **Surface** : `printSurface` (coordonnée, plugin ids, publications, tâches) + garde ; **donnée par borough à produire** | 3 | 🟡 (S-431)
-| GBL-021-4 | **CI scopée** : entrées `scope` (`conventions` all/unit/build-logic, `workspace-bom` all/guards) ; rollout aux autres workflows à faire | 2 | 🟡 (S-431)
+| GBL-021-4 | **CI scopée** : entrées `scope` (`conventions` all/unit/build-logic, `workspace-bom` all/guards) ; **S-438** : `guardsTest` Jupiter-only (le moteur Suite ignore `--tests`) + `scope=guards` sur codex/document, `scope=all/unit` sur container-provision ; reste plantuml/bakery/hyperframes/video-kernel/slider | 2 | 🟡 (S-438)
 |===
 
 == 🟡 EPIC MEM-EXPLICIT-BUMP — bump explicite (GBL-022) — S-433
