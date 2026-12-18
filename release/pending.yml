@@ -1,11 +1,14 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "conventions 0.0.49 (CNV-20.2 + CNV-20.5)"
+reason: "capsule 0.0.28 + codebase 0.0.19 (issue #5)"
 artifacts:
-  conventions-plugin:
-    from: 0.0.48
-    to: 0.0.49
+  capsule-plugin:
+    from: 0.0.27
+    to: 0.0.28
+  codebase-plugin:
+    from: 0.0.18
+    to: 0.0.19
   workspace-bom:
-    from: 0.0.247
-    to: 0.0.248
+    from: 0.0.248
+    to: 0.0.249
