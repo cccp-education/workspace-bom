@@ -1,14 +1,14 @@
 version: 1
-# GBL-017 D11 — release train '0.0.249'. One entry per artefact, in
+# GBL-017 D11 — release train '0.0.250'. One entry per artefact, in
 # publication order (N0 first). A train is green only when every tag is
 # pushed and every artefact answers 200 (verifyTrainLockMatchesTags).
-train: 0.0.249
+train: 0.0.250
 artifacts:
   agent-contracts:
     layer: N0
     coordinate: education.cccp:agent-contracts:0.0.136
     tag: v0.0.136
-    ref: dc15aefd10e17a4684b41e53f073212753b186aa
+    ref: 1f1a478b547c5aeea06c87a455f67b9d175f46b1
   api-key-pool-plugin:
     layer: N0
     coordinate: education.cccp:api-key-pool:0.0.2
@@ -18,12 +18,17 @@ artifacts:
     layer: N0
     coordinate: education.cccp:catalog-contracts:0.0.136
     tag: v0.0.136
-    ref: dc15aefd10e17a4684b41e53f073212753b186aa
+    ref: 1f1a478b547c5aeea06c87a455f67b9d175f46b1
   codebase-contracts:
     layer: N0
     coordinate: education.cccp:codebase-contracts:0.0.136
     tag: v0.0.136
-    ref: dc15aefd10e17a4684b41e53f073212753b186aa
+    ref: 1f1a478b547c5aeea06c87a455f67b9d175f46b1
+  container-provision-plugin:
+    layer: N0
+    coordinate: education.cccp:container-provision-plugin:0.0.2
+    tag: v0.0.2
+    ref: fb53418f807e6af004a27faeaa0c3f2585cf646c
   conventions-plugin:
     layer: N0
     coordinate: education.cccp.build:conventions-plugin:0.0.49
@@ -33,42 +38,42 @@ artifacts:
     layer: N0
     coordinate: education.cccp:graphify-plugin:0.0.5
     tag: v0.0.5
-    ref: 608f01103a9b7b943c2ab0c9457c26ea63df796a
+    ref: e777b291acd69af422c4e81226624a2ef941878d
   i18n-contracts:
     layer: N0
     coordinate: education.cccp:i18n-contracts:0.0.136
     tag: v0.0.136
-    ref: dc15aefd10e17a4684b41e53f073212753b186aa
+    ref: 1f1a478b547c5aeea06c87a455f67b9d175f46b1
   llm-pool-contracts:
     layer: N0
     coordinate: education.cccp:llm-pool-contracts:0.0.136
     tag: v0.0.136
-    ref: dc15aefd10e17a4684b41e53f073212753b186aa
+    ref: 1f1a478b547c5aeea06c87a455f67b9d175f46b1
   ocr-contracts:
     layer: N0
     coordinate: education.cccp:ocr-contracts:0.0.136
     tag: v0.0.136
-    ref: dc15aefd10e17a4684b41e53f073212753b186aa
+    ref: 1f1a478b547c5aeea06c87a455f67b9d175f46b1
   opencode-session-contracts:
     layer: N0
     coordinate: education.cccp:opencode-session-contracts:0.0.136
     tag: v0.0.136
-    ref: dc15aefd10e17a4684b41e53f073212753b186aa
+    ref: 1f1a478b547c5aeea06c87a455f67b9d175f46b1
   pipeline-contracts:
     layer: N0
     coordinate: education.cccp:pipeline-contracts:0.0.136
     tag: v0.0.136
-    ref: dc15aefd10e17a4684b41e53f073212753b186aa
+    ref: 1f1a478b547c5aeea06c87a455f67b9d175f46b1
   plantuml-contracts:
     layer: N0
     coordinate: education.cccp:plantuml-contracts:0.0.136
     tag: v0.0.136
-    ref: dc15aefd10e17a4684b41e53f073212753b186aa
+    ref: 1f1a478b547c5aeea06c87a455f67b9d175f46b1
   runtime-contracts:
     layer: N0
     coordinate: education.cccp:runtime-contracts:0.0.136
     tag: v0.0.136
-    ref: dc15aefd10e17a4684b41e53f073212753b186aa
+    ref: 1f1a478b547c5aeea06c87a455f67b9d175f46b1
   asciidoc-kernel:
     layer: N1
     coordinate: education.cccp:asciidoc-kernel:0.1.5
@@ -78,64 +83,64 @@ artifacts:
     layer: N1
     coordinate: education.cccp:codebase-plugin:0.0.19
     tag: v0.0.19
-    ref: 0c806649d18d7ec0c9cb99dd97db2694d676bd84
+    ref: 3fa8c6f6ff453e335c360713363ae28e9761aa42
   video-kernel:
     layer: N1
     coordinate: education.cccp:video-kernel:0.11.2
     tag: v0.11.2
-    ref: cb962360a0f79dd5714502e25bcb526695036fcf
+    ref: c048bcf68e266932b7e6b76b56402b2bb1046f50
   youtube-auth-plugin:
     layer: N1
-    coordinate: education.cccp:youtube-auth-plugin:0.0.4
-    tag: v0.0.4
-    ref: cb962360a0f79dd5714502e25bcb526695036fcf
+    coordinate: education.cccp:youtube-auth-plugin:0.0.6
+    tag: v0.0.6
+    ref: c048bcf68e266932b7e6b76b56402b2bb1046f50
   bakery-plugin:
     layer: N2
-    coordinate: education.cccp:bakery-plugin:0.0.83
-    tag: v0.0.83
-    ref: 9e45209a665a12e7557b78ae00995a0c6d6340d4
+    coordinate: education.cccp:bakery-plugin:0.0.84
+    tag: v0.0.84
+    ref: 11d9f96cb1ca4d5b221bafec1bb1911383a7b979
   capsule-plugin:
     layer: N2
     coordinate: education.cccp:capsule-plugin:0.0.28
     tag: v0.0.28
-    ref: 0ed60495dba366c61579e1fa3f5ede18d0ba3bd5
+    ref: 9be2eab2ca5a4e108ab46aef50b4a27cce89dcaf
   codex-plugin:
     layer: N2
-    coordinate: education.cccp:codex-plugin:0.0.12
-    tag: v0.0.12
-    ref: 73357ac3adf7a12dfd143d53029590fe4b2fdf2e
+    coordinate: education.cccp:codex-plugin:0.0.13
+    tag: v0.0.13
+    ref: 279f5b0e6de10f00b5964ef69a1672daffca5b00
   dashboard-plugin:
     layer: N2
     coordinate: education.cccp:dashboard-plugin:0.0.9
     tag: v0.0.9
-    ref: 99719256a568570f9cafd715ec0f2921b4b32362
+    ref: fa744326906d48d5108f0fcb733dbf8e0ab177b0
   document-plugin:
     layer: N2
-    coordinate: education.cccp:document-plugin:0.0.46
-    tag: v0.0.46
-    ref: 0ef2694ee84fee08a0cd16d4a1f82fa9a392d063
+    coordinate: education.cccp:document-plugin:0.0.47
+    tag: v0.0.47
+    ref: c05d6318fc639c2dda685e4ec0300e900ea68c90
   hyperframes-plugin:
     layer: N2
-    coordinate: education.cccp:hyperframes-plugin:0.0.25
-    tag: v0.0.25
-    ref: ea41647263532c9814afda4f335a948bade059c0
+    coordinate: education.cccp:hyperframes-plugin:0.0.26
+    tag: v0.0.26
+    ref: 68e91d99e6e22c5985f7f9d477a8fd096d694ac9
   planner-plugin:
     layer: N2
     coordinate: education.cccp:planner-plugin:0.0.2
     tag: v0.0.2
-    ref: 1a7c79051de7fcc95bcead0446c980a5b518fa97
+    ref: 536ef9aa12219055c182c824b9f5cdd81b0a23ca
   plantuml-plugin:
     layer: N2
-    coordinate: education.cccp:plantuml-plugin:0.0.23
-    tag: v0.0.23
-    ref: 0474908923bf7ffb84e58c04f55b85dd32693d0d
+    coordinate: education.cccp:plantuml-plugin:0.0.24
+    tag: v0.0.24
+    ref: 5e4a0826f2ee851ccf7d903365a561d87ccf3050
   readme-plugin:
     layer: N2
     coordinate: education.cccp:readme-plugin:0.0.2
     tag: v0.0.2
-    ref: fbb48a4eaa83537a29a1c779d5f1b7f4441cc03b
+    ref: 21921f39a810f32e2dfd120b8c0a162bbfc90d1a
   slider-plugin:
     layer: N2
     coordinate: education.cccp:slider-plugin:0.0.24
     tag: v0.0.24
-    ref: a37be400e0d7f8e1b96a6bff0e2dc79a5b4db624
+    ref: 9ffdcda63ba1dd33e172a37a1a7da76f32df6272
