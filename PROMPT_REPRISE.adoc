@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 433
+:session: 434
 :date: 2026-12-17
 :etat: ✅ S-432 — sonde de propagation, surface partagée, candidats train. ⚠️ Propagation Central en échec/retard : `conventions 0.0.44/45/47/48` **non servies** (uploads `-q` masqués ; 0.0.48 « currently being published in another deployment »), catalogue `0.0.247` 404. Leçon : **jamais `-q`** ; `awaitPropagation` = porte de fin de train.
 == Mission de la session (S-431) — GBL-017-4/5 (compléter)
@@ -16,6 +16,17 @@
 
 
 == Bump explicite (GBL-022 D22, S-433)
+
+== Preuve CI et couverture (S-433)
+
+Un changement **stratégique** (code de la convention, settings, scripts) se prouve
+par un **run GitHub Actions** : workspace-bom `scope=all` vert `50211316346` ;
+conventions `scope=all` vert `50215607460` avec **couverture kover 60,1 %**. Les
+correctifs trouvés par la CI (normalisation des inputs, `test.scope`, lecture
+kover) ne repartent pas en release : **une** release après le run vert (train
+`0.0.49`). L'agent **propose** (`workspaceProposeTrain`, `workspaceNextVersion`) ;
+le pilote décide (`workspaceBump` exige `-Pworkspace.confirmBump=true`).
+
 
 Une version ne change **que** par `./gradlew workspaceBump -Pworkspace.bump=alias[,alias…]`
 (écrit catalogue + projection Central + `release/pending.yml`). En boucle, on ne

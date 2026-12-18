@@ -36,3 +36,24 @@ le bump ne peut plus être une étape de la boucle. **La version est l'état pub
 * Réaligner le runbook : `awaitPropagation` **avant** l'écriture/publication du
   catalogue ; committer `release/release.lock.yml` après un train vert ;
   le prochain train (`conventions 0.0.49`) active `verifyVersionPinned`.
+
+== Preuve CI GitHub Actions (demande pilote : le code altéré doit être éprouvé)
+
+* **workspace-bom** `test.yml` **scope=all** → **vert `50211316346`** (matrice
+  complète : N0 contracts, 15 shards bakery, coverage fusionnée).
+* **conventions-gradle** `test.yml` **scope=all** → **vert `50215607460`** ;
+  `Coverage` : **Kover line coverage 60,1 %** (2439/4057 lignes). Trois défauts
+  réels révélés puis corrigés (normalisation `validatePlugins`, `-Ptest.scope`
+  trop large, lecture du compteur kover).
+* **Leçon actée** : un changement stratégique ne se clôt pas sur une compilation
+  locale — il se **prouve par un run GitHub Actions** (tests + couverture).
+  Les correctifs ne repartent pas en release : une seule release après le run vert
+  (train `0.0.49`).
+
+== Gouvernance — l'agent propose, le pilote décide (D22.7)
+
+* `workspaceProposeTrain` (lecture seule, `build/workspace/train-proposal.md`) ;
+* `workspaceBump` refuse sans `-Pworkspace.confirmBump=true` (« No agent may decide
+  a bump ») ;
+* `AGENTS.adoc` : l'agent n'exécute jamais `workspaceBump`/le train/publication
+  sans instruction explicite du pilote ; la clôture porte la **proposition**.
