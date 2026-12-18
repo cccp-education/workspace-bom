@@ -1,0 +1,38 @@
+= Session 433 — GBL-022 : le bump n'arrive que par la tâche dédiée
+:session: 433
+:date: 2026-12-17
+:epic: GBL-022 (`MEM-EXPLICIT-BUMP`)
+:statut: ✅ implémenté/testé en mode source ; US-4 (ordre/runbook/lock) à finaliser
+
+== Décision
+
+Après une vague Central de **> 1 h** (0.0.48 + catalogue 0.0.247 en 404 puis 200),
+le bump ne peut plus être une étape de la boucle. **La version est l'état publié**,
+écrite uniquement par une tâche explicite.
+
+== Fait
+
+* `WorkspaceVersions` (pur) : `nextPatch` (préfixe `v` préservé), `bump` (uniquement
+  `[versions]`), `renderPending`/`parsePending`, `verifyPinned` (diff catalogue ↔
+  lock ↔ `release/pending.yml`), `versionsFromLock`/`versionsFromCatalogue`.
+* `workspaceNextVersion` — **lecture seule** (patch suivant par artefact).
+* `workspaceBump` — **seul écrivain** : `-Pworkspace.bump=alias[,alias…]` (ou `all`),
+  `-Pworkspace.releaseReason=…` ; écrit catalogue + projection Central +
+  `release/pending.yml` ; **jamais** câblé à `check`/`workspaceVerify`.
+* `verifyVersionPinned` — garde de workspace câblée à `check` : toute différence
+  catalogue ↔ `release/release.lock.yml` doit être déclarée dans `pending.yml` ;
+  sans lock (premier train) → warning, garde inactive.
+* 6 tests `WorkspaceVersionsTest` ; `test -Ptest.scope=build.workspace` vert.
+
+== Preuves
+
+* `workspaceNextVersion` (autorité) : `conventions-plugin: 0.0.48 -> 0.0.49`.
+* `verifyVersionPinned` : « no release lock — the guard is inactive ».
+* Propagation : `0.0.48` + catalogue `0.0.247` **200** (> 1 h après upload) —
+  le délai qui justifie D22.
+
+== Suite (US-4)
+
+* Réaligner le runbook : `awaitPropagation` **avant** l'écriture/publication du
+  catalogue ; committer `release/release.lock.yml` après un train vert ;
+  le prochain train (`conventions 0.0.49`) active `verifyVersionPinned`.

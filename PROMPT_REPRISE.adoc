@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 432
+:session: 433
 :date: 2026-12-17
 :etat: ✅ S-432 — sonde de propagation, surface partagée, candidats train. ⚠️ Propagation Central en échec/retard : `conventions 0.0.44/45/47/48` **non servies** (uploads `-q` masqués ; 0.0.48 « currently being published in another deployment »), catalogue `0.0.247` 404. Leçon : **jamais `-q`** ; `awaitPropagation` = porte de fin de train.
 == Mission de la session (S-431) — GBL-017-4/5 (compléter)
@@ -13,6 +13,16 @@
    le parapluie sait exécuter, la CI doit le découper.
 4. Rollout : déploiements restants `paths-ignore` doc ; dispatch de validation
    **uniquement** quand une US le mérite.
+
+
+== Bump explicite (GBL-022 D22, S-433)
+
+Une version ne change **que** par `./gradlew workspaceBump -Pworkspace.bump=alias[,alias…]`
+(écrit catalogue + projection Central + `release/pending.yml`). En boucle, on ne
+bump pas : `-Pbuild.conventions=source` substitue la source. `workspaceNextVersion`
+est en lecture seule. `verifyVersionPinned` (dans `check`) refuse un bump non
+déclaré ; il s'active au premier train, quand `release/release.lock.yml` est
+committé. Ordre du train : publish → `awaitPropagation` 200 → catalogue/BOM → lock.
 
 == Mode source de la build logic (GBL-020 D20.1, S-431)
 

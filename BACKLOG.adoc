@@ -1874,3 +1874,25 @@ budgets (`conventions` ≤ 1/semaine hors train, catalogue ≤ 1/jour) ; CI scop
 | GBL-021-3 | **Surface** : `printSurface` (coordonnée, plugin ids, publications, tâches) + garde ; **donnée par borough à produire** | 3 | 🟡 (S-431)
 | GBL-021-4 | **CI scopée** : entrées `scope` (`conventions` all/unit/build-logic, `workspace-bom` all/guards) ; rollout aux autres workflows à faire | 2 | 🟡 (S-431)
 |===
+
+== 🟡 EPIC MEM-EXPLICIT-BUMP — bump explicite (GBL-022) — S-433
+
+*Contexte* : la vague Central a duré **> 1 h** (0.0.48/catalogue 0.0.247 404 puis
+200). Un bump ne doit pas bloquer la boucle : il n'arrive que par la tâche dédiée.
+Cadrage racine `CADRAGE_EPIC_GBL_020_021_BOUCLE_LOCALE_ET_BUDGET_RELEASE.adoc` §10.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Contenu | Pts | Statut
+
+| GBL-022-0 | Cadrage (D22.1→D22.6) | 2 | ✅ (S-433)
+| GBL-022-1 | `WorkspaceVersions` (patch, bump TOML, pending, verifyPinned, lock) + tests | 3 | ✅ (S-433)
+| GBL-022-2 | `workspaceNextVersion` (lecture) + `workspaceBump` (seul écrivain) | 3 | ✅ (S-433)
+| GBL-022-3 | `verifyVersionPinned` (garde `check`, inactive sans lock) | 2 | ✅ (S-433)
+| GBL-022-4 | Ordre du train (sonde avant catalogue + lock committé) | 3 | 🟡 À FAIRE
+| GBL-022-5 | `AGENTS.adoc` (version = tâche dédiée) | 1 | ✅ (S-433)
+|===
+
+*Preuve* : `workspaceNextVersion` → `conventions-plugin: 0.0.48 -> 0.0.49` (lecture
+seule) ; `verifyVersionPinned` inactive sans lock ; tests scoped verts ; propagation
+0.0.48/0.247 **200** après > 1 h.
