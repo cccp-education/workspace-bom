@@ -391,3 +391,16 @@ comme « à faire ».
 
 === Motif
 Servir `conventions 0.0.35` au workspace ; l'archivage évite un faux « à faire ».
+
+== Session 434 — 2026-12-18 — Train `0.0.248` + conventions `0.0.49`
+
+=== Fait
+* `workspaceBump` (catalogue + projection + pending), publication BOM/catalogue
+  `0.0.248` (Central `8fb50125`), tag `v0.0.248`.
+* `workspaceTrainPlan` → `release/release.lock.yml` commité ; `verifyVersionPinned`
+  VERT.
+* Amont : conventions `0.0.49` (Central `31201167` + Portal, tag `v0.0.49`).
+
+=== Motif
+Le train de la vague CNV-20 est publié et propagé ; la garde de bump devient
+active. L'archivage évite de rejouer un train déjà effectué.

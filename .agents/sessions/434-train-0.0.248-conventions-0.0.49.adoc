@@ -1,0 +1,64 @@
+= Session 434 — Train `0.0.248` (catalogue) / conventions `0.0.49`
+:session: 434
+:date: 2026-12-18
+:epic: GBL-022 (`MEM-EXPLICIT-BUMP`) + CNV-20 (`GBL-018`)
+:statut: ✅ publié, propagé, tagué ; lock commité ; CI `runAllTests` à consigner
+
+== Mission
+
+Accord pilote explicite pour exécuter le train de la vague `CNV-20.2`
+(`verifyPublishedPom`) + `CNV-20.5` (`verifyShardCoverage`) livrée côté
+conventions en mode source.
+
+== Découverte — le premier train précède ses propres outils
+
+`workspaceProposeTrain`/`workspaceBump` ont été livrés en source (S-433) et **ne
+sont pas dans l'artefact `0.0.48`** : la racine `workspace-bom` (qui appliquait
+`0.0.48`) ne les expose pas. Le mode source est interdit en train
+(`settings.gradle.kts`). Le premier train exige donc :
+
+. un **bump explicite** de `conventions-plugin` (0.0.48 → 0.0.49) publié d'abord ;
+. puis `workspace-bom` applique `0.0.49` et les tâches de train deviennent
+   disponibles ; `workspaceProposeTrain` est utilisable **à partir de** 0.0.49.
+
+== Livré
+
+* `workspace-bom` applique `education.cccp.build.sources 0.0.49` (dogfood).
+* `workspaceBump -Pworkspace.bump=workspace-bom,conventions-plugin
+  -Pworkspace.confirmBump=true` :
+  * `workspace-bom` `0.0.247 → 0.0.248` ;
+  * `conventions-plugin` `0.0.48 → 0.0.49` ;
+  * projection Central + `release/pending.yml` écrits (commit `9bd4a69`).
+* Publication **Central** BOM + catalogue `0.0.248` : bundle nmcp
+  `8fb50125-fadd-4610-b84b-05cac599cc37` (AUTOMATIC) ; propagation repo1 **200**
+  (POM BOM, POM catalogue, `.toml`) ; le catalogue `0.0.248` sert
+  `conventions-plugin = "0.0.49"` et `workspace-bom = "0.0.248"`.
+* Tag annoté **`v0.0.248`** poussé (`e4aceb5`).
+* Gardes : `verifySourceManifest` (`SOURCES OK: 27`), `verifySourceRefsPinned`,
+  `verifyCatalogueChannels` (`CATALOGUE OK`) VERTS avant publication.
+* `workspaceTrainPlan -Pworkspace.train=0.0.248` → 27 artefacts ordonnés N0→N4 ;
+  `release/release.lock.yml` committé (`0827573`) ;
+  `verifyVersionPinned` → `VERSION PINNED OK: no undeclared bump`.
+
+== Amont (conventions, S-085)
+
+`conventions-plugin 0.0.49` publie `CNV-20.2` + `CNV-20.5` : Central bundle
+`31201167-6bdc-4a62-b0e2-05fed54486fc` (AUTOMATIC), Portal `publishPlugins` OK,
+propagation 200 (POM/JAR/`.module`/marker), tag `v0.0.49`.
+
+== Preuve CI
+
+`runAllTests` `scope=all` **verte `50226823302`** (21 jobs) sur le commit de lock
+`0827573` : les 27 builds N0/consommateurs passent avec `conventions-plugin
+0.0.49` appliqué (dogfood) et le catalogue `0.0.248`.
+
+== Reste / suite
+
+* **Adoption pilote** : `verifyPublishedPin` (codex/bakery), puis
+  `verifyPublishedPom` et `verifyShardCoverage` ; supprimer les copies.
+* **Rollout consommateurs** : `workspace-catalog 0.0.247 → 0.0.248`,
+  `conventions-plugin 0.0.48 → 0.0.49` (par lots ; `auditConventionsAdoption`).
+* `verifyTrainLockMatchesTags` : nécessite le fichier `tags.txt` complet
+  (un tag par artefact) — prochain train (le lock est déjà la base de
+  `verifyVersionPinned`).
+* `CNV-20.6` (settings plugin) / `CNV-20.7` (verrou).

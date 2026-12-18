@@ -1870,7 +1870,7 @@ budgets (`conventions` ≤ 1/semaine hors train, catalogue ≤ 1/jour) ; CI scop
 
 | GBL-021-0 | Cadrage | 1 | ✅ (2026-12-17)
 | GBL-021-1 | **Budget de release** écrit (AGENTS) + `ci/loop-kpi.sh` | 2 | ✅ (S-431)
-| GBL-021-2 | **Train** : plan + runbook + `verifyTrainLockMatchesTags` ✅ ; train **exécuté manuellement** (conventions 0.0.48 + catalogue 0.0.247, tags) ; reste la tâche `workspaceTrain` (groupée + reprise + sonde) | 5 | 🟡 (S-431)
+| GBL-021-2 | **Train** : plan + runbook + `verifyTrainLockMatchesTags` ✅ ; train **exécuté manuellement** (conventions 0.0.48 + catalogue 0.0.247, tags) ; reste la tâche `workspaceTrain` (groupée + reprise + sonde) ; train de la vague `0.0.248` exécuté manuellement (S-434) | 5 | 🟡 (S-434)
 | GBL-021-3 | **Surface** : `printSurface` (coordonnée, plugin ids, publications, tâches) + garde ; **donnée par borough à produire** | 3 | 🟡 (S-431)
 | GBL-021-4 | **CI scopée** : entrées `scope` (`conventions` all/unit/build-logic, `workspace-bom` all/guards) ; rollout aux autres workflows à faire | 2 | 🟡 (S-431)
 |===
@@ -1889,7 +1889,7 @@ Cadrage racine `CADRAGE_EPIC_GBL_020_021_BOUCLE_LOCALE_ET_BUDGET_RELEASE.adoc` �
 | GBL-022-1 | `WorkspaceVersions` (patch, bump TOML, pending, verifyPinned, lock) + tests | 3 | ✅ (S-433)
 | GBL-022-2 | `workspaceNextVersion` (lecture) + `workspaceBump` (seul écrivain) | 3 | ✅ (S-433)
 | GBL-022-3 | `verifyVersionPinned` (garde `check`, inactive sans lock) | 2 | ✅ (S-433)
-| GBL-022-4 | Ordre du train (sonde avant catalogue + lock committé) | 3 | 🟡 À FAIRE
+| GBL-022-4 | Ordre du train (sonde avant catalogue + lock committé) | 3 | ✅ (S-434)
 | GBL-022-5 | `AGENTS.adoc` (version = tâche dédiée) | 1 | ✅ (S-433)
 |===
 

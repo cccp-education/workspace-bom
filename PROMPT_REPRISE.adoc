@@ -1,96 +1,68 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 :session: 434
-:date: 2026-12-17
-:etat: ✅ S-432 — sonde de propagation, surface partagée, candidats train. ⚠️ Propagation Central en échec/retard : `conventions 0.0.44/45/47/48` **non servies** (uploads `-q` masqués ; 0.0.48 « currently being published in another deployment »), catalogue `0.0.247` 404. Leçon : **jamais `-q`** ; `awaitPropagation` = porte de fin de train.
-== Mission de la session (S-431) — GBL-017-4/5 (compléter)
+:date: 2026-12-18
+:etat: ✅ S-434 — train `0.0.248` publié : conventions `0.0.49` + catalogue/BOM `0.0.248`, tags `v0.0.49`/`v0.0.248`, `release/release.lock.yml` commité, `verifyVersionPinned` VERT ; CI `50226823302` verte.
 
-1. **US-5 train réel** : `workspaceTrain` (publication groupée N0→N4, sonde de
-   propagation unique, reprise `train-state.json`), `verifyTrainLockMatchesTags`.
-   C'est **lui** qui publie (D12) ; la session ne publie pas.
-2. **US-4 surface générée** : `surface.txt` par artefact (plugin ids, tâches, POM,
-   signatures publiques) + câblage `verifyBumpMatchesSurface` (CNV-20.4).
-3. **US-3 fin** : matrice CI du sous-graphe (1 job par couche/borough affecté) —
-   le parapluie sait exécuter, la CI doit le découper.
-4. Rollout : déploiements restants `paths-ignore` doc ; dispatch de validation
-   **uniquement** quand une US le mérite.
+== Fait en S-434 (train de la vague CNV-20)
 
+* `workspace-bom` applique `education.cccp.build.sources 0.0.49` (dogfood).
+* `workspaceBump -Pworkspace.bump=workspace-bom,conventions-plugin
+  -Pworkspace.confirmBump=true` → `0.0.248` / `0.0.49` (commit `9bd4a69`) ;
+  projection Central + `release/pending.yml`.
+* Publication **Central** : BOM + catalogue `0.0.248`, bundle nmcp
+  `8fb50125-fadd-4610-b84b-05cac599cc37` (AUTOMATIC) ; propagation repo1 **200**.
+  Le catalogue `0.0.248` sert `conventions-plugin = "0.0.49"`.
+* Tag annoté **`v0.0.248`** poussé.
+* `workspaceTrainPlan -Pworkspace.train=0.0.248` (27 artefacts) ;
+  `release/release.lock.yml` committé (`0827573`) ; `verifyVersionPinned` VERT.
+* **CI** `runAllTests` `scope=all` verte `50226823302` (21 jobs).
+* Amont conventions (S-085) : `0.0.49` Central bundle `31201167` + Portal, tag
+  `v0.0.49`, propagation 200 (POM/JAR/`.module`/marker).
 
-== Bump explicite (GBL-022 D22, S-433)
+== Découverte — le premier train précède ses propres outils
 
-== Preuve CI et couverture (S-433)
+`workspaceProposeTrain`/`workspaceBump` ne sont **pas** dans l'artefact `0.0.48`
+(livrés en source S-433). La racine appliquait `0.0.48` → tâches invisibles, et
+le mode source est interdit en train. Le premier train exige donc un **bump
+explicite** de `conventions-plugin` publié d'abord ; les outils de train
+deviennent disponibles à partir de `0.0.49`.
 
-Un changement **stratégique** (code de la convention, settings, scripts) se prouve
-par un **run GitHub Actions** : workspace-bom `scope=all` vert `50211316346` ;
-conventions `scope=all` vert `50215607460` avec **couverture kover 60,1 %**. Les
-correctifs trouvés par la CI (normalisation des inputs, `test.scope`, lecture
-kover) ne repartent pas en release : **une** release après le run vert (train
-`0.0.49`). L'agent **propose** (`workspaceProposeTrain`, `workspaceNextVersion`) ;
-le pilote décide (`workspaceBump` exige `-Pworkspace.confirmBump=true`).
+== Mission (S-435)
 
+. **Adoption pilote** (codex ou bakery) : remplacer une copie
+   `*PluginPublicationTest` par `verifyPublishedPin`, puis
+   `PublishedPomCharacterizationTest` par `verifyPublishedPom` et
+   `*CucumberShardCoverageTest` par `verifyShardCoverage`.
+. **Rollout consommateurs** : `workspace-catalog 0.0.247 → 0.0.248` et
+   `conventions-plugin 0.0.48 → 0.0.49` (par lots ; `auditConventionsAdoption`).
+. `verifyTrainLockMatchesTags` : produire le `tags.txt` complet (un tag par
+   artefact) — le lock est déjà la base de `verifyVersionPinned`.
+. `CNV-20.6` (settings plugin) / `CNV-20.7` (verrou).
 
-Une version ne change **que** par `./gradlew workspaceBump -Pworkspace.bump=alias[,alias…]`
-(écrit catalogue + projection Central + `release/pending.yml`). En boucle, on ne
-bump pas : `-Pbuild.conventions=source` substitue la source. `workspaceNextVersion`
-est en lecture seule. `verifyVersionPinned` (dans `check`) refuse un bump non
-déclaré ; il s'active au premier train, quand `release/release.lock.yml` est
-committé. Ordre du train : publish → `awaitPropagation` 200 → catalogue/BOM → lock.
+== Règles actives
 
-== Mode source de la build logic (GBL-020 D20.1, S-431)
+* **CI manuelle** (`gh workflow run test.yml --repo …`) ; scope `all|guards`.
+* **Aucun bump par session** : `workspaceBump` est le seul écrivain, `confirmBump`
+  obligatoire ; le train publie (D12).
+* Ordre du train : publish → `awaitPropagation` 200 → catalogue/BOM → lock.
+  **Jamais `-q`** ; consigner bundle + statut.
+* Mode source (`-Pbuild.conventions=source`) : itération seulement, interdit en
+  CI et en train.
+* Local = Build ; la preuve est le run CI (ou `Asciidoctor.load_file` en doc).
 
-Le train du 2026-12-17 a publié `conventions 0.0.48` et le catalogue `0.0.247`.
-`workspaceVerify`, `workspaceAffected`, `workspaceTrainPlan` et `printSurface`
-existent désormais aussi en mode défaut. Le mode source reste préféré pour
-itérer sans publication : `-Pbuild.conventions=source`.
+== État GBL-017 / CNV-20
 
-`./gradlew … -Pbuild.conventions=source` : `workspace-bom` consomme `conventions`
-depuis `../conventions-gradle` (`pluginManagement.includeBuild`, substitution
-agnostique de la version — **aucune publication, aucun bump**). Les gardes
-échouent volontairement si `CI=true` ou si `workspace.mode=release`. Défaut :
-`release`. Preuve S-431 : sonde de code visible seulement en mode source.
-
-
-== Règles actives (S-430)
-
-* **CI manuelle** : `gh workflow run test.yml --repo …` ; la doc ne déclenche rien.
-* **Aucun bump par session** ; un bump = changement de surface ; le train publie.
-* **Itération de build logic en local** (`publishToMavenLocal` + consommateur),
-  une release par US (la vague S-430 a coûté 4 releases : à corriger par le train).
-* Local = Build ; preuve = run CI déclenché à la demande, ou `Asciidoctor.load_file`
-  pour une session documentaire.
-
-== État GBL-017
-
-US-0 ✅ · US-1 ✅ · US-2 ✅ · US-2b ✅ · **US-3 ✅** ; US-4 🟡 (garde), US-5 🟡
-(plan), US-6 🟡 (gouvernance amorcée par la revue CI).
+GBL-017 : US-0→US-3 ✅, US-4 ✅ (surface), US-5 ✅ (plan/train/lock), US-6 ✅
+(gouvernance CI). CNV-20 : V1 **publiée** `0.0.49` (`verifyPublishedPin`,
+`verifyPublishedPom`, `printNextVersion`) ; V2 `verifyBumpMatchesSurface` ✅,
+`verifyShardCoverage` ✅, reste `CNV-20.6`/`CNV-20.7`.
 
 == Mesures à ne pas réapprendre
 
-* Fermeture d'un changement `codebase` = **24 builds / 11 plugins** (ses
-  consommateurs). Un changement `codex` = 16 builds.
-* `verifyNoRemoteInternalResolution` est la preuve de complétude : s'il échoue,
-  la fermeture est incomplète (message explicite).
-* Variantes : sonde = usage/category/libraryElements/**bundling=external**/
-  **targetJvmEnvironment=standard-jvm** (sinon Guava/shadow ambigu).
-* `workspaceLock` réaligné (27 refs) → 0 affecté (repos) ; le lock est la base.
-
-== ✅ Incident publication (S-432) — RÉSOLU
-
-Propagation **résolue** : `conventions 0.0.48` et catalogue `0.0.247` répondent
-**200** (après > 1 h). Les versions `0.0.44/0.45/0.47` restent non servies
-(intermédiaires abandonnées, jamais consommées). Leçon conservée : jamais `-q`,
-sonde obligatoire ; le délai justifie **D22** (bump explicite).
-
-== ⚠️ Incident publication (S-432)
-
-`awaitPropagation` a révélé que `conventions 0.0.44/45/47/48` ne sont **pas
-servies** par repo1 (les servies s'arrêtent à `0.0.46`) et que le catalogue
-`0.0.247` répond 404. Cause : publications lancées en `-q` (sortie masquée) et
-**agrégations relancées pendant qu'un déploiement était en vol** (`Nmcp` refuse
-alors le doublon).
-
-* **Jamais `-q`** ; consigner bundle + statut ; **`awaitPropagation`** est la
-  porte de fin de train (aucun « publié » sans POM 200).
-* Au réveil : relancer la sonde ; si le déploiement en vol a échoué, ré-uploader
-  **une fois** (sans `-q`) et vérifier.
-* Prochain train : `conventions 0.0.49` (sonde + surface partagée) — **après**
-  résolution du déploiement en cours ; jamais de tag sur une version non servie.
+* Fermeture `codebase` = **24 builds / 11 plugins** ; `codex` = 16 builds.
+* Sonde = usage/category/libraryElements/**bundling=external**/
+  **targetJvmEnvironment=standard-jvm**.
+* Conteneurs générés typés ; commentaires ne sont pas des arêtes.
+* `workspaceLock` réaligné après un run vert (base de diff).
+* L'incident S-081 (`0.0.44/45/47/48` non servies) est **clos** ; `0.0.44/0.0.45`
+  restent des versions sautées.
