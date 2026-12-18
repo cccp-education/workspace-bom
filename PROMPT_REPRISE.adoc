@@ -66,3 +66,7 @@ GBL-017 : US-0→US-3 ✅, US-4 ✅ (surface), US-5 ✅ (plan/train/lock), US-6 
 * `workspaceLock` réaligné après un run vert (base de diff).
 * L'incident S-081 (`0.0.44/45/47/48` non servies) est **clos** ; `0.0.44/0.0.45`
   restent des versions sautées.
+
+== Cloture session 436 — train 0.0.249 (2026-12-18)
+* BOM/catalogue 0.0.249 (bundle `d4974ef1`) + codebase-plugin 0.0.19 (Central+Portal) publies ; awaitPropagation 27/27 ; lock + tags ; verifyTrainLockMatchesTags 27/27 OK.
+* 15 consommateurs re-pinnes 0.0.249, CI vertes. Reste : release des plugins stdlib.

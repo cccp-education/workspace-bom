@@ -1,0 +1,20 @@
+= Session 436 — Train 0.0.249
+:session: 436
+:borough: MEMPHIS — workspace-bom
+:date: 2026-12-18
+
+== Mission
+Publier la vague 0.0.249 (capsule 0.0.28 + codebase 0.0.19) et activer les consommateurs.
+
+== Publications
+* `workspace-bom`/`workspace-catalog` **0.0.249** : Central bundle `d4974ef1`, propagation 200.
+* `codebase-plugin` **0.0.19** : Central + Portal, propagation 200.
+* `awaitPropagation` : 27/27 artefacts à 200.
+* Lock `release/release.lock.yml` (`train: 0.0.249`) commité (`cefe541`) ; tags `v0.0.249` et `v0.0.19` poussés.
+* `verifyTrainLockMatchesTags` : 27/27 OK (après `ci/train-tags.sh`, S-435).
+
+== Consommateurs
+15 repos re-pinnés 0.0.248 → 0.0.249 (capsule, codex, document, plantuml, hyperframes, runner, dashboard, planner, readme, graphify, slider, video-kernel/youtube-auth, academy, container-provision, bakery), CI vertes.
+
+== Reste
+Vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery) non publiée.
