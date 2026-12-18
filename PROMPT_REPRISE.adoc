@@ -62,6 +62,13 @@ US-0 ✅ · US-1 ✅ · US-2 ✅ · US-2b ✅ · **US-3 ✅** ; US-4 🟡 (garde
   **targetJvmEnvironment=standard-jvm** (sinon Guava/shadow ambigu).
 * `workspaceLock` réaligné (27 refs) → 0 affecté (repos) ; le lock est la base.
 
+== ✅ Incident publication (S-432) — RÉSOLU
+
+Propagation **résolue** : `conventions 0.0.48` et catalogue `0.0.247` répondent
+**200** (après > 1 h). Les versions `0.0.44/0.45/0.47` restent non servies
+(intermédiaires abandonnées, jamais consommées). Leçon conservée : jamais `-q`,
+sonde obligatoire ; le délai justifie **D22** (bump explicite).
+
 == ⚠️ Incident publication (S-432)
 
 `awaitPropagation` a révélé que `conventions 0.0.44/45/47/48` ne sont **pas

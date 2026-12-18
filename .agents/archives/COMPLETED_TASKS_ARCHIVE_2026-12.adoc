@@ -1,5 +1,21 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 433 — 2026-12-17 — GBL-022 bump explicite
+
+=== Fait
+* `workspaceNextVersion` (lecture), `workspaceBump` (seul écrivain : catalogue +
+  projection Central + `release/pending.yml`), `verifyVersionPinned` (garde `check`,
+  inactive sans lock), `WorkspaceVersions` + 6 tests.
+
+=== Preuve
+* `conventions-plugin: 0.0.48 -> 0.0.49` en lecture seule ; garde inactive (pas de
+  lock) ; propagation 0.0.48/0.247 **200** après > 1 h.
+
+=== Suite
+* Réaligner l'ordre du train (sonde avant catalogue) + committer `release.lock.yml` ;
+  prochain train `0.0.49` active la garde.
+
+
 == Session 432 — 2026-12-17 — attente de propagation : sonde, surface, candidats
 
 === Fait

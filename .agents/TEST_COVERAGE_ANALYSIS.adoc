@@ -1,4 +1,12 @@
 = TEST_COVERAGE_ANALYSIS — workspace-bom (MEMPHIS)
+
+== Session 433 (2026-12-17) — GBL-022 bump explicite
+
+`WorkspaceVersionsTest` — **6 tests** : patch suivant (`v` préservé, non x.y.z
+refusé), bump limité à `[versions]` (commentaires/autres sections intacts),
+round-trip `release/pending.yml`, garde inactive sans lock, bump non déclaré ⇒
+finding, bump déclaré accepté, pending périmé ⇒ finding.
+
 :date: 2026-12-17
 :session: 430
 
