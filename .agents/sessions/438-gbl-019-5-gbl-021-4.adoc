@@ -35,5 +35,6 @@ poursuivre le rollout de la CI scopée (GBL-021-4), après le train 0.0.250.
 == Preuves CI
 * conventions `50282307610` ✅ ; container-provision `50282325477` ✅ (check +
   Ollama) ; codex `guards` `50283425333` ✅ ; document `guards` `50283431480` ✅.
-* workspace-bom `50282331027` : seul `Check · dashboard` rouge (ktlint, 2
-  fichiers neufs + lint) → corrigé, re-run `50284188234`.
+* workspace-bom `50282331027` : seul `Check · dashboard` rouge (ktlint) →
+  corrigé ; re-run `50284188234` **VERT** (21 jobs, dont `Check · dashboard` ✅ ;
+  `Bakery · unit` rerun après un 429 transitoire).
