@@ -1,0 +1,82 @@
+= Session 437 — Train 0.0.250 : vague des plugins stdlib (issue #5)
+:session: 437
+:borough: MEMPHIS — workspace-bom
+:date: 2026-12-18
+
+== Mission
+Publier la vague des plugins corrigés pour la frontière `kotlin-stdlib`
+(issue #5) : codex, document, plantuml, hyperframes, youtube-auth,
+container-provision, bakery. Le catalogue 0.0.249 déclarait encore les
+anciennes versions ; la source était corrigée et CI-verte.
+
+== Décisions pilote
+* Cible explicite par alias : `-Pworkspace.bump.<alias>=x.y.z` (outillage
+  ajouté dans `conventions` en **source seule**, sans release : la boucle de
+  dev n'est pas contrainte par Sonatype).
+* `container-provision` **non exclu** : mini-adoption avant la vague.
+
+== Outillage (`conventions`, source-only)
+* `WorkspaceVersions.resolveTarget(currentRaw, explicit)` : la cible explicite
+  gagne sur le patch suivant, le préfixe `v` du catalogue est préservé.
+* `BumpVersionsTask.explicitTargets` (`MapProperty`) alimenté par
+  `providers.gradlePropertiesPrefixedBy("workspace.bump.")` (préfixe retiré).
+* Une cible explicite vaut sélection si `-Pworkspace.bump` est absent ; une
+  cible hors sélection ou un alias inconnu échoue.
+* +1 test (`WorkspaceVersionsTest`), compiles VERTS ; **aucune publication**
+  de conventions (0.0.49 reste la version publiée).
+
+== Mini-adoption `container-provision`
+* Catalogue (JitPack source + projection Central) : `[versions]`
+  `container-provision-plugin = "0.0.1"`, alias `[plugins]`, entrée
+  `[libraries]`.
+* `sources.yml` : entrée N0 (repo + `container-provision-plugin`, mode auto) —
+  `verifySourceManifest` passe de 27 à **28 artefacts**.
+* Build : version dérivée du catalogue (`orElse(ws.versions…)`), catalogue `ws`
+  0.0.250, BOM 0.0.250 (les deux canaux) ; consommateur racine re-pinné 0.0.2.
+
+== Bump et publications
+`workspaceBump -Pbuild.conventions=source` (confirmBump) →
+catalogue/BOM **0.0.250** :
+
+[cols="2,2", options="header"]
+|===
+| artefact | version
+| codex-plugin | 0.0.13
+| document-plugin | 0.0.47
+| plantuml-plugin | 0.0.24
+| hyperframes-plugin | 0.0.26
+| youtube-auth-plugin | **0.0.6** (cible explicite : `v0.0.5` déjà poussé JitPack)
+| container-provision-plugin | **0.0.2** (cible explicite)
+| bakery-plugin | 0.0.84
+| workspace-bom / workspace-catalog | 0.0.250
+|===
+
+Ordre DAG respecté : catalogue 0.0.250 (bundle `88e259ac`) → propagation 200 →
+plantuml 0.0.24 (`bab7f52e`) → document 0.0.47 (`b377e24d`) → bakery 0.0.84
+(`cd48c53d`) ; codex 0.0.13 (`02c4a05d`), hyperframes 0.0.26 (`e42a5ca8`),
+youtube-auth 0.0.6 (`3ded45dd`), container-provision 0.0.2 (`eed02732`).
+Tous publiés **Central (nmcp AUTOMATIC) + Gradle Plugin Portal**.
+
+== Train et propagation
+* `workspaceTrainPlan -Pworkspace.train=0.0.250` → **28 artefacts** ;
+  `release/release.lock.yml` commité (`943924a`).
+* `ci/train-tags.sh` : **28 tags poussés, 0 manquant** ;
+  `verifyTrainLockMatchesTags` VERT.
+* `awaitPropagation` : **28/28 à 200** (container-provision 0.0.2 a demandé
+  ~16 min — le dernier publié).
+
+== Consommateurs
+Re-pinnés 0.0.249 → 0.0.250 : capsule, runner, dashboard, planner, readme,
+graphify, slider, academy, codebase (+ les 7 dépôts de la vague). Compiles /
+configuration VERTS.
+
+== Preuves CI (manuelles)
+Runs déclenchés sur conventions, codex, document, plantuml, video-kernel,
+bakery, hyperframes (`test.yml` / `test-hyperframes.yml`).
+`container-provision` n'a **pas de workflow** (constat inchangé).
+
+== Reste
+* Publier `conventions` quand un autre motif l'exige : l'outillage de cible
+  explicite est dans la source, pas dans l'artefact 0.0.49.
+* `container-provision` : ajouter un workflow CI (le borough reste hors
+  validation automatique).

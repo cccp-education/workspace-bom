@@ -1,72 +1,68 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 434
+:session: 437
 :date: 2026-12-18
-:etat: ✅ S-434 — train `0.0.248` publié : conventions `0.0.49` + catalogue/BOM `0.0.248`, tags `v0.0.49`/`v0.0.248`, `release/release.lock.yml` commité, `verifyVersionPinned` VERT ; CI `50226823302` verte.
+:etat: ✅ S-437 — **train `0.0.250`** : catalogue/BOM 0.0.250 + vague stdlib (codex 0.0.13, document 0.0.47, plantuml 0.0.24, hyperframes 0.0.26, youtube-auth 0.0.6, container-provision 0.0.2, bakery 0.0.84) publiée Central + Portal ; propagation 28/28 ; lock/tags 28/28.
 
-== Fait en S-434 (train de la vague CNV-20)
+== Fait en S-437 (vague stdlib — issue #5)
 
-* `workspace-bom` applique `education.cccp.build.sources 0.0.49` (dogfood).
-* `workspaceBump -Pworkspace.bump=workspace-bom,conventions-plugin
-  -Pworkspace.confirmBump=true` → `0.0.248` / `0.0.49` (commit `9bd4a69`) ;
-  projection Central + `release/pending.yml`.
-* Publication **Central** : BOM + catalogue `0.0.248`, bundle nmcp
-  `8fb50125-fadd-4610-b84b-05cac599cc37` (AUTOMATIC) ; propagation repo1 **200**.
-  Le catalogue `0.0.248` sert `conventions-plugin = "0.0.49"`.
-* Tag annoté **`v0.0.248`** poussé.
-* `workspaceTrainPlan -Pworkspace.train=0.0.248` (27 artefacts) ;
-  `release/release.lock.yml` committé (`0827573`) ; `verifyVersionPinned` VERT.
-* **CI** `runAllTests` `scope=all` verte `50226823302` (21 jobs).
-* Amont conventions (S-085) : `0.0.49` Central bundle `31201167` + Portal, tag
-  `v0.0.49`, propagation 200 (POM/JAR/`.module`/marker).
+* **Outillage** (`conventions`, **source seulement**, aucune release) :
+  `workspaceBump -Pworkspace.bump.<alias>=x.y.z` (cible explicite, gagne sur
+  le patch suivant, préfixe `v` préservé). 1 test, compiles VERTS.
+* **Mini-adoption `container-provision`** : entrées `[versions]`/`[plugins]`/
+  `[libraries]` + `sources.yml` (28 artefacts) + version dérivée du catalogue
+  + `ws` 0.0.250 + BOM 0.0.250 + consommateur racine 0.0.2.
+* **Bump** : `workspaceBump -Pbuild.conventions=source -Pworkspace.confirmBump=true`
+  → catalogue/BOM **0.0.250** (bundle `88e259ac`), propagation 200.
+* **Publications** (Central nmcp AUTOMATIC + Portal) : plantuml `0.0.24`
+  (`bab7f52e`) → document `0.0.47` (`b377e24d`) → bakery `0.0.84`
+  (`cd48c53d`) ; codex `0.0.13` (`02c4a05d`), hyperframes `0.0.26`
+  (`e42a5ca8`), youtube-auth `0.0.6` (`3ded45dd`), container-provision
+  `0.0.2` (`eed02732`).
+* **Train** : `workspaceTrainPlan -Pworkspace.train=0.0.250` → 28 artefacts,
+  `release/release.lock.yml` commité `943924a` ; `ci/train-tags.sh` 28/28 ;
+  `verifyTrainLockMatchesTags` VERT ; `awaitPropagation` **28/28 à 200**.
+* **Consommateurs** re-pinnés 0.0.250 : capsule, runner, dashboard, planner,
+  readme, graphify, slider, academy, codebase (+ les 7 dépôts de la vague).
+* **CI manuelles** : conventions, codex, document, plantuml, video-kernel,
+  bakery, hyperframes.
 
-== Découverte — le premier train précède ses propres outils
+== Découvertes
 
-`workspaceProposeTrain`/`workspaceBump` ne sont **pas** dans l'artefact `0.0.48`
-(livrés en source S-433). La racine appliquait `0.0.48` → tâches invisibles, et
-le mode source est interdit en train. Le premier train exige donc un **bump
-explicite** de `conventions-plugin` publié d'abord ; les outils de train
-deviennent disponibles à partir de `0.0.49`.
+* `youtube-auth` : le tag `v0.0.5` existait déjà (JitPack, sans issue #5) et
+  0.0.5 n'était pas servi par Central → **0.0.6** via cible explicite.
+* `youtube-auth` dérive désormais sa version du catalogue (fini le fallback
+  `0.11.1`).
+* `container-provision` n'a **aucun workflow CI** (build + compiles locaux).
 
-== Mission (S-435)
+== Mission (S-438)
 
-. **Adoption pilote** (codex ou bakery) : remplacer une copie
-   `*PluginPublicationTest` par `verifyPublishedPin`, puis
-   `PublishedPomCharacterizationTest` par `verifyPublishedPom` et
-   `*CucumberShardCoverageTest` par `verifyShardCoverage`.
-. **Rollout consommateurs** : `workspace-catalog 0.0.247 → 0.0.248` et
-   `conventions-plugin 0.0.48 → 0.0.49` (par lots ; `auditConventionsAdoption`).
-. `verifyTrainLockMatchesTags` : produire le `tags.txt` complet (un tag par
-   artefact) — le lock est déjà la base de `verifyVersionPinned`.
-. `CNV-20.6` (settings plugin) / `CNV-20.7` (verrou).
+. Vérifier les runs CI des 7 dépôts de la vague (statut final).
+. Ajouter un workflow CI à `container-provision` (constat S-437).
+. Publier `conventions` (l'outillage de cible explicite) quand un autre motif
+   l'exige — **pas** de release dédiée (principe pilote : boucle non contrainte
+   par Sonatype).
+. Poursuivre le rollout 0.0.250 si un consommateur a été oublié.
 
 == Règles actives
 
 * **CI manuelle** (`gh workflow run test.yml --repo …`) ; scope `all|guards`.
-* **Aucun bump par session** : `workspaceBump` est le seul écrivain, `confirmBump`
-  obligatoire ; le train publie (D12).
+* **Aucun bump par session** : `workspaceBump` est le seul écrivain,
+  `confirmBump` obligatoire ; le train publie (D12).
 * Ordre du train : publish → `awaitPropagation` 200 → catalogue/BOM → lock.
   **Jamais `-q`** ; consigner bundle + statut.
-* Mode source (`-Pbuild.conventions=source`) : itération seulement, interdit en
-  CI et en train.
+* Mode source (`-Pbuild.conventions=source`) : itération seulement, interdit
+  en CI et en train.
 * Local = Build ; la preuve est le run CI (ou `Asciidoctor.load_file` en doc).
 
 == État GBL-017 / CNV-20
 
-GBL-017 : US-0→US-3 ✅, US-4 ✅ (surface), US-5 ✅ (plan/train/lock), US-6 ✅
-(gouvernance CI). CNV-20 : V1 **publiée** `0.0.49` (`verifyPublishedPin`,
+GBL-017 : US-0→US-6 ✅. CNV-20 : V1 publiée `0.0.49` (`verifyPublishedPin`,
 `verifyPublishedPom`, `printNextVersion`) ; V2 `verifyBumpMatchesSurface` ✅,
-`verifyShardCoverage` ✅, reste `CNV-20.6`/`CNV-20.7`.
+`verifyShardCoverage` ✅ ; reste `CNV-20.6`/`CNV-20.7`.
 
 == Mesures à ne pas réapprendre
 
-* Fermeture `codebase` = **24 builds / 11 plugins** ; `codex` = 16 builds.
-* Sonde = usage/category/libraryElements/**bundling=external**/
-  **targetJvmEnvironment=standard-jvm**.
-* Conteneurs générés typés ; commentaires ne sont pas des arêtes.
-* `workspaceLock` réaligné après un run vert (base de diff).
-* L'incident S-081 (`0.0.44/45/47/48` non servies) est **clos** ; `0.0.44/0.0.45`
-  restent des versions sautées.
-
-== Cloture session 436 — train 0.0.249 (2026-12-18)
-* BOM/catalogue 0.0.249 (bundle `d4974ef1`) + codebase-plugin 0.0.19 (Central+Portal) publies ; awaitPropagation 27/27 ; lock + tags ; verifyTrainLockMatchesTags 27/27 OK.
-* 15 consommateurs re-pinnes 0.0.249, CI vertes. Reste : release des plugins stdlib.
+* L'ordre DAG mord : document ne compile pas avant plantuml (BOM 0.0.250 le
+  contraint) ; bakery dépend de document/plantuml.
+* `container-provision` 0.0.2 a mis ~16 min à propager (le dernier publié).
+* Le tag `v0.0.5` de youtube-auth est un vestige JitPack : ne jamais le réutiliser.
