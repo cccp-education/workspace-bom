@@ -71,9 +71,22 @@ graphify, slider, academy, codebase (+ les 7 dépôts de la vague). Compiles /
 configuration VERTS.
 
 == Preuves CI (manuelles)
-Runs déclenchés sur conventions, codex, document, plantuml, video-kernel,
-bakery, hyperframes (`test.yml` / `test-hyperframes.yml`).
+[cols="2,2,3", options="header"]
+|===
+| dépôt | run | statut
+| conventions | `50277460149` | ✅ (test du nouvel outillage)
+| codex | `50277465781` | ✅ (rerun après 429 catalogue)
+| document | `50277471238` | ✅
+| plantuml | `50277476943` | ✅
+| video-kernel (youtube-auth) | `50277484836` | ✅
+| bakery | `50277490094` | ✅ (rerun après 429 catalogue)
+| hyperframes | `50277495972` | ✅
+|===
+
 `container-provision` n'a **pas de workflow** (constat inchangé).
+Les 429 sur un catalogue fraîchement publié (résolutions parallèles) se
+traitent par **rerun ciblé** (`gh run rerun --failed`), jamais par une relance
+de matrice.
 
 == Reste
 * Publier `conventions` quand un autre motif l'exige : l'outillage de cible
