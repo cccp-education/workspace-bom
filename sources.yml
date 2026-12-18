@@ -66,6 +66,13 @@ artifacts:
     repo: https://github.com/cccp-education/codex-gradle
     subdir: codex-plugin
     mode: auto
+  container-provision-plugin:
+    group: education.cccp
+    name: container-provision-plugin
+    layer: N0
+    repo: https://github.com/cccp-education/container-provision-gradle
+    subdir: container-provision-plugin
+    mode: auto
   conventions-plugin:
     group: education.cccp.build
     name: conventions-plugin

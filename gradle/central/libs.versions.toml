@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.249"
+workspace-bom = "0.0.250"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.5.0"
@@ -47,23 +47,24 @@ node-gradle = "7.1.0"
 jetbrains-annotations = "26.0.2-1"
 
 # ── Plugin versions (published by education.cccp) ────────────────────────────
-bakery-plugin = "0.0.83"
+bakery-plugin = "0.0.84"
 capsule-plugin = "0.0.28"
-codex-plugin = "0.0.12"
+codex-plugin = "0.0.13"
 planner-plugin = "0.0.2"
 slider-plugin = "0.0.24"
-plantuml-plugin = "0.0.23"
+plantuml-plugin = "0.0.24"
 readme-plugin = "0.0.2"
-hyperframes-plugin = "0.0.25"
+hyperframes-plugin = "0.0.26"
 graphify-plugin = "0.0.5"
 dashboard-plugin = "0.0.9"
 api-key-pool-plugin = "0.0.2"
 codebase-plugin = "0.0.19"
+container-provision-plugin = "0.0.2"
 conventions-plugin = "0.0.49"
 
 # ── Shared libraries (education.cccp, N1) ─────────────────────────────────────
 video-kernel = "0.11.2"
-youtube-auth-plugin = "0.0.4"
+youtube-auth-plugin = "0.0.6"
 # MEM-AK-1 — engine-neutral AsciiDoc reader kernel (published Central).
 asciidoc-kernel = "0.1.5"
 
@@ -87,7 +88,7 @@ runtime-contracts = "0.0.136"
 ocr-contracts = "0.0.136"
 plantuml-contracts = "0.0.136"
 catalog-contracts = "0.0.136"
-document-plugin = "0.0.46"
+document-plugin = "0.0.47"
 
 # ── Docker / Infrastructure ───────────────────────────────────────────────────
 docker-java = "3.7.0"
@@ -138,6 +139,7 @@ readme = { id = "education.cccp.readme", version.ref = "readme-plugin" }
 graphify = { id = "education.cccp.graphify", version.ref = "graphify-plugin" }
 dashboard = { id = "education.cccp.dashboard", version.ref = "dashboard-plugin" }
 capsule = { id = "education.cccp.capsule", version.ref = "capsule-plugin" }
+container-provision = { id = "education.cccp.container-provision", version.ref = "container-provision-plugin" }
 
 [libraries]
 # ── Kotlin ──
@@ -313,6 +315,7 @@ graphify-plugin = { module = "education.cccp:graphify-plugin", version.ref = "gr
 dashboard-plugin = { module = "education.cccp:dashboard-plugin", version.ref = "dashboard-plugin" }
 api-key-pool-plugin = { module = "education.cccp:api-key-pool", version.ref = "api-key-pool-plugin" }
 codebase-plugin = { module = "education.cccp:codebase-plugin", version.ref = "codebase-plugin" }
+container-provision-plugin = { module = "education.cccp:container-provision-plugin", version.ref = "container-provision-plugin" }
 conventions-plugin = { module = "education.cccp.build:conventions-plugin", version.ref = "conventions-plugin" }
 
 [bundles]

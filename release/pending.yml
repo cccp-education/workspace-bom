@@ -1,14 +1,29 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "capsule 0.0.28 + codebase 0.0.19 (issue #5)"
+reason: "stdlib plugin wave (issue #5) — codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery"
 artifacts:
-  capsule-plugin:
-    from: 0.0.27
-    to: 0.0.28
-  codebase-plugin:
-    from: 0.0.18
-    to: 0.0.19
+  bakery-plugin:
+    from: 0.0.83
+    to: 0.0.84
+  codex-plugin:
+    from: 0.0.12
+    to: 0.0.13
+  container-provision-plugin:
+    from: 0.0.1
+    to: 0.0.2
+  document-plugin:
+    from: 0.0.46
+    to: 0.0.47
+  hyperframes-plugin:
+    from: 0.0.25
+    to: 0.0.26
+  plantuml-plugin:
+    from: 0.0.23
+    to: 0.0.24
   workspace-bom:
-    from: 0.0.248
-    to: 0.0.249
+    from: 0.0.249
+    to: 0.0.250
+  youtube-auth-plugin:
+    from: 0.0.4
+    to: 0.0.6
