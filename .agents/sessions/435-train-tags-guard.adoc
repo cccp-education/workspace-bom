@@ -1,0 +1,34 @@
+= Session 435 — Garde de train : génération des tags poussés
+:session: 435
+:borough: MEMPHIS — workspace-bom
+:date: 2026-12-18
+:commit: train-tags.sh
+
+== Constat
+
+`verifyTrainLockMatchesTags` échouait avec 27/27 « no pushed tag recorded » :
+la tâche `VerifyTrainLockTask` lit `build/workspace/tags.txt` (lignes
+`alias tag`), mais **aucune tâche ne produisait ce fichier**. L'entrée étant
+absente, la map de tags était vide et la garde échouait systématiquement — un
+faux rouge de cérémonie, pas un défaut de publication.
+
+== Correctif
+
+* `ci/train-tags.sh` : lit `sources.yml` (alias → dépôt) et
+  `release/release.lock.yml` (alias → tag), interroge chaque dépôt avec
+  `git ls-remote --tags`, écrit `build/workspace/tags.txt` et signale les tags
+  **réellement** manquants (sortie non nulle).
+* Deux tags manquaient vraiment : `slider-plugin v0.0.24` (créé sur `f323acb`)
+  et `asciidoc-kernel v0.1.5` (créé sur `5934e08`), puis poussés.
+
+== Preuve
+
+* `ci/train-tags.sh` : 27 tags poussés, 0 manquant.
+* `./gradlew verifyTrainLockMatchesTags` : **TRAIN LOCK OK: 27 tag(s) match the lock**.
+* `awaitPropagation` (train 0.0.249) : **27/27 artefacts à 200**.
+
+== Reste
+
+La vague de **release des plugins stdlib** (`codex`, `document`, `plantuml`,
+`hyperframes`, `youtube-auth`, `container-provision`, `bakery`) n'est pas encore
+publiée : le catalogue `0.0.249` déclare encore leurs versions antérieures.
