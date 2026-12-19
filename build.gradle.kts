@@ -71,7 +71,6 @@ dependencies {
         api(bom.r2dbc.postgresql)
         api(bom.r2dbc.pool)
         api(bom.r2dbc.spi)
-        api(bom.postgresql.jdbc)
 
         // ── Processing ──────────────────────────────────────────────────────
         api(bom.mapstruct)

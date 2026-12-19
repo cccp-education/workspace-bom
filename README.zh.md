@@ -49,7 +49,7 @@ dependencies {
 | Jackson | `jackson-databind`, `jackson-module-kotlin`, `jackson-dataformat-yaml` |
 | LangChain4j | `langchain4j`, `langchain4j-ollama`, `langchain4j-open-ai`, `langchain4j-pgvector` |
 | Koog | `koog-agents` 1.0.0 |
-| 数据库 | `r2dbc-postgresql`, `r2dbc-pool`, `postgresql` |
+| 数据库 | `r2dbc-postgresql`, `r2dbc-pool` |
 | 处理 | `mapstruct`, `arrow-core`, `arrow-fx-coroutines`, `commons-io` |
 | 测试 | `junit-jupiter`, `cucumber-java`, `testcontainers-*`, `mockito-kotlin`, `assertj-core` |
 | Docker | `docker-java-core`, `docker-java-transport-httpclient5` |

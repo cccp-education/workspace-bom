@@ -92,7 +92,6 @@ document-plugin = "0.0.47"
 
 # ── Docker / Infrastructure ───────────────────────────────────────────────────
 docker-java = "3.7.0"
-postgresql-jdbc = "42.7.4"
 
 # ── Git ───────────────────────────────────────────────────────────────────────
 jgit = "7.8.0.202609011348-r"
@@ -216,7 +215,6 @@ wiremock = { module = "org.wiremock:wiremock", version = "3.9.2" }
 # ── Docker / Infrastructure ──
 docker-java-core = { module = "com.github.docker-java:docker-java-core", version.ref = "docker-java" }
 docker-java-transport-httpclient5 = { module = "com.github.docker-java:docker-java-transport-httpclient5", version.ref = "docker-java" }
-postgresql-jdbc = { module = "org.postgresql:postgresql", version.ref = "postgresql-jdbc" }
 
 # ── Git ──
 jgit-core = { module = "org.eclipse.jgit:org.eclipse.jgit", version.ref = "jgit" }

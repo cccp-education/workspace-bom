@@ -52,7 +52,7 @@ dependencies {
 | Jackson | `jackson-databind`, `jackson-module-kotlin`, `jackson-dataformat-yaml` |
 | LangChain4j | `langchain4j`, `langchain4j-ollama`, `langchain4j-open-ai`, `langchain4j-pgvector` |
 | Koog | `koog-agents` 1.0.0 |
-| База данных | `r2dbc-postgresql`, `r2dbc-pool`, `postgresql` |
+| База данных | `r2dbc-postgresql`, `r2dbc-pool` |
 | Обработка | `mapstruct`, `arrow-core`, `arrow-fx-coroutines`, `commons-io` |
 | Тестирование | `junit-jupiter`, `cucumber-java`, `testcontainers-*`, `mockito-kotlin`, `assertj-core` |
 | Docker | `docker-java-core`, `docker-java-transport-httpclient5` |
