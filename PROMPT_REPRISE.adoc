@@ -1,9 +1,9 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 439
+:session: 441
 :date: 2026-12-19
-:etat: ✅ S-439 — **train `0.0.251` (bakery `0.0.85`)** : catalogue/BOM `0.0.251` (tag `v0.0.251`), bakery publié Central + Portal (tag `v0.0.85`, propagation 200), train lock 28 artefacts (`release.lock.yml`), tags 28/28, `verifyTrainLockMatchesTags` VERT, `awaitPropagation` **28/28 à 200** ; runner re-pinné `0.0.251`.
+:etat: ✅ S-440 — **GBL-034 US-6** : `postgresql-jdbc` retiré du BOM et des deux projections (Central + JitPack), READMEs alignés ; jhipster `assistant` sans JDBC/pgvector ; la coverage cross-borough exclut `posTest`/`posFixtureTest` (GBL-025) ; CI `50522690683` verte.
 
-== Dernière séquence (S-439)
+== Séquence précédente (S-439)
 
 * `workspaceBump -Pbuild.conventions=source -Pworkspace.bump=workspace-bom,bakery-plugin
   -Pworkspace.confirmBump=true` → `0.0.251` / `bakery-plugin 0.0.85`,
@@ -17,13 +17,17 @@
   28/28 ; `verifyTrainLockMatchesTags` VERT ; `awaitPropagation` 28/28.
 * runner re-pinné catalogue/BOM `0.0.251` (commit `756be9a`).
 
-== Mission S-440
+== Mission S-441
 
-* Maintenance : prochain delta bakery `0.0.86` uniquement si la surface
-  consommateur change (GBL-017 D10/D12).
-* GBL-021-4 : poursuivre le rollout CI scopée.
-* Backlog racine : `GBL-017-3` (fermeture transitive), `GBL-017-5` (train
+* **Train** : le BOM a changé de surface (retrait `postgresql-jdbc`) — le
+  prochain train le portera ; aucun bump par session (GBL-017 D10/D12).
+* **GBL-034 US-7** : après release `conventions` (`build.jdbc`), activer
+  `verifyNoJdbc` chez les consommateurs (codebase en premier).
+* **GBL-021-4** : poursuivre le rollout CI scopée.
+* **Backlog racine** : `GBL-017-3` (fermeture transitive), `GBL-017-5` (train
   outillé), `GBL-017-6` (gouvernance).
+* **GBL-025** : ne pas réintroduire `posTest` dans la coverage cross-borough
+  (site privé) ; `posFixtureTest` reste dans bakery.
 
 == Règles
 

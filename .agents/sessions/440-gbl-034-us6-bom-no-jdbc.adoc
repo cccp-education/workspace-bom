@@ -1,0 +1,50 @@
+= Session 440 — GBL-034 US-6 : BOM/catalogue sans `postgresql-jdbc`
+
+:date: 2026-12-19
+:epic: GBL-034
+:statut: ✅ US-6 (code) ; surface BOM modifiée → candidat train
+
+== Mission
+
+Retirer `postgresql-jdbc` du BOM/catalogue (deux projections) et trancher le cas
+`jhipster` (assistant SNAPSHOT), pour que « PostgreSQL = R2DBC » tienne aussi au
+niveau N0.
+
+== Livré
+
+* `gradle/libs.versions.toml` (canal JitPack) et `gradle/central/libs.versions.toml`
+  (projection Central) : entrée `postgresql-jdbc` (version + library) retirée.
+* `build.gradle.kts` : `api(bom.postgresql.jdbc)` retiré (seuls
+  `r2dbc-postgresql`/`r2dbc-pool`/`r2dbc-spi` restent).
+* 10 READMEs : la table des briques ne liste plus `postgresql` JDBC.
+* jhipster (`foundry/public/jhipster-gradle-plugins/assistant`) : placeholder
+  SNAPSHOT de 24 lignes, **aucun code JDBC**. Retrait de
+  `implementation(libs.postgresql.jdbc)` et `implementation(libs.langchain4j.pgvector)`
+  (inutilisés, tiraient le driver JDBC) + entrées de catalogue locales. Un futur
+  port R2DBC repartira de `r2dbc-postgresql`/`RagVectorStore`.
+
+== Preuves
+
+* `./gradlew assemble generateCentralCatalogue verifyCatalogueChannels
+  verifyBomChannel` VERT.
+* jhipster : `:assistant:compileKotlin` VERT avec
+  `-Dorg.gradle.unsafe.isolated-projects=false` (le build local avec IP activé
+  est cassé **préexistant** : `jhipster.gradle-plugin-conventions` accède à
+  `rootProject.layout` depuis le sous-projet).
+* **CI MEMPHIS `runAllTests` verte `50522690683`** (catalogue/BOM + tous les
+  shards bakery + coverage mergée).
+* Incident CI `50521869052` : la coverage cross-borough exécutait `posTest`
+  (site privé absent). Correctif : `-x posTest -x posFixtureTest` dans le job
+  `bakery-coverage` (GBL-025).
+
+== Surface consommateur
+
+**Modifiée** : le BOM ne fournit plus `postgresql-jdbc`. Consommateurs vérifiés :
+codebase (POM 0.0.19 sans JDBC, S-297), jhipster (dépendance retirée), newpipe
+(déjà R2DBC). Aucun bump ni publication : le prochain **train** portera la
+suppression (ordre D22).
+
+== Reste
+
+* US-7 : release `conventions` (`build.jdbc`) + activation `verifyNoJdbc`
+  (codebase + consommateurs) ; voir `ADR_GBL_034_POSTGRESQL_R2DBC.adoc`.

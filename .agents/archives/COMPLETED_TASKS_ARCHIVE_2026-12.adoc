@@ -1,5 +1,15 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 440 — 2026-12-19 — GBL-034 US-6 : BOM sans `postgresql-jdbc`
+
+=== Fait
+* `postgresql-jdbc` retiré des deux catalogues + `api(bom.postgresql.jdbc)` ; READMEs alignés.
+* jhipster `assistant` : JDBC/pgvector retirés (placeholder SNAPSHOT).
+* Coverage cross-borough : `-x posTest -x posFixtureTest` ; CI `50522690683` verte.
+
+=== Prochaine session
+* Train portant la surface BOM ; US-7 activation `verifyNoJdbc` après release conventions.
+
 == Session 439 — 2026-12-19 — Train `0.0.251` (bakery `0.0.85`)
 
 === Fait
