@@ -21,6 +21,10 @@
 
 * **Train** : le BOM a changé de surface (retrait `postgresql-jdbc`) — le
   prochain train le portera ; aucun bump par session (GBL-017 D10/D12).
+* **GBL-026** : cadré (`CADRAGE_EPIC_GBL_026_RELEASE_INTEGRITY.adoc`, 6 US
+  ≈ 15 pts : tag↔commit, propagation complète, checksums, signature,
+  SBOM/provenance, smoke de release + yank) ; **GBL-027→033 à arbitrer**
+  (aucune définition existante).
 * **GBL-034 US-7** : après release `conventions` (`build.jdbc`), activer
   `verifyNoJdbc` chez les consommateurs (codebase en premier).
 * **GBL-021-4** : poursuivre le rollout CI scopée.

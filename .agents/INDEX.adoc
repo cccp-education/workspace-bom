@@ -2,6 +2,8 @@
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
+_Derniere mise a jour_ : 2026-12-19 — **GBL-026 CADRÉ** — release integrity (6 US ≈ 15 pts : tag↔commit, propagation complète, checksums, signature, SBOM/provenance, smoke de release + yank) ; `GBL-027→033` non définis, décomposition proposée à arbitrer. Cadrage `CADRAGE_EPIC_GBL_026_RELEASE_INTEGRITY.adoc`._
+
 _Derniere mise a jour_ : 2026-12-19 — session **S-440** — **GBL-034 US-6** : `postgresql-jdbc` retiré du BOM et des deux projections (Central + JitPack), READMEs alignés ; jhipster `assistant` sans JDBC/pgvector ; coverage cross-borough exclut `posTest`/`posFixtureTest` (GBL-025) ; CI `50522690683` verte. Rapport `.agents/sessions/440-gbl-034-us6-bom-no-jdbc.adoc`._
 
 _Derniere mise a jour_ : 2026-12-19 — session **S-439** — **train `0.0.251` (bakery `0.0.85`)** : bump catalogue/BOM, tag `v0.0.251`, bakery publié Central + Portal (tag `v0.0.85`) ; train lock 28 artefacts, tags 28/28, `verifyTrainLockMatchesTags` VERT, propagation 28/28 à 200 ; runner re-pinné. Rapport `.agents/sessions/439-train-0.0.251-bakery-0.0.85.adoc`._
