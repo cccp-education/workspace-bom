@@ -1,5 +1,14 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 439 — 2026-12-19 — Train `0.0.251` (bakery `0.0.85`)
+
+=== Fait
+* Catalogue/BOM 0.0.251, tag v0.0.251 ; bakery 0.0.85 Central + Portal, tag v0.0.85.
+* Train lock 28 artefacts, tags 28/28, propagation 28/28 à 200 ; runner re-pinné.
+
+=== Prochaine session
+* Maintenance ; prochain delta 0.0.86.
+
 == Session 433 — 2026-12-17 — GBL-022 bump explicite
 
 === Fait

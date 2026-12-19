@@ -1,83 +1,39 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 438
-:date: 2026-12-18
-:etat: ✅ S-438 — **GBL-019 US-5** (smoke → ALGER + `versions.plugin/lockSha`) et **GBL-021-4** (CI scopée : codex/document `guardsTest`, container-provision `all|unit`) ; CI vertes. Le train `0.0.250` de S-437 reste publié (28/28).
+:session: 439
+:date: 2026-12-19
+:etat: ✅ S-439 — **train `0.0.251` (bakery `0.0.85`)** : catalogue/BOM `0.0.251` (tag `v0.0.251`), bakery publié Central + Portal (tag `v0.0.85`, propagation 200), train lock 28 artefacts (`release.lock.yml`), tags 28/28, `verifyTrainLockMatchesTags` VERT, `awaitPropagation` **28/28 à 200** ; runner re-pinné `0.0.251`.
 
-== Fait en S-437 (vague stdlib — issue #5)
+== Dernière séquence (S-439)
 
-* **Outillage** (`conventions`, **source seulement**, aucune release) :
-  `workspaceBump -Pworkspace.bump.<alias>=x.y.z` (cible explicite, gagne sur
-  le patch suivant, préfixe `v` préservé). 1 test, compiles VERTS.
-* **Mini-adoption `container-provision`** : entrées `[versions]`/`[plugins]`/
-  `[libraries]` + `sources.yml` (28 artefacts) + version dérivée du catalogue
-  + `ws` 0.0.250 + BOM 0.0.250 + consommateur racine 0.0.2.
-* **Bump** : `workspaceBump -Pbuild.conventions=source -Pworkspace.confirmBump=true`
-  → catalogue/BOM **0.0.250** (bundle `88e259ac`), propagation 200.
-* **Publications** (Central nmcp AUTOMATIC + Portal) : plantuml `0.0.24`
-  (`bab7f52e`) → document `0.0.47` (`b377e24d`) → bakery `0.0.84`
-  (`cd48c53d`) ; codex `0.0.13` (`02c4a05d`), hyperframes `0.0.26`
-  (`e42a5ca8`), youtube-auth `0.0.6` (`3ded45dd`), container-provision
-  `0.0.2` (`eed02732`).
-* **Train** : `workspaceTrainPlan -Pworkspace.train=0.0.250` → 28 artefacts,
-  `release/release.lock.yml` commité `943924a` ; `ci/train-tags.sh` 28/28 ;
-  `verifyTrainLockMatchesTags` VERT ; `awaitPropagation` **28/28 à 200**.
-* **Consommateurs** re-pinnés 0.0.250 : capsule, runner, dashboard, planner,
-  readme, graphify, slider, academy, codebase (+ les 7 dépôts de la vague).
-* **CI manuelles** : conventions, codex, document, plantuml, video-kernel,
-  bakery, hyperframes.
+* `workspaceBump -Pbuild.conventions=source -Pworkspace.bump=workspace-bom,bakery-plugin
+  -Pworkspace.confirmBump=true` → `0.0.251` / `bakery-plugin 0.0.85`,
+  `release/pending.yml` déclaré, `verifyVersionPinned` VERT.
+* Catalogue `0.0.251` déjà servi par repo1 (ordre D22 : catalogue puis
+  artefact) ; commit `63ab072`, tag `v0.0.251`.
+* bakery `0.0.85` : Central (nmcp AUTOMATIC) + Portal ; POM/JAR/marker 200 ;
+  tag `v0.0.85` (`28216d4e`).
+* `workspaceTrainPlan -Pworkspace.train=0.0.251` → 28 artefacts ; lock copié
+  dans `release/release.lock.yml` (commit `5cbfbcb`) ; `ci/train-tags.sh`
+  28/28 ; `verifyTrainLockMatchesTags` VERT ; `awaitPropagation` 28/28.
+* runner re-pinné catalogue/BOM `0.0.251` (commit `756be9a`).
 
-== Découvertes
+== Mission S-440
 
-* `youtube-auth` : le tag `v0.0.5` existait déjà (JitPack, sans issue #5) et
-  0.0.5 n'était pas servi par Central → **0.0.6** via cible explicite.
-* `youtube-auth` dérive désormais sa version du catalogue (fini le fallback
-  `0.11.1`).
-* `container-provision` n'a **aucun workflow CI** (build + compiles locaux).
+* Maintenance : prochain delta bakery `0.0.86` uniquement si la surface
+  consommateur change (GBL-017 D10/D12).
+* GBL-021-4 : poursuivre le rollout CI scopée.
+* Backlog racine : `GBL-017-3` (fermeture transitive), `GBL-017-5` (train
+  outillé), `GBL-017-6` (gouvernance).
 
-== Mission (S-438)
+== Règles
 
-. Vérifier les runs CI des 7 dépôts de la vague (statut final).
-. Ajouter un workflow CI à `container-provision` (constat S-437).
-. Publier `conventions` (l'outillage de cible explicite) quand un autre motif
-   l'exige — **pas** de release dédiée (principe pilote : boucle non contrainte
-   par Sonatype).
-. Poursuivre le rollout 0.0.250 si un consommateur a été oublié.
+* **Un train publie** ; aucun bump par session ; un tag = un commit.
+* **Aucune republication** : une version servie reste servie.
+* Ordre D22 : catalogue déclaré → artefact publié → propagation 200 → lock.
+* Local = Build ; CI = acte manuel (`gh workflow run`).
+* Ne jamais committer un working tree partagé ; aucun secret.
 
-== Règles actives
+== Références
 
-* **CI manuelle** (`gh workflow run test.yml --repo …`) ; scope `all|guards`.
-* **Aucun bump par session** : `workspaceBump` est le seul écrivain,
-  `confirmBump` obligatoire ; le train publie (D12).
-* Ordre du train : publish → `awaitPropagation` 200 → catalogue/BOM → lock.
-  **Jamais `-q`** ; consigner bundle + statut.
-* Mode source (`-Pbuild.conventions=source`) : itération seulement, interdit
-  en CI et en train.
-* Local = Build ; la preuve est le run CI (ou `Asciidoctor.load_file` en doc).
-
-== État GBL-017 / CNV-20
-
-GBL-017 : US-0→US-6 ✅. CNV-20 : V1 publiée `0.0.49` (`verifyPublishedPin`,
-`verifyPublishedPom`, `printNextVersion`) ; V2 `verifyBumpMatchesSurface` ✅,
-`verifyShardCoverage` ✅ ; reste `CNV-20.6`/`CNV-20.7`.
-
-== Clôture S-438
-
-* GBL-019 US-5 : `writeSmokeReport` écrit `versions.plugin/pluginVersion/lockSha`
-  (source conventions) ; ALGER ingère `**/build/smoke/report.json` et affiche la
-  carte smoke. Les champs s'activent à la prochaine release de `conventions`.
-* GBL-021-4 : `scope=guards` codex/document via une tâche `guardsTest`
-  Jupiter-only (le moteur Cucumber Suite ignore `--tests`) ; container-provision
-  `scope=all|unit` + smoke Ollama 11466 (CP-5). Reste plantuml/bakery/hyperframes/
-  video-kernel/slider.
-* CI : conventions `50282307610` ✅, container-provision `50282325477` ✅,
-  codex `50283425333` ✅, document `50283431480` ✅, workspace-bom re-run
-  `50284188234`.
-
-== Mesures à ne pas réapprendre
-
-* L'ordre DAG mord : document ne compile pas avant plantuml (BOM 0.0.250 le
-  contraint) ; bakery dépend de document/plantuml.
-* `container-provision` 0.0.2 a mis ~16 min à propager (le dernier publié).
-* Le tag `v0.0.5` de youtube-auth est un vestige JitPack : ne jamais le réutiliser.
-* Un `--tests` sur `test` ne filtre pas les `@Suite` Cucumber (moteur Suite) :
-  une tâche `Test` dédiée avec `includeEngines("junit-jupiter")` est requise.
+* `.agents/sessions/439-train-0.0.251-bakery-0.0.85.adoc`
+* `.agents/INDEX.adoc`, `BACKLOG.adoc`, `release/release.lock.yml`.

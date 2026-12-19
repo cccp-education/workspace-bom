@@ -1,0 +1,38 @@
+= Session 439 — Train 0.0.251 : release bakery 0.0.85
+
+:borough: MEMPHIS
+:date: 2026-12-19
+:statut: ✅ TERMINÉ
+
+== Mission
+
+Accompagner le train de la release `bakery-plugin 0.0.85` (surface S-345 :
+gardes POS data-free + gate de déploiement), sur instruction pilote.
+
+== Séquence
+
+. **Bump** : `workspaceBump -Pbuild.conventions=source`
+   (`workspace-bom 0.0.250 → 0.0.251`, `bakery-plugin 0.0.84 → 0.0.85`),
+   `release/pending.yml` déclare les deux cibles ; `verifyVersionPinned` VERT.
+. **Catalogue** : `0.0.251` déjà servi par repo1 (POM 200, déclare
+   `bakery-plugin 0.0.85` — ordre D22 catalogue puis artefacts) ; commit
+   `63ab072`, tag `v0.0.251` poussé.
+. **Artefact** : bakery `0.0.85` publié Central (nmcp AUTOMATIC) + Portal ;
+   POM/JAR/marker **200** (9 min de propagation) ; tag `v0.0.85`.
+. **Train** : `workspaceTrainPlan -Pworkspace.train=0.0.251` → 28 artefacts
+   (`build/workspace/release.lock.yml`), copié dans `release/release.lock.yml`
+   (commit `5cbfbcb`) ; `ci/train-tags.sh` **28/28** tags poussés ;
+   `verifyTrainLockMatchesTags` **VERT** ; `awaitPropagation` **28/28 à 200**.
+. **Consommateur** : runner re-pinné catalogue/BOM `0.0.251` (commit `756be9a`),
+   configuration VERTE.
+
+== Notes
+
+* Le catalogue `0.0.251` existait avant l'artefact : aucune republication.
+* Le lock regénéré pinne les refs des sources (28) — même mécanique que les
+  trains précédents.
+* Aucun autre artefact n'a été republié : seule la surface bakery a changé.
+
+== Prochain
+
+* Maintenance ; prochain delta bakery `0.0.86` quand la surface change.
