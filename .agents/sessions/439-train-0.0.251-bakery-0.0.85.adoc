@@ -36,3 +36,10 @@ gardes POS data-free + gate de déploiement), sur instruction pilote.
 == Prochain
 
 * Maintenance ; prochain delta bakery `0.0.86` quand la surface change.
+
+== Rollout consommateur
+
+15 dépôts re-pinnés catalogue/BOM `0.0.251` : runner, academy, capsule,
+codebase, codex, container-provision, dashboard, document, graphify,
+hyperframes, planner, plantuml, readme, slider, youtube-auth. `help` VERT
+partout ; aucun code production/test modifié.
