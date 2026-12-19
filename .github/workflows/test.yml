@@ -472,12 +472,15 @@ jobs:
       # the whole E2E suite (~35 s of the 75 s gradle step) just to merge reports.
       # `e2eTest` was never part of bakery's `check` (see the note above), so its
       # coverage is out of scope here — mirroring bakery's own coverage job which
-      # excludes it too.
+      # excludes it too. GBL-025: the POS instance suite (`posTest`, private site)
+      # and its fixture proof (`posFixtureTest`) are site contracts, not Kover
+      # inputs; without this exclusion Kover runs `posTest` without a site tree.
       - name: Verify merged coverage threshold
         run: >
           ./gradlew koverXmlReport koverThresholdCheck --no-daemon
           -x test -x functionalTest -x cucumberTest -x nodeTest
           -x e2eTest -x installPlaywright
+          -x posTest -x posFixtureTest
           -x functionalTestShardA -x functionalTestShardB -x functionalTestShardC
           -x functionalTestShardD -x functionalTestShardE -x functionalTestShardF
           -x cucumberTestShardJbakeCoreFoundations -x cucumberTestShardJbakeCoreComponents
