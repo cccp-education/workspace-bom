@@ -1,48 +1,48 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 441
-:date: 2026-12-19
-:etat: ✅ S-440 — **GBL-034 US-6** : `postgresql-jdbc` retiré du BOM et des deux projections (Central + JitPack), READMEs alignés ; jhipster `assistant` sans JDBC/pgvector ; la coverage cross-borough exclut `posTest`/`posFixtureTest` (GBL-025) ; CI `50522690683` verte.
+:session: 442
+:date: 2026-12-20
+:etat: ✅ S-441 — **train `0.0.252` (conventions `0.0.51`)** : re-pin, `workspaceBump` (les deux artefacts déclarés), Central `c2464227…`, tag `v0.0.252`, snapshot par dépôt `18 repos`, `verifyTrainLockMatchesTags` 28/28, `verifyTagCommitIdentity` **18 repos OK**, `awaitPropagation` **28 × 9 fichiers 200**.
 
-== Séquence précédente (S-439)
+== Mission S-442
 
-* `workspaceBump -Pbuild.conventions=source -Pworkspace.bump=workspace-bom,bakery-plugin
-  -Pworkspace.confirmBump=true` → `0.0.251` / `bakery-plugin 0.0.85`,
-  `release/pending.yml` déclaré, `verifyVersionPinned` VERT.
-* Catalogue `0.0.251` déjà servi par repo1 (ordre D22 : catalogue puis
-  artefact) ; commit `63ab072`, tag `v0.0.251`.
-* bakery `0.0.85` : Central (nmcp AUTOMATIC) + Portal ; POM/JAR/marker 200 ;
-  tag `v0.0.85` (`28216d4e`).
-* `workspaceTrainPlan -Pworkspace.train=0.0.251` → 28 artefacts ; lock copié
-  dans `release/release.lock.yml` (commit `5cbfbcb`) ; `ci/train-tags.sh`
-  28/28 ; `verifyTrainLockMatchesTags` VERT ; `awaitPropagation` 28/28.
-* runner re-pinné catalogue/BOM `0.0.251` (commit `756be9a`).
+* **Câbler les nouvelles gardes** dans le train : `verifyPublishedChecksum`
+  (US-3) et `verifyPublishedSignature` (`-Pworkspace.signingKey=9D217B1D…D46D8E8B`)
+  après release conventions `0.0.52`.
+* **GBL-028 US-5→7** (SBOM/provenance, smoke sur version servie, yank/rollback +
+  non-republication).
+* **GBL-017** : `GBL-017-3` (fermeture transitive) et `GBL-017-6` (gouvernance).
+* Backlog racine : tables historiques multi-lignes (nettoyage séparé).
 
-== Mission S-441
+== Fait en S-441
 
-* **Train** : le BOM a changé de surface (retrait `postgresql-jdbc`) — le
-  prochain train le portera ; aucun bump par session (GBL-017 D10/D12).
-* **GBL-026/027/028** : **US-1 ✅ S-089** (`verifyTagCommitIdentity`, CI
-  `50646487514`) et **US-2 ✅ S-090** (`awaitPropagation` POM+module+JAR+
-  checksums/signatures par fichier, CI `50650164874`) ; release conventions
-  `0.0.50` (avec `build.jdbc`) + re-pin MEMPHIS + branchement train ;
-  **US-3→7** à planifier (cadrage `CADRAGE_EPIC_GBL_026_RELEASE_INTEGRITY.adoc`).
-* **GBL-034 US-7** : après release `conventions` (`build.jdbc`), activer
-  `verifyNoJdbc` chez les consommateurs (codebase en premier).
-* **GBL-021-4** : poursuivre le rollout CI scopée.
-* **Backlog racine** : `GBL-017-3` (fermeture transitive), `GBL-017-5` (train
-  outillé), `GBL-017-6` (gouvernance).
-* **GBL-025** : ne pas réintroduire `posTest` dans la coverage cross-borough
-  (site privé) ; `posFixtureTest` reste dans bakery.
+* `conventions-plugin 0.0.49 → 0.0.51` (deux projections) + `build.sources`
+  `0.0.49 → 0.0.51`.
+* `workspaceBump -Pworkspace.bump=workspace-bom,conventions-plugin
+  -Pworkspace.bump.conventions-plugin=0.0.51 -Pworkspace.confirmBump=true` →
+  `0.0.252`, `release/pending.yml` (les deux) ; `verifyVersionPinned` VERT.
+* `surface.txt` régénéré (`printSurface`) : +7 tâches (dont
+  `recordLocalChecksums`, `verifyPublishedChecksum`, `verifyTagCommitIdentity`).
+* Commit `5ff9983`, tag `v0.0.252`, Central bundle `c2464227…` (AUTOMATIC),
+  propagation BOM + catalogue 200 (~11 min).
+* `ci/train-tags-remote.sh` (nouveau) : `# repo: <url>` + `ls-remote` par dépôt.
+* Train : plan 28 artefacts, lock `release/release.lock.yml` commité (`5a15ae6`),
+  runbook `build/workspace/release-runbook.md`.
+* CI `runAllTests` `50660791180`.
+
+== Découverte
+
+Le lock `0.0.251` portait des `ref` = HEAD : **27/28 refs faux** face aux tags.
+Correctif côté `conventions 0.0.51` (ref = commit du tag, snapshot par dépôt) ;
+le lock `0.0.252` passe les deux gardes sans retouche.
 
 == Règles
 
-* **Un train publie** ; aucun bump par session ; un tag = un commit.
-* **Aucune republication** : une version servie reste servie.
-* Ordre D22 : catalogue déclaré → artefact publié → propagation 200 → lock.
-* Local = Build ; CI = acte manuel (`gh workflow run`).
+* Un train publie ; aucun bump par session ; un tag = un commit.
+* Ordre D22 : bump déclaré → publication → propagation 200 → lock.
+* Local = Build ; CI = acte manuel ; jamais de pipe d'un `publish`.
 * Ne jamais committer un working tree partagé ; aucun secret.
 
 == Références
 
-* `.agents/sessions/439-train-0.0.251-bakery-0.0.85.adoc`
-* `.agents/INDEX.adoc`, `BACKLOG.adoc`, `release/release.lock.yml`.
+* `.agents/sessions/441-train-0.0.252-conventions-0.0.51.adoc`
+* `release/release.lock.yml`, `ci/train-tags-remote.sh`, `surface.txt`

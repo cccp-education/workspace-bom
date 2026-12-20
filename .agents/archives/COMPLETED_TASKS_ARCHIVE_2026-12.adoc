@@ -423,3 +423,10 @@ Servir `conventions 0.0.35` au workspace ; l'archivage évite un faux « à fair
 === Motif
 Le train de la vague CNV-20 est publié et propagé ; la garde de bump devient
 active. L'archivage évite de rejouer un train déjà effectué.
+
+== Session 441 — 2026-12-20 — train 0.0.252 (conventions 0.0.51)
+
+* Re-pin + `workspaceBump` déclarant `conventions-plugin 0.0.51` et `workspace-bom 0.0.252` ; `surface.txt` régénéré.
+* `ci/train-tags-remote.sh` (snapshot par dépôt, 18 repos) ; lock `0.0.252` commité.
+* Gardes : `verifyTrainLockMatchesTags` 28/28, `verifyTagCommitIdentity` 18 repos OK, `awaitPropagation` 252 fichiers 200.
+* Rapport `.agents/sessions/441-train-0.0.252-conventions-0.0.51.adoc`.

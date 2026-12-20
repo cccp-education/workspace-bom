@@ -1,0 +1,58 @@
+= Session 441 — train 0.0.252 (conventions 0.0.51) : identité de tag prouvée
+
+:date: 2026-12-20
+:epic: GBL-026 / GBL-027 / GBL-028
+:statut: ✅ train publié et prouvé (28 artefacts, 9 fichiers chacun)
+
+== Mission
+
+Re-pin `conventions 0.0.50`, plan de train, snapshot des tags, exécution de
+`verifyTrainLockMatchesTags`, `verifyTagCommitIdentity` et `awaitPropagation`
+(9 fichiers par artefact), catalogue/BOM au même train.
+
+== Fait
+
+. **Re-pin + bump** : `conventions-plugin 0.0.49 → 0.0.51` (les deux
+   projections) et `id("education.cccp.build.sources") 0.0.49 → 0.0.51` ;
+   `workspaceBump -Pworkspace.bump=workspace-bom,conventions-plugin
+   -Pworkspace.bump.conventions-plugin=0.0.51` → `workspace-bom/workspace-catalog
+   0.0.252`, `release/pending.yml` déclare les deux artefacts ;
+   `verifyVersionPinned` VERT.
+. **Surface** : `surface.txt` régénéré par `printSurface` (+7 tâches, dont
+   `recordLocalChecksums`, `verifyPublishedChecksum`, `verifyTagCommitIdentity`,
+   `verifyBumpMatchesSurface`) — la surface consommateur change, ce qui justifie
+   le bump (D10).
+. **Publication** : commit `5ff9983`, tag `v0.0.252` (`5ff9983…`), Central
+   bundle `c2464227-4be2-4322-ad96-cb180bba495c` (AUTOMATIC) ; BOM + catalogue
+   servis (200) ~11 min après l'upload.
+. **Snapshot des tags** : nouveau `ci/train-tags-remote.sh`
+   (`# repo: <url>` + `git ls-remote --tags` par dépôt) → `18 repos, 0 manquant`.
+. **Train** : `workspaceTrainPlan -Pworkspace.train=0.0.252` → 28 artefacts
+   ordonnés N0→N2, **aucun `to-resolve`** ; lock copié dans
+   `release/release.lock.yml` (commit `5a15ae6`).
+. **Gardes vertes** :
+   * `ci/train-tags.sh` → `28 tag(s) pushed, 0 missing` ;
+   * `verifyTrainLockMatchesTags` → `TRAIN LOCK OK: 28 tag(s)`;
+   * `verifyTagCommitIdentity` → `TAG COMMIT OK: 18 repo(s)`, **chaque `ref` est
+     le commit de son tag** ;
+   * `awaitPropagation` → `28 artefact(s), 9 file(s) each, all 200` (1m11s).
+
+== Défaut corrigé en amont (conventions 0.0.51)
+
+Le lock `0.0.251` portait des `ref` = HEAD des working trees : **27/28 refs
+différaient** du commit taggé, et le snapshot plat de tags était ambigu
+(`v0.0.2` dans 4 boroughs). Correctif : `ref` = commit du tag, snapshot
+**par dépôt**. Preuve : le nouveau lock `0.0.252` passe les deux gardes sans
+aucune retouche manuelle.
+
+== CI
+
+`runAllTests` `50660791180` (à clore sur le commit `5a15ae6`).
+
+== Reste
+
+* Câbler `verifyPublishedChecksum` + `verifyPublishedSignature` dans le train à
+  la prochaine release conventions (`0.0.52`) : les deux tâches sont servies par
+  `0.0.51` mais pas encore exécutées sur le train complet.
+* GBL-028 US-5 (SBOM/provenance), US-6 (smoke sur version servie), US-7
+  (yank/rollback + garde de non-republication).

@@ -2,6 +2,8 @@
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
+_Derniere mise a jour_ : 2026-12-20 — **S-441 — train `0.0.252` (conventions `0.0.51`)** : re-pin des deux projections + `build.sources`, `workspaceBump` déclarant `conventions-plugin 0.0.51` **et** `workspace-bom 0.0.252`, `surface.txt` régénéré (+7 tâches), Central `c2464227…` (AUTOMATIC), tag `v0.0.252`, propagation BOM + catalogue 200 ; `ci/train-tags-remote.sh` (snapshot **par dépôt**, 18 repos) ; `workspaceTrainPlan` 28 artefacts **sans `to-resolve`**, `verifyTrainLockMatchesTags` **28/28**, `verifyTagCommitIdentity` **18 repos OK**, `awaitPropagation` **28 × 9 fichiers 200**. Lock commité (`5a15ae6`). Rapport `.agents/sessions/441-train-0.0.252-conventions-0.0.51.adoc`._
+
 _Derniere mise a jour_ : 2026-12-20 — **GBL-026 US-1/US-2 ✅** : `verifyTagCommitIdentity` (S-089) et `awaitPropagation` complet POM+module+JAR+checksums/signatures (S-090) livrés dans `conventions` ; release `0.0.50` + re-pin MEMPHIS + branchement train à planifier ; US-3→7 à planifier. Cadrage `CADRAGE_EPIC_GBL_026_RELEASE_INTEGRITY.adoc`._
 
 _Derniere mise a jour_ : 2026-12-19 — session **S-440** — **GBL-034 US-6** : `postgresql-jdbc` retiré du BOM et des deux projections (Central + JitPack), READMEs alignés ; jhipster `assistant` sans JDBC/pgvector ; coverage cross-borough exclut `posTest`/`posFixtureTest` (GBL-025) ; CI `50522690683` verte. Rapport `.agents/sessions/440-gbl-034-us6-bom-no-jdbc.adoc`._
