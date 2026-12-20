@@ -8,8 +8,11 @@
 * **Câbler les nouvelles gardes** dans le train : `verifyPublishedChecksum`
   (US-3) et `verifyPublishedSignature` (`-Pworkspace.signingKey=9D217B1D…D46D8E8B`)
   après release conventions `0.0.52`.
-* **GBL-028 US-5→7** (SBOM/provenance, smoke sur version servie, yank/rollback +
-  non-republication).
+* **GBL-028 US-7 ✅ S-441** : runbook `.agents/RELEASE_YANK_RUNBOOK.adoc`
+  (constat outillé lecture seule, procédure de retrait, interdits D8), testé à
+  blanc sur le train `0.0.252`.
+* **GBL-028 US-5→6** : SBOM/provenance (CycloneDX + `sources.lock.yml`) et
+  smoke de release sur la version servie.
 * **GBL-017** : `GBL-017-3` (fermeture transitive) et `GBL-017-6` (gouvernance).
 * Backlog racine : tables historiques multi-lignes (nettoyage séparé).
 
