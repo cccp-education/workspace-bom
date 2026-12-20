@@ -1,11 +1,11 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "GBL-028 US-4/US-5: served signature verification + CycloneDX SBOM (surface +3 tasks)"
+reason: "GBL-028: train wiring fix for checksum/SBOM guards (conventions 0.0.53)"
 artifacts:
   conventions-plugin:
-    from: 0.0.51
-    to: 0.0.52
+    from: 0.0.52
+    to: 0.0.53
   workspace-bom:
-    from: 0.0.252
-    to: 0.0.253
+    from: 0.0.253
+    to: 0.0.254
