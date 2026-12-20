@@ -430,3 +430,9 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * `ci/train-tags-remote.sh` (snapshot par dépôt, 18 repos) ; lock `0.0.252` commité.
 * Gardes : `verifyTrainLockMatchesTags` 28/28, `verifyTagCommitIdentity` 18 repos OK, `awaitPropagation` 252 fichiers 200.
 * Rapport `.agents/sessions/441-train-0.0.252-conventions-0.0.51.adoc`.
+
+== Session 442 — 2026-12-20 — trains 0.0.253 / 0.0.254 (six gardes)
+
+* `conventions 0.0.52` puis `0.0.53`, catalogue/BOM `0.0.253` puis `0.0.254`, tags, locks.
+* Six gardes vertes en une invocation : tags, identité, propagation, checksum, signature, SBOM.
+* Rapport `.agents/sessions/442-trains-0.0.253-0.0.254-release-integrity.adoc`.

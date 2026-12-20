@@ -1,51 +1,44 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 442
+:session: 443
 :date: 2026-12-20
-:etat: ✅ S-441 — **train `0.0.252` (conventions `0.0.51`)** : re-pin, `workspaceBump` (les deux artefacts déclarés), Central `c2464227…`, tag `v0.0.252`, snapshot par dépôt `18 repos`, `verifyTrainLockMatchesTags` 28/28, `verifyTagCommitIdentity` **18 repos OK**, `awaitPropagation` **28 × 9 fichiers 200**.
+:etat: ✅ S-442 — **trains `0.0.253` / `0.0.254`** : `conventions 0.0.52` puis `0.0.53` ; **six gardes vertes en une invocation** sur 28 artefacts (tags 28/28, identité 18 repos, propagation 252 fichiers, checksum 7 fichiers, signature 28/28, SBOM 28/28).
 
-== Mission S-442
+== Mission S-443
 
-* **Câbler les nouvelles gardes** dans le train : `verifyPublishedChecksum`
-  (US-3) et `verifyPublishedSignature` (`-Pworkspace.signingKey=9D217B1D…D46D8E8B`)
-  après release conventions `0.0.52`.
-* **GBL-028 US-7 ✅ S-441** : runbook `.agents/RELEASE_YANK_RUNBOOK.adoc`
-  (constat outillé lecture seule, procédure de retrait, interdits D8), testé à
-  blanc sur le train `0.0.252`.
-* **GBL-028 US-5→6** : SBOM/provenance (CycloneDX + `sources.lock.yml`) et
-  smoke de release sur la version servie.
-* **GBL-017** : `GBL-017-3` (fermeture transitive) et `GBL-017-6` (gouvernance).
+* **Prochain train** : conventions `0.0.54` (correctif configuration cache +
+  US-6) ; re-pin, bump, lock, six gardes.
+* **GBL-028 US-6** : smoke de release sur la version servie (résolution depuis
+  Central du lock, version résolue == lock, puis smoke du borough pilote).
+* **GBL-017-3/6** : fermeture transitive documentée, gouvernance ; `GBL-021-4`
+  rollout CI scopée.
 * Backlog racine : tables historiques multi-lignes (nettoyage séparé).
 
-== Fait en S-441
+== Fait en S-442
 
-* `conventions-plugin 0.0.49 → 0.0.51` (deux projections) + `build.sources`
-  `0.0.49 → 0.0.51`.
-* `workspaceBump -Pworkspace.bump=workspace-bom,conventions-plugin
-  -Pworkspace.bump.conventions-plugin=0.0.51 -Pworkspace.confirmBump=true` →
-  `0.0.252`, `release/pending.yml` (les deux) ; `verifyVersionPinned` VERT.
-* `surface.txt` régénéré (`printSurface`) : +7 tâches (dont
-  `recordLocalChecksums`, `verifyPublishedChecksum`, `verifyTagCommitIdentity`).
-* Commit `5ff9983`, tag `v0.0.252`, Central bundle `c2464227…` (AUTOMATIC),
-  propagation BOM + catalogue 200 (~11 min).
-* `ci/train-tags-remote.sh` (nouveau) : `# repo: <url>` + `ls-remote` par dépôt.
-* Train : plan 28 artefacts, lock `release/release.lock.yml` commité (`5a15ae6`),
-  runbook `build/workspace/release-runbook.md`.
-* CI `runAllTests` `50660791180`.
-
-== Découverte
-
-Le lock `0.0.251` portait des `ref` = HEAD : **27/28 refs faux** face aux tags.
-Correctif côté `conventions 0.0.51` (ref = commit du tag, snapshot par dépôt) ;
-le lock `0.0.252` passe les deux gardes sans retouche.
+* `0.0.253` : `conventions 0.0.52` (signature + SBOM), surface +3 tâches,
+  Central `8d1ac29e…`, tag `v0.0.253`, train 28 artefacts.
+* `0.0.254` : `conventions 0.0.53` (câblage), surface identique, Central
+  `7589cd3a…`, tag `v0.0.254`, lock commité `0fac281`.
+* Preuves : `verifyPublishedSignature` **28/28** sous la clé `9D217B1D…D46D8E8B` ;
+  `recordReleaseSbom`/`verifyReleaseSbom` **28 SBOM** conformes (provenance
+  `a316f0db…`) ; `recordLocalChecksums`/`verifyPublishedChecksum`
+  **7 fichiers / 3 artefacts** ; `awaitPropagation` **252 fichiers 200**.
+* Défauts trouvés et corrigés côté conventions : conflit de dépendance
+  implicite record↔verify (0.0.53), `@InputDirectory` sur staging absent
+  (0.0.53), capture de `project` dans un provider → configuration cache
+  (correctif non publié, `9ce8fd8`).
 
 == Règles
 
 * Un train publie ; aucun bump par session ; un tag = un commit.
 * Ordre D22 : bump déclaré → publication → propagation 200 → lock.
 * Local = Build ; CI = acte manuel ; jamais de pipe d'un `publish`.
-* Ne jamais committer un working tree partagé ; aucun secret.
+* Les verifiers réseau (`awaitPropagation`, `verifyPublishedChecksum`,
+  `verifyPublishedSignature`, `verifyReleaseSbom`) vivent dans le train, jamais
+  dans `check`.
 
 == Références
 
+* `.agents/sessions/442-trains-0.0.253-0.0.254-release-integrity.adoc`
 * `.agents/sessions/441-train-0.0.252-conventions-0.0.51.adoc`
-* `release/release.lock.yml`, `ci/train-tags-remote.sh`, `surface.txt`
+* `release/release.lock.yml`, `.agents/RELEASE_YANK_RUNBOOK.adoc`

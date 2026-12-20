@@ -1,0 +1,59 @@
+= Session 442 — trains 0.0.253 / 0.0.254 : cinq gardes d'intégrité vertes
+
+:date: 2026-12-20
+:epic: GBL-026 / GBL-027 / GBL-028
+:statut: ✅ deux trains publiés ; checksum, signature, SBOM, identité et propagation prouvés
+
+== Mission
+
+Après la release `conventions 0.0.52` (signature servie + SBOM), re-pin MEMPHIS,
+publier le catalogue/BOM au même train et exécuter **toutes** les gardes de
+release integrity, y compris les nouvelles.
+
+== Train `0.0.253` (conventions 0.0.52)
+
+* Re-pin `build.sources 0.0.52`, `workspaceBump` déclarant `conventions-plugin
+  0.0.52` + `workspace-bom 0.0.253`, `surface.txt` régénéré (+3 tâches :
+  `recordReleaseSbom`, `verifyPublishedSbom`→`verifyReleaseSbom`,
+  `verifyPublishedSignature`), gardes catalogue/BOM/pins vertes.
+* Commit `7bd74ce`, tag `v0.0.253`, Central bundle `8d1ac29e…`, BOM + catalogue
+  200.
+* Train : 28 artefacts, `verifyTrainLockMatchesTags` 28/28,
+  `verifyTagCommitIdentity` 18 repos, `awaitPropagation` 28 × 9 = 252 fichiers.
+* Gardes nouvelles : `verifyPublishedSignature` **28/28** (clé épinglée),
+  `recordReleaseSbom` + `verifyReleaseSbom` **28 SBOM** conformes,
+  `recordLocalChecksums` + `verifyPublishedChecksum` **7 fichiers / 3 artefacts**.
+* **Défauts révélés** (corrigés dans `conventions 0.0.53`) : conflit
+  « implicit dependency » entre `recordLocalChecksums` et
+  `verifyPublishedChecksum` dans un même graphe ; `@InputDirectory` sur un
+  staging absent.
+
+== Train `0.0.254` (conventions 0.0.53)
+
+* Re-pin `build.sources 0.0.53`, `workspaceBump` (`conventions-plugin 0.0.53`,
+  `workspace-bom 0.0.254`), surface **identique** (aucune tâche ajoutée).
+* Commit `0fac281`, tag `v0.0.254`, Central bundle `7589cd3a…`, BOM + catalogue
+  200 ; lock `release/release.lock.yml` commité.
+* **Une invocation, six gardes vertes** :
+  `verifyTrainLockMatchesTags` 28/28 · `verifyTagCommitIdentity` 18 repos ·
+  `awaitPropagation` 28 × 9 = 252 fichiers 200 ·
+  `verifyPublishedChecksum` 7 fichiers / 3 artefacts ·
+  `verifyPublishedSignature` 28/28 · `verifyReleaseSbom` 28 SBOM.
+* Le correctif de configuration cache (staging repo résolu eager) est prouvé en
+  **mode source** (`record` + `verify` dans le même graphe, CC actif) ; il part
+  au prochain train.
+
+== Décisions
+
+* Le manifeste de checksums et le répertoire SBOM restent des **sorties internes**
+  (`@Internal`) : les verifiers doivent pouvoir tourner seuls (le lock est la
+  source des coordonnées).
+* La signature est vérifiée sur le **POM servi** (toujours publié) ; le JAR est
+  couvert par le checksum local ↔ servi (US-3).
+
+== Reste
+
+* **US-6** : smoke de release sur la version servie (résolution depuis Central
+  + smoke du borough pilote).
+* **GBL-017-3/6** (fermeture transitive, gouvernance) et `GBL-021-4` (rollout CI
+  scopée).
