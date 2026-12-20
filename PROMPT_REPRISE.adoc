@@ -21,10 +21,11 @@
 
 * **Train** : le BOM a changé de surface (retrait `postgresql-jdbc`) — le
   prochain train le portera ; aucun bump par session (GBL-017 D10/D12).
-* **GBL-026/027** : **US-1 ✅ S-089** (conventions, `verifyTagCommitIdentity`,
-  CI `50646487514`) ; release conventions `0.0.50` (avec `build.jdbc`) + re-pin
-  MEMPHIS + branchement train ; **GBL-028→033** à planifier (cadrage
-  `CADRAGE_EPIC_GBL_026_RELEASE_INTEGRITY.adoc`).
+* **GBL-026/027/028** : **US-1 ✅ S-089** (`verifyTagCommitIdentity`, CI
+  `50646487514`) et **US-2 ✅ S-090** (`awaitPropagation` POM+module+JAR+
+  checksums/signatures par fichier, CI `50650164874`) ; release conventions
+  `0.0.50` (avec `build.jdbc`) + re-pin MEMPHIS + branchement train ;
+  **US-3→7** à planifier (cadrage `CADRAGE_EPIC_GBL_026_RELEASE_INTEGRITY.adoc`).
 * **GBL-034 US-7** : après release `conventions` (`build.jdbc`), activer
   `verifyNoJdbc` chez les consommateurs (codebase en premier).
 * **GBL-021-4** : poursuivre le rollout CI scopée.
