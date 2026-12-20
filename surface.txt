@@ -23,6 +23,7 @@ task: publishMavenPublicationToMavenRepoRepository
 task: publishToMavenLocal
 task: publishWorkspaceCatalogPublicationToMavenLocal
 task: publishWorkspaceCatalogPublicationToMavenRepoRepository
+task: recordLocalChecksums
 task: runAllTests
 task: runTestsForApikeypoolgradle
 task: runTestsForBakerygradle
@@ -32,12 +33,18 @@ task: runTestsForSlidergradle
 task: verifyBomChannel
 task: verifyCatalogueChannels
 task: verifyCiMatrixCoverage
+task: verifyPublishedChecksum
 task: verifySourceManifest
 task: verifySourceRefsPinned
+task: verifyTagCommitIdentity
 task: verifyTrainLockMatchesTags
+task: verifyVersionPinned
 task: workspaceAffected
+task: workspaceBump
 task: workspaceComposite
 task: workspaceLock
 task: workspaceLoopReport
+task: workspaceNextVersion
+task: workspaceProposeTrain
 task: workspaceTrainPlan
 task: workspaceVerify
