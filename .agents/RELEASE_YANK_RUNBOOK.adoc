@@ -1,0 +1,68 @@
+= RELEASE YANK / ROLLBACK RUNBOOK — workspace-bom (GBL-028 US-7)
+
+:date: 2026-12-20
+:statut: ✅ runbook (testé à blanc, aucune publication réelle)
+
+== Principe (D8 / P6)
+
+Une version servie **reste servie** : Central et le Plugin Portal ne
+réécrivent pas un artefact publié. Un `vX.Y.Z` est immuable ; une correction
+est une **nouvelle** version (`+1`), jamais un re-tag, jamais un ré-upload.
+
+Le seul « yank » légitime est un **retrait** (Portal : *delete/hide* d'une
+version, Central : demande de retrait Sonatype) pour un artefact dangereux.
+Il ne remplace pas une release : il la retire, et le consommateur doit migrer.
+
+== Constat outillé (lecture seule, avant toute décision)
+
+[cols="2,3"]
+|===
+| But | Commande
+
+| La version est-elle servie ?
+| `./gradlew awaitPropagation -Pworkspace.propagation.coordinates=<g>:<a>:<v>`
+  (9 fichiers, rouge = incomplet)
+
+| Le catalogue/tag/HTTP sont-ils cohérents ?
+| `ci/train-candidates.sh`
+
+| Le lock nomme-t-il des tags réels ?
+| `ci/train-tags.sh` + `./gradlew verifyTrainLockMatchesTags`
+
+| Le tag pointe-t-il le bon commit ?
+| `ci/train-tags-remote.sh` + `./gradlew verifyTagCommitIdentity`
+
+| La version est-elle déjà déclarée ?
+| `release/pending.yml` + `./gradlew verifyVersionPinned`
+|===
+
+Aucune de ces commandes n'écrit ni ne publie.
+
+== Procédure de retrait (yank) — décision pilote obligatoire
+
+. **Constater** l'impact : `awaitPropagation` sur la version + `git ls-remote`
+   du tag ; noter le bundle nmcp (journal d'upload) et le tag (`vX.Y.Z`).
+. **Décider** : le pilote tranche retrait vs correctif. Par défaut : correctif
+   (nouvelle version) ; le retrait n'est justifié que par un défaut de sécurité
+   ou un artefact inutilisable.
+. **Publier la version corrective** `vX.Y.(Z+1)` par le train normal (D11/D12).
+. **Retirer** (si décidé) : Portal (page *My Plugins* → version → delete) ;
+   Central (Sonatype → *Components* → drop). Consigner l'horodatage.
+. **Propager** : catalogue/BOM à la version corrective, lock de train, re-pin
+   des consommateurs ; `verifyTrainLockMatchesTags` + `verifyTagCommitIdentity`
+   + `awaitPropagation` verts.
+. **Consigner** au rapport de session : version retirée, raison, version de
+   remplacement, preuves HTTP (404 sur l'ancienne, 200 sur la nouvelle).
+
+== Interdits
+
+* Re-tagger un `vX.Y.Z` existant ; ré-uploader la même version (`409`/rejet).
+* Déclarer dans le catalogue une version non servie (D22).
+* Retirer une version sans version de remplacement publiée (sauf sécurité
+  immédiate, avec note explicite).
+
+== Test à blanc (fait S-441)
+
+Les quatre sondes ont été exécutées sur le train `0.0.252` (`28/28` tags,
+`18` repos, `252` fichiers 200) et sur `conventions:0.0.50` : aucune écriture,
+sorties consignées dans `.agents/sessions/441-train-0.0.252-conventions-0.0.51.adoc`.
