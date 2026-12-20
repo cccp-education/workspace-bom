@@ -6,7 +6,7 @@ plugins {
     `maven-publish`
     `version-catalog`
     // GBL-017 US-1 — provenance guards (sources.yml / sources.lock.yml), provided by conventions.
-    id("education.cccp.build.sources") version "0.0.51"
+    id("education.cccp.build.sources") version "0.0.52"
 }
 
 group = "education.cccp"

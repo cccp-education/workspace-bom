@@ -24,6 +24,7 @@ task: publishToMavenLocal
 task: publishWorkspaceCatalogPublicationToMavenLocal
 task: publishWorkspaceCatalogPublicationToMavenRepoRepository
 task: recordLocalChecksums
+task: recordReleaseSbom
 task: runAllTests
 task: runTestsForApikeypoolgradle
 task: runTestsForBakerygradle
@@ -34,6 +35,8 @@ task: verifyBomChannel
 task: verifyCatalogueChannels
 task: verifyCiMatrixCoverage
 task: verifyPublishedChecksum
+task: verifyPublishedSignature
+task: verifyReleaseSbom
 task: verifySourceManifest
 task: verifySourceRefsPinned
 task: verifyTagCommitIdentity
