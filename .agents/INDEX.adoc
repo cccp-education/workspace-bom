@@ -2,6 +2,8 @@
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
+_Derniere mise a jour_ : 2026-12-21 — **S-444 — GBL-030** : `release/cve-allowlist.txt` versionnée + scan OSV des 28 SBOM du train `0.0.255` (source mode) : **103 composants, 5 vulnérables, 34 advisories** (`jackson-databind 2.21.2` 16, `2.18.2` 13, `thymeleaf 3.0.14` 3, `tika-core 3.1.0`, `commons-io 2.13.0`) ; rapport `build/workspace/cve.json`. Décision : rapport par défaut, `failOn=any` après triage. Rapport `.agents/sessions/444-gbl-030-cve-report.adoc`._
+
 _Derniere mise a jour_ : 2026-12-21 — **S-443 — train `0.0.255`** : `conventions 0.0.54` (correctif CC + release smoke), surface +3 tâches, Central `a4780134…`, tag `v0.0.255`, lock `b01dd6d` ; **sept gardes vertes en une invocation** : tags 28/28, identité 18 repos, propagation **252 fichiers**, checksum **7 fichiers**, signature **28/28**, SBOM **28/28**, **smoke 28 coordonnées** (Maven Central seul). CI `50701137929`. Rapport `.agents/sessions/443-train-0.0.255-seven-guards.adoc`._
 
 _Derniere mise a jour_ : 2026-12-20 — **S-442 — trains `0.0.253` / `0.0.254`** : `conventions 0.0.52` (signature servie, SBOM) puis `0.0.53` (câblage) ; Central `8d1ac29e…` / `7589cd3a…`, tags `v0.0.253` / `v0.0.254`, locks commités ; **six gardes vertes en une invocation** : tags 28/28, identité 18 repos, propagation **252 fichiers**, checksum **7 fichiers / 3 artefacts**, signature **28/28**, SBOM **28/28**. CI `50669316514`. Rapport `.agents/sessions/442-trains-0.0.253-0.0.254-release-integrity.adoc`._

@@ -1,37 +1,33 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 444
+:session: 445
 :date: 2026-12-21
-:etat: ✅ S-443 — **train `0.0.255`** (conventions `0.0.54`) : **sept gardes d'intégrité vertes en une invocation** — tags 28/28, identité 18 repos, propagation **252 fichiers**, checksum **7 fichiers**, signature **28/28**, SBOM **28/28**, **release smoke 28 coordonnées** (Maven Central seul).
+:etat: ✅ S-444 — **GBL-030** : `release/cve-allowlist.txt` versionnée + scan réel des 28 SBOM (`103 composants, 5 vulnérables, 34 advisories`) ; rapport `build/workspace/cve.json` ; publication conventions `0.0.55` (scan) à planifier.
 
-== Mission S-444
+== Mission S-445
 
-* **GBL-030** (CVE du POM servi) et **GBL-033** (dashboard d'intégrité) : les
-  deux derniers items de RELEASE INTEGRITY.
-* **GBL-017-3/6** : fermeture transitive documentée + gouvernance du train
-  (runbook : `recordReleaseSbom` avant `verifyReleaseSbom`).
-* **GBL-021-4** : rollout CI scopée.
-* Backlog racine : tables historiques multi-lignes (nettoyage séparé).
+* **Train `0.0.256`** : conventions `0.0.55` (GBL-030 `scanReleaseCve`) ;
+  câbler le scan dans le train (`failOn=NONE`, allowlist triée).
+* **GBL-033** : dashboard d'intégrité (`release-integrity.json` → ALGER) —
+  session ALGER (agrégation des preuves : tags, propagation, checksum,
+  signature, SBOM, smoke, CVE).
+* **GBL-017-3/6**, **GBL-021-4** : fermeture transitive, gouvernance, rollout CI.
+* Triage CVE : `thymeleaf 3.0.14`, `jackson 2.18.2` (dette de re-pin).
 
-== Fait en S-443
+== Fait en S-444
 
-* `build.sources 0.0.54`, `workspaceBump` (`conventions-plugin 0.0.54`,
-  `workspace-bom 0.0.255`), surface +3 tâches (`prepareReleaseSmoke`,
-  `releaseSmoke`, `verifyReleaseSmoke`).
-* Central `a4780134…`, tag `v0.0.255`, lock commité `b01dd6d`.
-* Sept gardes : `verifyTrainLockMatchesTags`, `verifyTagCommitIdentity`,
-  `awaitPropagation`, `verifyPublishedChecksum` (7 fichiers / 3 artefacts),
-  `verifyPublishedSignature` (28/28 sous `9D217B1D…D46D8E8B`),
-  `verifyReleaseSbom` (28), `verifyReleaseSmoke` (28 depuis Central seul).
-* `recordLocalChecksums` fonctionne **avec la configuration cache active**.
+* `release/cve-allowlist.txt` (vide + règle de triage).
+* Scan OSV des composants des 28 SBOM : 103 composants, 5 vulnérables
+  (`jackson-databind 2.21.2` 16, `2.18.2` 13, `thymeleaf 3.0.14` 3,
+  `tika-core 3.1.0` 1, `commons-io 2.13.0` 1).
+* Décision : **rapport par défaut**, seuil `failOn=any` opt-in après triage.
 
 == Règles
 
-* Un train publie ; ordre D22 ; un tag = un commit ; jamais republier.
-* Les verifiers réseau vivent dans le train, jamais dans `check`.
+* Un train publie ; les verifiers réseau vivent dans le train.
+* Allowlist = acte de session documenté, jamais une exemption implicite.
 * Local = Build ; CI = acte manuel ; jamais de pipe d'un `publish`.
 
 == Références
 
+* `.agents/sessions/444-gbl-030-cve-report.adoc`
 * `.agents/sessions/443-train-0.0.255-seven-guards.adoc`
-* `.agents/sessions/442-trains-0.0.253-0.0.254-release-integrity.adoc`
-* `release/release.lock.yml`, `.agents/RELEASE_YANK_RUNBOOK.adoc`

@@ -442,3 +442,8 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * `conventions 0.0.54`, catalogue/BOM `0.0.255`, tag, lock `b01dd6d`.
 * Sept gardes : tags, identité, propagation, checksum, signature, SBOM, release smoke.
 * Rapport `.agents/sessions/443-train-0.0.255-seven-guards.adoc`.
+
+== Session 444 — 2026-12-21 — GBL-030 rapport CVE
+
+* Allowlist versionnée + scan des 28 SBOM (103 composants, 5 vulnérables, 34 advisories).
+* Rapport `.agents/sessions/444-gbl-030-cve-report.adoc`.
