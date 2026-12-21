@@ -9,6 +9,7 @@ task: generateMetadataFileForMavenPublication
 task: generateMetadataFileForWorkspaceCatalogPublication
 task: generatePomFileForMavenPublication
 task: generatePomFileForWorkspaceCatalogPublication
+task: prepareReleaseSmoke
 task: prepareWorkspaceVerify
 task: publish
 task: publishAggregationToCentralPortal
@@ -25,6 +26,7 @@ task: publishWorkspaceCatalogPublicationToMavenLocal
 task: publishWorkspaceCatalogPublicationToMavenRepoRepository
 task: recordLocalChecksums
 task: recordReleaseSbom
+task: releaseSmoke
 task: runAllTests
 task: runTestsForApikeypoolgradle
 task: runTestsForBakerygradle
@@ -37,6 +39,7 @@ task: verifyCiMatrixCoverage
 task: verifyPublishedChecksum
 task: verifyPublishedSignature
 task: verifyReleaseSbom
+task: verifyReleaseSmoke
 task: verifySourceManifest
 task: verifySourceRefsPinned
 task: verifyTagCommitIdentity

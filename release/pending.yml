@@ -1,11 +1,11 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "GBL-028: train wiring fix for checksum/SBOM guards (conventions 0.0.53)"
+reason: "GBL-031 US-6: release smoke on the served version (resolved from Central)"
 artifacts:
   conventions-plugin:
-    from: 0.0.52
-    to: 0.0.53
+    from: 0.0.53
+    to: 0.0.54
   workspace-bom:
-    from: 0.0.253
-    to: 0.0.254
+    from: 0.0.254
+    to: 0.0.255
