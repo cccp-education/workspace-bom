@@ -33,6 +33,7 @@ task: runTestsForBakerygradle
 task: runTestsForDashboardgradle
 task: runTestsForPlannergradle
 task: runTestsForSlidergradle
+task: scanReleaseCve
 task: verifyBomChannel
 task: verifyCatalogueChannels
 task: verifyCiMatrixCoverage

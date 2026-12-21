@@ -1,11 +1,11 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "GBL-031 US-6: release smoke on the served version (resolved from Central)"
+reason: "GBL-030 scanReleaseCve (surface +1)"
 artifacts:
   conventions-plugin:
-    from: 0.0.53
-    to: 0.0.54
+    from: 0.0.54
+    to: 0.0.55
   workspace-bom:
-    from: 0.0.254
-    to: 0.0.255
+    from: 0.0.255
+    to: 0.0.256
