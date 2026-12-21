@@ -1,4 +1,4 @@
-= Session 444 — propagation de la règle EAGER (Local = Build, Tests = CI)
+= Session 445 — propagation de la règle EAGER (Local = Build, Tests = CI)
 
 :date: 2026-12-21
 :epic: gouvernance transverse (dette listée dans le BACKLOG bakery)

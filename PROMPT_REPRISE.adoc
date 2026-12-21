@@ -1,33 +1,31 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 445
+:session: 446
 :date: 2026-12-21
-:etat: ✅ S-444 — **GBL-030** : `release/cve-allowlist.txt` versionnée + scan réel des 28 SBOM (`103 composants, 5 vulnérables, 34 advisories`) ; rapport `build/workspace/cve.json` ; publication conventions `0.0.55` (scan) à planifier.
+:etat: ✅ S-445 — règle **EAGER** propagée (`Local = Build, Tests = CI`) dans `.agents/AGENT.adoc` ; variante data-only côté talaria. Aucun bump. État antérieur : S-444 rapport CVE (GBL-030 code), S-443 train `0.0.255` (sept gardes).
+:archive: .agents/sessions/445-eager-rule-propagation.adoc
 
-== Mission S-445
+== Mission S-446
 
-* **Train `0.0.256`** : conventions `0.0.55` (GBL-030 `scanReleaseCve`) ;
-  câbler le scan dans le train (`failOn=NONE`, allowlist triée).
-* **GBL-033** : dashboard d'intégrité (`release-integrity.json` → ALGER) —
-  session ALGER (agrégation des preuves : tags, propagation, checksum,
-  signature, SBOM, smoke, CVE).
-* **GBL-017-3/6**, **GBL-021-4** : fermeture transitive, gouvernance, rollout CI.
-* Triage CVE : `thymeleaf 3.0.14`, `jackson 2.18.2` (dette de re-pin).
+* **Train** : conventions `0.0.55` (GBL-030 `scanReleaseCve`, surface +1) puis `0.0.256` à **huit** gardes, allowlist CVE triée (`failOn=NONE`).
+* **GBL-030** : triage `thymeleaf 3.0.14` / `jackson 2.18.2` (dette de re-pin des POM anciens).
+* **GBL-013/017/021** : suite du rollout (CI scopée, fermeture transitive, gouvernance).
+* Prochaine publication uniquement si la surface l'exige ; **un train publie**.
 
-== Fait en S-444
+== Fait en S-445
 
-* `release/cve-allowlist.txt` (vide + règle de triage).
-* Scan OSV des composants des 28 SBOM : 103 composants, 5 vulnérables
-  (`jackson-databind 2.21.2` 16, `2.18.2` 13, `thymeleaf 3.0.14` 3,
-  `tika-core 3.1.0` 1, `commons-io 2.13.0` 1).
-* Décision : **rapport par défaut**, seuil `failOn=any` opt-in après triage.
+* `.agents/AGENT.adoc` : compile/build/gardes en local ; `test`/`check`/`runAllTests`
+  en **CI manuelle** ; exception quota documentée.
+* `office/sites/talaria.school/AGENT.adoc` : variante data-only (`node --test`
+  = build ; `posTest` local seulement car CI `office` bloquée).
 
 == Règles
 
-* Un train publie ; les verifiers réseau vivent dans le train.
-* Allowlist = acte de session documenté, jamais une exemption implicite.
-* Local = Build ; CI = acte manuel ; jamais de pipe d'un `publish`.
+* Un train publie ; aucun bump par session ; un tag = un commit.
+* Local = Build ; CI = acte manuel (`gh workflow run`) ; jamais de pipe d'un `publish`.
+* Ne jamais committer un working tree partagé ; aucun secret.
 
 == Références
 
 * `.agents/sessions/444-gbl-030-cve-report.adoc`
 * `.agents/sessions/443-train-0.0.255-seven-guards.adoc`
+* `release/release.lock.yml`, `.agents/RELEASE_YANK_RUNBOOK.adoc`

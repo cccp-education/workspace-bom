@@ -447,3 +447,8 @@ active. L'archivage évite de rejouer un train déjà effectué.
 
 * Allowlist versionnée + scan des 28 SBOM (103 composants, 5 vulnérables, 34 advisories).
 * Rapport `.agents/sessions/444-gbl-030-cve-report.adoc`.
+
+== Session 445 — 2026-12-21 — règle EAGER propagée
+
+* Section « Local = Build, Tests = CI » dans `.agents/AGENT.adoc` (MEMPHIS) et variante data-only talaria.
+* Rapport `.agents/sessions/445-eager-rule-propagation.adoc`.
