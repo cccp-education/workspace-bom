@@ -71,3 +71,16 @@ Je suis un agent exécutant les instructions de l'utilisateur. Je n'ai AUCUNE in
 ** `PROMPT_REPRISE.adoc` (max 70 lignes)
 ** `.agents/INDEX.adoc` (roadmap, statut)
 ** `.agents/SESSIONS_HISTORY.adoc` (historique)
+
+== Règle EAGER : Local = Build, Tests = CI (règle globale workspace)
+
+Règle transverse du `AGENTS.adoc` racine (révision S-430) :
+
+* En local : **compiler / builder uniquement** (`./gradlew compileKotlin`,
+  `compileTestKotlin`, `build -x test`, `publishToMavenLocal`) et les **gardes**
+  de la build logic (`-Ptest.scope=…`).
+* Les suites `test` / `check` / `runAllTests` **ne tournent pas en local** : elles
+  sont déclenchées **manuellement en CI** (`gh workflow run runAllTests --repo …`).
+  Le vert de la CI du commit poussé est la seule preuve.
+* Exception locale documentée (quota GitHub Actions) : tant que la CI est
+  indisponible, consigner les résultats locaux au rapport de session.

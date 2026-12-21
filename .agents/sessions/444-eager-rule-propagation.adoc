@@ -1,0 +1,19 @@
+= Session 444 — propagation de la règle EAGER (Local = Build, Tests = CI)
+
+:date: 2026-12-21
+:epic: gouvernance transverse (dette listée dans le BACKLOG bakery)
+:statut: ✅ périmètre MEMPHIS + talaria ; aucun bump
+
+== Fait
+
+* `.agents/AGENT.adoc` : section « Règle EAGER : Local = Build, Tests = CI » —
+  compile/build/gardes en local, suites `test`/`check`/`runAllTests` **en CI
+  manuelle** (`gh workflow run`), exception quota documentée.
+* `office/sites/talaria.school/AGENT.adoc` : variante adaptée au **site
+  data-only** (aucun build Gradle ; `node --test` = build ; `posTest` local
+  seulement parce que la CI `office` est bloquée).
+
+== Reste
+
+* Boroughs hors périmètre de cette passe (office privé, edster, vestiges) :
+  propagation à faire si la règle doit y figurer (certains n'ont pas de build).
