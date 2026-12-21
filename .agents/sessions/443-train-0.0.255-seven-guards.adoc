@@ -1,0 +1,51 @@
+= Session 443 — train `0.0.255` : sept gardes d'intégrité, dont le smoke de release
+
+:date: 2026-12-21
+:epic: GBL-026 / GBL-027 / GBL-028 / GBL-029 / GBL-031 / GBL-032
+:statut: ✅ train publié ; US-6 (release smoke) prouvée
+
+== Mission
+
+Re-pin `conventions 0.0.54` (correctif configuration cache + US-6), publier le
+catalogue/BOM au même train et exécuter **toutes** les gardes de release
+integrity, smoke compris.
+
+== Fait
+
+* `build.sources 0.0.54` ; `workspaceBump` (`conventions-plugin 0.0.54`,
+  `workspace-bom 0.0.255`) ; `surface.txt` régénéré **+3 tâches**
+  (`prepareReleaseSmoke`, `releaseSmoke`, `verifyReleaseSmoke`) ; gardes
+  catalogue/BOM/pins vertes.
+* Commit `b01dd6d` (lock), tag `v0.0.255`, Central bundle `a4780134…`,
+  BOM + catalogue 200 (~10 min).
+* `recordLocalChecksums` tourne **avec la configuration cache active** (le
+  correctif eager est prouvé).
+* `recordReleaseSbom` → 28 SBOM (provenance `a316f0db…`).
+
+== Preuve — une invocation, sept gardes
+
+[cols="3,5"]
+|===
+| Garde | Résultat
+
+| `verifyTrainLockMatchesTags` | 28 tag(s) match the lock
+| `verifyTagCommitIdentity` | 18 repo(s), chaque `ref` = commit du tag
+| `awaitPropagation` | 28 artefacts × 9 fichiers = **252** 200
+| `verifyPublishedChecksum` | **7 fichiers / 3 artefacts** (local ↔ servi)
+| `verifyPublishedSignature` | **28/28** POM servis sous la clé épinglée
+| `verifyReleaseSbom` | **28 SBOM** = composants des POM + provenance
+| `verifyReleaseSmoke` | **28 coordonnées** résolues depuis **Maven Central seul** à la version verrouillée
+|===
+
+== Décisions
+
+* Le smoke de release est une **preuve d'usage à la résolution** (consommateur
+  jetable, Central uniquement, non transitif) ; le smoke métier d'un borough
+  reste un acte de borough.
+* `recordReleaseSbom` doit précéder `verifyReleaseSbom` quand les versions du
+  lock changent (à ajouter au runbook du train).
+
+== Reste
+
+* GBL-030 (CVE du POM publié), GBL-033 (dashboard d'intégrité), GBL-017-3/6,
+  GBL-021-4.
