@@ -452,3 +452,9 @@ active. L'archivage évite de rejouer un train déjà effectué.
 
 * Section « Local = Build, Tests = CI » dans `.agents/AGENT.adoc` (MEMPHIS) et variante data-only talaria.
 * Rapport `.agents/sessions/445-eager-rule-propagation.adoc`.
+
+== Session 446 — 2026-12-21 — train 0.0.256 (conventions 0.0.55)
+
+* `scanReleaseCve` re-pinné, `workspace-bom/catalog 0.0.256`, tag `v0.0.256`, lock `4ccae3e`.
+* Huit gardes vertes (CVE incluse, `failOn=NONE`) ; CI `50852354130`.
+* Rapport `.agents/sessions/446-train-0.0.256-conventions-0.0.55.adoc`.

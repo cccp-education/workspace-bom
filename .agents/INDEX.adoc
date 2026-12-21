@@ -2,6 +2,8 @@
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough
+_Derniere mise a jour_ : 2026-12-21 — **S-446 — train `0.0.256` (conventions `0.0.55`)** : re-pin `build.sources 0.0.55`, `workspaceBump` (`conventions-plugin 0.0.55`, `workspace-bom/catalog 0.0.256`), `surface.txt` **+1 tâche** (`scanReleaseCve`), tag `v0.0.256`, Central bundle `1b2468b9-a5bc-4b30-90ac-df46465ccbfe`, lock `4ccae3e` ; **huit gardes vertes** : tags 28/28, identité 18 repos, propagation **252 fichiers**, checksum **7/3**, signature **28/28** (clé CCCP), SBOM **28**, smoke **28**, CVE **103/5/34** (rapport `failOn=NONE`). CI `50852354130` verte. Rapport `.agents/sessions/446-train-0.0.256-conventions-0.0.55.adoc`._
+
 _Derniere mise a jour_ : 2026-12-21 — **S-444 — GBL-030** : `release/cve-allowlist.txt` versionnée + scan OSV des 28 SBOM du train `0.0.255` (source mode) : **103 composants, 5 vulnérables, 34 advisories** (`jackson-databind 2.21.2` 16, `2.18.2` 13, `thymeleaf 3.0.14` 3, `tika-core 3.1.0`, `commons-io 2.13.0`) ; rapport `build/workspace/cve.json`. Décision : rapport par défaut, `failOn=any` après triage. Rapport `.agents/sessions/444-gbl-030-cve-report.adoc`._
 
 _Derniere mise a jour_ : 2026-12-21 — **S-445 — regle EAGER propagee** : section « Local = Build, Tests = CI » dans `.agents/AGENT.adoc` (compile/build/gardes en local, suites en CI manuelle, exception quota documentee) ; variante data-only cote talaria. Aucun bump. Rapport `.agents/sessions/445-eager-rule-propagation.adoc`._

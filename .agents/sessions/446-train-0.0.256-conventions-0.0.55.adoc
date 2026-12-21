@@ -1,0 +1,66 @@
+= Session 446 — train `0.0.256` (conventions `0.0.55`) : huit gardes vertes
+
+:date: 2026-12-21
+:epic: GBL-030 / GBL-027 / GBL-028 / GBL-031 / GBL-032 / GBL-021
+:statut: ✅ catalogue/BOM `0.0.256` publiés ; train prouvé ; CI verte
+
+== Mission
+
+Re-pin de la release `conventions 0.0.55` (GBL-030 `scanReleaseCve`, surface +1),
+publication du catalogue/BOM au même train et exécution de toutes les gardes,
+`scanReleaseCve` compris (`failOn=NONE`).
+
+== Fait
+
+* `build.gradle.kts` : `education.cccp.build.sources 0.0.54 → 0.0.55`.
+* `workspaceBump` : `conventions-plugin → 0.0.55`, `workspace-bom/catalog →
+  0.0.256` ; `release/pending.yml` déclare les deux.
+* `surface.txt` : **+1 tâche** (`scanReleaseCve`) ; gardes catalogue/BOM/pins
+  vertes avant publication.
+* Commit `c18ede1`, tag `v0.0.256` ; Central bundle
+  `1b2468b9-a5bc-4b30-90ac-df46465ccbfe` (AUTOMATIC) ; BOM + catalogue
+  POM/module + `.toml` 200.
+* `ci/train-tags-remote.sh` : 18 repos, 0 manquant ; `workspaceTrainPlan
+  -Pworkspace.train=0.0.256` → 28 artefacts, conventions `0.0.55` ref
+  `d54b69c` ; lock commité `4ccae3e`.
+
+== Preuve — huit gardes
+
+[cols="3,5"]
+|===
+| Garde | Résultat
+
+| `verifyTrainLockMatchesTags` | 28 tag(s) match the lock
+| `verifyTagCommitIdentity` | 18 repo(s), chaque ref = commit du tag
+| `awaitPropagation` | 28 artefacts × 9 fichiers = **252** 200
+| `verifyPublishedChecksum` | **7 fichiers / 3 artefacts** (conventions + BOM + catalogue)
+| `verifyPublishedSignature` | **28/28** sous la clé CCCP `9D217B1D…`
+| `verifyReleaseSbom` | **28 SBOM** = composants des POM + provenance
+| `verifyReleaseSmoke` | **28 coordonnées** résolues depuis Maven Central seul
+| `scanReleaseCve` | 103 composants, 5 vulnérables, 34 advisories (rapport)
+|===
+
+== Commandes utiles (reproductibles)
+
+----
+./gradlew recordLocalChecksums \
+  -Pworkspace.checksum.repo=$HOME/.m2/repository \
+  -Pworkspace.checksum.coordinates=education.cccp.build:conventions-plugin:0.0.55,education.cccp:workspace-bom:0.0.256,education.cccp:workspace-catalog:0.0.256
+./gradlew recordReleaseSbom    # doit précéder verifyReleaseSbom
+./gradlew verifyPublishedSignature -Pworkspace.signingKey=9D217B1D23B74C16F2A9F0FFCBE2926CD46D8E8B
+----
+
+== Notes
+
+* Un BOM/catalogue n'a **pas de JAR** : ne pas les passer à `awaitPropagation`
+  (la sonde 9 fichiers est pour les 28 artefacts du lock) ; leur propagation se
+  prouve par POM/module/toml 200.
+* L'allowlist CVE reste vide : le scan est un **rapport** (`failOn=NONE`) ; le
+  triage est une décision ultérieure (thymeleaf 3.0.14, jackson 2.18.2, tika,
+  commons-io).
+* CI `runAllTests` `50852354130` sur `4ccae3e` : ✅.
+
+== Reste
+
+* GBL-030 : triage CVE + `failOn=any` ; GBL-033 (dashboard) ; GBL-017-3/6 ;
+  GBL-021-4 (tâche `workspaceTrain` groupée).

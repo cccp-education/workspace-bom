@@ -1,31 +1,38 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
-:session: 446
+:session: 447
 :date: 2026-12-21
-:etat: ✅ S-445 — règle **EAGER** propagée (`Local = Build, Tests = CI`) dans `.agents/AGENT.adoc` ; variante data-only côté talaria. Aucun bump. État antérieur : S-444 rapport CVE (GBL-030 code), S-443 train `0.0.255` (sept gardes).
-:archive: .agents/sessions/445-eager-rule-propagation.adoc
+:etat: ✅ S-446 — **train `0.0.256`** publié (conventions `0.0.55`, GBL-030) ; **huit gardes vertes** ; CI `50852354130` verte. Aucun bump suivant.
+:archive: .agents/sessions/446-train-0.0.256-conventions-0.0.55.adoc
 
-== Mission S-446
+== Mission S-447
 
-* **Train** : conventions `0.0.55` (GBL-030 `scanReleaseCve`, surface +1) puis `0.0.256` à **huit** gardes, allowlist CVE triée (`failOn=NONE`).
-* **GBL-030** : triage `thymeleaf 3.0.14` / `jackson 2.18.2` (dette de re-pin des POM anciens).
-* **GBL-013/017/021** : suite du rollout (CI scopée, fermeture transitive, gouvernance).
-* Prochaine publication uniquement si la surface l'exige ; **un train publie**.
+* **GBL-030 (suite)** : triage CVE argumenté → allowlist triée, puis
+  `-Pworkspace.cve.failOn=any` (décision pilote).
+* **GBL-033** : dashboard d'intégrité (`release-integrity.json` côté ALGER).
+* **GBL-017-3/6**, **GBL-021-4** (tâche `workspaceTrain` groupée).
+* Aucune publication sans surface modifiée ; le prochain train est un acte.
 
-== Fait en S-445
+== Fait en S-446
 
-* `.agents/AGENT.adoc` : compile/build/gardes en local ; `test`/`check`/`runAllTests`
-  en **CI manuelle** ; exception quota documentée.
-* `office/sites/talaria.school/AGENT.adoc` : variante data-only (`node --test`
-  = build ; `posTest` local seulement car CI `office` bloquée).
+* `conventions 0.0.55` (scanReleaseCve) re-pinné `build.sources`.
+* `workspaceBump` → `workspace-bom/catalog 0.0.256` ; `surface.txt` +1 tâche ;
+  tag `v0.0.256` ; Central bundle `1b2468b9-a5bc-4b30-90ac-df46465ccbfe`.
+* Trois commits : `c18ede1` (bump), `4ccae3e` (lock) ; CI verte.
+* Huit gardes : tags 28/28, identité 18 repos, propagation 252 fichiers,
+  checksum 7 fichiers/3 artefacts, signature 28/28, SBOM 28, smoke 28,
+  CVE 103/5/34 (rapport).
 
 == Règles
 
 * Un train publie ; aucun bump par session ; un tag = un commit.
-* Local = Build ; CI = acte manuel (`gh workflow run`) ; jamais de pipe d'un `publish`.
+* Local = Build ; CI = acte manuel (`gh workflow run`) ; jamais de pipe d'un
+  `publish`.
+* `record*` avant `verify*` ; signature avec la clé CCCP
+  `9D217B1D23B74C16F2A9F0FFCBE2926CD46D8E8B` ; pas de JAR sur un BOM.
 * Ne jamais committer un working tree partagé ; aucun secret.
 
 == Références
 
-* `.agents/sessions/444-gbl-030-cve-report.adoc`
+* `.agents/sessions/446-train-0.0.256-conventions-0.0.55.adoc`
 * `.agents/sessions/443-train-0.0.255-seven-guards.adoc`
 * `release/release.lock.yml`, `.agents/RELEASE_YANK_RUNBOOK.adoc`
