@@ -1,0 +1,37 @@
+= Session 447 — Proposition de train GBL-035 (SLD-MATURITY)
+:session: 447
+:date: 2026-12-22
+:borough: MEMPHIS — workspace-bom (N0)
+:type: gouvernance pure (proposition de train)
+
+== Mission
+
+Formaliser la proposition de train `MEM-SLD-1` / GBL-035 sans exécuter de bump
+ni de publication (GBL-022 D22.7 : l'agent propose, le pilote décide).
+
+== Livré
+
+* `.agents/PROPOSITION_TRAIN_GBL035_S447.adoc` : objet, prérequis, séquence
+  ordonnée, réserves et reste après train.
+* `BACKLOG.adoc` : `MEM-SLD-1` passé en `🟡 PROPOSÉ` avec référence au document.
+* Statut racine `GBL-035` aligné.
+* Prérequis rappelés : accord pilote explicite, CI verte des commits poussés,
+  tags annotés (`v0.1.6`, `v0.0.25`, `v0.0.48`), ordre DAG N1→N2→catalogue.
+
+== Preuves
+
+* Aucun code, aucun test, aucun `workspaceBump`, aucune publication, zéro secret.
+* `git diff --check` propre.
+
+== Reste
+
+* Exécution du train par le pilote (ou sur instruction explicite) après CI
+  verte ; puis re-pin consommateurs, dogfooding US-6 et clôture GBL-035.
+
+== Fichiers touchés
+
+* `.agents/PROPOSITION_TRAIN_GBL035_S447.adoc` (créé)
+* `BACKLOG.adoc`, `.agents/INDEX.adoc`, `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/447-proposition-train-gbl035.adoc` (créé)
+* `BACKLOG.adoc` racine (GBL-035 / MEM-SLD-1)

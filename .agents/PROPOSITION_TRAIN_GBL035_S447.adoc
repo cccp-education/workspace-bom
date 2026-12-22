@@ -1,0 +1,94 @@
+= PROPOSITION DE TRAIN — GBL-035 / SLD-MATURITY (S-447)
+:session: 447
+:date: 2026-12-22
+:statut: 🟡 PROPOSITION (aucun bump exécuté — décision pilote / GBL-022 D22.7)
+:owner: MEMPHIS (workspace-bom)
+
+== Objet
+
+Proposer la séquence de publication nécessaire pour clôturer `GBL-035`
+(`SLD-MATURITY`) et les livrables cross-borough implémentés en source :
+
+* `asciidoc-kernel 0.1.6` — contrat étendu (`RevealJsCapabilities.speakerNotes`
+  + `RevealJsCapabilityMatrix`, session AK S-016) ;
+* `slider-plugin 0.0.25` — deltas `SLD-MATURITY-1/2/4/5` (S-104→S-110) ;
+* `document-plugin 0.0.48` — `exportDeckHandout` / `DOC-SLD-1` (document S-318) ;
+* `capsule` / `training` / `runner` restent en source (deltas N2/N3 sans
+  nouvelle surface publiée requise : `CAP-SLD-1` S-248, `TRN-SLD-1` S-081,
+  `RUN-SLD-1` S-072).
+
+== Prérequis (à obtenir avant exécution)
+
+. **Accord pilote explicite** pour le bump et le train (GBL-022 D22.7) — la
+  présente session ne fait qu'une proposition, aucun `workspaceBump`, aucun
+  `workspaceTrain`, aucune publication.
+. **Preuves CI vertes des commits poussés** : les US implémentées restent
+  `🟡 IMPLÉMENTÉ` jusqu'au run CI vert (Local = Build, Tests = CI).
+  1. `asciidoc-kernel` : `test.yml` après push (S-016).
+  2. `slider` : `test.yml` / `full-tests.yml` après push (S-104→S-110).
+  3. `document` : `test.yml` (S-318).
+  4. `capsule` / `training` / `runner` : CI ou preuve locale de compilation.
+. **Tags** : un tag annoté par artefact, poussé sur le commit exact
+  (`v0.1.6`, `v0.0.25`, `v0.0.48`) — jamais de re-tag.
+. **Ordre DAG** : N1 (`asciidoc-kernel 0.1.6`) → N2 (`slider 0.0.25`,
+  `document 0.0.48`) → catalogue/BOM (train MEMPHIS) → re-pin consommateurs
+  (runner/racine/training) → propagation vérifiée.
+
+== Séquence proposée
+
+----
+# 1. N1 — asciidoc-kernel 0.1.6
+#    (commit + tag v0.1.6 poussés, CI verte)
+./gradlew publishToMavenLocal -Pversion=0.1.6
+./gradlew publishAggregationToCentralPortal -Pversion=0.1.6
+#    vérifier repo1 : POM/JAR/module 200
+
+# 2. N2 — slider-plugin 0.0.25 (dépend du noyau 0.1.6)
+#    bump du toml local slider `slider = 0.0.24 → 0.0.25` + re-pin kernel 0.1.6
+#    après catalogue ? Voir réserve ci-dessous.
+./gradlew publishToMavenLocal
+./gradlew publishAggregationToCentralPortal
+./gradlew publishPlugins
+
+# 3. N2 — document-plugin 0.0.48 (exportDeckHandout)
+./gradlew publishToMavenLocal
+./gradlew publishAggregationToCentralPortal
+./gradlew publishPlugins
+
+# 4. N0 — catalogue/BOM : workspaceBump + train
+./gradlew workspaceBump \
+  -Pworkspace.bump=asciidoc-kernel,slider-plugin,document-plugin,workspace-bom \
+  -Pworkspace.confirmBump=true \
+  -Pworkspace.releaseReason="GBL-035 SLD-MATURITY"
+#    publier BOM + workspace-catalog (Central + Portal/projection), tag vX.Y.Z
+#    workspaceTrainPlan → lock → gardes (tags, propagation, checksum, signature,
+#    SBOM, smoke, CVE)
+
+# 5. Re-pin consommateurs (même commit que le pin) :
+#    slider (kernel 0.1.6), document, runner (catalogue/BOM), training (si applicable)
+----
+
+== Réserves / décisions à trancher par le pilote
+
+* **Ordre catalogue vs artefact** : `slider 0.0.25` et `document 0.0.48` doivent
+  être publiés avant que le catalogue/BOM les déclare (un consommateur ne
+  résout jamais une version non servie). `asciidoc-kernel 0.1.6` doit être
+  publié avant `slider 0.0.25`.
+* **`slider 0.0.25` et `asciidoc-kernel 0.1.6`** : le pin local de slider passe
+  à `0.1.6` après publication du noyau ; le POM `0.1.6` doit être servi
+  200 avant la soumission du plugin slider (ordre DAG N1→N2).
+* **`document 0.0.48`** : les tests du smoke `document` (GBL-019) et la CI
+  verte sont prérequis ; le runner pourra alors basculer
+  `convertDocumentToPdf` → `exportDeckHandout` (même contrat de propriétés).
+* **`capsule` / `training`** : aucun artefact requis pour `CAP-SLD-1` /
+  `TRN-SLD-1` (domaines purs) ; le prochain release capsule inclura
+  `DeckHandoffContract`.
+* **`bakery`** : aucune modification (référence gelée).
+
+== Reste après train (US-6 et clôture)
+
+* Re-pin consommateur + dogfooding deck réel 22 langues + handout + passation
+  capsule.
+* Bascule de slider sur `RevealJsCapabilityMatrix` (le noyau 0.1.6 étant
+  servi) et clôture `SLD-MATURITY-4`.
+* CI verte des commits poussés ; clôture GBL-035 et mise à jour des INDEX.

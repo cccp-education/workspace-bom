@@ -458,3 +458,8 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * `scanReleaseCve` re-pinné, `workspace-bom/catalog 0.0.256`, tag `v0.0.256`, lock `4ccae3e`.
 * Huit gardes vertes (CVE incluse, `failOn=NONE`) ; CI `50852354130`.
 * Rapport `.agents/sessions/446-train-0.0.256-conventions-0.0.55.adoc`.
+
+== Session 447 (2026-12-22) — Proposition de train GBL-035
+
+* Document `PROPOSITION_TRAIN_GBL035_S447.adoc` ; MEM-SLD-1 `🟡 PROPOSÉ`.
+* Aucun bump, aucune publication. Rapport `.agents/sessions/447-proposition-train-gbl035.adoc`.
