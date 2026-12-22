@@ -1898,7 +1898,7 @@ Cadrage racine `CADRAGE_EPIC_GBL_020_021_BOUCLE_LOCALE_ET_BUDGET_RELEASE.adoc` �
 seule) ; `verifyVersionPinned` inactive sans lock ; tests scoped verts ; propagation
 0.0.48/0.247 **200** après > 1 h.
 
-== 🟡 MEM-SLD-1 — Catalogue/BOM/train pour SLD-MATURITY (GBL-035) — 2026-12-22
+== ✅ MEM-SLD-1 — Catalogue/BOM/train pour SLD-MATURITY (GBL-035) — TERMINÉ (S-447+448)
 
 *Origine* : cadrage `slider-gradle/slider-plugin/.agents/CADRAGE_EPIC_SLD_MATURITY.adoc`
 (S-103, GBL-035). Aucun changement de code N0 : déclaration/alignement des
