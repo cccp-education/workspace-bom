@@ -463,3 +463,9 @@ active. L'archivage évite de rejouer un train déjà effectué.
 
 * Document `PROPOSITION_TRAIN_GBL035_S447.adoc` ; MEM-SLD-1 `🟡 PROPOSÉ`.
 * Aucun bump, aucune publication. Rapport `.agents/sessions/447-proposition-train-gbl035.adoc`.
+
+== Session 448 (2026-12-22) — Train 0.0.257 (GBL-035)
+
+* Releases kernel 0.1.6 / slider 0.0.25 / document 0.0.48 / BOM-catalog 0.257.
+* Lock + sources.lock committés, gardes vertes ; `MEM-SLD-1` clos.
+* Rapport `.agents/sessions/448-train-0.0.257-gbl-035.adoc`.

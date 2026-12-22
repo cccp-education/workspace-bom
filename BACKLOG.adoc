@@ -1913,6 +1913,6 @@ versions et preuve de propagation via le train.
   le catalogue/BOM, aligner les gardes de pins, publier via le train (tags,
   propagation 200, lock, SBOM/signature), re-pin consommateur racine + training
 | 1
-| 🟡 PROPOSÉ S-447 — proposition de train détaillée `.agents/PROPOSITION_TRAIN_GBL035_S447.adoc` ; aucun bump/publication exécuté (prérequis : accord pilote + CI verte + tags) ; séquence N1 `asciidoc-kernel 0.1.6` → N2 `slider 0.0.25` / `document 0.0.48` → catalogue/BOM → re-pin
+| ✅ TERMINÉ (S-447+448, train `0.0.257` publié, tags/identité/provenance VERTS)
 
 |===

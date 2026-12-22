@@ -1,4 +1,5 @@
 = Index des Sessions — workspace-bom (MEMPHIS 🎸)
+_Derniere mise a jour_ : 2026-12-22 — Session **448** — **Train `0.0.257` / `MEM-SLD-1` TERMINÉ** : kernel `0.1.6`, slider `0.0.25`, document `0.0.48`, BOM/catalogue `0.257` ; gardes tags 28/28 + identité 18 repos + provenance 28 ; rapport `.agents/sessions/448-train-0.0.257-gbl-035.adoc`._
 :code-name: MEMPHIS
 :borough-num: 22
 :n0-socle: Bill of Materials multi-module — Shared Kernel DDD cross-borough

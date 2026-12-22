@@ -1,0 +1,15 @@
+= Session 448 — Train 0.0.257 (GBL-035 SLD-MATURITY)
+:session: 448
+:date: 2026-12-22
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Livré
+
+* `asciidoc-kernel 0.1.6` (Central `7a537dfa`) ; `slider-plugin 0.0.25` (Central `eb72fa3a` + Portal) ; `document-plugin 0.0.48` (Central `b72e6551` + Portal).
+* `workspaceBump` : catalogue/BOM `0.0.257`, pending déclaré, commits `e9618c7` + tags `v0.0.257`.
+* Publication Central BOM + catalogue `0.0.257` (bundle `1499976f`), propagation 200.
+* Train plan `release.lock.yml` (28 artefacts), `sources.lock.yml`, `workspaceLock`, `ci/train-tags.sh` 28/28, `ci/train-tags-remote.sh` 18 repos.
+* Gardes : `verifyTrainLockMatchesTags` 28/28, `verifyTagCommitIdentity` 18 repos, `verifySourceManifest` 28, `verifySourceRefsPinned` 28, `verifyVersionPinned` OK.
+* CI `runAllTests` scope guards `51047773839` verte sur le commit lock.
+* `MEM-SLD-1` clos ; re-pin runner 0.0.257 (`26d4721`, CI verte) + slider racine 0.0.25 (`3f2a75e`).
