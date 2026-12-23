@@ -1,17 +1,11 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "GBL-035 SLD-MATURITY"
+reason: "slider 0.0.26 (SLD-PRODUCT-MATURITY / hub dashboard)"
 artifacts:
-  asciidoc-kernel:
-    from: 0.1.5
-    to: 0.1.6
-  document-plugin:
-    from: 0.0.47
-    to: 0.0.48
   slider-plugin:
-    from: 0.0.24
-    to: 0.0.25
+    from: 0.0.25
+    to: 0.0.26
   workspace-bom:
-    from: 0.0.256
-    to: 0.0.257
+    from: 0.0.257
+    to: 0.0.258
