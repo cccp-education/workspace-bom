@@ -1,0 +1,33 @@
+= Session 449 — Train 0.0.258 (release slider 0.0.26)
+:session: 449
+:date: 2026-12-23
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Livré
+
+* `slider-plugin 0.0.26` (Central bundle `31028f00-df07-41e9-8099-12f8458ab595`
+  + Portal, tag `v0.0.26`) : delta `SLD-PRODUCT-MATURITY` + hub dashboard
+  (slider S-112→S-127, release slider S-128).
+* `workspaceBump` : `slider-plugin 0.0.25 → 0.0.26`, `workspace-bom 0.0.257 →
+  0.0.258` ; `release/pending.yml` déclare les deux cibles ; commit `09593f5`,
+  tag annoté `v0.0.258` poussé.
+* Publication Central BOM + catalogue `0.0.258` (bundle
+  `79fd382b-b5fa-4ddb-b57e-289fd5543fd8`, AUTOMATIC), propagation 200.
+* Train plan `release.lock.yml` (28 artefacts, `slider v0.0.26` ref `cb1789d`),
+  `sources.lock.yml`, `workspaceLock`, `ci/train-tags.sh` 28/28,
+  `ci/train-tags-remote.sh` 18 repos.
+* Gardes : `verifyTrainLockMatchesTags` 28/28, `verifyTagCommitIdentity`
+  18 repos, `verifySourceManifest` 28, `verifySourceRefsPinned` 28,
+  `verifyVersionPinned` OK, `awaitPropagation` 28 × 9 fichiers = 252 200.
+* CI `runAllTests` scope guards `51337437300` verte.
+
+== Commits
+
+* `09593f5` bump catalogue/BOM + pending + tags `v0.0.258`.
+* `68cf87b` train lock `0.0.258`.
+* `e5a2fd8` sources.lock `0.0.258` (provenance).
+
+== Consommateurs
+
+* slider racine re-pinné `0.0.26` + `workspace-catalog 0.0.258` (`0952fbb`).

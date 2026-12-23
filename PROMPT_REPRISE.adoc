@@ -1,4 +1,13 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
+== Session 449 — Train 0.0.258 (release slider 0.0.26) terminé (2026-12-23)
+
+* Release `slider-plugin 0.0.26` (Central `31028f00` + Portal, tag `v0.0.26`) ;
+  catalogue/BOM `0.0.258` (bundle `79fd382b`), tag `v0.0.258`.
+* Train plan 28 artefacts, `sources.lock.yml`, gardes vertes (tags 28/28,
+  identité 18 repos, propagation 252 fichiers 200, provenance 28) ; CI
+  `runAllTests` guards `51337437300` verte.
+* Rapport `.agents/sessions/449-train-0.0.258-slider-0.0.26.adoc`.
+
 == Session 448 — Train 0.0.257 (GBL-035) terminé (2026-12-22)
 
 * Releases kernel 0.1.6 / slider 0.0.25 / document 0.0.48 / BOM-catalog 0.257 ; gardes vertes.
