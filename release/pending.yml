@@ -1,11 +1,14 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "slider 0.0.26 (SLD-PRODUCT-MATURITY / hub dashboard)"
+reason: "fix reveal.js runtime plugins (notes/zoom/search) — kernel 0.1.7 + slider 0.0.27"
 artifacts:
+  asciidoc-kernel:
+    from: 0.1.6
+    to: 0.1.7
   slider-plugin:
-    from: 0.0.25
-    to: 0.0.26
+    from: 0.0.26
+    to: 0.0.27
   workspace-bom:
-    from: 0.0.257
-    to: 0.0.258
+    from: 0.0.258
+    to: 0.0.259
