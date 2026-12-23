@@ -475,3 +475,9 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * `slider-plugin 0.0.26` (Central + Portal), catalogue/BOM `0.0.258`, locks
   committés, gardes train vertes, propagation 28/28 à 200.
 * Rapport `.agents/sessions/449-train-0.0.258-slider-0.0.26.adoc`.
+
+== Session 450 (2026-12-23) — Train 0.0.259 (fix runtime Reveal.js)
+
+* `asciidoc-kernel 0.1.7` + `slider-plugin 0.0.27`, catalogue/BOM `0.0.259`,
+  locks committés, gardes train vertes, propagation 28/28 × 9 fichiers à 200.
+* Rapport `.agents/sessions/450-train-0.0.259-revealjs-plugins-fix.adoc`.

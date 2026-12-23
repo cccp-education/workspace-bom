@@ -1,0 +1,35 @@
+= Session 450 — Train 0.0.259 (fix runtime Reveal.js : kernel 0.1.7 + slider 0.0.27)
+:session: 450
+:date: 2026-12-23
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Livré
+
+* `asciidoc-kernel 0.1.7` (Central bundle `22726538-0993-4608-91cf-528f9b0ec710`,
+  tag `v0.1.7`) : plugins Reveal.js notes/zoom/search embarqués.
+* `slider-plugin 0.0.27` (Central bundle `9960f991-41e7-481e-a680-d523820a9081`
+  + Portal, tag `v0.0.27`) : adoption noyau + garde smoke `runtime-assets`.
+* `workspaceBump` : `asciidoc-kernel 0.1.6 → 0.1.7`,
+  `slider-plugin 0.0.26 → 0.0.27`, `workspace-bom 0.0.258 → 0.0.259` ;
+  commit `0148cf8`, tag annoté `v0.0.259`.
+* Publication Central BOM + catalogue `0.0.259` (bundle
+  `79fd382b-b5fa-4ddb-b57e-289fd5543fd8`), propagation 200.
+* Train plan `release/release.lock.yml` (28 artefacts, kernel ref `e38f7a1`,
+  slider ref `5db72ff`), `sources.lock.yml`, `ci/train-tags.sh` 28/28,
+  `ci/train-tags-remote.sh` 18 repos.
+* Gardes : `verifyTrainLockMatchesTags` 28/28, `verifyTagCommitIdentity`
+  18 repos, `verifySourceManifest` 28, `verifySourceRefsPinned` 28,
+  `verifyVersionPinned` OK, `awaitPropagation` 28 × 9 fichiers = 252 200.
+* CI `runAllTests` scope guards `51357053417` verte.
+
+== Commits
+
+* `0148cf8` bump catalogue/BOM + pending + tag `v0.0.259`.
+* `ac378a0` train lock `0.0.259`.
+* `45c9108` sources.lock `0.0.259` (provenance).
+
+== Consommateurs
+
+* slider racine re-pinnée `0.0.27` + `workspace-catalog 0.0.259` (`6018a3d`) ;
+  site `pages-content/slides` redéployé (notes.js 200).

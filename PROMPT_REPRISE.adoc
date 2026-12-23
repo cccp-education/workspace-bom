@@ -1,4 +1,14 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
+== Session 450 — Train 0.0.259 (fix runtime Reveal.js : kernel 0.1.7 + slider 0.0.27) terminé (2026-12-23)
+
+* `asciidoc-kernel 0.1.7` (Central `22726538`, tag `v0.1.7`) + `slider-plugin
+  0.0.27` (Central `9960f991` + Portal, tag `v0.0.27`) ; catalogue/BOM
+  `0.0.259` (bundle `79fd382b`), tag `v0.0.259`.
+* Train plan 28 artefacts, `sources.lock.yml`, gardes vertes (tags 28/28,
+  identité 18 repos, propagation 252 fichiers 200, provenance 28) ; CI
+  `runAllTests` guards `51357053417` verte.
+* Rapport `.agents/sessions/450-train-0.0.259-revealjs-plugins-fix.adoc`.
+
 == Session 449 — Train 0.0.258 (release slider 0.0.26) terminé (2026-12-23)
 
 * Release `slider-plugin 0.0.26` (Central `31028f00` + Portal, tag `v0.0.26`) ;
