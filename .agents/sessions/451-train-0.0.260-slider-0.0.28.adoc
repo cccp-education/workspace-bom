@@ -1,0 +1,33 @@
+= Session 451 — Train 0.0.260 (release slider-plugin 0.0.28)
+:session: 451
+:date: 2026-12-24
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Livré
+
+* `slider-plugin 0.0.28` (Central bundle `5107bc12-6c6c-48ed-9958-b28a32078916`
+  + Portal, tag `v0.0.28`) : P0/P1/P2 complets (hardening, build contract,
+  docs, E2E CI, lint, devloop, export pro, hub portal, deploy pro, ai opt-in).
+* `workspaceBump` : `slider-plugin 0.0.27 → 0.0.28`, `workspace-bom 0.0.259 →
+  0.0.260` ; pending déclaré ; commit `0c31771`, tag annoté `v0.0.260` poussé.
+* Publication Central BOM + catalogue `0.0.260` (bundle
+  `b841dbc1-1879-48db-b18d-5a69e6c8c666`, AUTOMATIC), propagation 200.
+* Train plan `release/release.lock.yml` (28 artefacts, slider ref `89ab135`),
+  `sources.lock.yml`, `ci/train-tags.sh` 28/28, `ci/train-tags-remote.sh`
+  18 repos ; commits `6d33097` (lock) et `b85cd73` (sources.lock).
+* Gardes : `verifyTrainLockMatchesTags` 28/28, `verifyTagCommitIdentity`
+  18 repos, `verifySourceManifest`, `verifySourceRefsPinned`,
+  `verifyVersionPinned` OK, `awaitPropagation` 28 × 9 fichiers = 252 200.
+* CI guards `runAllTests` run `51575898226` (scope guards).
+
+== Consommateurs
+
+* `slider-gradle` racine re-pinnée `slider 0.0.28` + `workspace-catalog
+  0.0.260` (`15b731d`).
+
+== Commits
+
+* `0c31771` bump catalogue/BOM + pending + tag `v0.0.260`.
+* `6d33097` train lock `0.0.260`.
+* `b85cd73` sources.lock `0.0.260` (provenance).

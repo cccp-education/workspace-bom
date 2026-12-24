@@ -476,6 +476,13 @@ active. L'archivage évite de rejouer un train déjà effectué.
   committés, gardes train vertes, propagation 28/28 à 200.
 * Rapport `.agents/sessions/449-train-0.0.258-slider-0.0.26.adoc`.
 
+== Session 451 (2026-12-24) — Train 0.0.260 (release slider 0.0.28)
+
+* `slider-plugin 0.0.28` (Central `5107bc12` + Portal), catalogue/BOM `0.0.260`
+  (`b841dbc1`), locks `6d33097`/`b85cd73`, gardes tags 28/28 + identité 18 repos
+  + propagation 252 200, CI guards `51575898226`.
+* Rapport `.agents/sessions/451-train-0.0.260-slider-0.0.28.adoc`.
+
 == Session 450 (2026-12-23) — Train 0.0.259 (fix runtime Reveal.js)
 
 * `asciidoc-kernel 0.1.7` + `slider-plugin 0.0.27`, catalogue/BOM `0.0.259`,
