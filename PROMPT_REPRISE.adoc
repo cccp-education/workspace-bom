@@ -1,4 +1,13 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
+== Session 452 — Train 0.0.261 (release document-plugin 0.0.49) terminé (2026-12-24)
+
+* `document-plugin 0.0.49` (Central bundle `29cde2a4` + Portal, tag `v0.0.49`) ;
+  `workspaceBump` (`document-plugin 0.0.49`, `workspace-bom 0.0.261`), Central
+  BOM + catalogue `0.0.261` (bundle `dbf01e3c`), tag `v0.0.261`.
+* Locks `16ff266` (train + sources) ; gardes tags 28/28, identité 18 repos,
+  provenance 28, version pinned ; CI guards `51597409207`.
+* Rapport `.agents/sessions/452-train-0.0.261-document-0.0.49.adoc`.
+
 == Session 451 — Train 0.0.260 (release slider 0.0.28) terminé (2026-12-24)
 
 * `slider-plugin 0.0.28` (Central bundle `5107bc12-6c6c-48ed-9958-b28a32078916`

@@ -1,0 +1,32 @@
+= Session 452 — Train 0.0.261 (release document-plugin 0.0.49)
+:session: 452
+:date: 2026-12-24
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Livré
+
+* `document-plugin 0.0.49` (Central bundle `29cde2a4-6762-4e54-9acf-22c2207d4197`
+  + Portal, tag `v0.0.49`) : DOC-A11Y / GBL-011-3 (rendu accessible HTML/EPUB,
+  `EpubAccessibilityEnhancer`, BDD `@a11y`, limite PDF déclarée).
+* `workspaceBump` : `document-plugin 0.0.48 → 0.0.49`, `workspace-bom 0.0.260 →
+  0.0.261` ; pending déclaré ; commit `d0b41e1`, tag annoté `v0.0.261` poussé.
+* Publication Central BOM + catalogue `0.0.261` (bundle
+  `dbf01e3c-d29f-45e9-81c7-8a2f8ba50784`, AUTOMATIC), propagation 200.
+* Train plan `release/release.lock.yml` (`document-plugin` ref `6a05cf2`, tag
+  `v0.0.49`), `sources.lock.yml`, `ci/train-tags.sh` 28/28, `ci/train-tags-remote.sh`
+  18 repos ; commit locks `16ff266`.
+* Gardes : `verifyTrainLockMatchesTags` 28/28, `verifyTagCommitIdentity`
+  18 repos, `verifySourceManifest` 28, `verifySourceRefsPinned` 28,
+  `verifyVersionPinned` OK.
+
+== Consommateurs
+
+* `document-gradle` : re-pin `workspace-catalog`/`workspace-bom` `0.0.261` +
+  toml local `document = 0.0.49` (commit `6a05cf2`), CI `main`
+  `51593499710` verte, CI tag `51594809666` verte (publish Central).
+
+== Commits
+
+* `d0b41e1` bump catalogue/BOM + pending + tag `v0.0.261`.
+* `16ff266` train lock + sources.lock `0.0.261`.
