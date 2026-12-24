@@ -1,11 +1,11 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "release slider-plugin 0.0.28 (P0/P1 hardening + devloop + export + hub + deploy + ai-optin)"
+reason: "release document-plugin 0.0.49 (DOC-A11Y GBL-011-3 accessible render)"
 artifacts:
-  slider-plugin:
-    from: 0.0.27
-    to: 0.0.28
+  document-plugin:
+    from: 0.0.48
+    to: 0.0.49
   workspace-bom:
-    from: 0.0.259
-    to: 0.0.260
+    from: 0.0.260
+    to: 0.0.261
