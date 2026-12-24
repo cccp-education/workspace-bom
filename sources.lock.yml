@@ -4,19 +4,19 @@ version: 1
 # A ref is a 40-hex commit SHA or an annotated tag vX.Y.Z. A branch name is refused.
 artifacts:
   agent-contracts:
-    ref: ac378a07aa40613abe92649b94e7e3558622fdd5
+    ref: 0c31771075d3573d6e73c1c641f5bb6ecca45ecd
   api-key-pool-plugin:
     ref: 9d49094b890f4efb84246eeea269222a6028e14c
   asciidoc-kernel:
-    ref: e38f7a15b1031fc7674aa18b364a993b5e1459c7
+    ref: 425d08a953d45a02b38e0f7164238212fb7d6dbc
   bakery-plugin:
     ref: 152753cc8c51452757d9756d1fec6e593a025ae0
   capsule-plugin:
     ref: 1732a8330d63a5ba971fd2aaa40e39848cc3f9f0
   catalog-contracts:
-    ref: ac378a07aa40613abe92649b94e7e3558622fdd5
+    ref: 0c31771075d3573d6e73c1c641f5bb6ecca45ecd
   codebase-contracts:
-    ref: ac378a07aa40613abe92649b94e7e3558622fdd5
+    ref: 0c31771075d3573d6e73c1c641f5bb6ecca45ecd
   codebase-plugin:
     ref: 13b02f91378fe5d2ae45be76295ab3a8d5cc270e
   codex-plugin:
@@ -34,27 +34,27 @@ artifacts:
   hyperframes-plugin:
     ref: ed56283b0d0c1b4e712314ac0750101b5bde72c9
   i18n-contracts:
-    ref: ac378a07aa40613abe92649b94e7e3558622fdd5
+    ref: 0c31771075d3573d6e73c1c641f5bb6ecca45ecd
   llm-pool-contracts:
-    ref: ac378a07aa40613abe92649b94e7e3558622fdd5
+    ref: 0c31771075d3573d6e73c1c641f5bb6ecca45ecd
   ocr-contracts:
-    ref: ac378a07aa40613abe92649b94e7e3558622fdd5
+    ref: 0c31771075d3573d6e73c1c641f5bb6ecca45ecd
   opencode-session-contracts:
-    ref: ac378a07aa40613abe92649b94e7e3558622fdd5
+    ref: 0c31771075d3573d6e73c1c641f5bb6ecca45ecd
   pipeline-contracts:
-    ref: ac378a07aa40613abe92649b94e7e3558622fdd5
+    ref: 0c31771075d3573d6e73c1c641f5bb6ecca45ecd
   planner-plugin:
     ref: 5de0dafc7a432f827a619dcbecdd401cfee34ad8
   plantuml-contracts:
-    ref: ac378a07aa40613abe92649b94e7e3558622fdd5
+    ref: 0c31771075d3573d6e73c1c641f5bb6ecca45ecd
   plantuml-plugin:
     ref: 40e7e0b045a1106a552dbcec5a590fbccf75851f
   readme-plugin:
     ref: df1f4ac296153c8b0149ab22c7ab91931b5649fa
   runtime-contracts:
-    ref: ac378a07aa40613abe92649b94e7e3558622fdd5
+    ref: 0c31771075d3573d6e73c1c641f5bb6ecca45ecd
   slider-plugin:
-    ref: 5db72ff90f86573d448ee5bdb096550840a1f5d2
+    ref: 15b731d032f1f6eefd83bcef903a2175a1805cfd
   video-kernel:
     ref: b953deb51f691ae5353bf18aa5823a47dc002e3f
   youtube-auth-plugin:
