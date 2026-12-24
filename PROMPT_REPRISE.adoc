@@ -1,4 +1,16 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
+== Session 453 — Train 0.0.262 (release slider-plugin 0.0.29) terminé (2026-12-24)
+
+* `slider-plugin 0.0.29` (tag `v0.0.29`, commit `e458b8d`, Central
+  `0130e84d` + Portal) ; `workspaceBump` (`slider-plugin 0.0.29`,
+  `workspace-bom 0.0.262`), commit `bcf7b31`, tag `v0.0.262`, Central BOM +
+  catalogue `0.0.262` (bundle `9db6671f`), propagation 200.
+* Locks `4d3aa03` (train + sources) ; gardes tags 28/28, identité 18 repos,
+  provenance 28, propagation 252 200 ; CI guards `51617549394`.
+* Consommateur `slider-gradle` re-pinné (`65eb2d6`), CI `Test`
+  `51617575934` verte.
+* Rapport `.agents/sessions/453-train-0.0.262-slider-0.0.29.adoc`.
+
 == Session 452 — Train 0.0.261 (release document-plugin 0.0.49) terminé (2026-12-24)
 
 * `document-plugin 0.0.49` (Central bundle `29cde2a4` + Portal, tag `v0.0.49`) ;

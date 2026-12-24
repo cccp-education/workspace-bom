@@ -1,5 +1,15 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 453 — 2026-12-24 — Train `0.0.262` (release `slider-plugin 0.0.29`)
+
+=== Fait
+* `slider-plugin 0.0.29` (Central `0130e84d` + Portal, tag `v0.0.29`) ;
+  BOM/catalogue `0.0.262` (bundle `9db6671f`), tag `v0.0.262`, lock `4d3aa03`,
+  gardes 28/28 + 18 repos + 252 200 ; CI guards `51617549394`.
+
+=== Prochaine session
+* Prochain delta `0.0.30`.
+
 == Session 440 — 2026-12-19 — GBL-034 US-6 : BOM sans `postgresql-jdbc`
 
 === Fait

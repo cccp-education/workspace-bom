@@ -1,0 +1,46 @@
+= Session 453 — Train 0.0.262 (release slider-plugin 0.0.29)
+:session: 453
+:date: 2026-12-24
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Origine
+
+Feu vert pilote explicite (« je te donne le feu vert et enchaine ») après la
+clôture de slider S-169 (surface consommateur modifiée → candidat train
+`0.0.29`).
+
+== Livré
+
+* `slider-plugin 0.0.29` (tag `v0.0.29`, commit `e458b8d`) : dogfooding fixes
+  (DSL `export{}`/`ai{}`, `exportDeck`/hub ordering, deploy sans YAML, `dryRun`
+  guard, `sliderDev`/hub filters) + docs. Central bundle
+  `0130e84d-f603-4f7b-89ae-fb5a3cbd39ca` + Portal, propagation 200.
+* `workspaceBump` (`-Pworkspace.bump=slider-plugin,workspace-bom`,
+  `confirmBump=true`) : `slider-plugin 0.0.28→0.0.29`, `workspace-bom
+  0.0.261→0.0.262`, `release/pending.yml` ; commit `bcf7b31`, tag annoté
+  `v0.0.262` poussé.
+* Publication Central BOM + catalogue `0.0.262` (bundle
+  `9db6671f-e097-4aa2-aae2-c229a2232cd5`, AUTOMATIC), propagation 200
+  (POM/module/toml).
+* Train plan `release/release.lock.yml` (`train: 0.0.262`, 28 artefacts,
+  slider `0.0.29` / ref `e458b8d`) + `sources.lock.yml` — commit `4d3aa03`.
+* Gardes vertes : `verifyVersionPinned` OK, `verifyTrainLockMatchesTags` 28/28,
+  `verifyTagCommitIdentity` 18 repos, `verifySourceManifest` 28,
+  `verifySourceRefsPinned` 28, `awaitPropagation` 28 × 9 fichiers = 252 200.
+* CI `runAllTests` scope `guards` : run `51617549394`.
+
+== Commits
+
+* `bcf7b31` bump catalogue/BOM `0.0.262` + pending + tag `v0.0.262`.
+* `4d3aa03` train lock + sources.lock `0.0.262`.
+
+== Consommateurs
+
+* `slider-gradle` re-pin `workspace-catalog 0.0.262` + `slider 0.0.29`
+  (`65eb2d6`), CI `Test` `51617575934` VERTE.
+
+== Reste
+
+* Credentials Netlify/Cloudflare/S3, migration du YAML local racine, Pages docs.
+* Prochain delta `0.0.30`.
