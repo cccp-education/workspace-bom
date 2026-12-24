@@ -4,7 +4,7 @@ version: 1
 # A ref is a 40-hex commit SHA or an annotated tag vX.Y.Z. A branch name is refused.
 artifacts:
   agent-contracts:
-    ref: d0b41e1394222c540a4d7194a247035113b9dfe2
+    ref: bcf7b31a57570a0334285a1b3547aa7d9fb867e5
   api-key-pool-plugin:
     ref: 9d49094b890f4efb84246eeea269222a6028e14c
   asciidoc-kernel:
@@ -14,9 +14,9 @@ artifacts:
   capsule-plugin:
     ref: 1732a8330d63a5ba971fd2aaa40e39848cc3f9f0
   catalog-contracts:
-    ref: d0b41e1394222c540a4d7194a247035113b9dfe2
+    ref: bcf7b31a57570a0334285a1b3547aa7d9fb867e5
   codebase-contracts:
-    ref: d0b41e1394222c540a4d7194a247035113b9dfe2
+    ref: bcf7b31a57570a0334285a1b3547aa7d9fb867e5
   codebase-plugin:
     ref: 13b02f91378fe5d2ae45be76295ab3a8d5cc270e
   codex-plugin:
@@ -28,33 +28,33 @@ artifacts:
   dashboard-plugin:
     ref: a6e8609779400861a9c28ae9a3e737ec6fc00a83
   document-plugin:
-    ref: 6a05cf22bfdb8d2e6fe176d00340b29530646bbe
+    ref: b6bfc47dbdf04e96169fc4bce430b8f887cda183
   graphify-plugin:
     ref: c985be5a165573489dbc3116a24cd4dbdf8ea923
   hyperframes-plugin:
     ref: ed56283b0d0c1b4e712314ac0750101b5bde72c9
   i18n-contracts:
-    ref: d0b41e1394222c540a4d7194a247035113b9dfe2
+    ref: bcf7b31a57570a0334285a1b3547aa7d9fb867e5
   llm-pool-contracts:
-    ref: d0b41e1394222c540a4d7194a247035113b9dfe2
+    ref: bcf7b31a57570a0334285a1b3547aa7d9fb867e5
   ocr-contracts:
-    ref: d0b41e1394222c540a4d7194a247035113b9dfe2
+    ref: bcf7b31a57570a0334285a1b3547aa7d9fb867e5
   opencode-session-contracts:
-    ref: d0b41e1394222c540a4d7194a247035113b9dfe2
+    ref: bcf7b31a57570a0334285a1b3547aa7d9fb867e5
   pipeline-contracts:
-    ref: d0b41e1394222c540a4d7194a247035113b9dfe2
+    ref: bcf7b31a57570a0334285a1b3547aa7d9fb867e5
   planner-plugin:
     ref: 5de0dafc7a432f827a619dcbecdd401cfee34ad8
   plantuml-contracts:
-    ref: d0b41e1394222c540a4d7194a247035113b9dfe2
+    ref: bcf7b31a57570a0334285a1b3547aa7d9fb867e5
   plantuml-plugin:
     ref: 40e7e0b045a1106a552dbcec5a590fbccf75851f
   readme-plugin:
     ref: df1f4ac296153c8b0149ab22c7ab91931b5649fa
   runtime-contracts:
-    ref: d0b41e1394222c540a4d7194a247035113b9dfe2
+    ref: bcf7b31a57570a0334285a1b3547aa7d9fb867e5
   slider-plugin:
-    ref: 883f482b707b9247c94aaf0a6844cd42ba369671
+    ref: e458b8d2e20f3a16254a01a890f1cf5eb5992fad
   video-kernel:
     ref: b953deb51f691ae5353bf18aa5823a47dc002e3f
   youtube-auth-plugin:

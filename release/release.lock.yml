@@ -1,8 +1,8 @@
 version: 1
-# GBL-017 D11 — release train 'local'. One entry per artefact, in
+# GBL-017 D11 — release train '0.0.262'. One entry per artefact, in
 # publication order (N0 first). A train is green only when every tag is
 # pushed and every artefact answers 200 (verifyTrainLockMatchesTags).
-train: local
+train: 0.0.262
 artifacts:
   agent-contracts:
     layer: N0
@@ -141,6 +141,6 @@ artifacts:
     ref: 603fbb3d1f0bf27ef32ecfab536e6dc183cf1f3e
   slider-plugin:
     layer: N2
-    coordinate: education.cccp:slider-plugin:0.0.28
-    tag: v0.0.28
-    ref: 89ab135401371ff14d835e0abbec5f11712f1c86
+    coordinate: education.cccp:slider-plugin:0.0.29
+    tag: v0.0.29
+    ref: e458b8d2e20f3a16254a01a890f1cf5eb5992fad
