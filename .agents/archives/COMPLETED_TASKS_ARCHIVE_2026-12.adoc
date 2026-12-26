@@ -518,3 +518,14 @@ active. L'archivage évite de rejouer un train déjà effectué.
 
 === Prochaine session
 * Prochain train : renommage majeur `education.cccp.document` (DOC-PRO-CI).
+
+== Session 455 — 2026-12-26 — Train `0.0.264` (release `document-plugin 0.1.0` breaking package)
+
+=== Fait
+* `document-plugin 0.1.0` (Central `3e1e76b9` + Portal, tag `v0.1.0`,
+  GitHub Release + SBOM) : package `education.cccp.document`, PR gate.
+* `workspaceBump` (`workspace-bom 0.0.264`, commit `fa78e07`, tag `v0.0.264`),
+  Central BOM + catalogue `0.0.264` (`ea5ca094`), lock `a32baa4`.
+* Gardes tags 28/28, identité 18 repos, provenance 28, version pinned,
+  propagation 252 200. CI tag `51908431658` 14/14 tests verts (publish Central
+  OK, asset SBOM manuel, workflow `uploads.github.com` corrigé).

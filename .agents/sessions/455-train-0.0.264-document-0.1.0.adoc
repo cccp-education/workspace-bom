@@ -1,0 +1,41 @@
+= Session 455 — Train 0.0.264 (release document-plugin 0.1.0 — breaking package)
+:session: 455
+:date: 2026-12-26
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Origine
+
+Train majeur autorisé par le pilote : renommage breaking du package
+`document` → `education.cccp.document` (document-gradle S-338, DOC-PRO-CI).
+
+== Livré
+
+* `document-plugin 0.1.0` (tag `v0.1.0`, commit `c5860fb`) : package
+  `education.cccp.document`, PR gate, DOC-PRO-ARCH/QUALITY/RELEASE cumulés.
+  Central bundle `3e1e76b9-df62-4fca-a3af-adc2865c4e9b` + Portal
+  (`publishPlugins` local, secrets Portal absents en CI), propagation 200
+  (POM/JAR 200), GitHub Release `v0.1.0` + SBOM
+  `document-plugin-0.1.0.cdx.json` (asset uploadé manuellement via
+  uploads.github.com après le bug 404 de l'étape CI, corrigé dans `test.yml`).
+* `workspaceBump` (`document-plugin 0.0.50→0.1.0`, `workspace-bom
+  0.0.263→0.0.264`) ; commit `fa78e07`, tag annoté `v0.0.264` poussé.
+* Publication Central BOM + catalogue `0.0.264` (bundle
+  `ea5ca094-dc6f-4350-9fa8-16a3fe4657d0`, AUTOMATIC), propagation 200.
+* Train plan `release/release.lock.yml` (`train: 0.0.264`, 28 artefacts,
+  document `0.1.0` / tag `v0.1.0` / ref `c5860fb`) + `sources.lock.yml`.
+* Gardes vertes : tags 28/28, identité 18 repos, provenance 28, version pinned,
+  `awaitPropagation` 28 × 9 = 252 fichiers 200.
+* CI tag `51908431658` : 14/14 jobs tests verts ; publish Central OK ;
+  GitHub Release créée (asset SBOM uploadé manuellement — correction workflow
+  `uploads.github.com` livrée dans le même commit de clôture côté document).
+
+== Consommateurs
+
+* `document-gradle` racine aligné `document = 0.1.0` + imports
+  `education.cccp.document.*` (docs-site `buildDocsSite` vérifié).
+* `examples/basic-article` aligné 0.1.0.
+
+== Rapport
+
+* `.agents/sessions/455-train-0.0.264-document-0.1.0.adoc`.

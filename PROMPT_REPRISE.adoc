@@ -1,4 +1,9 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
+== Session 455 — Train 0.0.264 (release document-plugin 0.1.0) terminé (2026-12-26)
+
+* `document-plugin 0.1.0` (Central `3e1e76b9` + Portal, tag `v0.1.0`, GitHub Release + SBOM) : package breaking `education.cccp.document`, PR gate ; `workspaceBump` (`workspace-bom 0.0.264`, commit `fa78e07`, tag `v0.0.264`) ; Central BOM + catalogue `0.0.264` (`ea5ca094`), propagation 200 ; lock `a32baa4`.
+* Gardes tags 28/28, identité 18 repos, provenance 28, version pinned, propagation 252 200. CI tag `51908431658` : 14/14 tests verts (publish Central OK, asset SBOM uploadé manuellement, bug workflow corrigé côté document). Rapport `.agents/sessions/455-train-0.0.264-document-0.1.0.adoc`.
+
 == Session 454 — Train 0.0.263 (release document-plugin 0.0.50) terminé (2026-12-26)
 
 * `document-plugin 0.0.50` (Central `545a42fc` + Portal `publishPlugins`, tag
