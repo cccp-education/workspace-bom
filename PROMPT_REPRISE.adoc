@@ -1,4 +1,18 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
+== Session 454 — Train 0.0.263 (release document-plugin 0.0.50) terminé (2026-12-26)
+
+* `document-plugin 0.0.50` (Central `545a42fc` + Portal `publishPlugins`, tag
+  `v0.0.50`, GitHub Release + SBOM) ; `workspaceBump` (`document-plugin 0.0.50`,
+  `workspace-bom 0.0.263`, commit `678e9b5`, tag `v0.0.263`) ; Central BOM +
+  catalogue `0.0.263` (bundle `de8d4afd`), propagation 200 ; locks `c84c94c`.
+* Gardes vertes : tags 28/28, identité 18 repos, provenance 28, version pinned,
+  `awaitPropagation` 252 fichiers 200.
+* CI tag `51866610383` : 14/14 jobs tests verts ; publish Central OK ; étape
+  GitHub Release asset = 404 transitoire → asset uploadé manuellement
+  (`document-plugin-0.0.50.cdx.json`). Portal secrets CI absents → publishPlugins
+  local.
+* Rapport `.agents/sessions/454-train-0.0.263-document-0.0.50.adoc`.
+
 == Session 453 — Train 0.0.262 (release slider-plugin 0.0.29) terminé (2026-12-24)
 
 * `slider-plugin 0.0.29` (tag `v0.0.29`, commit `e458b8d`, Central

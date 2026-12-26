@@ -1,0 +1,51 @@
+= Session 454 — Train 0.0.263 (release document-plugin 0.0.50)
+:session: 454
+:date: 2026-12-26
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Origine
+
+Autorisation pilote explicite (« je te donne les autorisations et si une release
+train est nécessaire tu as l'autorisation »). Surface consommateur modifiée par
+document-gradle S-335/S-336/S-337 (P1-3 BuildService, P1-5 explicitApi/ABI/
+ConversionOptions, P2-4 audit licences) → candidat train `0.0.50`, publié avant
+le renommage majeur de package (DOC-PRO-CI).
+
+== Livré
+
+* `document-plugin 0.0.50` (tag `v0.0.50`, commit `f6758f7`) : DOC-PRO-ARCH
+  P1-3 (`AsciidoctorBuildService`), DOC-PRO-QUALITY (`explicitApi`/ABI/
+  `ConversionOptions`, couverture 86,51 %), DOC-PRO-RELEASE P2-4 (audit
+  licences). Central bundle `545a42fc-3af8-40ed-aece-fffb2858a7ca` + Portal
+  (`publishPlugins` local, secrets Portal absents en CI), propagation 200
+  (POM/JAR/module), GitHub Release `v0.0.50` + SBOM
+  `document-plugin-0.0.50.cdx.json` (asset uploadé après un 404 transitoire de
+  l'API — étape CI rouge sur la release, publication Central/Portal réussie).
+* `workspaceBump` (`document-plugin 0.0.49→0.0.50`, `workspace-bom
+  0.0.262→0.0.263`, `-Pworkspace.bump.document-plugin=0.0.50`,
+  `-Pworkspace.bump.workspace-bom=0.0.263`, `confirmBump=true`) ; commit
+  `678e9b5`, tag annoté `v0.0.263` poussé.
+* Publication Central BOM + catalogue `0.0.263` (bundle
+  `de8d4afd-9598-455d-8e4a-4a9bb470ad49`, AUTOMATIC), propagation 200.
+* Train plan `release/release.lock.yml` (`train: 0.0.263`, 28 artefacts,
+  document `0.0.50` / ref `f6758f7`) + `sources.lock.yml` — commit
+  `build(release): train lock 0.0.263`.
+* Gardes vertes : `verifyTrainLockMatchesTags` 28/28, `verifyTagCommitIdentity`
+  18 repos, `verifySourceManifest` 28, `verifySourceRefsPinned` 28,
+  `verifyVersionPinned` OK, `awaitPropagation` 28 × 9 = 252 fichiers 200,
+  `ci/train-tags.sh` 28/28.
+
+== Consommateurs
+
+* `document-gradle` re-pin `workspace-catalog`/`workspace-bom` `0.0.263` +
+  toml local `document = 0.0.50` (commit `f6758f7`), tag `v0.0.50` ; CI tag
+  `51866610383` : 14/14 jobs tests verts, publish Central réussi, release GitHub
+  créée (asset SBOM uploadé manuellement après 404 transitoire).
+* Consommateur racine `document-gradle` (docs-site) à aligner `0.0.50` après
+  propagation (hors tag).
+
+== Prochaine étape
+
+* DOC-PRO-CI : PR gate + renommage `education.cccp.document` (majeure — prochain
+  train après la session).

@@ -80,6 +80,7 @@ les 2 (nmcp 1.5.0 agrège les publications du build racine).
 [cols="2,3,2"]
 |===
 | Release | Contenu | Bundle
+| 0.0.263 (S-454) | **document-plugin 0.0.50** (DOC-PRO-ARCH P1-3 BuildService, DOC-PRO-QUALITY explicitApi/ABI/ConversionOptions/coverage 85 %, DOC-PRO-RELEASE audit licences). Central + Portal, tag `v0.0.50`, locks `c84c94c`. | `de8d4afd` |
 | 0.0.261 (S-452) | **document-plugin 0.0.49** (DOC-A11Y / GBL-011-3 — rendu accessible HTML/EPUB, BDD `@a11y`). Central + Portal, tag `v0.0.49`, lock `16ff266`. | `dbf01e3c` |
 | 0.0.260 (S-451) | **slider-plugin 0.0.28** (P0/P1 hardening + devloop + export + hub + deploy + ai-optin). Central + Portal, tag `v0.0.28`, lock `6d33097`, sources.lock `b85cd73`, gardes tags 28/28 + identité 18 repos + propagation 252 200. | `b841dbc1` |
 | 0.0.190 (S-390) | **video-kernel 0.10.0** (HF-VOICE-PROVIDER A-1 — `video.kernel.voice` : `VoiceTier`/`VoiceSpec`/`VoiceCatalog`/`VoiceSelection`/`VoiceSelector`). DAG amont → aval : video-kernel Central `d8d73b31` + tag `0.10.0` → workspace-bom/catalog `5719164f`. | `5719164f`
