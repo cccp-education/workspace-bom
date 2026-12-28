@@ -46,7 +46,7 @@ réécrite).
 
 == CI guards
 
-* `runAllTests` run `52399142917` sur `03871ae` : à consigner.
+* `runAllTests` run **`52399142917`** sur `03871ae` : **conclusion `success`**.
 
 == Rapport
 
