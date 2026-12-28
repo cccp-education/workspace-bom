@@ -1,5 +1,18 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 456 — 2026-12-28 — Train `0.0.265` (release `codebase-plugin 0.0.20`)
+
+=== Fait
+* `codebase-plugin 0.0.20` (CB-I18N-SAFETY N1 surface, tag `v0.0.20`),
+  Central bundle `e9084a71…` + Portal.
+* `workspaceBump` (`workspace-bom 0.0.265`, commit `1e180ac`), Central BOM +
+  catalogue `0.0.265` (`550f7c29…`), tag `v0.0.265`, lock `03871ae`.
+* Gardes vertes (tags 28/28, identité 18 repos, provenance 28, propagation
+  252 fichiers 200).
+
+=== Prochaine session
+* Consommateurs optionnels à re-pinner sur `0.0.265` si leur surface change.
+
 == Session 453 — 2026-12-24 — Train `0.0.262` (release `slider-plugin 0.0.29`)
 
 === Fait

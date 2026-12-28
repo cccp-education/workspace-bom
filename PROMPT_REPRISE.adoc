@@ -1,4 +1,11 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
+== Session 456 — Train 0.0.265 (release codebase-plugin 0.0.20) terminé (2026-12-28)
+
+* `codebase-plugin 0.0.20` (CB-I18N-SAFETY N1 surface ; tag `v0.0.20`, commit `657f1f3`) : CI `52394267629` verte, Central bundle `e9084a71-46d9-4f8f-ab40-12464c54447c` + Portal, propagation 200.
+* `workspaceBump` (`codebase-plugin 0.0.19→0.0.20`, `workspace-bom 0.0.264→0.0.265`, commit `1e180ac`, tag `v0.0.265`) ; Central BOM + catalogue `0.0.265` (bundle `550f7c29-6c14-4bb3-9cd4-b180928e9565`), propagation 200 ; lock `03871ae`.
+* Gardes vertes : tags 28/28, identité 18 repos, provenance 28, version pinned, `awaitPropagation` 28 × 9 = 252 fichiers 200. CI guards `52399142917` : à consigner.
+* Consommateurs : codebase `657f1f3`, document `cb991ed` (`DOC-OUT-3`), bakery `760161dd`/`1c1d0830` (document 0.1.0 + 0.0.265). Rapport `.agents/sessions/456-train-0.0.265-codebase-0.0.20.adoc`.
+
 == Session 455 — Train 0.0.264 (release document-plugin 0.1.0) terminé (2026-12-26)
 
 * `document-plugin 0.1.0` (Central `3e1e76b9` + Portal, tag `v0.1.0`, GitHub Release + SBOM) : package breaking `education.cccp.document`, PR gate ; `workspaceBump` (`workspace-bom 0.0.264`, commit `fa78e07`, tag `v0.0.264`) ; Central BOM + catalogue `0.0.264` (`ea5ca094`), propagation 200 ; lock `a32baa4`.
