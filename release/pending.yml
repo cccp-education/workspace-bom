@@ -1,11 +1,11 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "release document-plugin 0.1.0 (breaking: package education.cccp.document; DOC-PRO-CI PR gate + rename)"
+reason: "release codebase-plugin 0.0.20 (CB-I18N-SAFETY N1 surface)"
 artifacts:
-  document-plugin:
-    from: 0.0.50
-    to: 0.1.0
+  codebase-plugin:
+    from: 0.0.19
+    to: 0.0.20
   workspace-bom:
-    from: 0.0.263
-    to: 0.0.264
+    from: 0.0.264
+    to: 0.0.265
