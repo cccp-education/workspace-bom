@@ -568,3 +568,14 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * conventions 0.0.57 Central + Portal, BOM/catalogue 0.0.268, locks, gardes vertes.
 * Pilotes document (settings plugin + quality) et codebase (settings plugin).
 * Rapport `.agents/sessions/459-train-0.0.268-conventions-0.0.57.adoc`.
+
+== Session 460 (2026-12-29) — Train 0.0.269 (entrée image-plugin 0.0.2)
+
+* image-plugin 0.0.2 (tag `v0.0.2`) Central + Portal + propagation 200 ;
+  catalogue/BOM 0.0.269 (`image-plugin`, alias `image`, module,
+  `api(bom.image.plugin)`), `sources.yml`/`sources.lock.yml` 29 artefacts,
+  `workspaceBump`, `workspaceTrainPlan` 29 artefacts, tag `v0.0.269`,
+  Central bundle `7af7b7a4-a42b-4308-88e2-7ed752e9e12f` ; gardes locales vertes
+  (tags 29/29, identité 19 repos, provenance 29), propagation 200 confirmée,
+  CI guards `52461190979` **verte**. Rapport
+  `.agents/sessions/460-train-0.0.269-image-plugin.adoc`.

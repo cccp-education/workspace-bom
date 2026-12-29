@@ -678,3 +678,10 @@ CI `matrix-coverage` « Catalogue guards store and reuse the configuration cache
 _Sessions 417/418_ : catalogues uniquement (versions) — les gardes N0 (`PlatformCatalogAlignmentTest`) et `runAllTests` couvrent la cohérence ; CI vertes (ex. `49525618551`).
 
 _Session 421_ : catalogue/BOM `0.0.229` (versions + 10 contrats `conventions 0.0.32`) — aucun test métier ajouté ; gardes `verifyCatalogueChannels`/`verifyBomChannel` + `runAllTests` couvrent la cohérence ; CI verte `49559459416`.
+
+== Session 460 — Train 0.0.269 (image-plugin 0.0.2)
+
+* Aucun test métier modifié ; gardes locales vertes (`verifySourceManifest`,
+  `verifySourceRefsPinned` 29, `verifyTrainLockMatchesTags` 29/29,
+  `verifyTagCommitIdentity` 19 repos, `verifyVersionPinned`,
+  `verifyCatalogueChannels`) ; CI guards `52461190979` **verte**.

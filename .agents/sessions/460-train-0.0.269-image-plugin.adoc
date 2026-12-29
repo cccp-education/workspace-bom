@@ -25,7 +25,7 @@
   `verifyVersionPinned`, `verifyCatalogueChannels` VERTS (local).
 * Commit `a70b78a`, tag annoté `v0.0.269` poussé ; Central BOM + catalogue
   `0.0.269` (nmcp AUTOMATIC bundle `7af7b7a4-a42b-4308-88e2-7ed752e9e12f`),
-  propagation 200 à confirmer.
+  fermée : propagation Central 200 confirmée (catalogue + BOM).
 
 == Prérequis DAG
 
@@ -35,7 +35,7 @@
 == Preuve CI
 
 * Guards CI `gh workflow run test.yml --repo cccp-education/workspace-bom -f scope=guards`
-  → run `52461190979`.
+  → run `52461190979` **verte**.
 
 == Reste
 
