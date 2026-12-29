@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.270"
+workspace-bom = "0.0.271"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.5.0"
@@ -61,7 +61,7 @@ dashboard-plugin = "0.0.9"
 api-key-pool-plugin = "0.0.2"
 codebase-plugin = "0.0.20"
 container-provision-plugin = "0.0.2"
-conventions-plugin = "0.0.58"
+conventions-plugin = "0.0.59"
 
 # ── Shared libraries (education.cccp, N1) ─────────────────────────────────────
 video-kernel = "0.11.2"
