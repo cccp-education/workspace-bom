@@ -1,11 +1,8 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "release dashboard-plugin 0.0.10 (GBL-033 release integrity dashboard)"
+reason: "GBL-030 CVE remediation: jackson 2.22.4, commons-io 2.22.0, tika 3.4.0"
 artifacts:
-  dashboard-plugin:
-    from: 0.0.9
-    to: 0.0.10
   workspace-bom:
-    from: 0.0.271
-    to: 0.0.272
+    from: 0.0.272
+    to: 0.0.273
