@@ -12,6 +12,10 @@ version = providers.gradleProperty("version").getOrElse("0.0.2")
 dependencies {
     // Zéro dépendance sauf kotlin-stdlib — contrat pur N0
     implementation(kotlin("stdlib"))
+
+    // Lock determinism: the JUnit BOM platform is explicit so resolution matches
+    // between Maven Local (POM-only metadata) and Central (Gradle module metadata).
+    testImplementation(platform("org.junit:junit-bom:5.12.2"))
 }
 
 publishingConventions {
