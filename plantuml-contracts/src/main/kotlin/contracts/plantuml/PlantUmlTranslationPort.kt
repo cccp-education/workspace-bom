@@ -13,7 +13,7 @@ package contracts.plantuml
  * guarantees that a returned block never breaks PlantUML syntax (escapes such
  * as `\n` are preserved; D5).
  */
-interface PlantUmlTranslationPort {
+public interface PlantUmlTranslationPort {
     /**
      * Translates the labels of the request's block.
      *
@@ -22,5 +22,5 @@ interface PlantUmlTranslationPort {
      *   the block was kept verbatim (strategy PRESERVE, or no translation
      *   available)
      */
-    fun translate(request: PlantUmlTranslationRequest): PlantUmlTranslationOutcome
+    public fun translate(request: PlantUmlTranslationRequest): PlantUmlTranslationOutcome
 }

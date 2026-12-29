@@ -6,7 +6,7 @@ package contracts.agent
  * [code] is a stable, machine-readable token (e.g. `BLANK_PROJECT`) so a caller
  * can branch without parsing the human message.
  */
-data class ValidationProblem(
+public data class ValidationProblem(
     val code: String,
     val message: String,
 ) {
@@ -27,12 +27,12 @@ data class ValidationProblem(
  * The checks of a tool are independent, so an invalid outcome **accumulates**
  * every problem rather than stopping at the first one.
  */
-sealed interface ValidationOutcome {
+public sealed interface ValidationOutcome {
     /** The input is accepted; the tool may execute. */
-    data object Valid : ValidationOutcome
+    public data object Valid : ValidationOutcome
 
     /** The input is rejected; [problems] is never empty. */
-    data class Invalid(
+    public data class Invalid(
         val problems: List<ValidationProblem>,
     ) : ValidationOutcome {
         init {

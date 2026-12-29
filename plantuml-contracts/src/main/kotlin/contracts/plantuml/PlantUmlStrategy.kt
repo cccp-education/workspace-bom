@@ -17,7 +17,7 @@ package contracts.plantuml
  *
  * @see PlantUmlBlock
  */
-enum class PlantUmlStrategy {
+public enum class PlantUmlStrategy {
     TRANSLATE,
     BORROW,
     PRESERVE,

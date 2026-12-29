@@ -11,11 +11,11 @@ package contracts.plantuml
  * — the caller then keeps the source block). There is never a silent French
  * fallback marked as translated (the DOC-TRANSLATE-RESILIENCE lesson).
  */
-sealed class PlantUmlTranslationOutcome {
+public sealed class PlantUmlTranslationOutcome {
     /**
      * The labels were translated — the returned [block] carries the new labels.
      */
-    data class Translated(
+    public data class Translated(
         val block: PlantUmlBlock,
     ) : PlantUmlTranslationOutcome()
 
@@ -25,7 +25,7 @@ sealed class PlantUmlTranslationOutcome {
      * @property reason human-readable reason (preserved strategy, unknown
      *   language, empty labels…)
      */
-    data class Preserved(
+    public data class Preserved(
         val reason: String,
     ) : PlantUmlTranslationOutcome()
 }

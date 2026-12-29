@@ -19,9 +19,9 @@ import java.io.File
  *   la config, rend le contenu, l'ecrit dans un fichier et le retourne.
  *   Le fichier de sortie est place dans [ReleaseNotesConfig.outputDir].
  */
-interface ReleaseNotesGenerator {
-    val parser: GitLogParser
-    val renderer: ReleaseNotesRenderer
+public interface ReleaseNotesGenerator {
+    public val parser: GitLogParser
+    public val renderer: ReleaseNotesRenderer
 
-    fun generate(config: ReleaseNotesConfig): File
+    public fun generate(config: ReleaseNotesConfig): File
 }

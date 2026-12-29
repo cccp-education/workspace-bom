@@ -25,10 +25,10 @@ package contracts.pipeline
  * @property includeDownloads inclure la section "Downloads" (liens JAR,
  *                             badges Maven Central). Default true.
  */
-data class ReleaseNotesConfig(
-    val fromTag: String? = null,
-    val toTag: String = "HEAD",
-    val categories: Map<String, String> =
+public data class ReleaseNotesConfig(
+    public val fromTag: String? = null,
+    public val toTag: String = "HEAD",
+    public val categories: Map<String, String> =
         mapOf(
             "feat" to "Nouveautés",
             "fix" to "Corrections",
@@ -38,8 +38,8 @@ data class ReleaseNotesConfig(
             "docs" to "Documentation",
             "test" to "Tests",
         ),
-    val outputDir: String = "build/release-notes",
-    val version: String? = null,
-    val rendererType: String = "asciidoc",
-    val includeDownloads: Boolean = true,
+    public val outputDir: String = "build/release-notes",
+    public val version: String? = null,
+    public val rendererType: String = "asciidoc",
+    public val includeDownloads: Boolean = true,
 )

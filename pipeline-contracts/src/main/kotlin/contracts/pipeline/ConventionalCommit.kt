@@ -16,10 +16,10 @@ package contracts.pipeline
  * @property hash hash git du commit (SHA-1 ou SHA-256).
  * @property date date ISO-8601 du commit (ex: "2026-06-14T10:30:00Z").
  */
-data class ConventionalCommit(
-    val type: String,
-    val scope: String?,
-    val message: String,
-    val hash: String,
-    val date: String,
+public data class ConventionalCommit(
+    public val type: String,
+    public val scope: String?,
+    public val message: String,
+    public val hash: String,
+    public val date: String,
 )

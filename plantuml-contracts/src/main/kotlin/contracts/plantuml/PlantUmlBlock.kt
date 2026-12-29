@@ -16,7 +16,7 @@ package contracts.plantuml
  * @property borrowedVocabulary terms to preserve verbatim (anti-split-brain with
  *   the idiomatic glossary; empty when no borrowing applies)
  */
-data class PlantUmlBlock(
+public data class PlantUmlBlock(
     val raw: String,
     val borrowedVocabulary: Set<String> = emptySet(),
 ) {
@@ -39,7 +39,7 @@ data class PlantUmlBlock(
      * identifiers like `Foo.Bar`) plus unquoted directive values. Distinct and
      * in first-seen order.
      */
-    fun labels(): List<String> {
+    public fun labels(): List<String> {
         val quoted =
             labelRegex
                 .findAll(raw)
@@ -57,8 +57,8 @@ data class PlantUmlBlock(
     }
 
     /** Whether the block contains any of the borrowed (preserved) terms. */
-    fun hasBorrowedVocabulary(): Boolean = borrowedVocabulary.any { vocab -> raw.contains("\"$vocab\"") }
+    public fun hasBorrowedVocabulary(): Boolean = borrowedVocabulary.any { vocab -> raw.contains("\"$vocab\"") }
 
     /** Whether the block has at least one translatable label. */
-    fun hasTranslatableLabels(): Boolean = labels().isNotEmpty()
+    public fun hasTranslatableLabels(): Boolean = labels().isNotEmpty()
 }

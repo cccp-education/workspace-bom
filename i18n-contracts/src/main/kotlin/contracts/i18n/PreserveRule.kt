@@ -17,8 +17,8 @@ package contracts.i18n
  *
  * Pure value object: no I/O, no Gradle, no LLM.
  */
-enum class PreserveRule(
-    val id: String,
+public enum class PreserveRule(
+    public val id: String,
     private val pattern: Regex,
 ) {
     /** `toc::[]`, `image::x.png[]`, `include::file.adoc[]`, `xref:...[]`. */
@@ -44,33 +44,33 @@ enum class PreserveRule(
     ;
 
     /** Every occurrence of this rule's marker in [text], in reading order. */
-    fun findAll(text: String): List<String> = pattern.findAll(text).map { it.value }.toList()
+    public fun findAll(text: String): List<String> = pattern.findAll(text).map { it.value }.toList()
 
-    fun matches(text: String): Boolean = pattern.containsMatchIn(text)
+    public fun matches(text: String): Boolean = pattern.containsMatchIn(text)
 
     /** The ranges of every occurrence, parallel to [findAll]. */
-    fun findRanges(text: String): List<IntRange> = pattern.findAll(text).map { it.range }.toList()
+    public fun findRanges(text: String): List<IntRange> = pattern.findAll(text).map { it.range }.toList()
 
-    companion object {
-        fun of(id: String): PreserveRule? = entries.firstOrNull { it.id == id }
+    public companion object {
+        public fun of(id: String): PreserveRule? = entries.firstOrNull { it.id == id }
 
-        fun ids(): List<String> = entries.map { it.id }
+        public fun ids(): List<String> = entries.map { it.id }
     }
 }
 
 /** A fragment protected by [PreserveCatalog.mask], with the rule that matched it. */
-data class PreservedFragment(
-    val placeholder: String,
-    val original: String,
-    val ruleId: String,
+public data class PreservedFragment(
+    public val placeholder: String,
+    public val original: String,
+    public val ruleId: String,
 )
 
 /** The masked text and the fragments to restore after translation. */
-data class PreservedText(
-    val masked: String,
-    val fragments: List<PreservedFragment>,
+public data class PreservedText(
+    public val masked: String,
+    public val fragments: List<PreservedFragment>,
 ) {
-    val isEmpty: Boolean get() = fragments.isEmpty()
+    public val isEmpty: Boolean get() = fragments.isEmpty()
 }
 
 /**
@@ -79,11 +79,11 @@ data class PreservedText(
  * [restore] puts the originals back. The placeholder is opaque to a model by
  * design — a translated `toc::[]` cannot come back.
  */
-object PreserveCatalog {
-    const val DEFAULT_PREFIX: String = "@@PRESERVE_"
-    const val SUFFIX: String = "@@"
+public object PreserveCatalog {
+    public const val DEFAULT_PREFIX: String = "@@PRESERVE_"
+    public const val SUFFIX: String = "@@"
 
-    fun mask(
+    public fun mask(
         text: String,
         prefix: String = DEFAULT_PREFIX,
     ): PreservedText {
@@ -127,7 +127,7 @@ object PreserveCatalog {
         return PreservedText(masked.toString(), fragments)
     }
 
-    fun restore(preserved: PreservedText): String {
+    public fun restore(preserved: PreservedText): String {
         var text = preserved.masked
         preserved.fragments.forEach { fragment ->
             text = text.replace(fragment.placeholder, fragment.original)
@@ -136,7 +136,7 @@ object PreserveCatalog {
     }
 
     /** True when every letter and digit of [text] belongs to a preserved marker. */
-    fun isFullyPreserved(text: String): Boolean {
+    public fun isFullyPreserved(text: String): Boolean {
         val preserved = mask(text)
         if (preserved.isEmpty) return false
         var residue = preserved.masked

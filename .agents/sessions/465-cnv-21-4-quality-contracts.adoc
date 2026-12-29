@@ -1,0 +1,164 @@
+= Session 465 — CNV-21-4 : convention `quality` sur les 10 contrats N0
+:session: 465
+:date: 2026-12-29
+:borough: MEMPHIS — workspace-bom (N0)
+:type: refactor / rollout build logic
+
+== Mission
+
+CNV-21-4 (convention gelée `education.cccp.build.quality`, conventions
+`0.0.57`/`0.0.59`) appliquée aux **10 sous-builds de contrats N0** de
+`workspace-bom`, selon le patron du rollout S-102 (21 repos / 22 builds côté
+boroughs). Cadrage : `.agents/CADRAGE_CNV_21_4_QUALITY_CONTRACTS.adoc`.
+
+Prérequis en place (S-461, commit `caab6f7`) : settings plugin
+`education.cccp.build.workspace` `0.0.57` (catalogue `0.0.269`,
+`useMavenLocal = true`), ids `education.cccp.build.library`/`.publishing`/`.lint`
+sans version.
+
+== Effet de la convention
+
+. `allWarningsAsErrors = true` (toutes compilations Kotlin, main + test) ;
+. `-Xexplicit-api=strict` sur `compileKotlin` (surface publiée `main`) ;
+. `abiValidation()` (`checkKotlinAbi`/`updateKotlinAbi`, `api/<module>.api`) ;
+. `dependencyLocking.lockAllConfigurations()` (`gradle.lockfile` +
+  `settings-gradle.lockfile`).
+
+== Livré par module
+
+Chaque `build.gradle.kts` : seul ajout
+`id("education.cccp.build.quality")` dans `plugins {}` (aucune autre
+modification fonctionnelle). Explicit API strict : ajout de `public` sur les
+déclarations publiques de `src/main/kotlin` (comportement identique, aucun type
+implicite restant).
+
+[cols="2,2,1,1,2,3", options="header"]
+|===
+| Module | Explicit API (fichiers / `public` ajoutés) | Warnings | `api/<module>.api` | Locks | Gate statique
+
+| `agent-contracts`
+| 7 fichiers / 44
+| 1 (test : cast redondant `ValidationOutcomeTest`)
+| 406 lignes
+| `gradle.lockfile` + `settings-gradle.lockfile`
+| `compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi` VERT
+
+| `codebase-contracts`
+| 3 fichiers / 55
+| 0
+| 206 lignes
+| 2 lockfiles
+| VERT
+
+| `i18n-contracts`
+| 9 fichiers / 71
+| 0
+| 220 lignes
+| 2 lockfiles
+| VERT
+
+| `llm-pool-contracts`
+| 5 fichiers / 19
+| 0
+| 65 lignes
+| 2 lockfiles
+| VERT (aucun répertoire test)
+
+| `ocr-contracts`
+| 3 fichiers / 17
+| 0
+| 52 lignes
+| 2 lockfiles
+| VERT
+
+| `opencode-session-contracts`
+| 6 fichiers / 6
+| 0
+| 106 lignes
+| 2 lockfiles
+| VERT
+
+| `pipeline-contracts`
+| 5 fichiers / 26
+| 0
+| 62 lignes
+| 2 lockfiles
+| VERT
+
+| `plantuml-contracts`
+| 8 fichiers / 18
+| 0
+| 102 lignes
+| 2 lockfiles
+| VERT
+
+| `runtime-contracts`
+| 14 fichiers / 25
+| 0
+| 204 lignes
+| 2 lockfiles
+| VERT
+
+| `catalog-contracts`
+| 1 fichier / 3
+| 0
+| 6 lignes
+| 2 lockfiles
+| VERT
+
+|===
+
+*Total explicit API* : 61 fichiers `main`, ≈ 284 déclarations `public`
+ajoutées, 0 changement de comportement. 1 warning corrigé (test
+`ValidationOutcomeTest`, cast redondant supprimé).
+
+== Détail des gates (Local = Build, Tests = CI)
+
+Pour chaque module :
+
+----
+./gradlew compileKotlin compileTestKotlin ktlintCheck --console=plain   # VERT
+./gradlew updateKotlinAbi --console=plain                               # api/<module>.api généré
+./gradlew dependencies --write-locks --console=plain                    # 2 lockfiles générés (aucun `help --write-locks` nécessaire)
+./gradlew compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi --console=plain  # BUILD SUCCESSFUL
+----
+
+* `validatePlugins` : tâche absente des 10 librairies pures N0 (pas de
+  `gradle-plugin`) — non applicable.
+* Aucun `test`/`check`/`build`/`functionalTest`/`cucumberTest` exécuté en local.
+* Aucun `@Suppress` ajouté.
+
+== Gate racine
+
+* `./gradlew verifyCiMatrixCoverage --console=plain` :
+  `verifyCiMatrixCoverage OK — 4 borough check(s), 15 bakery-gradle shard(s),
+  1 coverage job` — BUILD SUCCESSFUL.
+
+== CI
+
+* `gh workflow run test.yml --repo cccp-education/workspace-bom -f scope=all
+  -f note="CNV-21-4 quality adoption on 10 N0 contracts"` → run à compléter
+  (le job `N0 · contracts` exécute `ci/run.sh test`, donc `check` — incluant
+  `checkKotlinAbi`, locks, tests — sur les 10 contrats).
+
+== Décision / surface
+
+* Aucun bump de version, aucune publication, aucun tag.
+* Root `build.gradle.kts`, root `settings.gradle.kts`, `sources.lock.yml`,
+  `release/release.lock.yml` et le catalogue **non modifiés**.
+* Surface consommateur modifiée ? **non** (outillage interne des builds de
+  contrats ; aucune API retirée ou modifiée, seules les visibilités explicites
+  sont ajoutées).
+
+== Invariants respectés
+
+* Local = Build, Tests = CI : aucuns `test`/`check`/`build`/`functionalTest`/
+  `cucumberTest` exécutés localement.
+* Zéro Python, zéro secret, `git add <chemins explicites>`.
+* Aucun bump de version, aucune publication, aucun tag.
+
+== Rapports liés
+
+* Cadrage : `.agents/CADRAGE_CNV_21_4_QUALITY_CONTRACTS.adoc`.
+* Vague précédente : `.agents/sessions/461-cnv-21-6-contracts-conventions-0-0-57.adoc`.
+* Patron rollout : `conventions-gradle/conventions-plugin/.agents/sessions/102-cnv-21-6-quality-rollout-arbitrages-settings-v2.adoc`.

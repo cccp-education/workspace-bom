@@ -1,0 +1,6 @@
+public final class contracts/catalog/VersionCatalogToml {
+	public static final field INSTANCE Lcontracts/catalog/VersionCatalogToml;
+	public final fun versionOf (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public final fun versionOf (Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+}
+

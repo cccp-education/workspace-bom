@@ -1,6 +1,6 @@
 package contracts.runtime
 
-data class LearnerProfile(
+public data class LearnerProfile(
     val learnerId: String,
     val formationId: String,
     val completedModules: List<String> = emptyList(),

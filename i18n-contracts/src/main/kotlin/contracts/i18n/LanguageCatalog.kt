@@ -1,7 +1,7 @@
 package contracts.i18n
 
-object LanguageCatalog {
-    val ALL: List<SupportedLanguage> =
+public object LanguageCatalog {
+    public val ALL: List<SupportedLanguage> =
         listOf(
             SupportedLanguage(code = "en", name = "English", nativeName = "English", localeTag = "en-US"),
             SupportedLanguage(code = "zh", name = "Chinese Mandarin", nativeName = "中文", localeTag = "zh-CN"),
@@ -27,7 +27,7 @@ object LanguageCatalog {
             SupportedLanguage(code = "fa", name = "Persian", nativeName = "فارسی", rtl = true, localeTag = "fa-IR"),
         )
 
-    fun findByCode(code: String): SupportedLanguage? = ALL.find { it.code == code }
+    public fun findByCode(code: String): SupportedLanguage? = ALL.find { it.code == code }
 
-    fun supportedCodes(): Set<String> = ALL.map { it.code }.toSet()
+    public fun supportedCodes(): Set<String> = ALL.map { it.code }.toSet()
 }

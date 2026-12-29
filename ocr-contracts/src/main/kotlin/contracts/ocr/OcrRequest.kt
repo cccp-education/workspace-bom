@@ -12,11 +12,11 @@ package contracts.ocr
  * @property language ISO 639-1 language code hint (e.g. "fr", "en", "de")
  * @property prompt optional LLM prompt override for structuring instructions
  */
-data class OcrRequest(
-    val imageData: ByteArray,
-    val format: String,
-    val language: String,
-    val prompt: String? = null,
+public data class OcrRequest(
+    public val imageData: ByteArray,
+    public val format: String,
+    public val language: String,
+    public val prompt: String? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

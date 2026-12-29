@@ -1,20 +1,20 @@
 package contracts.agent
 
-enum class AgentPhase { BUILD_CONTEXT, CLASSIFY, PLAN, EXECUTE, EVALUATE, REPLAN, FINALIZE, GIVE_UP }
+public enum class AgentPhase { BUILD_CONTEXT, CLASSIFY, PLAN, EXECUTE, EVALUATE, REPLAN, FINALIZE, GIVE_UP }
 
-sealed class AgentState {
-    abstract val intention: String
-    abstract val phase: AgentPhase
-    abstract val error: String?
+public sealed class AgentState {
+    public abstract val intention: String
+    public abstract val phase: AgentPhase
+    public abstract val error: String?
 
-    data class Initial(
+    public data class Initial(
         override val intention: String,
         override val phase: AgentPhase = AgentPhase.BUILD_CONTEXT,
         val workspaceRoot: String = System.getProperty("user.dir"),
         override val error: String? = null,
     ) : AgentState()
 
-    data class ContextReady(
+    public data class ContextReady(
         override val intention: String,
         val compositeContext: String = "",
         val afnorCorpus: String = "",
@@ -22,7 +22,7 @@ sealed class AgentState {
         override val error: String? = null,
     ) : AgentState()
 
-    data class Classified(
+    public data class Classified(
         override val intention: String,
         val compositeContext: String = "",
         val afnorCorpus: String = "",
@@ -32,7 +32,7 @@ sealed class AgentState {
         override val error: String? = null,
     ) : AgentState()
 
-    data class Planned(
+    public data class Planned(
         override val intention: String,
         val compositeContext: String = "",
         val afnorCorpus: String = "",
@@ -44,7 +44,7 @@ sealed class AgentState {
         override val error: String? = null,
     ) : AgentState()
 
-    data class Executed(
+    public data class Executed(
         override val intention: String,
         val compositeContext: String = "",
         val afnorCorpus: String = "",
@@ -57,7 +57,7 @@ sealed class AgentState {
         override val error: String? = null,
     ) : AgentState()
 
-    data class Evaluated(
+    public data class Evaluated(
         override val intention: String,
         val compositeContext: String = "",
         val afnorCorpus: String = "",
@@ -74,7 +74,7 @@ sealed class AgentState {
         override val error: String? = null,
     ) : AgentState()
 
-    data class Finalized(
+    public data class Finalized(
         override val intention: String,
         val finalOutput: String = "",
         override val phase: AgentPhase = AgentPhase.FINALIZE,
@@ -83,10 +83,10 @@ sealed class AgentState {
         val isSuccessful: Boolean get() = error == null
     }
 
-    val isTerminal: Boolean get() = this is Finalized
+    public val isTerminal: Boolean get() = this is Finalized
 }
 
-data class Epic(
+public data class Epic(
     val name: String,
     val description: String,
     val points: Int,
@@ -97,14 +97,14 @@ data class Epic(
  * Plan de décomposition — structure de données pure N0.
  * Source unique de vérité pour planner (N2), codebase (N1), runner (N3).
  */
-data class Plan(
+public data class Plan(
     val title: String,
     val epics: List<Epic>,
     val totalPoints: Int,
     val estimatedSessions: String,
 )
 
-data class UserStory(
+public data class UserStory(
     val description: String,
     val tasks: List<GradleTask> = emptyList(),
 )
@@ -117,13 +117,13 @@ data class UserStory(
  * Default is [GRADLE] to preserve the legacy contract of `PlannerIntegration`
  * (codebase) which only consumes `gradleTask`.
  */
-enum class TaskType {
+public enum class TaskType {
     GRADLE,
     EDIT_FILE,
     EXEC_SHELL,
 }
 
-data class GradleTask(
+public data class GradleTask(
     val description: String,
     val gradleTask: String,
     val toolType: TaskType = TaskType.GRADLE,

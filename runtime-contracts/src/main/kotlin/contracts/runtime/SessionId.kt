@@ -1,6 +1,6 @@
 package contracts.runtime
 
-data class SessionId(
+public data class SessionId(
     val value: String,
 ) {
     init {

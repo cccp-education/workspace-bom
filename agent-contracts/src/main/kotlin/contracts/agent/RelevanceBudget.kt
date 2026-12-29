@@ -4,18 +4,18 @@ import java.util.Locale
 import kotlin.math.exp
 import kotlin.math.sqrt
 
-data class ChannelScore(
+public data class ChannelScore(
     val name: String,
     val content: String,
     val score: Double,
 )
 
-data class RelevanceBudget(
+public data class RelevanceBudget(
     val totalTokens: Int = 8000,
     val channels: List<ChannelScore>,
 ) {
-    companion object {
-        fun compute(
+    public companion object {
+        public fun compute(
             intention: String,
             channels: Map<String, String>,
             totalTokens: Int = 8000,
@@ -133,12 +133,12 @@ data class RelevanceBudget(
         }
     }
 
-    fun assemble(): String =
+    public fun assemble(): String =
         channels.joinToString("\n\n") { channel ->
             val truncated = channel.content
             val scoreStr = String.format(Locale.US, "%.2f", channel.score)
             "--- ${channel.name} (score=$scoreStr) ---\n$truncated"
         }
 
-    fun tokenAllocation(): Map<String, Int> = channels.associate { it.name to it.content.length / 4 }
+    public fun tokenAllocation(): Map<String, Int> = channels.associate { it.name to it.content.length / 4 }
 }

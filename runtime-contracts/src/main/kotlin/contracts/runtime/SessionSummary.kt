@@ -2,7 +2,7 @@ package contracts.runtime
 
 import java.time.Instant
 
-data class SessionSummary(
+public data class SessionSummary(
     val learnerId: String,
     val formationId: String,
     val totalTurns: Int,

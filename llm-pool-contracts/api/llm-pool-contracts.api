@@ -1,0 +1,65 @@
+public final class contracts/llmpool/LlmInstance {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/llmpool/QuotaConfig;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/llmpool/QuotaConfig;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lcontracts/llmpool/QuotaConfig;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/llmpool/QuotaConfig;Ljava/lang/String;)Lcontracts/llmpool/LlmInstance;
+	public static synthetic fun copy$default (Lcontracts/llmpool/LlmInstance;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/llmpool/QuotaConfig;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/llmpool/LlmInstance;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseUrl ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getQuota ()Lcontracts/llmpool/QuotaConfig;
+	public final fun getVolumeTag ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/llmpool/LlmInstancePool {
+	public abstract fun instances ()Ljava/util/List;
+	public abstract fun isQuotaExceeded (Lcontracts/llmpool/LlmInstance;)Z
+	public abstract fun nextInstance ()Lcontracts/llmpool/LlmInstance;
+	public abstract fun resetUsage ()V
+	public abstract fun size ()I
+}
+
+public final class contracts/llmpool/QuotaConfig {
+	public fun <init> ()V
+	public fun <init> (JILcontracts/llmpool/ResetPolicy;)V
+	public synthetic fun <init> (JILcontracts/llmpool/ResetPolicy;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()I
+	public final fun component3 ()Lcontracts/llmpool/ResetPolicy;
+	public final fun copy (JILcontracts/llmpool/ResetPolicy;)Lcontracts/llmpool/QuotaConfig;
+	public static synthetic fun copy$default (Lcontracts/llmpool/QuotaConfig;JILcontracts/llmpool/ResetPolicy;ILjava/lang/Object;)Lcontracts/llmpool/QuotaConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLimitValue ()J
+	public final fun getResetPolicy ()Lcontracts/llmpool/ResetPolicy;
+	public final fun getThresholdPercent ()I
+	public fun hashCode ()I
+	public final fun isExceeded (J)Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/llmpool/ResetPolicy : java/lang/Enum {
+	public static final field DAILY Lcontracts/llmpool/ResetPolicy;
+	public static final field MANUAL Lcontracts/llmpool/ResetPolicy;
+	public static final field MONTHLY Lcontracts/llmpool/ResetPolicy;
+	public static final field NEVER Lcontracts/llmpool/ResetPolicy;
+	public static final field WEEKLY Lcontracts/llmpool/ResetPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcontracts/llmpool/ResetPolicy;
+	public static fun values ()[Lcontracts/llmpool/ResetPolicy;
+}
+
+public final class contracts/llmpool/RotationStrategy : java/lang/Enum {
+	public static final field LEAST_USED Lcontracts/llmpool/RotationStrategy;
+	public static final field ROUND_ROBIN Lcontracts/llmpool/RotationStrategy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcontracts/llmpool/RotationStrategy;
+	public static fun values ()[Lcontracts/llmpool/RotationStrategy;
+}
+

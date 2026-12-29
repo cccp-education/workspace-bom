@@ -13,10 +13,10 @@ package contracts.llmpool
  * @param volumeTag identifiant du volume SSH Docker monté pour cette instance
  *        (ex: "ollama-a", "ollama-b-data"). Ne contient jamais de clé, juste un tag.
  */
-data class LlmInstance(
-    val id: String,
-    val baseUrl: String,
-    val model: String,
-    val quota: QuotaConfig = QuotaConfig(),
-    val volumeTag: String? = null,
+public data class LlmInstance(
+    public val id: String,
+    public val baseUrl: String,
+    public val model: String,
+    public val quota: QuotaConfig = QuotaConfig(),
+    public val volumeTag: String? = null,
 )

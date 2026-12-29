@@ -1,9 +1,9 @@
 package contracts.runtime
 
-interface SessionMemoryContract {
-    fun save(profile: LearnerProfile)
+public interface SessionMemoryContract {
+    public fun save(profile: LearnerProfile)
 
-    fun load(
+    public fun load(
         learnerId: String,
         formationId: String,
     ): LearnerProfile?

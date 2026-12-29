@@ -14,9 +14,9 @@ private val BLACKLIST_PATTERNS =
         Regex("""^\-\-refresh-dependencies$"""),
     )
 
-object GradleTaskTool : AgentTool<GradleTaskTool.Args, String> {
+public object GradleTaskTool : AgentTool<GradleTaskTool.Args, String> {
     @Serializable
-    data class Args(
+    public data class Args(
         val project: String,
         val task: String,
         val args: List<String> = emptyList(),

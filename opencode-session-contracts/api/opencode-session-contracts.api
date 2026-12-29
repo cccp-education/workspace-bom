@@ -1,0 +1,106 @@
+public final class contracts/session/AgentContext {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;)Lcontracts/session/AgentContext;
+	public static synthetic fun copy$default (Lcontracts/session/AgentContext;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcontracts/session/AgentContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBacklogItems ()Ljava/util/List;
+	public final fun getEagerRules ()Ljava/lang/String;
+	public final fun getGraphRelations ()Ljava/lang/String;
+	public final fun getRagChunks ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/session/SessionPrompt {
+	public fun <init> (Ljava/util/UUID;Ljava/lang/String;Lcontracts/session/AgentContext;ILjava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/UUID;Ljava/lang/String;Lcontracts/session/AgentContext;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/UUID;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcontracts/session/AgentContext;
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/UUID;Ljava/lang/String;Lcontracts/session/AgentContext;ILjava/lang/String;)Lcontracts/session/SessionPrompt;
+	public static synthetic fun copy$default (Lcontracts/session/SessionPrompt;Ljava/util/UUID;Ljava/lang/String;Lcontracts/session/AgentContext;ILjava/lang/String;ILjava/lang/Object;)Lcontracts/session/SessionPrompt;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContext ()Lcontracts/session/AgentContext;
+	public final fun getMaxActions ()I
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getPrompt ()Ljava/lang/String;
+	public final fun getSessionId ()Ljava/util/UUID;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/session/SessionResponse {
+	public fun <init> (Ljava/util/UUID;Ljava/lang/String;Ljava/util/List;Lcontracts/session/TokenUsage;Lcontracts/session/SessionStatus;)V
+	public synthetic fun <init> (Ljava/util/UUID;Ljava/lang/String;Ljava/util/List;Lcontracts/session/TokenUsage;Lcontracts/session/SessionStatus;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/UUID;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Lcontracts/session/TokenUsage;
+	public final fun component5 ()Lcontracts/session/SessionStatus;
+	public final fun copy (Ljava/util/UUID;Ljava/lang/String;Ljava/util/List;Lcontracts/session/TokenUsage;Lcontracts/session/SessionStatus;)Lcontracts/session/SessionResponse;
+	public static synthetic fun copy$default (Lcontracts/session/SessionResponse;Ljava/util/UUID;Ljava/lang/String;Ljava/util/List;Lcontracts/session/TokenUsage;Lcontracts/session/SessionStatus;ILjava/lang/Object;)Lcontracts/session/SessionResponse;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOutput ()Ljava/lang/String;
+	public final fun getSessionId ()Ljava/util/UUID;
+	public final fun getStatus ()Lcontracts/session/SessionStatus;
+	public final fun getTokenUsage ()Lcontracts/session/TokenUsage;
+	public final fun getToolCalls ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/session/SessionStatus : java/lang/Enum {
+	public static final field CANCELLED Lcontracts/session/SessionStatus;
+	public static final field COMPLETED Lcontracts/session/SessionStatus;
+	public static final field ERROR Lcontracts/session/SessionStatus;
+	public static final field IN_PROGRESS Lcontracts/session/SessionStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcontracts/session/SessionStatus;
+	public static fun values ()[Lcontracts/session/SessionStatus;
+}
+
+public final class contracts/session/TokenUsage {
+	public fun <init> ()V
+	public fun <init> (IIILjava/lang/Double;)V
+	public synthetic fun <init> (IIILjava/lang/Double;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/Double;
+	public final fun copy (IIILjava/lang/Double;)Lcontracts/session/TokenUsage;
+	public static synthetic fun copy$default (Lcontracts/session/TokenUsage;IIILjava/lang/Double;ILjava/lang/Object;)Lcontracts/session/TokenUsage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCompletionTokens ()I
+	public final fun getCost ()Ljava/lang/Double;
+	public final fun getPromptTokens ()I
+	public final fun getTotalTokens ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/session/ToolCallRecord {
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/time/Instant;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/time/Instant;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/time/Instant;)Lcontracts/session/ToolCallRecord;
+	public static synthetic fun copy$default (Lcontracts/session/ToolCallRecord;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/time/Instant;ILjava/lang/Object;)Lcontracts/session/ToolCallRecord;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgs ()Ljava/util/Map;
+	public final fun getResult ()Ljava/lang/String;
+	public final fun getTimestamp ()Ljava/time/Instant;
+	public final fun getToolName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

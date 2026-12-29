@@ -15,6 +15,6 @@ package contracts.ocr
  *   VisionProvider). Without injection, the pipeline degrades to
  *   Tesseract-only.
  */
-fun interface OcrEngine {
-    fun process(request: OcrRequest): OcrResult
+public fun interface OcrEngine {
+    public fun process(request: OcrRequest): OcrResult
 }

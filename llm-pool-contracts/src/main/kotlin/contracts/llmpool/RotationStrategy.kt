@@ -3,7 +3,7 @@ package contracts.llmpool
 /**
  * Stratégie de rotation entre instances LLM.
  */
-enum class RotationStrategy {
+public enum class RotationStrategy {
     /** Tourne séquentiellement à travers toutes les instances */
     ROUND_ROBIN,
 

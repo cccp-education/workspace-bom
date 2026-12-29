@@ -2,7 +2,7 @@ package contracts.runtime
 
 import contracts.i18n.SupportedLanguage
 
-data class SessionBootstrap(
+public data class SessionBootstrap(
     val learnerId: String,
     val formationId: String,
     val byokLlmConfig: ByokLlmConfig,

@@ -5,14 +5,14 @@ package contracts.context
  * Contient les sections EAGER, RAG pgvector, Graphify, Docs.
  * Source unique de vérité N0 pour tous les boroughs N1/N2.
  */
-data class CompositeContext(
+public data class CompositeContext(
     val eagerSection: String,
     val ragSection: String,
     val graphifySection: String,
     val docsSection: String = "",
     val config: CompositeContextConfig,
 ) {
-    fun toChannels(): List<ContextChannel> =
+    public fun toChannels(): List<ContextChannel> =
         listOf(
             ContextChannel.Eager(eagerSection),
             ContextChannel.Rag(ragSection),
@@ -21,5 +21,5 @@ data class CompositeContext(
             ContextChannel.Resource(""),
         )
 
-    fun channelsWithBudget(budget: ChannelBudget): List<ContextChannel> = budget.applyBudget(toChannels())
+    public fun channelsWithBudget(budget: ChannelBudget): List<ContextChannel> = budget.applyBudget(toChannels())
 }

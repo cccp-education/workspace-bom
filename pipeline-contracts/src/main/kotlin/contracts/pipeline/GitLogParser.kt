@@ -19,15 +19,15 @@ import java.io.File
  * - [detectFromTag] : detecte le tag precedent `toTag` (ex: "v1.0.0").
  *   Retourne null si aucun tag precedent (premiere release).
  */
-interface GitLogParser {
-    fun parse(
+public interface GitLogParser {
+    public fun parse(
         fromTag: String,
         toTag: String,
     ): List<ConventionalCommit>
 
-    fun detectVersion(projectDir: File): String?
+    public fun detectVersion(projectDir: File): String?
 
-    fun detectFromTag(
+    public fun detectFromTag(
         projectDir: File,
         toTag: String,
     ): String?

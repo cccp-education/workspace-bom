@@ -1,12 +1,12 @@
 package contracts.runtime
 
-interface FormationRuntimePort {
-    fun startSession(bootstrap: SessionBootstrap): SessionId
+public interface FormationRuntimePort {
+    public fun startSession(bootstrap: SessionBootstrap): SessionId
 
-    fun executeTurn(
+    public fun executeTurn(
         sessionId: SessionId,
         userPrompt: String,
     ): FormationTurn
 
-    fun endSession(sessionId: SessionId): SessionSummary
+    public fun endSession(sessionId: SessionId): SessionSummary
 }

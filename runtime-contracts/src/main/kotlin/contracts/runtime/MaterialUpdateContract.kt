@@ -1,6 +1,6 @@
 package contracts.runtime
 
-data class MaterialUpdateContract(
+public data class MaterialUpdateContract(
     val remoteUrl: String,
     val currentVersion: String? = null,
     val latestVersion: String? = null,

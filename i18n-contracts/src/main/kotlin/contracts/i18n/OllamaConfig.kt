@@ -1,11 +1,11 @@
 package contracts.i18n
 
-data class OllamaConfig(
-    val deviceKeys: List<OllamaDeviceKey> = emptyList(),
-    val model: String = "gemma4:31b-cloud",
-    val portStart: Int = 11437,
-    val portEnd: Int = 11465,
-    val timeoutSeconds: Long = 300,
+public data class OllamaConfig(
+    public val deviceKeys: List<OllamaDeviceKey> = emptyList(),
+    public val model: String = "gemma4:31b-cloud",
+    public val portStart: Int = 11437,
+    public val portEnd: Int = 11465,
+    public val timeoutSeconds: Long = 300,
 ) {
     init {
         require(model.isNotBlank()) { "model must not be blank" }
@@ -15,9 +15,9 @@ data class OllamaConfig(
         require(timeoutSeconds > 0) { "timeoutSeconds must be > 0" }
     }
 
-    val isConfigured: Boolean get() = deviceKeys.isNotEmpty()
+    public val isConfigured: Boolean get() = deviceKeys.isNotEmpty()
 
-    val portRange: IntRange get() = portStart..portEnd
+    public val portRange: IntRange get() = portStart..portEnd
 
-    fun baseUrls(): List<String> = portRange.map { port -> "http://localhost:$port" }
+    public fun baseUrls(): List<String> = portRange.map { port -> "http://localhost:$port" }
 }

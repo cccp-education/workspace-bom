@@ -1,9 +1,9 @@
 package contracts.runtime
 
-interface MaterialUpdateResolver {
-    fun fetchLatest(remoteUrl: String): String?
+public interface MaterialUpdateResolver {
+    public fun fetchLatest(remoteUrl: String): String?
 
-    fun pull(
+    public fun pull(
         remoteUrl: String,
         targetVersion: String,
     ): MaterialUpdateResult

@@ -1,0 +1,206 @@
+public final class contracts/context/ChannelBudget {
+	public static final field Companion Lcontracts/context/ChannelBudget$Companion;
+	public fun <init> ()V
+	public fun <init> (IDDDDD)V
+	public synthetic fun <init> (IDDDDDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun applyBudget (Ljava/util/List;)Ljava/util/List;
+	public final fun component1 ()I
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun copy (IDDDDD)Lcontracts/context/ChannelBudget;
+	public static synthetic fun copy$default (Lcontracts/context/ChannelBudget;IDDDDDILjava/lang/Object;)Lcontracts/context/ChannelBudget;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBudgetDocs ()D
+	public final fun getBudgetEager ()D
+	public final fun getBudgetGraphify ()D
+	public final fun getBudgetRag ()D
+	public final fun getBudgetResource ()D
+	public final fun getDocsTokens ()I
+	public final fun getEagerTokens ()I
+	public final fun getGraphifyTokens ()I
+	public final fun getRagTokens ()I
+	public final fun getResourceTokens ()I
+	public final fun getTotalTokenBudget ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun tokensFor (Lcontracts/context/ChannelType;)I
+	public final fun tokensFor (Lcontracts/context/ContextChannel;)I
+}
+
+public final class contracts/context/ChannelBudget$Companion {
+	public final fun fromConfig (Lcontracts/context/CompositeContextConfig;)Lcontracts/context/ChannelBudget;
+}
+
+public final class contracts/context/ChannelType : java/lang/Enum {
+	public static final field DOCS Lcontracts/context/ChannelType;
+	public static final field EAGER Lcontracts/context/ChannelType;
+	public static final field GRAPHIFY Lcontracts/context/ChannelType;
+	public static final field RAG Lcontracts/context/ChannelType;
+	public static final field RESOURCE Lcontracts/context/ChannelType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcontracts/context/ChannelType;
+	public static fun values ()[Lcontracts/context/ChannelType;
+}
+
+public final class contracts/context/CompositeContext {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/context/CompositeContextConfig;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/context/CompositeContextConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun channelsWithBudget (Lcontracts/context/ChannelBudget;)Ljava/util/List;
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lcontracts/context/CompositeContextConfig;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/context/CompositeContextConfig;)Lcontracts/context/CompositeContext;
+	public static synthetic fun copy$default (Lcontracts/context/CompositeContext;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/context/CompositeContextConfig;ILjava/lang/Object;)Lcontracts/context/CompositeContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfig ()Lcontracts/context/CompositeContextConfig;
+	public final fun getDocsSection ()Ljava/lang/String;
+	public final fun getEagerSection ()Ljava/lang/String;
+	public final fun getGraphifySection ()Ljava/lang/String;
+	public final fun getRagSection ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun toChannels ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/context/CompositeContextConfig {
+	public fun <init> ()V
+	public fun <init> (IDDDDD)V
+	public synthetic fun <init> (IDDDDDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()D
+	public final fun component3 ()D
+	public final fun component4 ()D
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun copy (IDDDDD)Lcontracts/context/CompositeContextConfig;
+	public static synthetic fun copy$default (Lcontracts/context/CompositeContextConfig;IDDDDDILjava/lang/Object;)Lcontracts/context/CompositeContextConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBudgetDocs ()D
+	public final fun getBudgetEagerLazy ()D
+	public final fun getBudgetGraphify ()D
+	public final fun getBudgetOverhead ()D
+	public final fun getBudgetRag ()D
+	public final fun getDocsTokens ()I
+	public final fun getEagerLazyTokens ()I
+	public final fun getGraphifyTokens ()I
+	public final fun getOverheadTokens ()I
+	public final fun getRagTokens ()I
+	public final fun getTotalTokenBudget ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class contracts/context/ContextChannel {
+	public static final field Companion Lcontracts/context/ContextChannel$Companion;
+	public static final field DEFAULT_TOKEN_BUDGET I
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public abstract fun getBudgetProportion ()D
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getContentNonEmpty ()Z
+	public abstract fun getDescription ()Ljava/lang/String;
+	public abstract fun getName ()Ljava/lang/String;
+	public fun getSectionHeader ()Ljava/lang/String;
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getType ()Lcontracts/context/ChannelType;
+	public final fun isNotEmpty ()Z
+	public final fun truncateToTokens (I)Lcontracts/context/ContextChannel;
+	public final fun withContent (Ljava/lang/String;)Lcontracts/context/ContextChannel;
+}
+
+public final class contracts/context/ContextChannel$Companion {
+	public final fun all ()Ljava/util/List;
+	public final fun estimateTokens (Ljava/lang/String;)I
+}
+
+public final class contracts/context/ContextChannel$Docs : contracts/context/ContextChannel {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcontracts/context/ContextChannel$Docs;
+	public static synthetic fun copy$default (Lcontracts/context/ContextChannel$Docs;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/context/ContextChannel$Docs;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getBudgetProportion ()D
+	public final fun getContentOnly ()Ljava/lang/String;
+	public fun getDescription ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun getSectionHeader ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/context/ContextChannel$Eager : contracts/context/ContextChannel {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Lkotlin/Unit;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/Unit;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcontracts/context/ContextChannel$Eager;
+	public static synthetic fun copy$default (Lcontracts/context/ContextChannel$Eager;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/context/ContextChannel$Eager;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getBudgetProportion ()D
+	public final fun getContentOnly ()Ljava/lang/String;
+	public fun getDescription ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun getSectionHeader ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/context/ContextChannel$Graphify : contracts/context/ContextChannel {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcontracts/context/ContextChannel$Graphify;
+	public static synthetic fun copy$default (Lcontracts/context/ContextChannel$Graphify;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/context/ContextChannel$Graphify;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getBudgetProportion ()D
+	public final fun getContentOnly ()Ljava/lang/String;
+	public fun getDescription ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun getSectionHeader ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/context/ContextChannel$Rag : contracts/context/ContextChannel {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcontracts/context/ContextChannel$Rag;
+	public static synthetic fun copy$default (Lcontracts/context/ContextChannel$Rag;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/context/ContextChannel$Rag;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getBudgetProportion ()D
+	public final fun getContentOnly ()Ljava/lang/String;
+	public fun getDescription ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun getSectionHeader ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/context/ContextChannel$Resource : contracts/context/ContextChannel {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcontracts/context/ContextChannel$Resource;
+	public static synthetic fun copy$default (Lcontracts/context/ContextChannel$Resource;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/context/ContextChannel$Resource;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getBudgetProportion ()D
+	public final fun getContentOnly ()Ljava/lang/String;
+	public fun getDescription ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun getSectionHeader ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

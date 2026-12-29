@@ -17,11 +17,11 @@ package contracts.catalog
  *
  * Pure Kotlin (stdlib only): a contract module, no Gradle dependency.
  */
-object VersionCatalogToml {
+public object VersionCatalogToml {
     private val sectionPattern = Regex("""^\[([^\]]+)]""")
     private val assignmentPattern = Regex("""^\s*([A-Za-z0-9._-]+)\s*=\s*"([^"]*)"""")
 
-    fun versionOf(
+    public fun versionOf(
         content: String,
         key: String,
     ): String? = versionOf(content, listOf(key))
@@ -30,7 +30,7 @@ object VersionCatalogToml {
      * Returns the value of the first candidate key found in the `[versions]`
      * section, or `null` when none is declared.
      */
-    fun versionOf(
+    public fun versionOf(
         content: String,
         keys: List<String>,
     ): String? {

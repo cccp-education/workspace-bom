@@ -1,5 +1,6 @@
 = Backlog — MEMPHIS (workspace-bom)
 :description: Backlog de publication Maven Central — EPIC PUB + MEM-2
+_Dernière mise à jour : 2026-12-29 (S-465 — **CNV-21-4 quality sur les 10 contrats N0** : adoption de `education.cccp.build.quality` (explicit API strict, `allWarningsAsErrors`, ABI, dependency locking) sur `agent-contracts`, `codebase-contracts`, `i18n-contracts`, `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`, `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`, `catalog-contracts` ; `api/*.api` + locks générés ; zéro bump/publication/tag, surface consommateur non modifiée.)_
 _Dernière mise à jour : 2026-12-29 (S-464 — **GBL-030 triage CVE** : 104 composants / 5 vulnérables / 34 advisories ; allowlist triée `release/cve-allowlist.txt` avec correctifs planifiés ; `failOn=any` opt-in ; plan de remédiation bumps BOM/planner/dashboard.)_
 _Dernière mise à jour : 2026-12-29 (S-463 — **train `0.0.271` (release `conventions-plugin 0.0.59`)** : `conventions-plugin 0.0.59` (Central `af17137f` + Portal, tag `v0.0.59`), `workspaceBump` (`conventions-plugin 0.0.59`, `workspace-bom 0.0.271`), tag `v0.0.271`, Central BOM+catalogue `0.0.271` (`a732be3d`), lock `c5711ed`, gardes vertes 29/29 + 19 repos + propagation 261 fichiers 200, CI guards `52541677038` ; adoption pilote bakery `c2d49449`.)_
 _Dernière mise à jour : 2026-12-29 (S-462 — **train `0.0.270` (release `conventions-plugin 0.0.58`)** : `conventions-plugin 0.0.58` (Central `e3b79f5b` + Portal, tag `v0.0.58`), `workspaceBump` (`conventions-plugin 0.0.58`, `workspace-bom 0.0.270`), tag `v0.0.270`, Central BOM+catalogue `0.0.270` (`dfd42d0a`), lock `895049c`, gardes vertes 29/29 + 19 repos + propagation 261 fichiers 200, CI guards `52535371899` ; adoption bakery `extraRepositories` différée v2.1.)_
@@ -1952,5 +1953,36 @@ les sous-builds `library` de `workspace-bom` (vague séparée).
   Aucun bump/publication/tag ; surface consommateur non modifiée.
 | 3
 | ✅ TERMINÉ (S-461)
+
+|===
+
+== ✅ CNV-21-4 — Convention `quality` sur les 10 contrats N0 — TERMINÉ (S-465)
+
+*Cadrage* : `.agents/CADRAGE_CNV_21_4_QUALITY_CONTRACTS.adoc`.
+*Origine* : CNV-21-4 (convention gelée `education.cccp.build.quality`,
+conventions `0.0.57`, rollout 21 repos / 22 builds S-102 côté boroughs) ;
+CNV-21-6 (S-461) a migré les 10 contrats vers le settings plugin
+`education.cccp.build.workspace` et les conventions `0.0.57`, sans la
+convention `quality`.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Contenu | Pts | Statut
+
+| CNV-21-4 (contrats)
+| Ajouter `id("education.cccp.build.quality")` aux 10 sous-builds de contrats
+  N0 (`agent-contracts`, `codebase-contracts`, `i18n-contracts`,
+  `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`,
+  `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`,
+  `catalog-contracts`) ; rendre l'API explicite (`public` + types explicites)
+  dans `src/main/kotlin` (61 fichiers, ≈ 284 déclarations) ; corriger les
+  warnings `allWarningsAsErrors` (1 warning test corrigé) ; générer
+  `api/<module>.api` (`updateKotlinAbi`, 10 fichiers / 1 429 lignes) et les
+  locks (`dependencies --write-locks`, 20 lockfiles). Gates statiques par module
+  (`compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`checkKotlinAbi`) +
+  racine `verifyCiMatrixCoverage`. Aucun bump/publication/tag ; surface
+  consommateur non modifiée.
+| 3
+| ✅ TERMINÉ (S-465)
 
 |===

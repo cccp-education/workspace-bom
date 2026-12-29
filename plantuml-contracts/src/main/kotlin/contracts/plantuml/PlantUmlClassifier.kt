@@ -12,8 +12,8 @@ package contracts.plantuml
  * otherwise a block with translatable labels is [PlantUmlStrategy.TRANSLATE];
  * otherwise it is [PlantUmlStrategy.PRESERVE] (semantic identity only).
  */
-class PlantUmlClassifier {
-    fun classify(block: PlantUmlBlock): PlantUmlStrategy =
+public class PlantUmlClassifier {
+    public fun classify(block: PlantUmlBlock): PlantUmlStrategy =
         when {
             block.hasBorrowedVocabulary() -> PlantUmlStrategy.BORROW
             block.hasTranslatableLabels() -> PlantUmlStrategy.TRANSLATE

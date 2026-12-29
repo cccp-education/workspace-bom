@@ -1,0 +1,62 @@
+public final class contracts/pipeline/ConventionalCommit {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcontracts/pipeline/ConventionalCommit;
+	public static synthetic fun copy$default (Lcontracts/pipeline/ConventionalCommit;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/pipeline/ConventionalCommit;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDate ()Ljava/lang/String;
+	public final fun getHash ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getScope ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/pipeline/GitLogParser {
+	public abstract fun detectFromTag (Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun detectVersion (Ljava/io/File;)Ljava/lang/String;
+	public abstract fun parse (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class contracts/pipeline/ReleaseNotesConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)Lcontracts/pipeline/ReleaseNotesConfig;
+	public static synthetic fun copy$default (Lcontracts/pipeline/ReleaseNotesConfig;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lcontracts/pipeline/ReleaseNotesConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategories ()Ljava/util/Map;
+	public final fun getFromTag ()Ljava/lang/String;
+	public final fun getIncludeDownloads ()Z
+	public final fun getOutputDir ()Ljava/lang/String;
+	public final fun getRendererType ()Ljava/lang/String;
+	public final fun getToTag ()Ljava/lang/String;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/pipeline/ReleaseNotesGenerator {
+	public abstract fun generate (Lcontracts/pipeline/ReleaseNotesConfig;)Ljava/io/File;
+	public abstract fun getParser ()Lcontracts/pipeline/GitLogParser;
+	public abstract fun getRenderer ()Lcontracts/pipeline/ReleaseNotesRenderer;
+}
+
+public abstract interface class contracts/pipeline/ReleaseNotesRenderer {
+	public abstract fun getFormat ()Ljava/lang/String;
+	public abstract fun render (Ljava/util/List;Lcontracts/pipeline/ReleaseNotesConfig;)Ljava/lang/String;
+	public abstract fun renderToFile (Ljava/util/List;Lcontracts/pipeline/ReleaseNotesConfig;Ljava/io/File;)Ljava/io/File;
+}
+

@@ -1,6 +1,6 @@
 package contracts.runtime
 
-data class ByokLlmConfig(
+public data class ByokLlmConfig(
     val provider: LlmProviderKind,
     val model: String,
     val baseUrl: String? = null,

@@ -1,11 +1,11 @@
 package contracts.i18n
 
-data class I18nConfig(
-    val activeLanguage: String = "fr",
-    val supportedLanguages: List<String> = listOf("fr"),
-    val fallbackLanguage: String = "en",
+public data class I18nConfig(
+    public val activeLanguage: String = "fr",
+    public val supportedLanguages: List<String> = listOf("fr"),
+    public val fallbackLanguage: String = "en",
 ) {
-    fun validate(): I18nValidationResult {
+    public fun validate(): I18nValidationResult {
         if (activeLanguage !in supportedLanguages) {
             return I18nValidationResult.Invalid(
                 "Active language '$activeLanguage' is not in supported languages: $supportedLanguages",
@@ -20,10 +20,10 @@ data class I18nConfig(
     }
 }
 
-sealed class I18nValidationResult {
-    data object Valid : I18nValidationResult()
+public sealed class I18nValidationResult {
+    public data object Valid : I18nValidationResult()
 
-    data class Invalid(
-        val message: String,
+    public data class Invalid(
+        public val message: String,
     ) : I18nValidationResult()
 }

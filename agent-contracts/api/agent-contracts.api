@@ -1,0 +1,406 @@
+public final class contracts/agent/AgentPhase : java/lang/Enum {
+	public static final field BUILD_CONTEXT Lcontracts/agent/AgentPhase;
+	public static final field CLASSIFY Lcontracts/agent/AgentPhase;
+	public static final field EVALUATE Lcontracts/agent/AgentPhase;
+	public static final field EXECUTE Lcontracts/agent/AgentPhase;
+	public static final field FINALIZE Lcontracts/agent/AgentPhase;
+	public static final field GIVE_UP Lcontracts/agent/AgentPhase;
+	public static final field PLAN Lcontracts/agent/AgentPhase;
+	public static final field REPLAN Lcontracts/agent/AgentPhase;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcontracts/agent/AgentPhase;
+	public static fun values ()[Lcontracts/agent/AgentPhase;
+}
+
+public abstract class contracts/agent/AgentState {
+	public abstract fun getError ()Ljava/lang/String;
+	public abstract fun getIntention ()Ljava/lang/String;
+	public abstract fun getPhase ()Lcontracts/agent/AgentPhase;
+	public final fun isTerminal ()Z
+}
+
+public final class contracts/agent/AgentState$Classified : contracts/agent/AgentState {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Lcontracts/agent/AgentPhase;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;)Lcontracts/agent/AgentState$Classified;
+	public static synthetic fun copy$default (Lcontracts/agent/AgentState$Classified;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/agent/AgentState$Classified;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfnorCorpus ()Ljava/lang/String;
+	public final fun getClassification ()Ljava/lang/String;
+	public final fun getCompositeContext ()Ljava/lang/String;
+	public fun getError ()Ljava/lang/String;
+	public fun getIntention ()Ljava/lang/String;
+	public final fun getModelChoice ()Ljava/lang/String;
+	public fun getPhase ()Lcontracts/agent/AgentPhase;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/agent/AgentState$ContextReady : contracts/agent/AgentState {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lcontracts/agent/AgentPhase;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;)Lcontracts/agent/AgentState$ContextReady;
+	public static synthetic fun copy$default (Lcontracts/agent/AgentState$ContextReady;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/agent/AgentState$ContextReady;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfnorCorpus ()Ljava/lang/String;
+	public final fun getCompositeContext ()Ljava/lang/String;
+	public fun getError ()Ljava/lang/String;
+	public fun getIntention ()Ljava/lang/String;
+	public fun getPhase ()Lcontracts/agent/AgentPhase;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/agent/AgentState$Evaluated : contracts/agent/AgentState {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;DLjava/lang/String;IILcontracts/agent/AgentPhase;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;DLjava/lang/String;IILcontracts/agent/AgentPhase;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()I
+	public final fun component12 ()I
+	public final fun component13 ()Lcontracts/agent/AgentPhase;
+	public final fun component14 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/Map;
+	public final fun component9 ()D
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;DLjava/lang/String;IILcontracts/agent/AgentPhase;Ljava/lang/String;)Lcontracts/agent/AgentState$Evaluated;
+	public static synthetic fun copy$default (Lcontracts/agent/AgentState$Evaluated;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;DLjava/lang/String;IILcontracts/agent/AgentPhase;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/agent/AgentState$Evaluated;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfnorCorpus ()Ljava/lang/String;
+	public final fun getClassification ()Ljava/lang/String;
+	public final fun getCompositeContext ()Ljava/lang/String;
+	public final fun getEpics ()Ljava/util/List;
+	public fun getError ()Ljava/lang/String;
+	public final fun getEvaluationFeedback ()Ljava/lang/String;
+	public final fun getEvaluationScore ()D
+	public final fun getExecutionResults ()Ljava/util/Map;
+	public fun getIntention ()Ljava/lang/String;
+	public final fun getMaxReplans ()I
+	public final fun getModelChoice ()Ljava/lang/String;
+	public fun getPhase ()Lcontracts/agent/AgentPhase;
+	public final fun getPlanJson ()Ljava/lang/String;
+	public final fun getReplanCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/agent/AgentState$Executed : contracts/agent/AgentState {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lcontracts/agent/AgentPhase;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lcontracts/agent/AgentPhase;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/util/Map;
+	public final fun component9 ()Lcontracts/agent/AgentPhase;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lcontracts/agent/AgentPhase;Ljava/lang/String;)Lcontracts/agent/AgentState$Executed;
+	public static synthetic fun copy$default (Lcontracts/agent/AgentState$Executed;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Lcontracts/agent/AgentPhase;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/agent/AgentState$Executed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfnorCorpus ()Ljava/lang/String;
+	public final fun getClassification ()Ljava/lang/String;
+	public final fun getCompositeContext ()Ljava/lang/String;
+	public final fun getEpics ()Ljava/util/List;
+	public fun getError ()Ljava/lang/String;
+	public final fun getExecutionResults ()Ljava/util/Map;
+	public fun getIntention ()Ljava/lang/String;
+	public final fun getModelChoice ()Ljava/lang/String;
+	public fun getPhase ()Lcontracts/agent/AgentPhase;
+	public final fun getPlanJson ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/agent/AgentState$Finalized : contracts/agent/AgentState {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcontracts/agent/AgentPhase;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;)Lcontracts/agent/AgentState$Finalized;
+	public static synthetic fun copy$default (Lcontracts/agent/AgentState$Finalized;Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/agent/AgentState$Finalized;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getError ()Ljava/lang/String;
+	public final fun getFinalOutput ()Ljava/lang/String;
+	public fun getIntention ()Ljava/lang/String;
+	public fun getPhase ()Lcontracts/agent/AgentPhase;
+	public fun hashCode ()I
+	public final fun isSuccessful ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/agent/AgentState$Initial : contracts/agent/AgentState {
+	public fun <init> (Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcontracts/agent/AgentPhase;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;Ljava/lang/String;)Lcontracts/agent/AgentState$Initial;
+	public static synthetic fun copy$default (Lcontracts/agent/AgentState$Initial;Ljava/lang/String;Lcontracts/agent/AgentPhase;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/agent/AgentState$Initial;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getError ()Ljava/lang/String;
+	public fun getIntention ()Ljava/lang/String;
+	public fun getPhase ()Lcontracts/agent/AgentPhase;
+	public final fun getWorkspaceRoot ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/agent/AgentState$Planned : contracts/agent/AgentState {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcontracts/agent/AgentPhase;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcontracts/agent/AgentPhase;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Lcontracts/agent/AgentPhase;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcontracts/agent/AgentPhase;Ljava/lang/String;)Lcontracts/agent/AgentState$Planned;
+	public static synthetic fun copy$default (Lcontracts/agent/AgentState$Planned;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcontracts/agent/AgentPhase;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/agent/AgentState$Planned;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAfnorCorpus ()Ljava/lang/String;
+	public final fun getClassification ()Ljava/lang/String;
+	public final fun getCompositeContext ()Ljava/lang/String;
+	public final fun getEpics ()Ljava/util/List;
+	public fun getError ()Ljava/lang/String;
+	public fun getIntention ()Ljava/lang/String;
+	public final fun getModelChoice ()Ljava/lang/String;
+	public fun getPhase ()Lcontracts/agent/AgentPhase;
+	public final fun getPlanJson ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/agent/AgentTool {
+	public abstract fun execute (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getDescription ()Ljava/lang/String;
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun validate (Ljava/lang/Object;)Lcontracts/agent/ValidationOutcome;
+}
+
+public final class contracts/agent/ChannelScore {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;D)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()D
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;D)Lcontracts/agent/ChannelScore;
+	public static synthetic fun copy$default (Lcontracts/agent/ChannelScore;Ljava/lang/String;Ljava/lang/String;DILjava/lang/Object;)Lcontracts/agent/ChannelScore;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContent ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getScore ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/agent/ContextAssembler {
+	public abstract fun assemble (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class contracts/agent/Epic {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)Lcontracts/agent/Epic;
+	public static synthetic fun copy$default (Lcontracts/agent/Epic;Ljava/lang/String;Ljava/lang/String;ILjava/util/List;ILjava/lang/Object;)Lcontracts/agent/Epic;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPoints ()I
+	public final fun getUserStories ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/agent/GradleTask {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/TaskType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/TaskType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcontracts/agent/TaskType;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()I
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/TaskType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)Lcontracts/agent/GradleTask;
+	public static synthetic fun copy$default (Lcontracts/agent/GradleTask;Ljava/lang/String;Ljava/lang/String;Lcontracts/agent/TaskType;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Lcontracts/agent/GradleTask;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getExpectedOutput ()Ljava/lang/String;
+	public final fun getGradleTask ()Ljava/lang/String;
+	public final fun getMaxRetries ()I
+	public final fun getProject ()Ljava/lang/String;
+	public final fun getTarget ()Ljava/lang/String;
+	public final fun getToolType ()Lcontracts/agent/TaskType;
+	public final fun getVerifyHook ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/agent/GradleTaskTool : contracts/agent/AgentTool {
+	public static final field INSTANCE Lcontracts/agent/GradleTaskTool;
+	public fun execute (Lcontracts/agent/GradleTaskTool$Args;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public synthetic fun execute (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getDescription ()Ljava/lang/String;
+	public fun getName ()Ljava/lang/String;
+	public fun validate (Lcontracts/agent/GradleTaskTool$Args;)Lcontracts/agent/ValidationOutcome;
+	public synthetic fun validate (Ljava/lang/Object;)Lcontracts/agent/ValidationOutcome;
+}
+
+public final class contracts/agent/GradleTaskTool$Args {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;J)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()J
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;J)Lcontracts/agent/GradleTaskTool$Args;
+	public static synthetic fun copy$default (Lcontracts/agent/GradleTaskTool$Args;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;JILjava/lang/Object;)Lcontracts/agent/GradleTaskTool$Args;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArgs ()Ljava/util/List;
+	public final fun getProject ()Ljava/lang/String;
+	public final fun getTask ()Ljava/lang/String;
+	public final fun getTimeoutSeconds ()J
+	public final fun getWorkingDir ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/agent/Plan {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;ILjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;ILjava/lang/String;)Lcontracts/agent/Plan;
+	public static synthetic fun copy$default (Lcontracts/agent/Plan;Ljava/lang/String;Ljava/util/List;ILjava/lang/String;ILjava/lang/Object;)Lcontracts/agent/Plan;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEpics ()Ljava/util/List;
+	public final fun getEstimatedSessions ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getTotalPoints ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/agent/PlanExecutor {
+	public abstract fun evaluate (Lcontracts/agent/AgentState$Executed;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun execute (Lcontracts/agent/AgentState$Planned;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun replan (Lcontracts/agent/AgentState$Evaluated;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class contracts/agent/PlanSerializer {
+	public static final field INSTANCE Lcontracts/agent/PlanSerializer;
+	public final fun deserialize (Ljava/lang/String;)Ljava/util/List;
+	public final fun serialize (Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class contracts/agent/RelevanceBudget {
+	public static final field Companion Lcontracts/agent/RelevanceBudget$Companion;
+	public fun <init> (ILjava/util/List;)V
+	public synthetic fun <init> (ILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun assemble ()Ljava/lang/String;
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ILjava/util/List;)Lcontracts/agent/RelevanceBudget;
+	public static synthetic fun copy$default (Lcontracts/agent/RelevanceBudget;ILjava/util/List;ILjava/lang/Object;)Lcontracts/agent/RelevanceBudget;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChannels ()Ljava/util/List;
+	public final fun getTotalTokens ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun tokenAllocation ()Ljava/util/Map;
+}
+
+public final class contracts/agent/RelevanceBudget$Companion {
+	public final fun compute (Ljava/lang/String;Ljava/util/Map;I[FLjava/util/Map;)Lcontracts/agent/RelevanceBudget;
+	public static synthetic fun compute$default (Lcontracts/agent/RelevanceBudget$Companion;Ljava/lang/String;Ljava/util/Map;I[FLjava/util/Map;ILjava/lang/Object;)Lcontracts/agent/RelevanceBudget;
+}
+
+public final class contracts/agent/TaskType : java/lang/Enum {
+	public static final field EDIT_FILE Lcontracts/agent/TaskType;
+	public static final field EXEC_SHELL Lcontracts/agent/TaskType;
+	public static final field GRADLE Lcontracts/agent/TaskType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcontracts/agent/TaskType;
+	public static fun values ()[Lcontracts/agent/TaskType;
+}
+
+public final class contracts/agent/UserStory {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lcontracts/agent/UserStory;
+	public static synthetic fun copy$default (Lcontracts/agent/UserStory;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcontracts/agent/UserStory;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getTasks ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/agent/ValidationOutcome {
+}
+
+public final class contracts/agent/ValidationOutcome$Invalid : contracts/agent/ValidationOutcome {
+	public fun <init> (Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lcontracts/agent/ValidationOutcome$Invalid;
+	public static synthetic fun copy$default (Lcontracts/agent/ValidationOutcome$Invalid;Ljava/util/List;ILjava/lang/Object;)Lcontracts/agent/ValidationOutcome$Invalid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProblems ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/agent/ValidationOutcome$Valid : contracts/agent/ValidationOutcome {
+	public static final field INSTANCE Lcontracts/agent/ValidationOutcome$Valid;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/agent/ValidationProblem {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcontracts/agent/ValidationProblem;
+	public static synthetic fun copy$default (Lcontracts/agent/ValidationProblem;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/agent/ValidationProblem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

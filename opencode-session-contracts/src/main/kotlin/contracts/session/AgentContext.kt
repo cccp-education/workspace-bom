@@ -1,6 +1,6 @@
 package contracts.session
 
-data class AgentContext(
+public data class AgentContext(
     val eagerRules: String = "",
     val ragChunks: List<String> = emptyList(),
     val graphRelations: String = "",

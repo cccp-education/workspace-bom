@@ -2,7 +2,7 @@ package contracts.session
 
 import java.util.UUID
 
-data class SessionPrompt(
+public data class SessionPrompt(
     val sessionId: UUID = UUID.randomUUID(),
     val prompt: String,
     val context: AgentContext? = null,

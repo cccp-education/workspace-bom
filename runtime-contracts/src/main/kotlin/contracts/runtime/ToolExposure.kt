@@ -11,7 +11,7 @@ package contracts.runtime
 //
 // This data class formalizes the rule as a contract — no logic, pure data.
 // The actual enforcement lives in the runtime implementation (pilot N4).
-data class ToolExposure(
+public data class ToolExposure(
     val publicBoroughsRoot: String,
     val rule: String = "Only foundry/public/* boroughs are invocable by the learner",
 ) {

@@ -1,13 +1,13 @@
 package contracts.runtime
 
-sealed interface MaterialUpdateResult {
-    object UpToDate : MaterialUpdateResult
+public sealed interface MaterialUpdateResult {
+    public object UpToDate : MaterialUpdateResult
 
-    data class Updated(
+    public data class Updated(
         val targetVersion: String,
     ) : MaterialUpdateResult
 
-    data class Error(
+    public data class Error(
         val message: String,
     ) : MaterialUpdateResult
 }

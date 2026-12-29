@@ -1,6 +1,6 @@
 package contracts.runtime
 
-enum class LlmProviderKind {
+public enum class LlmProviderKind {
     OLLAMA_LOCAL,
     OLLAMA_CLOUD,
     GEMINI,

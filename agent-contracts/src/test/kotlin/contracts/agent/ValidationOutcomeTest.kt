@@ -23,7 +23,7 @@ class ValidationOutcomeTest {
 
         val outcome = ValidationOutcome.Invalid(problems)
 
-        assertEquals(problems, (outcome as ValidationOutcome.Invalid).problems)
+        assertEquals(problems, outcome.problems)
     }
 
     @Test

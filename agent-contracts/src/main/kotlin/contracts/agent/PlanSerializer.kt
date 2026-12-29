@@ -1,7 +1,7 @@
 package contracts.agent
 
-object PlanSerializer {
-    fun serialize(epics: List<Epic>): String {
+public object PlanSerializer {
+    public fun serialize(epics: List<Epic>): String {
         val lines = mutableListOf("Plan:")
         if (epics.isEmpty()) return lines.joinToString("\n")
         epics.forEachIndexed { i, epic ->
@@ -20,7 +20,7 @@ object PlanSerializer {
         return lines.joinToString("\n")
     }
 
-    fun deserialize(input: String): List<Epic> {
+    public fun deserialize(input: String): List<Epic> {
         val lines = input.lines().filter { it.isNotBlank() }
         val epics = mutableListOf<Epic>()
         var currentEpic: Epic? = null

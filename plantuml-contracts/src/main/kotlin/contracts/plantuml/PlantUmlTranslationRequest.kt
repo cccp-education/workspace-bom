@@ -11,7 +11,7 @@ package contracts.plantuml
  * @property sourceLanguage ISO 639-1 source language code (e.g. "fr")
  * @property targetLanguage ISO 639-1 target language code (e.g. "en")
  */
-data class PlantUmlTranslationRequest(
+public data class PlantUmlTranslationRequest(
     val block: PlantUmlBlock,
     val sourceLanguage: String,
     val targetLanguage: String,

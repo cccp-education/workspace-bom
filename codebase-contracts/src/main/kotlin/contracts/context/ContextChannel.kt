@@ -4,18 +4,18 @@ package contracts.context
  * Types de canaux de contexte.
  * Correspond aux 5 variants de la sealed class ContextChannel.
  */
-enum class ChannelType { EAGER, RAG, GRAPHIFY, RESOURCE, DOCS }
+public enum class ChannelType { EAGER, RAG, GRAPHIFY, RESOURCE, DOCS }
 
 /**
  * Canal de contexte — sealed class 5 variants.
  * Source unique de vérité N0 pour tous les boroughs N1/N2.
  */
-sealed class ContextChannel(
-    val source: String,
-    val content: String,
+public sealed class ContextChannel(
+    public val source: String,
+    public val content: String,
 ) {
     /** Type du canal dérivé du source */
-    val type: ChannelType get() =
+    public val type: ChannelType get() =
         when (this) {
             is Eager -> ChannelType.EAGER
             is Rag -> ChannelType.RAG
@@ -24,15 +24,15 @@ sealed class ContextChannel(
             is Docs -> ChannelType.DOCS
         }
 
-    abstract val budgetProportion: Double
-    abstract val name: String
-    abstract val description: String
+    public abstract val budgetProportion: Double
+    public abstract val name: String
+    public abstract val description: String
 
-    val contentNonEmpty: Boolean get() = content.isNotBlank()
+    public val contentNonEmpty: Boolean get() = content.isNotBlank()
 
-    fun isNotEmpty(): Boolean = contentNonEmpty
+    public fun isNotEmpty(): Boolean = contentNonEmpty
 
-    fun withContent(newContent: String): ContextChannel =
+    public fun withContent(newContent: String): ContextChannel =
         when (this) {
             is Eager -> Eager(newContent)
             is Rag -> Rag(newContent)
@@ -42,24 +42,24 @@ sealed class ContextChannel(
         }
 
     /** Section header utilisé dans l'assemblage composite */
-    open val sectionHeader: String get() = ""
+    public open val sectionHeader: String get() = ""
 
     /** Contexte chargé immédiatement (fichiers .adoc EAGER) */
-    data class Eager(
+    public data class Eager(
         val contentOnly: String = "",
     ) : ContextChannel("EAGER", contentOnly) {
         override val budgetProportion: Double get() = 0.40
         override val name: String get() = "EAGER/LAZY"
         override val description: String get() = "Gouvernance déterministe (.adoc)"
         override val sectionHeader: String get() = "RÈGLES_EAGER"
-        constructor(
+        public constructor(
             content: String,
             @Suppress("UNUSED_PARAMETER") dummy: Unit = Unit,
         ) : this(content)
     }
 
     /** Contexte extrait du RAG pgvector (similarité sémantique) */
-    data class Rag(
+    public data class Rag(
         val contentOnly: String = "",
     ) : ContextChannel("RAG", contentOnly) {
         override val budgetProportion: Double get() = 0.30
@@ -69,7 +69,7 @@ sealed class ContextChannel(
     }
 
     /** Contexte extrait du graphe de dépendances Graphify */
-    data class Graphify(
+    public data class Graphify(
         val contentOnly: String = "",
     ) : ContextChannel("Graphify", contentOnly) {
         override val budgetProportion: Double get() = 0.20
@@ -79,7 +79,7 @@ sealed class ContextChannel(
     }
 
     /** Contexte chargé à la demande (fichiers LAZY) */
-    data class Resource(
+    public data class Resource(
         val contentOnly: String = "",
     ) : ContextChannel("Resource", contentOnly) {
         override val budgetProportion: Double get() = 0.10
@@ -89,7 +89,7 @@ sealed class ContextChannel(
     }
 
     /** Contexte documentaire — résultats de la recherche vectorielle codex (corpus AFNOR, REAC, manuels) */
-    data class Docs(
+    public data class Docs(
         val contentOnly: String = "",
     ) : ContextChannel("Docs", contentOnly) {
         override val budgetProportion: Double get() = 0.10
@@ -98,8 +98,8 @@ sealed class ContextChannel(
         override val sectionHeader: String get() = "CONTEXTE_DOCS"
     }
 
-    companion object {
-        fun all(): List<ContextChannel> =
+    public companion object {
+        public fun all(): List<ContextChannel> =
             listOf(
                 Eager(),
                 Rag(),
@@ -108,17 +108,17 @@ sealed class ContextChannel(
                 Docs(),
             )
 
-        fun estimateTokens(text: String): Int = (text.length / 3.5).toInt().coerceAtLeast(1)
+        public fun estimateTokens(text: String): Int = (text.length / 3.5).toInt().coerceAtLeast(1)
 
         /** Token budget par défaut utilisé pour les calculs tronqués. */
-        const val DEFAULT_TOKEN_BUDGET: Int = 8000
+        public const val DEFAULT_TOKEN_BUDGET: Int = 8000
     }
 
     /**
      * Tronque ce canal au nombre de tokens maximum spécifié.
      * Ne modifie pas le contenu si déjà en-dessous du budget.
      */
-    fun truncateToTokens(maxTokens: Int): ContextChannel {
+    public fun truncateToTokens(maxTokens: Int): ContextChannel {
         val lines = content.lines()
         val truncated =
             lines
@@ -145,26 +145,26 @@ sealed class ContextChannel(
  * Les valeurs (eager, rag, graphify, docs, resource) sont des fractions (0.0–1.0) qui doivent sommer à 1.0.
  * Les propriétés `*Tokens` calculent le nombre de tokens à partir du budget total.
  */
-data class ChannelBudget(
-    val totalTokenBudget: Int = ContextChannel.DEFAULT_TOKEN_BUDGET,
-    val budgetEager: Double = 0.40,
-    val budgetRag: Double = 0.30,
-    val budgetGraphify: Double = 0.20,
-    val budgetDocs: Double = 0.10,
-    val budgetResource: Double = 0.0,
+public data class ChannelBudget(
+    public val totalTokenBudget: Int = ContextChannel.DEFAULT_TOKEN_BUDGET,
+    public val budgetEager: Double = 0.40,
+    public val budgetRag: Double = 0.30,
+    public val budgetGraphify: Double = 0.20,
+    public val budgetDocs: Double = 0.10,
+    public val budgetResource: Double = 0.0,
 ) {
     init {
         val sum = budgetEager + budgetRag + budgetGraphify + budgetDocs + budgetResource
         require(kotlin.math.abs(sum - 1.0) < 0.001) { "ChannelBudget must sum to 1.0, got $sum" }
     }
 
-    val eagerTokens: Int get() = (totalTokenBudget * budgetEager).toInt()
-    val ragTokens: Int get() = (totalTokenBudget * budgetRag).toInt()
-    val graphifyTokens: Int get() = (totalTokenBudget * budgetGraphify).toInt()
-    val docsTokens: Int get() = (totalTokenBudget * budgetDocs).toInt()
-    val resourceTokens: Int get() = (totalTokenBudget * budgetResource).toInt()
+    public val eagerTokens: Int get() = (totalTokenBudget * budgetEager).toInt()
+    public val ragTokens: Int get() = (totalTokenBudget * budgetRag).toInt()
+    public val graphifyTokens: Int get() = (totalTokenBudget * budgetGraphify).toInt()
+    public val docsTokens: Int get() = (totalTokenBudget * budgetDocs).toInt()
+    public val resourceTokens: Int get() = (totalTokenBudget * budgetResource).toInt()
 
-    fun tokensFor(type: ChannelType): Int =
+    public fun tokensFor(type: ChannelType): Int =
         when (type) {
             ChannelType.EAGER -> eagerTokens
             ChannelType.RAG -> ragTokens
@@ -173,17 +173,17 @@ data class ChannelBudget(
             ChannelType.RESOURCE -> resourceTokens
         }
 
-    fun tokensFor(channel: ContextChannel): Int = tokensFor(channel.type)
+    public fun tokensFor(channel: ContextChannel): Int = tokensFor(channel.type)
 
-    fun applyBudget(channels: List<ContextChannel>): List<ContextChannel> {
+    public fun applyBudget(channels: List<ContextChannel>): List<ContextChannel> {
         val tokenCounts = listOf(eagerTokens, ragTokens, graphifyTokens, docsTokens, resourceTokens)
         return channels.zip(tokenCounts) { channel, maxTokens ->
             channel.truncateToTokens(maxTokens)
         }
     }
 
-    companion object {
-        fun fromConfig(config: CompositeContextConfig): ChannelBudget =
+    public companion object {
+        public fun fromConfig(config: CompositeContextConfig): ChannelBudget =
             ChannelBudget(
                 totalTokenBudget = config.totalTokenBudget,
                 budgetEager = config.budgetEagerLazy,

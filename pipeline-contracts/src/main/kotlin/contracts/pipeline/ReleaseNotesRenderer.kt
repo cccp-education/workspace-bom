@@ -20,15 +20,15 @@ import java.io.File
  * - [renderToFile] : ecrit le contenu rendu dans `outputFile` et le retourne.
  *   Le repertoire parent doit exister (le generator le cree).
  */
-interface ReleaseNotesRenderer {
-    val format: String
+public interface ReleaseNotesRenderer {
+    public val format: String
 
-    fun render(
+    public fun render(
         commits: List<ConventionalCommit>,
         config: ReleaseNotesConfig,
     ): String
 
-    fun renderToFile(
+    public fun renderToFile(
         commits: List<ConventionalCommit>,
         config: ReleaseNotesConfig,
         outputFile: File,

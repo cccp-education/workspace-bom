@@ -1,0 +1,82 @@
+= Cadrage — CNV-21-4 : convention `quality` sur les 10 contrats N0 de workspace-bom
+:session: 465
+:date: 2026-12-29
+:statut: 🟡 CADRÉ — application en session 465
+:depends: CNV-21-4 (convention gelée `education.cccp.build.quality`, conventions 0.0.57), CNV-21-6 (settings plugin `build.workspace` sur les 10 contrats)
+
+== 1. Objet
+
+Appliquer la convention gelée `education.cccp.build.quality` (conventions
+`0.0.57`/`0.0.59`, déjà portée par le classpath du settings plugin
+`education.cccp.build.workspace`) aux **10 sous-builds de contrats N0** de
+`workspace-bom`, selon le patron CNV-21-4 de la session 102 (rollout 21 repos /
+22 builds côté boroughs).
+
+Modules concernés (mêmes 10 que CNV-21-6) :
+
+[cols="2,3", options="header"]
+|===
+| Module | Particularité build
+
+| `agent-contracts` | `cucumberTest` + 2 runners dédiés + `ciShellGatesReport`/`verify*Report`, `gradle.properties` porte `version=0.1.0`
+| `codebase-contracts` | contrat pur
+| `i18n-contracts` | `cucumberTest`, publié en mavenLocal par `ci/run.sh`
+| `llm-pool-contracts` | contrat pur (sans test)
+| `ocr-contracts` | contrat pur
+| `opencode-session-contracts` | `cucumberTest`, publié en mavenLocal par `ci/run.sh`
+| `pipeline-contracts` | `cucumberTest`
+| `plantuml-contracts` | contrat pur
+| `runtime-contracts` | `cucumberTest`, dépend de `i18n-contracts` + `opencode-session-contracts`
+| `catalog-contracts` | contrat pur
+|===
+
+== 2. Effet de la convention `quality`
+
+Déjà en place sur les 10 modules : settings plugin `education.cccp.build.workspace`
+`0.0.57` (catalogue `0.0.269`, `useMavenLocal = true`), ids
+`education.cccp.build.library`/`.publishing`/`.lint` sans version (S-461, commit
+`caab6f7`). La convention `quality` ajoute dès que Kotlin JVM et Java sont
+présents :
+
+. `allWarningsAsErrors = true` sur **toutes** les compilations Kotlin (main + test) ;
+. `-Xexplicit-api=strict` sur `compileKotlin` uniquement (surface publiée `main`) ;
+. `abiValidation()` — tâches `checkKotlinAbi`/`updateKotlinAbi`, fichier `api/<module>.api` ;
+. `dependencyLocking.lockAllConfigurations()` — `gradle.lockfile` + `settings-gradle.lockfile`.
+
+Aucun knob par build : la convention est figée.
+
+== 3. Décisions
+
+. Ajouter uniquement `id("education.cccp.build.quality")` dans le bloc
+  `plugins {}` de chaque `build.gradle.kts` (garder `.library`/`.publishing`/`.lint`,
+  aucune autre modification fonctionnelle).
+. Rendre l'API explicite dans `src/main/kotlin` : visibilités `public` explicites
+  et types de retour/propriétés explicites sur toutes les déclarations publiques,
+  à comportement identique.
+. Corriger les warnings sous `allWarningsAsErrors` en main et test (correctifs
+  réels, `@Suppress` évité sauf cas documenté).
+. Générer `api/<module>.api` via `./gradlew updateKotlinAbi` et le commiter.
+. Générer/rafraîchir `gradle.lockfile` + `settings-gradle.lockfile` via
+  `./gradlew dependencies --write-locks` (fallback `help --write-locks` si
+  nécessaire, à consigner).
+. Gates statiques par module (Local = Build, Tests = CI) :
+   `compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi` (+
+   `validatePlugins` s'il existe — absent pour les librairies pures N0).
+   **Jamais** `test`/`check`/`build`/`functionalTest`/`cucumberTest`.
+. Racine : `./gradlew verifyCiMatrixCoverage --console=plain`.
+. CI manuelle : `gh workflow run test.yml --repo cccp-education/workspace-bom
+  -f scope=all -f note="CNV-21-4 quality adoption on 10 N0 contracts"` (le job
+  `N0 · contracts` exécute `ci/run.sh test`, donc `check`, sur chaque contrat).
+. Aucun bump de version, aucune publication, aucun tag. Le root
+  `build.gradle.kts`, root `settings.gradle.kts`, `sources.lock.yml`,
+  `release/release.lock.yml` et le catalogue ne sont pas modifiés.
+
+== 4. Invariants
+
+* Local = Build, Tests = CI : aucun `test`/`check`/`build`/`functionalTest`/
+  `cucumberTest` en local.
+* Zéro Python, zéro secret, `git add <chemins explicites>` (jamais `-A`).
+* Surface consommateur modifiée : **non** (outillage interne des builds de
+  contrats ; aucune API retirée ou changée, seules les visibilités explicites
+  sont ajoutées).
+* Preuve de validité : CI manuelle `test.yml` (`ci/run.sh test`) verte.

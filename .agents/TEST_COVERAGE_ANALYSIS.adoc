@@ -1,5 +1,10 @@
 = TEST_COVERAGE_ANALYSIS — workspace-bom (MEMPHIS)
 
+== Session 465 (2026-12-29) — CNV-21-4 quality sur les 10 contrats N0
+
+Aucun nouveau test métier. 1 test ajusté sous `allWarningsAsErrors` : `ValidationOutcomeTest` (cast redondant `outcome as ValidationOutcome.Invalid` supprimé, `outcome.problems` direct), comportement et assertions identiques. Les 10 sous-builds de contrats restent couverts par leurs suites existantes exécutées en CI (`N0 · contracts` / `ci/run.sh test`, `./gradlew check`). `checkKotlinAbi` vérifie désormais l’ABI publiée des 10 contrats (`api/*.api`).
+= TEST_COVERAGE_ANALYSIS — workspace-bom (MEMPHIS)
+
 == Session 433 (2026-12-17) — GBL-022 bump explicite
 
 `WorkspaceVersionsTest` — **6 tests** : patch suivant (`v` préservé, non x.y.z

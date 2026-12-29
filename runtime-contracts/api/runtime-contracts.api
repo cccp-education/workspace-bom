@@ -1,0 +1,204 @@
+public final class contracts/runtime/ByokLlmConfig {
+	public fun <init> (Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/IntRange;)V
+	public synthetic fun <init> (Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/IntRange;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcontracts/runtime/LlmProviderKind;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lkotlin/ranges/IntRange;
+	public final fun copy (Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/IntRange;)Lcontracts/runtime/ByokLlmConfig;
+	public static synthetic fun copy$default (Lcontracts/runtime/ByokLlmConfig;Lcontracts/runtime/LlmProviderKind;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/ranges/IntRange;ILjava/lang/Object;)Lcontracts/runtime/ByokLlmConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApiKeyEnvVar ()Ljava/lang/String;
+	public final fun getBaseUrl ()Ljava/lang/String;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getPoolPorts ()Lkotlin/ranges/IntRange;
+	public final fun getProvider ()Lcontracts/runtime/LlmProviderKind;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/runtime/FormationRuntimePort {
+	public abstract fun endSession (Lcontracts/runtime/SessionId;)Lcontracts/runtime/SessionSummary;
+	public abstract fun executeTurn (Lcontracts/runtime/SessionId;Ljava/lang/String;)Lcontracts/runtime/FormationTurn;
+	public abstract fun startSession (Lcontracts/runtime/SessionBootstrap;)Lcontracts/runtime/SessionId;
+}
+
+public final class contracts/runtime/FormationTurn {
+	public fun <init> (Lcontracts/session/SessionPrompt;Lcontracts/session/SessionResponse;Ljava/time/Instant;)V
+	public synthetic fun <init> (Lcontracts/session/SessionPrompt;Lcontracts/session/SessionResponse;Ljava/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcontracts/session/SessionPrompt;
+	public final fun component2 ()Lcontracts/session/SessionResponse;
+	public final fun component3 ()Ljava/time/Instant;
+	public final fun copy (Lcontracts/session/SessionPrompt;Lcontracts/session/SessionResponse;Ljava/time/Instant;)Lcontracts/runtime/FormationTurn;
+	public static synthetic fun copy$default (Lcontracts/runtime/FormationTurn;Lcontracts/session/SessionPrompt;Lcontracts/session/SessionResponse;Ljava/time/Instant;ILjava/lang/Object;)Lcontracts/runtime/FormationTurn;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPrompt ()Lcontracts/session/SessionPrompt;
+	public final fun getResponse ()Lcontracts/session/SessionResponse;
+	public final fun getTimestamp ()Ljava/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/runtime/InteractionProtocol {
+	public abstract fun nextTurn (Lcontracts/runtime/FormationTurn;)Lcontracts/runtime/FormationTurn;
+}
+
+public final class contracts/runtime/LearnerProfile {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;DDLjava/util/List;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;DDLjava/util/List;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()D
+	public final fun component6 ()D
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;DDLjava/util/List;Ljava/lang/String;Ljava/util/Map;)Lcontracts/runtime/LearnerProfile;
+	public static synthetic fun copy$default (Lcontracts/runtime/LearnerProfile;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;DDLjava/util/List;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcontracts/runtime/LearnerProfile;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnnotations ()Ljava/util/Map;
+	public final fun getCompletedModules ()Ljava/util/List;
+	public final fun getComprehensionScore ()D
+	public final fun getCurrentModule ()Ljava/lang/String;
+	public final fun getFormationId ()Ljava/lang/String;
+	public final fun getLastInteractionAt ()Ljava/lang/String;
+	public final fun getLearnerId ()Ljava/lang/String;
+	public final fun getProgressionPct ()D
+	public final fun getWeakPoints ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/runtime/LlmProviderKind : java/lang/Enum {
+	public static final field CUSTOM Lcontracts/runtime/LlmProviderKind;
+	public static final field GEMINI Lcontracts/runtime/LlmProviderKind;
+	public static final field HUGGINGFACE Lcontracts/runtime/LlmProviderKind;
+	public static final field OLLAMA_CLOUD Lcontracts/runtime/LlmProviderKind;
+	public static final field OLLAMA_LOCAL Lcontracts/runtime/LlmProviderKind;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcontracts/runtime/LlmProviderKind;
+	public static fun values ()[Lcontracts/runtime/LlmProviderKind;
+}
+
+public final class contracts/runtime/MaterialUpdateContract {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcontracts/runtime/MaterialUpdateContract;
+	public static synthetic fun copy$default (Lcontracts/runtime/MaterialUpdateContract;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/runtime/MaterialUpdateContract;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentVersion ()Ljava/lang/String;
+	public final fun getLatestVersion ()Ljava/lang/String;
+	public final fun getRemoteUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/runtime/MaterialUpdateResolver {
+	public abstract fun fetchLatest (Ljava/lang/String;)Ljava/lang/String;
+	public abstract fun pull (Ljava/lang/String;Ljava/lang/String;)Lcontracts/runtime/MaterialUpdateResult;
+}
+
+public abstract interface class contracts/runtime/MaterialUpdateResult {
+}
+
+public final class contracts/runtime/MaterialUpdateResult$Error : contracts/runtime/MaterialUpdateResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcontracts/runtime/MaterialUpdateResult$Error;
+	public static synthetic fun copy$default (Lcontracts/runtime/MaterialUpdateResult$Error;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/runtime/MaterialUpdateResult$Error;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/runtime/MaterialUpdateResult$UpToDate : contracts/runtime/MaterialUpdateResult {
+	public static final field INSTANCE Lcontracts/runtime/MaterialUpdateResult$UpToDate;
+}
+
+public final class contracts/runtime/MaterialUpdateResult$Updated : contracts/runtime/MaterialUpdateResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcontracts/runtime/MaterialUpdateResult$Updated;
+	public static synthetic fun copy$default (Lcontracts/runtime/MaterialUpdateResult$Updated;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/runtime/MaterialUpdateResult$Updated;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTargetVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/runtime/SessionBootstrap {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/runtime/ByokLlmConfig;Ljava/lang/String;Lcontracts/i18n/SupportedLanguage;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/runtime/ByokLlmConfig;Ljava/lang/String;Lcontracts/i18n/SupportedLanguage;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcontracts/runtime/ByokLlmConfig;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lcontracts/i18n/SupportedLanguage;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcontracts/runtime/ByokLlmConfig;Ljava/lang/String;Lcontracts/i18n/SupportedLanguage;)Lcontracts/runtime/SessionBootstrap;
+	public static synthetic fun copy$default (Lcontracts/runtime/SessionBootstrap;Ljava/lang/String;Ljava/lang/String;Lcontracts/runtime/ByokLlmConfig;Ljava/lang/String;Lcontracts/i18n/SupportedLanguage;ILjava/lang/Object;)Lcontracts/runtime/SessionBootstrap;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getByokLlmConfig ()Lcontracts/runtime/ByokLlmConfig;
+	public final fun getFormationId ()Ljava/lang/String;
+	public final fun getLearnerId ()Ljava/lang/String;
+	public final fun getLocale ()Lcontracts/i18n/SupportedLanguage;
+	public final fun getWorkspaceRoot ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/runtime/SessionId {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcontracts/runtime/SessionId;
+	public static synthetic fun copy$default (Lcontracts/runtime/SessionId;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/runtime/SessionId;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/runtime/SessionMemoryContract {
+	public abstract fun load (Ljava/lang/String;Ljava/lang/String;)Lcontracts/runtime/LearnerProfile;
+	public abstract fun save (Lcontracts/runtime/LearnerProfile;)V
+}
+
+public final class contracts/runtime/SessionSummary {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILcontracts/runtime/LearnerProfile;Ljava/time/Instant;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Lcontracts/runtime/LearnerProfile;
+	public final fun component5 ()Ljava/time/Instant;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ILcontracts/runtime/LearnerProfile;Ljava/time/Instant;)Lcontracts/runtime/SessionSummary;
+	public static synthetic fun copy$default (Lcontracts/runtime/SessionSummary;Ljava/lang/String;Ljava/lang/String;ILcontracts/runtime/LearnerProfile;Ljava/time/Instant;ILjava/lang/Object;)Lcontracts/runtime/SessionSummary;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEndedAt ()Ljava/time/Instant;
+	public final fun getFinalProfile ()Lcontracts/runtime/LearnerProfile;
+	public final fun getFormationId ()Ljava/lang/String;
+	public final fun getLearnerId ()Ljava/lang/String;
+	public final fun getTotalTurns ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/runtime/ToolExposure {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcontracts/runtime/ToolExposure;
+	public static synthetic fun copy$default (Lcontracts/runtime/ToolExposure;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/runtime/ToolExposure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPublicBoroughsRoot ()Ljava/lang/String;
+	public final fun getRule ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

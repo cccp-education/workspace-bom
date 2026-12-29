@@ -14,12 +14,12 @@ package contracts.plantuml
  *
  * @see PlantUmlSyntaxValidator
  */
-sealed class SyntaxValidationResult {
+public sealed class SyntaxValidationResult {
     /**
      * Indicates valid PlantUML syntax with no errors.
      * The diagram can be safely rendered to PNG/SVG.
      */
-    data object Valid : SyntaxValidationResult()
+    public data object Valid : SyntaxValidationResult()
 
     /**
      * Indicates invalid PlantUML syntax with error details.
@@ -27,7 +27,7 @@ sealed class SyntaxValidationResult {
      * @property errorMessage human-readable description of the syntax error
      * @property stackTrace full stack trace for debugging
      */
-    data class Invalid(
+    public data class Invalid(
         val errorMessage: String,
         val stackTrace: String,
     ) : SyntaxValidationResult()

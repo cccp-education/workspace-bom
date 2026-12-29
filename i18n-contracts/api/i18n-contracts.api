@@ -1,0 +1,220 @@
+public final class contracts/i18n/I18nConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)Lcontracts/i18n/I18nConfig;
+	public static synthetic fun copy$default (Lcontracts/i18n/I18nConfig;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/i18n/I18nConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActiveLanguage ()Ljava/lang/String;
+	public final fun getFallbackLanguage ()Ljava/lang/String;
+	public final fun getSupportedLanguages ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun validate ()Lcontracts/i18n/I18nValidationResult;
+}
+
+public abstract class contracts/i18n/I18nValidationResult {
+}
+
+public final class contracts/i18n/I18nValidationResult$Invalid : contracts/i18n/I18nValidationResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcontracts/i18n/I18nValidationResult$Invalid;
+	public static synthetic fun copy$default (Lcontracts/i18n/I18nValidationResult$Invalid;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/i18n/I18nValidationResult$Invalid;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/i18n/I18nValidationResult$Valid : contracts/i18n/I18nValidationResult {
+	public static final field INSTANCE Lcontracts/i18n/I18nValidationResult$Valid;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/i18n/LanguageCatalog {
+	public static final field INSTANCE Lcontracts/i18n/LanguageCatalog;
+	public final fun findByCode (Ljava/lang/String;)Lcontracts/i18n/SupportedLanguage;
+	public final fun getALL ()Ljava/util/List;
+	public final fun supportedCodes ()Ljava/util/Set;
+}
+
+public abstract interface class contracts/i18n/LocaleResolver {
+	public abstract fun resolve (Lcontracts/i18n/I18nConfig;)Ljava/util/Locale;
+	public abstract fun resolveWithFallback (Lcontracts/i18n/I18nConfig;)Ljava/util/Locale;
+}
+
+public abstract interface class contracts/i18n/MessageBundle {
+	public abstract fun get (Ljava/lang/String;Ljava/util/Locale;)Ljava/lang/String;
+	public abstract fun keys ()Ljava/util/Set;
+	public abstract fun locale ()Ljava/util/Locale;
+}
+
+public final class contracts/i18n/OllamaConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/lang/String;IIJ)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;IIJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun baseUrls ()Ljava/util/List;
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()J
+	public final fun copy (Ljava/util/List;Ljava/lang/String;IIJ)Lcontracts/i18n/OllamaConfig;
+	public static synthetic fun copy$default (Lcontracts/i18n/OllamaConfig;Ljava/util/List;Ljava/lang/String;IIJILjava/lang/Object;)Lcontracts/i18n/OllamaConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDeviceKeys ()Ljava/util/List;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getPortEnd ()I
+	public final fun getPortRange ()Lkotlin/ranges/IntRange;
+	public final fun getPortStart ()I
+	public final fun getTimeoutSeconds ()J
+	public fun hashCode ()I
+	public final fun isConfigured ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/i18n/OllamaDeviceKey {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcontracts/i18n/OllamaDeviceKey;
+	public static synthetic fun copy$default (Lcontracts/i18n/OllamaDeviceKey;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/i18n/OllamaDeviceKey;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKeyName ()Ljava/lang/String;
+	public final fun getPrivateKey ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/i18n/PreserveCatalog {
+	public static final field DEFAULT_PREFIX Ljava/lang/String;
+	public static final field INSTANCE Lcontracts/i18n/PreserveCatalog;
+	public static final field SUFFIX Ljava/lang/String;
+	public final fun isFullyPreserved (Ljava/lang/String;)Z
+	public final fun mask (Ljava/lang/String;Ljava/lang/String;)Lcontracts/i18n/PreservedText;
+	public static synthetic fun mask$default (Lcontracts/i18n/PreserveCatalog;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/i18n/PreservedText;
+	public final fun restore (Lcontracts/i18n/PreservedText;)Ljava/lang/String;
+}
+
+public final class contracts/i18n/PreserveRule : java/lang/Enum {
+	public static final field ANCHOR Lcontracts/i18n/PreserveRule;
+	public static final field ASIDOC_MACRO Lcontracts/i18n/PreserveRule;
+	public static final field ATTRIBUTE_REFERENCE Lcontracts/i18n/PreserveRule;
+	public static final field BLOCK_ATTRIBUTE Lcontracts/i18n/PreserveRule;
+	public static final field Companion Lcontracts/i18n/PreserveRule$Companion;
+	public static final field FENCE Lcontracts/i18n/PreserveRule;
+	public static final field INLINE_CODE Lcontracts/i18n/PreserveRule;
+	public static final field URL Lcontracts/i18n/PreserveRule;
+	public final fun findAll (Ljava/lang/String;)Ljava/util/List;
+	public final fun findRanges (Ljava/lang/String;)Ljava/util/List;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getId ()Ljava/lang/String;
+	public final fun matches (Ljava/lang/String;)Z
+	public static fun valueOf (Ljava/lang/String;)Lcontracts/i18n/PreserveRule;
+	public static fun values ()[Lcontracts/i18n/PreserveRule;
+}
+
+public final class contracts/i18n/PreserveRule$Companion {
+	public final fun ids ()Ljava/util/List;
+	public final fun of (Ljava/lang/String;)Lcontracts/i18n/PreserveRule;
+}
+
+public final class contracts/i18n/PreservedFragment {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcontracts/i18n/PreservedFragment;
+	public static synthetic fun copy$default (Lcontracts/i18n/PreservedFragment;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/i18n/PreservedFragment;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOriginal ()Ljava/lang/String;
+	public final fun getPlaceholder ()Ljava/lang/String;
+	public final fun getRuleId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/i18n/PreservedText {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lcontracts/i18n/PreservedText;
+	public static synthetic fun copy$default (Lcontracts/i18n/PreservedText;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lcontracts/i18n/PreservedText;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFragments ()Ljava/util/List;
+	public final fun getMasked ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/i18n/SupportedLanguage {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;)Lcontracts/i18n/SupportedLanguage;
+	public static synthetic fun copy$default (Lcontracts/i18n/SupportedLanguage;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;ILjava/lang/Object;)Lcontracts/i18n/SupportedLanguage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getLocaleTag ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNativeName ()Ljava/lang/String;
+	public final fun getRtl ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/i18n/TranslationRequest {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcontracts/i18n/TranslationRequest;
+	public static synthetic fun copy$default (Lcontracts/i18n/TranslationRequest;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/i18n/TranslationRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSourceLanguage ()Ljava/lang/String;
+	public final fun getSourceText ()Ljava/lang/String;
+	public final fun getTargetLanguage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class contracts/i18n/TranslationResult {
+}
+
+public final class contracts/i18n/TranslationResult$Failure : contracts/i18n/TranslationResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcontracts/i18n/TranslationResult$Failure;
+	public static synthetic fun copy$default (Lcontracts/i18n/TranslationResult$Failure;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/i18n/TranslationResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class contracts/i18n/TranslationResult$Success : contracts/i18n/TranslationResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcontracts/i18n/TranslationResult$Success;
+	public static synthetic fun copy$default (Lcontracts/i18n/TranslationResult$Success;Ljava/lang/String;ILjava/lang/Object;)Lcontracts/i18n/TranslationResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTranslatedText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class contracts/i18n/TranslationService {
+	public abstract fun translate (Lcontracts/i18n/TranslationRequest;)Lcontracts/i18n/TranslationResult;
+}
+

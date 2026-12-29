@@ -14,16 +14,16 @@ package contracts.ocr
  * @property model OCR/LLM model identifier used for extraction
  * @property metadata arbitrary key-value metadata (e.g. page number, document title)
  */
-data class OcrResult(
-    val structuredText: String,
-    val confidence: Double,
-    val language: String,
-    val sourceFormat: String,
-    val generatedAt: String,
-    val model: String,
-    val metadata: Map<String, String> = emptyMap(),
+public data class OcrResult(
+    public val structuredText: String,
+    public val confidence: Double,
+    public val language: String,
+    public val sourceFormat: String,
+    public val generatedAt: String,
+    public val model: String,
+    public val metadata: Map<String, String> = emptyMap(),
 ) {
-    companion object {
+    public companion object {
         /**
          * Creates a minimal [OcrResult] for testing or scaffolding.
          *
@@ -34,7 +34,7 @@ data class OcrResult(
          * @param metadata extra key-value pairs
          * @return a new [OcrResult] with sensible defaults
          */
-        fun of(
+        public fun of(
             text: String,
             confidence: Double,
             language: String,

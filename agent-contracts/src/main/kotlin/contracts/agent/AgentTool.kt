@@ -1,10 +1,10 @@
 package contracts.agent
 
-interface AgentTool<TInput, TOutput> {
-    val name: String
-    val description: String
+public interface AgentTool<TInput, TOutput> {
+    public val name: String
+    public val description: String
 
-    suspend fun execute(input: TInput): TOutput
+    public suspend fun execute(input: TInput): TOutput
 
-    fun validate(input: TInput): ValidationOutcome
+    public fun validate(input: TInput): ValidationOutcome
 }

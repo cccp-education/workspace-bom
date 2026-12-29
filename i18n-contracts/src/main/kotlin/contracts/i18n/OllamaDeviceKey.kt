@@ -1,8 +1,8 @@
 package contracts.i18n
 
-data class OllamaDeviceKey(
-    val keyName: String,
-    val privateKey: String,
+public data class OllamaDeviceKey(
+    public val keyName: String,
+    public val privateKey: String,
 ) {
     init {
         require(keyName.isNotBlank()) { "keyName must not be blank" }

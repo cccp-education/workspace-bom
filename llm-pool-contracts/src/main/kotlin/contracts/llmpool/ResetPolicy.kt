@@ -3,7 +3,7 @@ package contracts.llmpool
 /**
  * Politique de réinitialisation de quota.
  */
-enum class ResetPolicy {
+public enum class ResetPolicy {
     DAILY,
     WEEKLY,
     MONTHLY,

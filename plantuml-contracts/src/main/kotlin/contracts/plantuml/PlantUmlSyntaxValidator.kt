@@ -12,6 +12,6 @@ package contracts.plantuml
  * other consumer depend on THIS contract, never on the plugin (D2 — ends the
  * N2→N2 coupling).
  */
-fun interface PlantUmlSyntaxValidator {
-    fun validate(plantumlCode: String): SyntaxValidationResult
+public fun interface PlantUmlSyntaxValidator {
+    public fun validate(plantumlCode: String): SyntaxValidationResult
 }

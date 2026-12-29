@@ -1,5 +1,15 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 465 — 2026-12-29 — CNV-21-4 : convention `quality` sur les 10 contrats N0
+
+=== Fait
+* `education.cccp.build.quality` sur les 10 contrats (`agent-contracts`, `codebase-contracts`, `i18n-contracts`, `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`, `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`, `catalog-contracts`) : explicit API strict (61 fichiers main, ≈ 284 `public`), `allWarningsAsErrors` (1 warning test corrigé), `api/*.api` (10) + locks (20).
+* Gates locales 10/10 VERTS + racine `verifyCiMatrixCoverage` VERT ; aucun bump/publication/tag ; surface consommateur non modifiée.
+
+=== Prochaine session
+* CI manuelle `test.yml` (`scope=all`) à consigner ; suite backlog (GBL-030 remédiation CVE, etc.).
+= Archive des tâches complétées — Décembre 2026
+
 == Session 456 — 2026-12-28 — Train `0.0.265` (release `codebase-plugin 0.0.20`)
 
 === Fait
