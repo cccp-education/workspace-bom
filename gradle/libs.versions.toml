@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.268"
+workspace-bom = "0.0.269"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.5.0"
@@ -55,6 +55,7 @@ slider-plugin = "0.0.29"
 plantuml-plugin = "0.0.24"
 readme-plugin = "0.0.2"
 hyperframes-plugin = "0.0.26"
+image-plugin = "0.0.2"
 graphify-plugin = "0.0.5"
 dashboard-plugin = "0.0.9"
 api-key-pool-plugin = "0.0.2"
@@ -132,6 +133,7 @@ document = { id = "education.cccp.document", version.ref = "document-plugin" }
 codex = { id = "education.cccp.codex", version.ref = "codex-plugin" }
 plantuml = { id = "education.cccp.plantuml", version.ref = "plantuml-plugin" }
 hyperframes = { id = "education.cccp.hyperframes", version.ref = "hyperframes-plugin" }
+image = { id = "education.cccp.image", version.ref = "image-plugin" }
 youtube-auth = { id = "education.cccp.video.auth", version.ref = "youtube-auth-plugin" }
 planner = { id = "education.cccp.planner", version.ref = "planner-plugin" }
 readme = { id = "education.cccp.readme", version.ref = "readme-plugin" }
@@ -309,6 +311,7 @@ slider-plugin = { module = "com.github.cccp-education.slider-gradle:slider-plugi
 plantuml-plugin = { module = "com.github.cccp-education.plantuml-gradle:plantuml-plugin", version.ref = "plantuml-plugin" }
 readme-plugin = { module = "com.github.cccp-education.readme-gradle:readme-plugin", version.ref = "readme-plugin" }
 hyperframes-plugin = { module = "com.github.cccp-education.hyperframes-gradle:hyperframes-plugin", version.ref = "hyperframes-plugin" }
+image-plugin = { module = "com.github.cccp-education.image-gradle:image-plugin", version.ref = "image-plugin" }
 graphify-plugin = { module = "com.github.cccp-education.graphify-gradle:graphify-plugin", version.ref = "graphify-plugin" }
 dashboard-plugin = { module = "com.github.cccp-education.dashboard-gradle:dashboard-plugin", version.ref = "dashboard-plugin" }
 api-key-pool-plugin = { module = "com.github.cccp-education:api-key-pool-gradle", version.ref = "api-key-pool-plugin" }

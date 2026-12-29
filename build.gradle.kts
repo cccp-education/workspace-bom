@@ -137,6 +137,7 @@ dependencies {
         api(bom.plantuml.plugin)
         api(bom.readme.plugin)
         api(bom.hyperframes.plugin)
+        api(bom.image.plugin)
         api(bom.graphify.plugin)
         api(bom.api.key.pool.plugin)
         api(bom.codebase.plugin)

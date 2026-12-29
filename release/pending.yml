@@ -1,11 +1,8 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "conventions 0.0.57 — CNV-21-4 workspace settings plugin + quality convention"
+reason: "image-plugin 0.0.2 catalog entry"
 artifacts:
-  conventions-plugin:
-    from: 0.0.56
-    to: 0.0.57
   workspace-bom:
-    from: 0.0.267
-    to: 0.0.268
+    from: 0.0.268
+    to: 0.0.269

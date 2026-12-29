@@ -115,6 +115,13 @@ artifacts:
     repo: https://github.com/cccp-education/workspace-bom
     subdir: i18n-contracts
     mode: auto
+  image-plugin:
+    group: education.cccp
+    name: image-plugin
+    layer: N2
+    repo: https://github.com/cccp-education/image-gradle
+    subdir: image-plugin
+    mode: auto
   llm-pool-contracts:
     group: education.cccp
     name: llm-pool-contracts

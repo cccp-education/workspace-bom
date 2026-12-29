@@ -4,57 +4,59 @@ version: 1
 # A ref is a 40-hex commit SHA or an annotated tag vX.Y.Z. A branch name is refused.
 artifacts:
   agent-contracts:
-    ref: 1cd242c8eb35dc740fab73913724b288f4ed771b
+    ref: 59b47afce2b9f5f67798d021675287d8b91b6885
   api-key-pool-plugin:
     ref: 9d49094b890f4efb84246eeea269222a6028e14c
   asciidoc-kernel:
     ref: 425d08a953d45a02b38e0f7164238212fb7d6dbc
   bakery-plugin:
-    ref: 300080d346252542661aeb1107084ff9b29c86fd
+    ref: a41a409b9d18a04d4ad782c29a3aa3f1cab7de72
   capsule-plugin:
     ref: 1732a8330d63a5ba971fd2aaa40e39848cc3f9f0
   catalog-contracts:
-    ref: 1cd242c8eb35dc740fab73913724b288f4ed771b
+    ref: 59b47afce2b9f5f67798d021675287d8b91b6885
   codebase-contracts:
-    ref: 1cd242c8eb35dc740fab73913724b288f4ed771b
+    ref: 59b47afce2b9f5f67798d021675287d8b91b6885
   codebase-plugin:
-    ref: e49408a628fa009a27c59d2b3a3baf913a6b37ab
+    ref: 94fadc1e38b8a80d97cbea0063dff987c2c87e9f
   codex-plugin:
     ref: 0decda3acc445df67f99d1addafe54fe38be76b5
   container-provision-plugin:
     ref: d5fd29cb675005007761d75525329238665dbb8a
   conventions-plugin:
-    ref: 834b5714eba50d51afdb6079e2559f20250fccca
+    ref: 2fdd898f88f88c3983089c534c2c40181a755283
   dashboard-plugin:
     ref: a6e8609779400861a9c28ae9a3e737ec6fc00a83
   document-plugin:
-    ref: a367861816a0c942c6c772d943a4a5411e5290d9
+    ref: 222c399e157bbcd3c203ac30bb338d4486d90403
   graphify-plugin:
     ref: c985be5a165573489dbc3116a24cd4dbdf8ea923
   hyperframes-plugin:
     ref: ed56283b0d0c1b4e712314ac0750101b5bde72c9
   i18n-contracts:
-    ref: 1cd242c8eb35dc740fab73913724b288f4ed771b
+    ref: 59b47afce2b9f5f67798d021675287d8b91b6885
+  image-plugin:
+    ref: d9a7e83ebece1a2c3a9e1e4c88caac01b722cfdf
   llm-pool-contracts:
-    ref: 1cd242c8eb35dc740fab73913724b288f4ed771b
+    ref: 59b47afce2b9f5f67798d021675287d8b91b6885
   ocr-contracts:
-    ref: 1cd242c8eb35dc740fab73913724b288f4ed771b
+    ref: 59b47afce2b9f5f67798d021675287d8b91b6885
   opencode-session-contracts:
-    ref: 1cd242c8eb35dc740fab73913724b288f4ed771b
+    ref: 59b47afce2b9f5f67798d021675287d8b91b6885
   pipeline-contracts:
-    ref: 1cd242c8eb35dc740fab73913724b288f4ed771b
+    ref: 59b47afce2b9f5f67798d021675287d8b91b6885
   planner-plugin:
-    ref: a80b41124dbc5d83581044df8ed585666df08332
+    ref: c3d4b82059dde6ebf4a0b2829f60db03d6d81a17
   plantuml-contracts:
-    ref: 1cd242c8eb35dc740fab73913724b288f4ed771b
+    ref: 59b47afce2b9f5f67798d021675287d8b91b6885
   plantuml-plugin:
-    ref: 3a0a24751a9cf91c1cd838fae91df7dac1d6fc39
+    ref: 91a820d5c8ec04c3b2876748d7a25e1079622c3c
   readme-plugin:
-    ref: 23c1c58519ede2abcf987a2899ba8e1c9ba532f3
+    ref: c527d8d57a0faf671a42b9af625341b8249c0a22
   runtime-contracts:
-    ref: 1cd242c8eb35dc740fab73913724b288f4ed771b
+    ref: 59b47afce2b9f5f67798d021675287d8b91b6885
   slider-plugin:
-    ref: 676909fad55ccfa196c83b263c62a5f8f1ce4ad9
+    ref: 272ab6d5ff669e2219a17049a4570a9afd04810f
   video-kernel:
     ref: b953deb51f691ae5353bf18aa5823a47dc002e3f
   youtube-auth-plugin:
