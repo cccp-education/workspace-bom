@@ -1,8 +1,8 @@
 version: 1
-# GBL-017 D11 — release train '0.0.272'. One entry per artefact, in
+# GBL-017 D11 — release train '0.0.273'. One entry per artefact, in
 # publication order (N0 first). A train is green only when every tag is
 # pushed and every artefact answers 200 (verifyTrainLockMatchesTags).
-train: 0.0.272
+train: 0.0.273
 artifacts:
   agent-contracts:
     layer: N0
