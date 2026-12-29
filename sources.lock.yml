@@ -4,21 +4,21 @@ version: 1
 # A ref is a 40-hex commit SHA or an annotated tag vX.Y.Z. A branch name is refused.
 artifacts:
   agent-contracts:
-    ref: 1e180acaa8f3d83c2526bca0ca76e906f65a8ee8
+    ref: a13b814ba07c4d6eda6e51bb54b86a20f3310ad9
   api-key-pool-plugin:
     ref: 9d49094b890f4efb84246eeea269222a6028e14c
   asciidoc-kernel:
     ref: 425d08a953d45a02b38e0f7164238212fb7d6dbc
   bakery-plugin:
-    ref: 760161dd1ccf414cc1c60a4a075f07a0ea888fe3
+    ref: f2feb90eeaa3a42ec1634827168a5528116672fe
   capsule-plugin:
     ref: 1732a8330d63a5ba971fd2aaa40e39848cc3f9f0
   catalog-contracts:
-    ref: 1e180acaa8f3d83c2526bca0ca76e906f65a8ee8
+    ref: a13b814ba07c4d6eda6e51bb54b86a20f3310ad9
   codebase-contracts:
-    ref: 1e180acaa8f3d83c2526bca0ca76e906f65a8ee8
+    ref: a13b814ba07c4d6eda6e51bb54b86a20f3310ad9
   codebase-plugin:
-    ref: 657f1f31bbb0177f70d48fcc72e0a6eb52495920
+    ref: 7940616f2fd4a245426b620023fc469f7efcf2b9
   codex-plugin:
     ref: 0decda3acc445df67f99d1addafe54fe38be76b5
   container-provision-plugin:
@@ -28,31 +28,31 @@ artifacts:
   dashboard-plugin:
     ref: a6e8609779400861a9c28ae9a3e737ec6fc00a83
   document-plugin:
-    ref: 82bcc41e60dcb929e05da361640c9f5000dbcd45
+    ref: 5438b2e4439727eee7994e05f8ac3237779a158b
   graphify-plugin:
     ref: c985be5a165573489dbc3116a24cd4dbdf8ea923
   hyperframes-plugin:
     ref: ed56283b0d0c1b4e712314ac0750101b5bde72c9
   i18n-contracts:
-    ref: 1e180acaa8f3d83c2526bca0ca76e906f65a8ee8
+    ref: a13b814ba07c4d6eda6e51bb54b86a20f3310ad9
   llm-pool-contracts:
-    ref: 1e180acaa8f3d83c2526bca0ca76e906f65a8ee8
+    ref: a13b814ba07c4d6eda6e51bb54b86a20f3310ad9
   ocr-contracts:
-    ref: 1e180acaa8f3d83c2526bca0ca76e906f65a8ee8
+    ref: a13b814ba07c4d6eda6e51bb54b86a20f3310ad9
   opencode-session-contracts:
-    ref: 1e180acaa8f3d83c2526bca0ca76e906f65a8ee8
+    ref: a13b814ba07c4d6eda6e51bb54b86a20f3310ad9
   pipeline-contracts:
-    ref: 1e180acaa8f3d83c2526bca0ca76e906f65a8ee8
+    ref: a13b814ba07c4d6eda6e51bb54b86a20f3310ad9
   planner-plugin:
     ref: 5de0dafc7a432f827a619dcbecdd401cfee34ad8
   plantuml-contracts:
-    ref: 1e180acaa8f3d83c2526bca0ca76e906f65a8ee8
+    ref: a13b814ba07c4d6eda6e51bb54b86a20f3310ad9
   plantuml-plugin:
     ref: 40e7e0b045a1106a552dbcec5a590fbccf75851f
   readme-plugin:
     ref: df1f4ac296153c8b0149ab22c7ab91931b5649fa
   runtime-contracts:
-    ref: 1e180acaa8f3d83c2526bca0ca76e906f65a8ee8
+    ref: a13b814ba07c4d6eda6e51bb54b86a20f3310ad9
   slider-plugin:
     ref: 99a11f3a32963cb0193b7a49946d2fb85d1374e1
   video-kernel:
