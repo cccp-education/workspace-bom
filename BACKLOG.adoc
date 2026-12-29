@@ -1983,6 +1983,6 @@ convention `quality`.
   racine `verifyCiMatrixCoverage`. Aucun bump/publication/tag ; surface
   consommateur non modifiée.
 | 3
-| ✅ TERMINÉ (S-465)
+| ✅ TERMINÉ (S-465, CI `52548552451` verte)
 
 |===

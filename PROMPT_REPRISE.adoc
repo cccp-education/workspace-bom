@@ -5,7 +5,7 @@
 * `education.cccp.build.quality` appliquée aux 10 sous-builds de contrats (`agent-contracts`, `codebase-contracts`, `i18n-contracts`, `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`, `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`, `catalog-contracts`) : `id("education.cccp.build.quality")` dans chaque `build.gradle.kts`.
 * Explicit API strict : 61 fichiers `src/main/kotlin` (≈ 284 déclarations `public` ajoutées, comportement identique) ; 1 warning test corrigé (`ValidationOutcomeTest`, cast redondant).
 * `api/*.api` générés (`updateKotlinAbi`, 10 fichiers / 1 429 lignes) + `gradle.lockfile` + `settings-gradle.lockfile` (20 lockfiles) via `dependencies --write-locks`.
-* Gates locales 10/10 VERTS (`compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi`) + racine `verifyCiMatrixCoverage` VERT ; zéro bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/465-cnv-21-4-quality-contracts.adoc`.
+* Gates locales 10/10 VERTS (`compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi`) + racine `verifyCiMatrixCoverage` VERT ; CI `test.yml` run `52548552451` **verte** (22/22, `N0 · contracts` inclus ; run initial `52546143591` rouge, locks corrigés par plateforme JUnit explicite `15ce42f`) ; zéro bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/465-cnv-21-4-quality-contracts.adoc`.
 
 
 == Session 464 — GBL-030 triage CVE terminé (2026-12-29)

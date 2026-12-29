@@ -112,6 +112,13 @@ implicite restant).
 ajoutées, 0 changement de comportement. 1 warning corrigé (test
 `ValidationOutcomeTest`, cast redondant supprimé).
 
+*Lock determinism* (commit `15ce42f`) : les 5 librairies pures
+(`codebase-contracts`, `llm-pool-contracts`, `ocr-contracts`,
+`plantuml-contracts`, `catalog-contracts`) déclarent explicitement
+`testImplementation(platform("org.junit:junit-bom:5.12.2"))` (dépendance de
+test uniquement) ; les lockfiles sont ainsi valides que `mavenLocal` expose des
+POM seuls ou Central les métadonnées Gradle `.module`.
+
 == Détail des gates (Local = Build, Tests = CI)
 
 Pour chaque module :
@@ -137,9 +144,24 @@ Pour chaque module :
 == CI
 
 * `gh workflow run test.yml --repo cccp-education/workspace-bom -f scope=all
-  -f note="CNV-21-4 quality adoption on 10 N0 contracts"` → run à compléter
-  (le job `N0 · contracts` exécute `ci/run.sh test`, donc `check` — incluant
-  `checkKotlinAbi`, locks, tests — sur les 10 contrats).
+  -f note="CNV-21-4 quality adoption on 10 N0 contracts"` → premier run
+  **`52546143591`** **rouge** : le job `N0 · contracts` échouait sur
+  `Resolved 'org.junit:junit-bom:5.12.2' which is not part of the dependency
+  lock state` (5 librairies pures : `codebase-contracts`, `llm-pool-contracts`,
+  `ocr-contracts`, `plantuml-contracts`, `catalog-contracts`). Cause : lockfiles
+  générés avec le `mavenLocal` local (`~/.m2`, métadonnées POM seules) alors que
+  la CI résout `junit-jupiter:5.12.2` depuis Central (métadonnées Gradle `.module`
+  qui déclarent la plateforme `junit-bom:5.12.2`).
+* Correctif (commit `15ce42f`) : plateforme JUnit explicite
+  `testImplementation(platform("org.junit:junit-bom:5.12.2"))` ajoutée aux 5
+  librairies pures (dépendance de test uniquement, surface publiée inchangée) +
+  lockfiles régénérés (métatada Central) → résolution identique Maven Local /
+  Central ; gates locales 10/10 de nouveau VERTS.
+* Second run **`52548552451`** (commit `15ce42f`, `scope=all`) : **verte**,
+  **22/22 jobs**, dont `N0 · contracts (11 builds, 5 concurrent)`
+  (`ci/run.sh test` : `check` — `checkKotlinAbi`, locks, tests — sur les 10
+  contrats). Les findings detekt éventuels restent non bloquants
+  (`failOnSeverity=Never` dans la convention lint).
 
 == Décision / surface
 

@@ -4,7 +4,7 @@
 
 === Fait
 * `education.cccp.build.quality` sur les 10 contrats (`agent-contracts`, `codebase-contracts`, `i18n-contracts`, `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`, `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`, `catalog-contracts`) : explicit API strict (61 fichiers main, ≈ 284 `public`), `allWarningsAsErrors` (1 warning test corrigé), `api/*.api` (10) + locks (20).
-* Gates locales 10/10 VERTS + racine `verifyCiMatrixCoverage` VERT ; aucun bump/publication/tag ; surface consommateur non modifiée.
+* Gates locales 10/10 VERTS + racine `verifyCiMatrixCoverage` VERT ; CI `test.yml` run `52548552451` **verte** (22/22, `N0 · contracts` inclus ; run initial `52546143591` rouge, locks corrigés `15ce42f`) ; aucun bump/publication/tag ; surface consommateur non modifiée.
 
 === Prochaine session
 * CI manuelle `test.yml` (`scope=all`) à consigner ; suite backlog (GBL-030 remédiation CVE, etc.).
