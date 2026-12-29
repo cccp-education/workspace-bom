@@ -1,0 +1,116 @@
+= Session 467 — GBL-030 : BOM 0.0.273 (deps corrigées) + bumps consommateurs + plan de batch release
+:session: 467
+:date: 2026-12-29
+:borough: MEMPHIS — workspace-bom (N0)
+:type: sécurité / bump / train
+
+== Livré
+
+* Bump des dépendances de la plateforme `workspace-bom` :
+  * `jackson` `2.21.2` → **`2.22.4`** (ligne 2.21.10 aussi saine, mais la résolution
+    consommateur tirait 2.22.1 via transitifs — 5 advisories résiduels corrigés
+    en 2.22.2/2.22.3 ; 2.22.4 = dernière 2.22.x).
+  * `commons-io` `2.13.0` → **`2.22.0`** (CVE-2024-47554 / GHSA-78wr-2p64-hpwj).
+  * `tika` `3.1.0` → **`3.4.0`** (CVE-2025-66516 / GHSA-f58c-gq56-vjjf).
+* `workspaceBump` (`workspace-bom 0.0.272 → 0.0.273`, commit `6ecafb8`) ;
+  `release/pending.yml` déclare le bump ; projection Central régénérée
+  (`gradle/central/libs.versions.toml`).
+* Publication Central : bundle nmcp `e33e4e87-4d69-48f7-a7cd-3b9f02269844`
+  (AUTOMATIC) ; propagation repo1 **200** vérifiée
+  (POM/JAR/module BOM + catalogue `.toml` 0.0.273).
+* Tag annoté `v0.0.273` sur `6ecafb8` poussé (`main` + tag).
+* Train lock `0.0.273` (commit `8acdab8`) : `release/release.lock.yml`
+  (29 artefacts) + `sources.lock.yml` (29 refs).
+* Gardes locales vertes : `verifySourceManifest`, `verifySourceRefsPinned`,
+  `verifyVersionPinned`, `verifyCatalogueChannels`, `verifyBomChannel`,
+  `verifyTrainLockMatchesTags` (29/29), `verifyTagCommitIdentity` (19 repos).
+
+== Bumps consommateurs (code + gates locales, commits poussés — release à faire)
+
+[cols="2,3,4", options="header"]
+|===
+| Borough | Commit | Bump (déclaré dans le POM à la release)
+
+| planner-gradle (MANHATTAN)
+| `5f4891f`
+| jackson `2.21.2 → 2.21.10` (purge aussi le POM publié 0.0.2 encore à 2.18.2)
+
+| capsule-gradle (DÉTROIT)
+| `4f9a78d`
+| jackson `2.21.2 → 2.21.10`
+
+| hyperframes-gradle (WATTS)
+| `a23d8ad`
+| jackson `2.21.2 → 2.21.10`
+
+| codex-gradle (BROOKLYN)
+| `3289745`
+| tika `3.1.0 → 3.4.0`, jackson `2.21.2 → 2.21.10`
+
+| bakery-gradle (BUSHWICK)
+| `41c5d4cc`
+| commons-io `2.13.0 → 2.22.0`, thymeleaf `3.0.14 → 3.1.8.RELEASE`, jackson `2.21.2 → 2.21.10`
+
+| plantuml-gradle (HTOWN)
+| `47d5c2b`
+| commons-io `2.13.0 → 2.22.0`, jackson `2.21.2 → 2.21.10`
+
+| slider-gradle (MIAMI)
+| `2a5b5f3`
+| commons-io `2.13.0 → 2.22.0`, jackson `2.21.2 → 2.21.10`
+
+| dashboard-gradle (ALGER)
+| `edc24e0`
+| thymeleaf `3.0.14 → 3.1.8.RELEASE`, jackson `2.21.2 → 2.21.10`
+|===
+
+* Chaque borough a effectué ses gates locales (`compileKotlin`,
+  `compileTestKotlin`, `compileFunctionalTestKotlin` selon source sets,
+  `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`) et sa clôture 8 étapes.
+  Aucun tag/publication/bump de version plugin dans ces commits.
+* Note : la version résolue à l'exécution peut rester supérieure (ex. jackson
+  2.22.1 via transitifs tant que le consommateur n'a pas re-pinné le BOM
+  0.0.273) ; la déclaration POM passe à une version sans advisory et un re-pin
+  BOM 0.0.273+ amènera 2.22.4.
+
+== Plan de batch release (multi-train, ordre DAG — reste à exécuter)
+
+Chaque release = bump de version (via `workspaceBump` côté MEMPHIS + toml plugin)
+→ tag `vX.Y.Z` sur le commit → CI manuelle verte → publication Central (nmcp
+AUTOMATIC) + Portal `publishPlugins` → propagation 200 → train MEMPHIS suivant
+déclarant les nouveaux numéros.
+
+. **Batch 1 (thymeleaf/jackson)** : `dashboard-plugin 0.0.11` (CVE CRITICAL
+  thymeleaf) ; puis `planner-plugin 0.0.3` (purge POM stale jackson 2.18.2).
+. **Batch 2 (jackson)** : `capsule-plugin 0.0.29`, `hyperframes-plugin 0.0.27`.
+. **Batch 3 (commons-io + jackson)** : `bakery-plugin 0.0.86`,
+  `plantuml-plugin 0.0.25`, `slider-plugin 0.0.30`.
+. **Batch 4 (tika + jackson)** : `codex-plugin 0.0.14`.
+. **Train final** : `workspaceBump` des versions plugins + `workspace-bom`
+  (0.0.274+) → `workspaceTrainPlan` → lock → Central BOM+catalogue.
+. **Après propagation** : retirer de `release/cve-allowlist.txt` les IDs des
+  composants corrigés (jackson 2.18.x/2.21.x, commons-io 2.13.0, tika 3.1.0,
+  thymeleaf 3.0.14), re-scanner (`recordReleaseSbom` + `scanReleaseCve`) ;
+  activer `-Pworkspace.cve.failOn=any` dans le train sur GO pilote.
+
+== Décisions / points non tranchés
+
+* Le bump BOM 0.0.273 est publié mais les consommateurs ne sont pas encore
+  re-pinnés sur 0.0.273 (re-pin à faire dans les commits de release).
+* Le `failOn=any` reste opt-in tant que les releases consommateurs ne sont pas
+  toutes publiées (sinon l'allowlist masquerait les composants non encore
+  corrigés).
+* `dashboard-flow-plugin 0.0.1` (DSH-BOUNDARY-5c, build+tâche) est candidat à
+  une entrée catalogue/BOM + publication Central+Portal dans un train ultérieur
+  (non inclus dans 0.0.273).
+* Propagation 0.0.273 constatée 200 après ~8 min.
+
+== Preuve CI
+
+* Gardes locales vertes (ci-dessus). CI manuelle `runAllTests` de clôture à
+  déclencher (`gh workflow run test.yml --repo cccp-education/workspace-bom
+  -f scope=all`).
+
+== Rapport
+
+* `.agents/sessions/467-gbl-030-bom-0.0.273-deps-bump.adoc`.

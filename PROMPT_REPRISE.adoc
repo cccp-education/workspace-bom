@@ -1,5 +1,12 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 467 — GBL-030 remédiation vague 1 : BOM `0.0.273` + bumps consommateurs (2026-12-29)
+
+* BOM `0.0.273` : `jackson 2.22.4`, `commons-io 2.22.0`, `tika 3.4.0` — `workspaceBump` commit `6ecafb8`, tag `v0.0.273`, Central bundle `e33e4e87-4d69-48f7-a7cd-3b9f02269844` (AUTOMATIC), propagation 200 (BOM POM/module + catalogue toml) ; train lock `0.0.273` commit `8acdab8` (29 artefacts, sources.lock 29 refs) ; gardes vertes (tags 29/29, identité 19 repos, provenance 29, refs pinned, version pinned, channels).
+* Bumps consommateurs poussés (gates locales vertes, **aucune release**) : planner `5f4891f`, capsule `4f9a78d`, hyperframes `a23d8ad`, codex `3289745`, bakery `41c5d4cc`, plantuml `47d5c2b`, slider `2a5b5f3`, dashboard `edc24e0`.
+* Plan de batch release multi-train documenté : batch 1 dashboard 0.0.11 + planner 0.0.3 ; batch 2 capsule/hyperframes ; batch 3 bakery/plantuml/slider ; batch 4 codex ; train final + retrait allowlist + `failOn=any` sur GO. `dashboard-flow-plugin 0.0.1` candidat entrée catalogue. Rapport `.agents/sessions/467-gbl-030-bom-0.0.273-deps-bump.adoc`.
+* Prochaine session : exécuter le batch 1 (ou GO pilote) ; CI manuelle `runAllTests` de clôture à déclencher.
+
 == Session 466 — Train `0.0.272` (release `dashboard-plugin 0.0.10` — GBL-033) terminé (2026-12-29)
 
 * `dashboard-plugin 0.0.10` (tag `v0.0.10`, commit `2c82a11`, Central bundle `91bb9dd2-99b7-456d-bdfc-e4e935d841fd` + Portal, propagation 200).

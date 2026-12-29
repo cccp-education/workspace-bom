@@ -627,3 +627,10 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * `dashboard-plugin 0.0.10` (tag `v0.0.10`, commit `2c82a11`) : Central `91bb9dd2` + Portal, propagation 200.
 * `workspaceBump` `7928c63`, tag `v0.0.272`, Central BOM+catalogue `0.0.272` (`525d6272`), lock `2ffade7`, gardes vertes, CI guards `52561023754` / `52561216614`.
 * Rapport `.agents/sessions/466-train-0.0.272-dashboard-0.0.10.adoc`.
+
+== Session 467 (2026-12-29) — GBL-030 remédiation vague 1 (BOM 0.0.273 + bumps consommateurs)
+
+* BOM `0.0.273` : jackson 2.22.4, commons-io 2.22.0, tika 3.4.0 (commit `6ecafb8`, tag `v0.0.273`, Central `e33e4e87`, propagation 200).
+* Train lock `0.0.273` (commit `8acdab8`) ; gardes vertes.
+* Bumps consommateurs poussés (planner, capsule, hyperframes, codex, bakery, plantuml, slider, dashboard) ; release batch à exécuter.
+* Rapport `.agents/sessions/467-gbl-030-bom-0.0.273-deps-bump.adoc`.
