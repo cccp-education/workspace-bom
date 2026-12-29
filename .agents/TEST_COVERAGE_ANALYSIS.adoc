@@ -695,4 +695,5 @@ _Session 421_ : catalogue/BOM `0.0.229` (versions + 10 contrats `conventions 0.0
   `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`,
   `catalog-contracts`) ; racine `verifyCiMatrixCoverage` **VERT**
   (4 borough checks, 15 shards, 1 coverage job). Preuve d'exécution = CI
-  manuelle `test.yml` (`n0-contracts` = `ci/run.sh test`).
+  manuelle `test.yml` run `52473027921` **verte** (22/22, `N0 · contracts` =
+  `ci/run.sh test` inclus).

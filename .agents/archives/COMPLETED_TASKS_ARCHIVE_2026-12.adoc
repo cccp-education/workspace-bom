@@ -586,6 +586,7 @@ active. L'archivage évite de rejouer un train déjà effectué.
   `education.cccp.build.workspace` `0.0.57` (catalogue `0.0.269`,
   `useMavenLocal = true`) + ids conventions sans version ; root non migré.
 * Gates locales 10/10 (`compileKotlin`/`compileTestKotlin`/`ktlintCheck`) +
-  `verifyCiMatrixCoverage` VERTS ; zéro bump/publication/tag ; surface
+  `verifyCiMatrixCoverage` VERTS ; CI `runAllTests` `52473027921` **verte**
+  (22/22, `N0 · contracts` inclus) ; zéro bump/publication/tag ; surface
   consommateur non modifiée.
 * Rapport `.agents/sessions/461-cnv-21-6-contracts-conventions-0-0-57.adoc`.

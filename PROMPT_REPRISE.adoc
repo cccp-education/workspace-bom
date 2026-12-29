@@ -6,7 +6,7 @@
 * 10 sous-builds de contrats migrés vers conventions `0.0.57` + settings plugin `education.cccp.build.workspace` (catalogue `0.0.269`, `jitpackCatalogVersion = 0.0.136`, `jitpackConventionsVersion = 0.0.19`, `useMavenLocal = true`) : `agent-contracts`, `codebase-contracts`, `i18n-contracts`, `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`, `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`, `catalog-contracts`.
 * Ids `education.cccp.build.library`/`.publishing`/`.lint` sans version (classpath settings) ; tâches `cucumberTest`/`ciShellGatesReport`/`verify*Report` et `publishingConventions` inchangés.
 * Root `settings.gradle.kts` **non** migré (mode source `build.conventions=source`, catalogue BOM projeté par canal, logique train) — décision documentée au cadrage `.agents/CADRAGE_CNV_21_6_CONTRACTS_CONVENTIONS_0_0_57.adoc`.
-* Gates locales par module : `compileKotlin compileTestKotlin ktlintCheck` VERTS (10/10) ; racine `verifyCiMatrixCoverage` VERT. Zéro bump/publication/tag ; surface consommateur **non** modifiée. CI manuelle `test.yml` : résultat consigné au rapport `.agents/sessions/461-cnv-21-6-contracts-conventions-0-0-57.adoc`.
+* Gates locales par module : `compileKotlin compileTestKotlin ktlintCheck` VERTS (10/10) ; racine `verifyCiMatrixCoverage` VERT. Zéro bump/publication/tag ; surface consommateur **non** modifiée. CI manuelle `test.yml` (`scope=all`) run `52473027921` **verte** (22/22 jobs, `N0 · contracts` inclus) ; rapport `.agents/sessions/461-cnv-21-6-contracts-conventions-0-0-57.adoc`.
 
 == Session 460 — Train 0.0.269 (entrée image-plugin 0.0.2) terminé (2026-12-29)
 

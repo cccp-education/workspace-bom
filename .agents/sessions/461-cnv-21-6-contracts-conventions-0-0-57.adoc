@@ -66,7 +66,12 @@ settings plugin). Tâches `cucumberTest`/runners, `ciShellGatesReport`,
 
 == CI
 
-* Statut : en attente du run manuel `test.yml` (`scope=all`).
+* `gh workflow run test.yml --repo cccp-education/workspace-bom -f scope=all
+  -f note="CNV-21-6 contracts conventions 0.0.57"` → run **`52473027921`**
+  **verte** (commit `caab6f7`, 22/22 jobs), dont le job
+  `N0 · contracts (11 builds, 5 concurrent)` (**`ci/run.sh test`** : publication
+  mavenLocal des siblings `i18n-contracts` + `opencode-session-contracts`, puis
+  `check` des 10 contrats en parallèle) ✅.
 
 == Invariants respectés
 
