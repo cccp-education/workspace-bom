@@ -4,7 +4,7 @@ version: 1
 # A ref is a 40-hex commit SHA or an annotated tag vX.Y.Z. A branch name is refused.
 artifacts:
   agent-contracts:
-    ref: 6ecafb8ad2c6c286630e8edfbdc68f3506c47871
+    ref: 708dfc960776f514f559bb6151854aa5c3984a40
   api-key-pool-plugin:
     ref: d532e585c784e25cbf09507fe3eeaecf2affcabb
   asciidoc-kernel:
@@ -14,9 +14,9 @@ artifacts:
   capsule-plugin:
     ref: 4f9a78d2906b7529b0aad22c4552a9c595badb8f
   catalog-contracts:
-    ref: 6ecafb8ad2c6c286630e8edfbdc68f3506c47871
+    ref: 708dfc960776f514f559bb6151854aa5c3984a40
   codebase-contracts:
-    ref: 6ecafb8ad2c6c286630e8edfbdc68f3506c47871
+    ref: 708dfc960776f514f559bb6151854aa5c3984a40
   codebase-plugin:
     ref: 6d37fb45c7cab2c763eeb38a47eb713f65699c61
   codex-plugin:
@@ -34,27 +34,27 @@ artifacts:
   hyperframes-plugin:
     ref: a23d8adabfad47545d0cfaec7c275abec7686ece
   i18n-contracts:
-    ref: 6ecafb8ad2c6c286630e8edfbdc68f3506c47871
+    ref: 708dfc960776f514f559bb6151854aa5c3984a40
   image-plugin:
     ref: 05c4ffd905eaae481b8d998e7b17b7cd24266061
   llm-pool-contracts:
-    ref: 6ecafb8ad2c6c286630e8edfbdc68f3506c47871
+    ref: 708dfc960776f514f559bb6151854aa5c3984a40
   ocr-contracts:
-    ref: 6ecafb8ad2c6c286630e8edfbdc68f3506c47871
+    ref: 708dfc960776f514f559bb6151854aa5c3984a40
   opencode-session-contracts:
-    ref: 6ecafb8ad2c6c286630e8edfbdc68f3506c47871
+    ref: 708dfc960776f514f559bb6151854aa5c3984a40
   pipeline-contracts:
-    ref: 6ecafb8ad2c6c286630e8edfbdc68f3506c47871
+    ref: 708dfc960776f514f559bb6151854aa5c3984a40
   planner-plugin:
-    ref: 5f4891fa74754aa77be49aae9ac414895740c306
+    ref: 909e19a8d268ce58a3eeafe6888268d4476a3896
   plantuml-contracts:
-    ref: 6ecafb8ad2c6c286630e8edfbdc68f3506c47871
+    ref: 708dfc960776f514f559bb6151854aa5c3984a40
   plantuml-plugin:
     ref: 47d5c2b5023750dd64bc4f333c34430de731b3dd
   readme-plugin:
     ref: 2940f4faf31be28f9db6e07ee129d54401220f46
   runtime-contracts:
-    ref: 6ecafb8ad2c6c286630e8edfbdc68f3506c47871
+    ref: 708dfc960776f514f559bb6151854aa5c3984a40
   slider-plugin:
     ref: 2a5b5f382a71ab473f01a26489300e4a0c16efd8
   video-kernel:
