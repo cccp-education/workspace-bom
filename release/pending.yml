@@ -1,11 +1,11 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "release conventions-plugin 0.0.56 (CNV-21 US-1 cucumber + TestKit home frozen)"
+reason: "conventions 0.0.57 — CNV-21-4 workspace settings plugin + quality convention"
 artifacts:
   conventions-plugin:
-    from: 0.0.55
-    to: 0.0.56
+    from: 0.0.56
+    to: 0.0.57
   workspace-bom:
-    from: 0.0.266
-    to: 0.0.267
+    from: 0.0.267
+    to: 0.0.268
