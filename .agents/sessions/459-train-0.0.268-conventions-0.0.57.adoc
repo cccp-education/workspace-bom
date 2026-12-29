@@ -34,3 +34,9 @@
 == Rapport
 
 * `.agents/sessions/459-train-0.0.268-conventions-0.0.57.adoc`.
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/workspace-bom -f scope=guards` → run
+  `52451187794` **verte** (commit `2871a8c`).
+* Pilotes : `document` CI `52448359981` verte, `codebase` CI `52448374651` verte.
