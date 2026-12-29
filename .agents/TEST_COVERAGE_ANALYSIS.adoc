@@ -710,3 +710,7 @@ _Session 421_ : catalogue/BOM `0.0.229` (versions + 10 contrats `conventions 0.0
 
 * Aucun test modifié ni ajouté (release/train build-only + publication).
 * Preuves = gardes locales vertes + `awaitPropagation` 261 fichiers 200 + CI guards `52541677038` verte.
+
+== Session 464 (2026-12-29) — GBL-030 triage CVE
+
+* Aucun test modifié ; `release/cve-allowlist.txt` triée ; `scanReleaseCve` 104/5/34.

@@ -1,6 +1,12 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
 
+== Session 464 — GBL-030 triage CVE terminé (2026-12-29)
+
+* Scan `scanReleaseCve` (SBOM régénérés) : **104 composants, 5 vulnérables, 34 advisories** (inchangé vs S-444) : `jackson-databind 2.18.2` (planner), `2.21.2` (capsule/hyperframes), `commons-io 2.13.0` (bakery/plantuml/slider), `tika-core 3.1.0` (codex), `thymeleaf 3.0.14` (dashboard).
+* `release/cve-allowlist.txt` : 34 IDs groupés par composant avec correctif planifié (jackson 2.21.7+/2.22.3, commons-io 2.14.0+, tika 3.2.2+, thymeleaf 3.1.5.RELEASE+) ; `failOn=any` reste opt-in.
+* Plan de remédiation documenté ; aucun code/bump/publication, surface consommateur **non** modifiée. Rapport `.agents/sessions/464-gbl-030-cve-triage.adoc`.
+
 == Session 463 — Train `0.0.271` (release `conventions-plugin 0.0.59`) terminé (2026-12-29)
 
 * `conventions-plugin 0.0.59` (tag `v0.0.59`, commit `85b4f2b`, CI `52539028870` verte, Central bundle `af17137f-9a3d-441d-85ba-ca0457fab5aa` + Portal, propagation 200) : settings plugin v2.1 Ivy layout data.
