@@ -1,5 +1,10 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+
+== Session 460 — Train 0.0.269 (entrée image-plugin 0.0.2) terminé (2026-12-29)
+
+* `image-plugin 0.0.2` (tag `v0.0.2`, commit `f769a94`) : Central bundle `96ef0bdd-0470-47b4-a7f5-81244270bd0b` + Portal, propagation POM/JAR/module/marker 200.
+* Catalogue/BOM `0.0.269` : `image-plugin` version + alias plugin `image` + module JitPack `com.github.cccp-education.image-gradle:image-plugin` (projection Central `education.cccp:image-plugin`) + contrainte `api(bom.image.plugin)` ; `sources.yml` (N2) + `sources.lock.yml` 29 artefacts ; `workspaceBump` `workspace-bom 0.0.268→0.0.269` + `release/pending.yml` ; `workspaceTrainPlan` 29 artefacts (image-plugin tag `v0.0.2` ref `f769a94`) ; commit `a70b78a`, tag `v0.0.269`, Central BOM+catalogue `0.0.269` (bundle `7af7b7a4-a42b-4308-88e2-7ed752e9e12f`). Gardes locales vertes : tags 29/29, identité 19 repos, provenance 29, refs pinned, version pinned, catalogue channels. CI guards `52461190979`. Rapport `.agents/sessions/460-train-0.0.269-image-plugin.adoc`.
 == Session 459 — Train 0.0.268 (release conventions-plugin 0.0.57 — CNV-21-4) terminé (2026-12-29)
 
 * `conventions-plugin 0.0.57` (tag `v0.0.57`, commit `834b571`) : CI `52445473578` verte, Central `bac755a4-e377-445b-a8c9-9ce19c99de1e` + Portal, propagation 200 ; re-pin `build.sources 0.0.57`.

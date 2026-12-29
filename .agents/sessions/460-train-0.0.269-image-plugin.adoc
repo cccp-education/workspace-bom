@@ -1,0 +1,43 @@
+= Session 460 — Train `0.0.269` : entrée `image-plugin 0.0.2` (catalogue/BOM)
+:session: 460
+:date: 2026-12-29
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Livré
+
+* Entrée **`image-plugin = 0.0.2`** ajoutée au catalogue/BOM :
+  `gradle/libs.versions.toml` (version + alias plugin `image` + module
+  `com.github.cccp-education.image-gradle:image-plugin`),
+  `gradle/central/libs.versions.toml` (projection Central
+  `education.cccp:image-plugin`), contrainte `api(bom.image.plugin)` dans
+  `build.gradle.kts`.
+* Provenance : `sources.yml` (`image-plugin`, layer N2, repo
+  `cccp-education/image-gradle`, subdir `image-plugin`) + `sources.lock.yml`
+  (29 artefacts, ref HEAD `d9a7e83`).
+* `workspaceBump` (`workspace-bom 0.0.268 → 0.0.269`) + `release/pending.yml`
+  (`reason: image-plugin 0.0.2 catalog entry`).
+* `workspaceTrainPlan -Pworkspace.train=0.0.269` : **29 artefacts** N0→N2,
+  `image-plugin` coordinate `education.cccp:image-plugin:0.0.2`, tag `v0.0.2`,
+  ref `f769a94` (commit du tag) → `release/release.lock.yml` commité.
+* `ci/train-tags.sh` 29/29, `verifySourceManifest`, `verifySourceRefsPinned`
+  29, `verifyTrainLockMatchesTags`, `verifyTagCommitIdentity` 19 repos,
+  `verifyVersionPinned`, `verifyCatalogueChannels` VERTS (local).
+* Commit `a70b78a`, tag annoté `v0.0.269` poussé ; Central BOM + catalogue
+  `0.0.269` (nmcp AUTOMATIC bundle `7af7b7a4-a42b-4308-88e2-7ed752e9e12f`),
+  propagation 200 à confirmer.
+
+== Prérequis DAG
+
+* `image-plugin 0.0.2` publié Central (bundle `96ef0bdd-0470-47b4-a7f5-81244270bd0b`,
+  POM + marker 200) + Portal (marker 200) + tag `v0.0.2` (S-011).
+
+== Preuve CI
+
+* Guards CI `gh workflow run test.yml --repo cccp-education/workspace-bom -f scope=guards`
+  → run `52461190979`.
+
+== Reste
+
+* Adoption consommateurs (bakery puis slider/capsule/document) = IMG-6 côté
+  image-gradle.

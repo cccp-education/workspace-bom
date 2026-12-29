@@ -1,5 +1,6 @@
 = Backlog — MEMPHIS (workspace-bom)
 :description: Backlog de publication Maven Central — EPIC PUB + MEM-2
+_Dernière mise à jour : 2026-12-29 (S-460 — **train `0.0.269` (entrée `image-plugin 0.0.2`)** : catalogue/BOM `0.0.269` (`image-plugin 0.0.2`, alias `image`, module, `api(bom.image.plugin)`), `sources.yml`/`sources.lock.yml` 29 artefacts, `workspaceBump`, `workspaceTrainPlan` 29 artefacts, tag `v0.0.269`, Central bundle `7af7b7a4-a42b-4308-88e2-7ed752e9e12f`.)_
 :date: 2026-06-14
 :toc: left
 :sectnums:
