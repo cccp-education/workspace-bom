@@ -1,0 +1,52 @@
+= Session 457 — Train `0.0.266` (release `document-plugin 2.0.0` — purge DSL plat)
+:session: 457
+:date: 2026-12-29
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Origine
+
+Train majeur autorisé par le pilote (S-344 document) : suppression breaking des
+26 propriétés DSL plates `@Deprecated` (planifiée pour 2.0, revue S-340) +
+réalignement du canal de secours JitPack.
+
+== Livré
+
+* `document-plugin 2.0.0` (tag `v2.0.0`, commit `5438b2e`) : purge des 26
+  propriétés DSL plates, conventions sur les blocs imbriqués, ABI régénéré,
+  tests/docs/exemples migrés. CI pré-tag `52416086239` **verte 14/14** ; CI tag
+  `52418561998` **verte 14/14** + `Publish to Maven Central` ✓ (bundle nmcp
+  `36f5288f-2f4e-4068-afea-3cc0a458bfde`, AUTOMATIC), GitHub Release `v2.0.0`
+  + SBOM `document-plugin-2.0.0.cdx.json`, Portal publié en local
+  (`publishPlugins`, secrets Portal absents en CI). Propagation POM/JAR 200 +
+  marker `education.cccp.document.gradle.plugin:2.0.0` 200.
+* `workspaceBump` (`document-plugin 0.1.0→2.0.0`, `workspace-bom
+  0.0.265→0.0.266`) : commit `a13b814`, tag annoté `v0.0.266` poussé.
+* Publication Central BOM + catalogue `0.0.266` (bundle nmcp
+  `03c88153-5974-42d9-8f05-fd3ac113cf12`, AUTOMATIC), propagation 200.
+* Train plan `release/release.lock.yml` (`train: 0.0.266`, 28 artefacts,
+  document `2.0.0` / tag `v2.0.0` / ref `5438b2e`) + `sources.lock.yml` commit
+  `a7c2558`.
+* Gardes vertes : `verifyVersionPinned`, `verifySourceManifest` 28,
+  `verifySourceRefsPinned`, `verifyTrainLockMatchesTags` 28/28
+  (`ci/train-tags.sh` 28/28), `verifyTagCommitIdentity` 18 repos
+  (`ci/train-tags-remote.sh` 18), `verifyCatalogueChannels`, `verifyBomChannel`,
+  `awaitPropagation` **28 × 9 = 252 fichiers 200**.
+
+== Consommateurs
+
+* `document-gradle` : root `document = 2.0.0` + exemples/docs-site alignés
+  2.0.0 (commit `d61509e`), `buildDocsSite` VERT contre 2.0.0 Central ; canal
+  de secours JitPack réaligné (`conventions 0.0.55`, catalog/BOM `0.0.266`) et
+  smoke manuel `help -Pchannel=jitpack --dependency-verification off` VERT.
+* Autres consommateurs (bakery, runner, sites) restent pinnés `0.0.265`
+  (document 0.1.0) — compatibles ; ils basculeront sur 2.0.0 au besoin en
+  re-pinant catalogue/BOM 0.0.266.
+
+== CI guards
+
+* `runAllTests` run **`52421954583`** (scope `guards`) — conclusion `success`.
+
+== Rapport
+
+* `.agents/sessions/457-train-0.0.266-document-2.0.0.adoc`.

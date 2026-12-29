@@ -1,4 +1,10 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
+== Session 457 — Train 0.0.266 (release document-plugin 2.0.0 — purge DSL plat) terminé (2026-12-29)
+
+* `document-plugin 2.0.0` (tag `v2.0.0`, commit `5438b2e`) : suppression breaking des 26 propriétés DSL plates, ABI régénéré ; CI pré-tag `52416086239` + tag `52418561998` **vertes 14/14**, Central bundle `36f5288f-2f4e-4068-afea-3cc0a458bfde` + GitHub Release `v2.0.0`/SBOM, Portal local ; propagation POM/JAR/marker 200.
+* `workspaceBump` (`document-plugin 0.1.0→2.0.0`, `workspace-bom 0.0.265→0.0.266`, commit `a13b814`, tag `v0.0.266`) ; Central BOM + catalogue `0.0.266` (bundle `03c88153-5974-42d9-8f05-fd3ac113cf12`), propagation 200 ; lock `a7c2558`.
+* Gardes vertes : tags 28/28, identité 18 repos, provenance 28, version pinned, `verifyCatalogueChannels`, `verifyBomChannel`, `awaitPropagation` 28 × 9 = 252 fichiers 200. CI guards `52421954583` verte. Rapport `.agents/sessions/457-train-0.0.266-document-2.0.0.adoc`.
+
 == Session 456 — Train 0.0.265 (release codebase-plugin 0.0.20) terminé (2026-12-28)
 
 * `codebase-plugin 0.0.20` (CB-I18N-SAFETY N1 surface ; tag `v0.0.20`, commit `657f1f3`) : CI `52394267629` verte, Central bundle `e9084a71-46d9-4f8f-ab40-12464c54447c` + Portal, propagation 200.
