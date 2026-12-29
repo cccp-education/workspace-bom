@@ -730,3 +730,7 @@ _Session 421_ : catalogue/BOM `0.0.229` (versions + 10 contrats `conventions 0.0
 Aucun test modifié. Gardes locales exécutées : `verifySourceManifest`,
 `verifySourceRefsPinned`, `verifyVersionPinned`, `verifyCatalogueChannels`,
 `verifyBomChannel`, `verifyTrainLockMatchesTags`, `verifyTagCommitIdentity` — vertes.
+
+== Session 468 (2026-12-29) — Train 0.0.274 (batch 1 GBL-030)
+
+Aucun test modifié. Gardes locales vertes (tags 29/29, identité 19 repos, provenance 29, refs pinned, version pinned, channels). CI `scope=all` `52575891076` verte ; `scanReleaseCve -Pworkspace.cve.failOn=any` : 100 composants / 3 vulnérables / 0 bloquant.

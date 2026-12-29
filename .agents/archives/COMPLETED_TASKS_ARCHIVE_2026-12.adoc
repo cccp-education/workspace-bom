@@ -634,3 +634,11 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * Train lock `0.0.273` (commit `8acdab8`) ; gardes vertes.
 * Bumps consommateurs poussés (planner, capsule, hyperframes, codex, bakery, plantuml, slider, dashboard) ; release batch à exécuter.
 * Rapport `.agents/sessions/467-gbl-030-bom-0.0.273-deps-bump.adoc`.
+
+== Session 468 (2026-12-29) — Train 0.0.274 (batch 1 GBL-030)
+
+* `dashboard-plugin 0.0.11` (tag `v0.0.11`, Central `977aad9e` + Portal, propagation 200).
+* `planner-plugin 0.0.3` (tag `v0.0.3`, Central `4e92fa93` + Portal, propagation 200).
+* `workspace-bom/catalog 0.0.274` (commit `708dfc9`, tag `v0.0.274`, Central `4d12e4b9`, propagation 200) ; lock `5fc45df` ; gardes vertes.
+* Allowlist thymeleaf retirée ; CVE scan `failOn=any` = 100 composants / 3 vulnérables / 0 bloquant.
+* Rapport `.agents/sessions/468-train-0.0.274-batch1.adoc`.

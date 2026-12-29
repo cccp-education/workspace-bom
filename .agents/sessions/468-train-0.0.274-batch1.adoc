@@ -1,0 +1,59 @@
+= Session 468 — Train `0.0.274` (batch 1 GBL-030 : dashboard `0.0.11` + planner `0.0.3`)
+:session: 468
+:date: 2026-12-29
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / sécurité
+
+== Releases consommateurs (batch 1)
+
+* `dashboard-plugin 0.0.11` (ALGER S-236) : tag annoté `v0.0.11` sur `edc24e0`,
+  Central bundle nmcp `977aad9e-2461-41c5-8516-d13598c1296a` (AUTOMATIC) +
+  Portal `publishPlugins`, propagation repo1 **200**.
+  Contenu : thymeleaf `3.1.8.RELEASE`, jackson `2.21.10` (GBL-030).
+* `planner-plugin 0.0.3` (MANHATTAN S-097) : bump `planner 0.0.2 → 0.0.3`
+  (commit `909e19a`), tag annoté `v0.0.3`, Central bundle nmcp
+  `4e92fa93-f17a-41fa-90a5-d204674ee283` (AUTOMATIC) + Portal `publishPlugins`,
+  propagation repo1 **200**. Purge du POM stale `0.0.2` (`jackson 2.18.2`).
+
+== Train `0.0.274`
+
+* `workspaceBump` (`dashboard-plugin 0.0.10→0.0.11`, `planner-plugin
+  0.0.2→0.0.3`, `workspace-bom 0.0.273→0.0.274`) : commit `708dfc9`,
+  `release/pending.yml` + projection Central.
+* Publication Central : bundle nmcp
+  `4d12e4b9-530f-4089-b590-821828c8d18a` (AUTOMATIC), propagation repo1 **200**
+  (BOM POM/module + catalogue `.toml` 0.0.274).
+* Tag annoté `v0.0.274` sur `708dfc9` poussé (`main` + tag).
+* Train lock `0.0.274` (commit `5fc45df`) : `release/release.lock.yml`
+  (29 artefacts, dashboard `v0.0.11`/`edc24e0`, planner `v0.0.3`/`909e19a`) +
+  `sources.lock.yml` (29 refs).
+* Gardes vertes : tags 29/29, identité 19 repos, provenance 29, refs pinned,
+  version pinned, catalogue/BOM channels.
+
+== GBL-030 après batch 1
+
+* `release/cve-allowlist.txt` : bloc thymeleaf 3.0.14 retiré (corrigé par
+  dashboard `0.0.11`).
+* `recordReleaseSbom` puis `scanReleaseCve -Pworkspace.cve.failOn=any` :
+  **100 composants, 3 vulnérables, 0 bloquant** (vs 104/5/34 avant batch 1).
+  Restent : jackson `2.21.2` (capsule/hyperframes), commons-io `2.13.0`
+  (bakery/plantuml/slider), tika-core `3.1.0` (codex) — batches 2→4.
+
+== Preuves CI
+
+* `workspace-bom` `runAllTests` `scope=all` run `52575891076` **verte**
+  (cross-borough dashboard inclus, pré-release).
+* `planner-gradle` `Test` run `52575959292` **verte** sur `909e19a`,
+  `dashboard-gradle` `Lint` run `52571750729` **verte** sur `edc24e0`.
+* Alignements post-release : dashboard `883465a` (lint `52579836522`), planner
+  `c39f72b` (test `52579897630`).
+
+== Décisions / suite
+
+* `failOn=any` reste opt-in (décision pilote non encore exprimée pour le train) ;
+  le scan sous `failOn=any` est néanmoins 0 bloquant à ce stade.
+* Prochaines étapes : batch 2 (capsule `0.0.29` + hyperframes `0.0.27`),
+  batch 3 (bakery `0.0.86`, plantuml `0.0.25`, slider `0.0.30`), batch 4
+  (codex `0.0.14`), train final, retrait des IDs restants de l'allowlist,
+  activation `failOn=any` sur GO.
+* Rapport `.agents/sessions/468-train-0.0.274-batch1.adoc`.
