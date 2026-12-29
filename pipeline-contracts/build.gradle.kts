@@ -1,9 +1,9 @@
 import java.time.Duration
 
 plugins {
-    id("education.cccp.build.library") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.lint") version "0.0.32"
+    id("education.cccp.build.library")
+    id("education.cccp.build.publishing")
+    id("education.cccp.build.lint")
 }
 
 group = "education.cccp"

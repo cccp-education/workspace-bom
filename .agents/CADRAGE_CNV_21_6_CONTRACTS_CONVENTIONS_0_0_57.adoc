@@ -1,0 +1,106 @@
+= Cadrage — CNV-21-6 : vague workspace-bom (10 contrats vers conventions 0.0.57)
+:session: 461
+:date: 2026-12-29
+:statut: 🟡 CADRÉ — application en session 461
+:depends: CNV-21-4 (settings plugin `build.workspace`, conventions 0.0.57), CNV-21-5
+
+== 1. Objet
+
+Migrer les **10 sous-builds autonomes de contrats N0** de `workspace-bom` vers
+les conventions `0.0.57` et le settings plugin partagé
+`education.cccp.build.workspace` (CNV-20.6 / CNV-21-4), selon le patron de la
+vague CNV-21-5. Les modules concernés :
+
+[cols="2,1,3", options="header"]
+|===
+| Module | Source sets | Particularité
+
+| `agent-contracts` | main, test | `cucumberTest` + 2 runners dédiés + `ciShellGatesReport`/`verify*Report`, `gradle.properties` porte `version=0.1.0`
+| `codebase-contracts` | main, test | contrat pur
+| `i18n-contracts` | main, test | `cucumberTest`, publié en mavenLocal par `ci/run.sh` avant les checks
+| `llm-pool-contracts` | main, test | contrat pur
+| `ocr-contracts` | main, test | contrat pur
+| `opencode-session-contracts` | main, test | `cucumberTest`, publié en mavenLocal par `ci/run.sh` avant les checks
+| `pipeline-contracts` | main, test | `cucumberTest`
+| `plantuml-contracts` | main, test | contrat pur
+| `runtime-contracts` | main, test | `cucumberTest`, dépend de `i18n-contracts` + `opencode-session-contracts`
+| `catalog-contracts` | main, test | contrat pur
+|===
+
+== 2. État de départ
+
+* Chaque `settings.gradle.kts` (55 lignes, identique) recopie le canal explicite
+  `-Pchannel`, le shim JitPack `useModule(...)` (conventions `0.0.19`), le bloc
+  `plugins { foojay 0.10.0; nmcp 1.5.0 }`, `nmcpSettings.centralPortal` tolérant
+  (`?: ""`), `dependencyResolutionManagement` (`mavenLocal` + `mavenCentral`) et
+  `rootProject.name`.
+* Chaque `build.gradle.kts` pinne les ids `education.cccp.build.library`,
+  `.publishing`, `.lint` à la version figée `"0.0.32"`.
+* Chaque module possède son propre catalogue local `gradle/libs.versions.toml`
+  (alimente le catalogue auto-chargé `libs`) et son wrapper autonome.
+* Le catalogue/BOM workspace courant est `0.0.269` (train S-460), les
+  conventions publiées sont `0.0.57`, le catalogue JitPack legacy `0.0.136`, le
+  tag JitPack des conventions legacy `0.0.19`.
+
+== 3. Décisions
+
+. **Settings plugin `education.cccp.build.workspace` 0.0.57** dans les 10
+  sous-builds : bootstrap `pluginManagement { mavenLocal; gradlePluginPortal;
+  mavenCentral }`, puis `plugins { foojay 0.10.0; nmcp 1.5.0; workspace 0.0.57 }`.
+  Le canal, les repositories, le catalogue `ws` et le shim JitPack deviennent
+  logique du plugin.
+. **Données du dépôt** : `workspaceConventions { catalogVersion = "0.0.269";
+  jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion = "0.0.19";
+  projectName = "<module>"; useMavenLocal = true }`. `useMavenLocal = true`
+  est requis : `ci/run.sh test` publie `i18n-contracts` et
+  `opencode-session-contracts` en mavenLocal avant les `check`, et le build
+  historique résolvait `mavenLocal()` en priorité dans les deux blocs.
+. **`nmcpSettings.centralPortal` conservé au dépôt** (donné, credentials
+  tolérantes `?: ""` — un runner CI n'a pas `~/.gradle/gradle.properties`).
+. **`rootProject.name` conservé** (en plus de `projectName`, redondant mais
+  explicite et sans effet sur l'artefact Maven).
+. **Ids conventions sans version** dans les `build.gradle.kts` : le classpath
+  du settings plugin porte le jar `conventions-plugin` (markers inclus), patron
+  des pilotes document/codebase et de la vague CNV-21-5. Les plugins externes
+  restent versionnés tels quels.
+. **Aucun changement fonctionnel** dans les scripts de build : tâches
+  `cucumberTest`, runners dédiés, `ciShellGatesReport`, `verify*Report`,
+  `publishingConventions { ... }` et dépendances sont conservés inchangés.
+. **Le `settings.gradle.kts` RACINE n'est PAS migré** vers le settings plugin :
+  il porte des responsabilités qui lui sont propres et que le plugin v1 ne
+  couvre pas — (i) le mode source `-Pbuild.conventions=source`
+  (`pluginManagement.includeBuild("../conventions-gradle/conventions-plugin")`
+  avec gardes CI/train), (ii) la projection de canal du catalogue BOM
+  (`create("bom")` depuis `gradle/central/libs.versions.toml` ou
+  `gradle/libs.versions.toml`), (iii) la logique de train/version qui reste
+  l'autorité racine. Décision : settings plugin **non pertinent pour le root**.
+. **Aucun bump, aucune publication, aucun tag** : surface consommateur
+  **non modifiée** (outillage interne des builds de contrats).
+. Portée : les 10 modules listés par `ci/run.sh` ; `vibecoding-contracts` est
+  un résidu sans build (S-318), hors périmètre.
+
+== 4. Plan d'exécution
+
+Pour chaque module :
+. Réécrire `settings.gradle.kts` selon le patron (bootstrap + settings plugin +
+  `workspaceConventions` + `nmcpSettings` + `rootProject.name`).
+. Retirer `version "0.0.32"` des trois ids conventions dans `build.gradle.kts`.
+. Gate statique locale (Local = Build, Tests = CI) :
+   `./gradlew compileKotlin compileTestKotlin ktlintCheck --console=plain`
+   (pas de source set `functionalTest` dans les contrats). Jamais
+   `test`/`check`/`build`/`functionalTest`/`cucumberTest`.
+
+Puis, à la racine :
+. `./gradlew verifyCiMatrixCoverage --console=plain` (garde `verify*` autorisée).
+. CI manuelle : `gh workflow run test.yml --repo cccp-education/workspace-bom
+  -f scope=all -f note="CNV-21-6 contracts conventions 0.0.57"` (job
+  `n0-contracts` = `ci/run.sh test`, 10 contrats + publication des siblings).
+
+== 5. Invariants
+
+* Local = Build, Tests = CI : aucuns `test`/`check`/`build`/`functionalTest`/
+  `cucumberTest` en local.
+* Zéro Python, zéro secret, `git add <chemins explicites>` (jamais `-A`).
+* Aucun bump de version, aucune publication, aucun tag.
+* Surface consommateur modifiée : **non**.
+* Preuve de validité : CI manuelle `test.yml` (`ci/run.sh test`) verte.

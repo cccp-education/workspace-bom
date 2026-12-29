@@ -685,3 +685,14 @@ _Session 421_ : catalogue/BOM `0.0.229` (versions + 10 contrats `conventions 0.0
   `verifySourceRefsPinned` 29, `verifyTrainLockMatchesTags` 29/29,
   `verifyTagCommitIdentity` 19 repos, `verifyVersionPinned`,
   `verifyCatalogueChannels`) ; CI guards `52461190979` **verte**.
+
+== Session 461 — CNV-21-6 : 10 contrats conventions 0.0.57 + settings plugin
+
+* Aucun test modifié (migration de build logic pure). Gates locales par module :
+  `compileKotlin compileTestKotlin ktlintCheck` **VERT** sur les 10 sous-builds
+  (`agent-contracts`, `codebase-contracts`, `i18n-contracts`,
+  `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`,
+  `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`,
+  `catalog-contracts`) ; racine `verifyCiMatrixCoverage` **VERT**
+  (4 borough checks, 15 shards, 1 coverage job). Preuve d'exécution = CI
+  manuelle `test.yml` (`n0-contracts` = `ci/run.sh test`).

@@ -579,3 +579,13 @@ active. L'archivage évite de rejouer un train déjà effectué.
   (tags 29/29, identité 19 repos, provenance 29), propagation 200 confirmée,
   CI guards `52461190979` **verte**. Rapport
   `.agents/sessions/460-train-0.0.269-image-plugin.adoc`.
+
+== Session 461 (2026-12-29) — CNV-21-6 : 10 contrats vers conventions 0.0.57
+
+* 10 sous-builds de contrats migrés vers le settings plugin
+  `education.cccp.build.workspace` `0.0.57` (catalogue `0.0.269`,
+  `useMavenLocal = true`) + ids conventions sans version ; root non migré.
+* Gates locales 10/10 (`compileKotlin`/`compileTestKotlin`/`ktlintCheck`) +
+  `verifyCiMatrixCoverage` VERTS ; zéro bump/publication/tag ; surface
+  consommateur non modifiée.
+* Rapport `.agents/sessions/461-cnv-21-6-contracts-conventions-0-0-57.adoc`.
