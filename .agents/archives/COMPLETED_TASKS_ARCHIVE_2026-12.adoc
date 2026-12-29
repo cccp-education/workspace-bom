@@ -562,3 +562,9 @@ active. L'archivage évite de rejouer un train déjà effectué.
   Central `bced688e…`, lock `bce02a3`) ; gardes vertes, propagation 252 fichiers
   200, CI guards `52436191015` verte ; rollout 10 boroughs via `@xp`.
   Rapport `.agents/sessions/458-train-0.0.267-conventions-0.0.56.adoc`.
+
+== Session 459 (2026-12-29) — Train 0.0.268 (conventions 0.0.57, CNV-21-4)
+
+* conventions 0.0.57 Central + Portal, BOM/catalogue 0.0.268, locks, gardes vertes.
+* Pilotes document (settings plugin + quality) et codebase (settings plugin).
+* Rapport `.agents/sessions/459-train-0.0.268-conventions-0.0.57.adoc`.

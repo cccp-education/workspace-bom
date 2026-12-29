@@ -1,4 +1,11 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
+
+== Session 459 — Train 0.0.268 (release conventions-plugin 0.0.57 — CNV-21-4) terminé (2026-12-29)
+
+* `conventions-plugin 0.0.57` (tag `v0.0.57`, commit `834b571`) : CI `52445473578` verte, Central `bac755a4-e377-445b-a8c9-9ce19c99de1e` + Portal, propagation 200 ; re-pin `build.sources 0.0.57`.
+* `workspaceBump` (`conventions-plugin 0.0.57`, `workspace-bom 0.0.268`, commit `1cd242c`, tag `v0.0.268`) ; Central BOM + catalogue `0.0.268` (`d2608e94-e6a6-4ea8-ba60-e9f8c61f1445`), propagation 200 ; lock `2518e17`.
+* Gardes vertes : tags 28/28, identité 18 repos, provenance 28, refs pinned, version pinned, catalogue/BOM channels, `awaitPropagation` 252 fichiers 200.
+* Pilotes CNV-21-4 : `document` (`4d7b814`) settings plugin + quality, `codebase` (`1c97cb2`) settings plugin ; catalogue/BOM `0.0.268`. Rapport `.agents/sessions/459-train-0.0.268-conventions-0.0.57.adoc`.
 == Session 458 — Train 0.0.267 (release conventions-plugin 0.0.56 — CNV-21) terminé (2026-12-29)
 
 * `conventions-plugin 0.0.56` (tag `v0.0.56`, commit `d6b7fb4`) : CI `52431051444` verte, Central bundle `804d4b7d-c50b-43b8-8860-a0a7f9b73276` + Portal, propagation 200 ; re-pin `build.sources 0.0.56`.
