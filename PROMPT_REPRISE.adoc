@@ -1,6 +1,13 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
 
+== Session 463 — Train `0.0.271` (release `conventions-plugin 0.0.59`) terminé (2026-12-29)
+
+* `conventions-plugin 0.0.59` (tag `v0.0.59`, commit `85b4f2b`, CI `52539028870` verte, Central bundle `af17137f-9a3d-441d-85ba-ca0457fab5aa` + Portal, propagation 200) : settings plugin v2.1 Ivy layout data.
+* Re-pin `build.sources 0.0.59` ; `workspaceBump` (`conventions-plugin 0.0.58→0.0.59`, `workspace-bom 0.0.270→0.0.271`, commit `7b377d7`, tag `v0.0.271`) ; Central BOM+catalogue `0.0.271` (`a732be3d-f8db-45e8-ba16-70114dc69916`), propagation 200 ; train lock `c5711ed` (29 artefacts, conventions ref `85b4f2b`).
+* Gardes vertes : tags 29/29, identité 19 repos, provenance 29, refs pinned, version pinned, channels, `awaitPropagation` 261 fichiers 200 ; CI guards `52541677038` verte.
+* Adoption pilote bakery `c2d49449` (session 365) : `extraRepository("Node.js", ivy, artifactPattern, metadataSourcesArtifact, includeModule)` + Google + mavenLocal. Rapport `.agents/sessions/463-train-0.0.271-conventions-0.0.59.adoc`.
+
 == Session 462 — Train `0.0.270` (release `conventions-plugin 0.0.58`) terminé (2026-12-29)
 
 * `conventions-plugin 0.0.58` (tag `v0.0.58`, commit `d9a10ef`, CI `52532412081` verte, Central bundle `e3b79f5b-dd6a-45b5-9b07-e49379012bc4` + Portal, propagation 200) : settings plugin `education.cccp.build.workspace` v2 `extraRepositories`.

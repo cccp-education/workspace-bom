@@ -1,0 +1,42 @@
+= Session 463 — Train `0.0.271` (release `conventions-plugin 0.0.59` — `extraRepositories` v2.1)
+:session: 463
+:date: 2026-12-29
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Livré
+
+* `conventions-plugin 0.0.59` (tag `v0.0.59`, commit `85b4f2b`, CI `Test`
+  `52539028870` **verte** 4m41s) : Central bundle nmcp
+  `af17137f-9a3d-441d-85ba-ca0457fab5aa` (AUTOMATIC) + Portal `publishPlugins`,
+  propagation POM/JAR/module/markers 200 (≈4 min). Contenu : settings plugin
+  `education.cccp.build.workspace` v2.1 — champs Ivy `artifactPattern`,
+  `metadataSourcesArtifact`, `includeModule` (5 UT ajoutés).
+* Re-pin `workspace-bom/build.gradle.kts` `build.sources 0.0.58 → 0.0.59`.
+* `workspaceBump` (`conventions-plugin 0.0.58→0.0.59`, `workspace-bom
+  0.0.270→0.0.271`) : commit `7b377d7`, tag annoté `v0.0.271` poussé ; Central
+  BOM + catalogue `0.0.271` (bundle nmcp
+  `a732be3d-f8db-45e8-ba16-70114dc69916`, AUTOMATIC), propagation 200.
+* Train plan 29 artefacts (conventions `0.0.59` / tag `v0.0.59` / ref
+  `85b4f2b`), lock `c5711ed` ; gardes vertes : tags 29/29, identité 19 repos,
+  provenance 29, refs pinned 29, version pinned, catalogue/BOM channels,
+  `awaitPropagation` 29 × 9 = 261 fichiers 200 ; CI guards `52541677038`
+  **verte**.
+
+== Adoption pilote
+
+* `bakery-gradle` (`c2d49449`, session 365) : settings plugin `0.0.59`, bloc
+  local `dependencyResolutionManagement` supprimé → `workspaceConventions` :
+  `useMavenLocal = true`, `extraRepository("Google", maven)`,
+  `extraRepository("Node.js", ivy, artifactPattern, metadataSourcesArtifact,
+  includeModule = "org.nodejs:node")`. Gates locales VERTS ; CI manuelle
+  `test.yml` run `52542754306`.
+
+== Preuve CI MEMPHIS
+
+* `gh workflow run test.yml --repo cccp-education/workspace-bom -f scope=guards`
+  → run `52541677038` **verte** sur `c5711ed`.
+
+== Rapport
+
+* `.agents/sessions/463-train-0.0.271-conventions-0.0.59.adoc`.
