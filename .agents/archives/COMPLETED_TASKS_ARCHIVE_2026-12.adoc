@@ -554,3 +554,11 @@ active. L'archivage évite de rejouer un train déjà effectué.
   `03c88153`), lock `a7c2558`, gardes vertes (tags 28/28, identité 18 repos,
   provenance 28, propagation 252 200), CI guards `52421954583` verte.
   Rapport `.agents/sessions/457-train-0.0.266-document-2.0.0.adoc`.
+
+== Session 458 — 2026-12-29 — Train `0.0.267` (conventions `0.0.56`)
+
+* `conventions-plugin 0.0.56` (tag `v0.0.56`, CI `52431051444` verte, Central
+  `804d4b7d…` + Portal) ; train `0.0.267` (bump `11fc2fe`, tag `v0.0.267`,
+  Central `bced688e…`, lock `bce02a3`) ; gardes vertes, propagation 252 fichiers
+  200, CI guards `52436191015` verte ; rollout 10 boroughs via `@xp`.
+  Rapport `.agents/sessions/458-train-0.0.267-conventions-0.0.56.adoc`.

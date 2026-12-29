@@ -1,4 +1,10 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
+== Session 458 — Train 0.0.267 (release conventions-plugin 0.0.56 — CNV-21) terminé (2026-12-29)
+
+* `conventions-plugin 0.0.56` (tag `v0.0.56`, commit `d6b7fb4`) : CI `52431051444` verte, Central bundle `804d4b7d-c50b-43b8-8860-a0a7f9b73276` + Portal, propagation 200 ; re-pin `build.sources 0.0.56`.
+* `workspaceBump` (`conventions-plugin 0.0.55→0.0.56`, `workspace-bom 0.0.266→0.0.267`, commit `11fc2fe`, tag `v0.0.267`) ; Central BOM + catalogue `0.0.267` (bundle `bced688e-d349-4302-bcc8-12c09bf5056b`), propagation 200 ; lock `bce02a3`.
+* Gardes vertes : tags 28/28, identité 18 repos, provenance 28, version pinned, `verifyCatalogueChannels`, `verifyBomChannel`, `awaitPropagation` 28 × 9 = 252 fichiers 200. CI guards `52436191015` (à confirmer verte). Rollout CNV-21-2 : 10 boroughs via `@xp` (pins 0.0.56 + nettoyage blocs redondants). Rapport `.agents/sessions/458-train-0.0.267-conventions-0.0.56.adoc`.
+
 == Session 457 — Train 0.0.266 (release document-plugin 2.0.0 — purge DSL plat) terminé (2026-12-29)
 
 * `document-plugin 2.0.0` (tag `v2.0.0`, commit `5438b2e`) : suppression breaking des 26 propriétés DSL plates, ABI régénéré ; CI pré-tag `52416086239` + tag `52418561998` **vertes 14/14**, Central bundle `36f5288f-2f4e-4068-afea-3cc0a458bfde` + GitHub Release `v2.0.0`/SBOM, Portal local ; propagation POM/JAR/marker 200.
