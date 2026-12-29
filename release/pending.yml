@@ -1,8 +1,14 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "GBL-030 CVE remediation: jackson 2.22.4, commons-io 2.22.0, tika 3.4.0"
+reason: "Batch 1 GBL-030: dashboard-plugin 0.0.11 (thymeleaf 3.1.8) + planner-plugin 0.0.3 (jackson 2.21.10)"
 artifacts:
+  dashboard-plugin:
+    from: 0.0.10
+    to: 0.0.11
+  planner-plugin:
+    from: 0.0.2
+    to: 0.0.3
   workspace-bom:
-    from: 0.0.272
-    to: 0.0.273
+    from: 0.0.273
+    to: 0.0.274
