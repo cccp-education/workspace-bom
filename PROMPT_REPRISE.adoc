@@ -1,6 +1,13 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
 
+== Session 462 — Train `0.0.270` (release `conventions-plugin 0.0.58`) terminé (2026-12-29)
+
+* `conventions-plugin 0.0.58` (tag `v0.0.58`, commit `d9a10ef`, CI `52532412081` verte, Central bundle `e3b79f5b-dd6a-45b5-9b07-e49379012bc4` + Portal, propagation 200) : settings plugin `education.cccp.build.workspace` v2 `extraRepositories`.
+* Re-pin `build.sources 0.0.58` ; `workspaceBump` (`conventions-plugin 0.0.57→0.0.58`, `workspace-bom 0.0.269→0.0.270`, commit `428cac8`, tag `v0.0.270`) ; Central BOM+catalogue `0.0.270` (`dfd42d0a-0a27-4ca8-825f-54c6e0848dc6`), propagation 200 ; train lock `895049c` (29 artefacts, conventions ref `d9a10ef`).
+* Gardes vertes : tags 29/29, identité 19 repos, provenance 29, refs pinned, version pinned, channels, `awaitPropagation` 261 fichiers 200 ; CI guards `52535371899` verte.
+* Adoption pilote `extraRepositories` chez bakery **différée** : le dépôt Ivy `Node.js` exige `patternLayout`/`metadataSources`/`content` que la v2 simple n'exprime pas → cadrer v2.1 (ou garder le bloc local). Rapport `.agents/sessions/462-train-0.0.270-conventions-0.0.58.adoc`.
+
 == Session 461 — CNV-21-6 : vague workspace-bom (10 contrats conventions 0.0.57) terminée (2026-12-29)
 
 * 10 sous-builds de contrats migrés vers conventions `0.0.57` + settings plugin `education.cccp.build.workspace` (catalogue `0.0.269`, `jitpackCatalogVersion = 0.0.136`, `jitpackConventionsVersion = 0.0.19`, `useMavenLocal = true`) : `agent-contracts`, `codebase-contracts`, `i18n-contracts`, `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`, `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`, `catalog-contracts`.

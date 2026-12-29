@@ -1,0 +1,50 @@
+= Session 462 — Train `0.0.270` (release `conventions-plugin 0.0.58` — CNV-21-6 `extraRepositories`)
+:session: 462
+:date: 2026-12-29
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Livré
+
+* `conventions-plugin 0.0.58` (tag `v0.0.58`, commit `d9a10ef`, CI `Test`
+  `52532412081` **verte** 5m5s) : Central bundle nmcp
+  `e3b79f5b-dd6a-45b5-9b07-e49379012bc4` (AUTOMATIC) + Portal `publishPlugins`,
+  propagation POM/JAR/module/markers 200 (≈8 min). Contenu : settings plugin
+  `education.cccp.build.workspace` v2 `extraRepositories`
+  (`extraRepository(name, url, kind = "maven"|"ivy")`).
+* Re-pin `workspace-bom/build.gradle.kts` `build.sources 0.0.57 → 0.0.58`.
+* `workspaceBump` (`conventions-plugin 0.0.57→0.0.58`, `workspace-bom
+  0.0.269→0.0.270`) : commit `428cac8`, tag annoté `v0.0.270` poussé ; Central
+  BOM + catalogue `0.0.270` (bundle nmcp
+  `dfd42d0a-0a27-4ca8-825f-54c6e0848dc6`, AUTOMATIC), propagation 200.
+* Train plan `release/release.lock.yml` (29 artefacts, conventions `0.0.58` /
+  tag `v0.0.58` / ref `d9a10ef`) + `sources.lock.yml` (29 refs, conventions ref
+  `d9a10ef`), commit lock `895049c`.
+* Gardes vertes : `verifyVersionPinned`, `verifySourceManifest` 29,
+  `verifySourceRefsPinned` 29, `verifyTrainLockMatchesTags` 29/29,
+  `verifyTagCommitIdentity` 19 repos, `verifyCatalogueChannels`,
+  `verifyBomChannel`, `awaitPropagation` 29 × 9 = 261 fichiers 200.
+
+== Décision pilote
+
+* GO release `0.0.58` + train `0.0.270` (validé pilote — surface consommateur
+  modifiée par `extraRepositories`).
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/workspace-bom -f scope=guards`
+  → run `52535371899` **verte** sur `895049c`.
+
+== Reste
+
+* Adoption pilote `extraRepositories` chez `bakery` : **non exécutée** — le
+  dépôt Ivy `Node.js` de bakery exige un `patternLayout` + `metadataSources` +
+  `content` que la v2 (`maven|ivy` simple, layout par défaut) n'exprime pas.
+  v2.1 à cadrer (champs data `artifactPattern`/`metadataSources`/`includeModule`
+  ou API action par dépôt) ; bakery conserve son bloc local en attendant.
+* Aucun autre consommateur impacté (`0.0.57` reste la version des 22 builds
+  quality ; bump de pins = vague séparée si utile).
+
+== Rapport
+
+* `.agents/sessions/462-train-0.0.270-conventions-0.0.58.adoc`.
