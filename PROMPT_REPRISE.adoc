@@ -1,5 +1,11 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 466 — Train `0.0.272` (release `dashboard-plugin 0.0.10` — GBL-033) terminé (2026-12-29)
+
+* `dashboard-plugin 0.0.10` (tag `v0.0.10`, commit `2c82a11`, Central bundle `91bb9dd2-99b7-456d-bdfc-e4e935d841fd` + Portal, propagation 200).
+* `workspaceBump` (`dashboard-plugin 0.0.9→0.0.10`, `workspace-bom 0.0.271→0.0.272`, commit `7928c63`, tag `v0.0.272`) ; Central BOM+catalogue `0.0.272` (`525d6272-4701-4de4-a804-995800940810`), train lock `2ffade7` (29 artefacts, dashboard ref `2c82a11`), gardes vertes.
+* Alignement consommateur dashboard `b6deaa1` (settings `catalogVersion 0.272`, toml/racine 0.0.10). CI guards `52561023754` + scope=all `52561216614`. Rapport `.agents/sessions/466-train-0.0.272-dashboard-0.0.10.adoc`.
+
 == Session 465 — CNV-21-4 qualité sur les 10 contrats N0 terminée (2026-12-29)
 
 * `education.cccp.build.quality` appliquée aux 10 sous-builds de contrats (`agent-contracts`, `codebase-contracts`, `i18n-contracts`, `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`, `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`, `catalog-contracts`) : `id("education.cccp.build.quality")` dans chaque `build.gradle.kts`.

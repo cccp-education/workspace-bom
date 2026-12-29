@@ -1,0 +1,37 @@
+= Session 466 — Train `0.0.272` (release `dashboard-plugin 0.0.10` — GBL-033)
+:session: 466
+:date: 2026-12-29
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture
+
+== Livré
+
+* `dashboard-plugin 0.0.10` (tag `v0.0.10`, commit `2c82a11`, CI lint
+  `52556186481` + cross-borough `52557588508` vertes) : Central bundle nmcp
+  `91bb9dd2-99b7-456d-bdfc-e4e935d841fd` (AUTOMATIC) + Portal `publishPlugins`,
+  propagation 200. Contenu : GBL-033 release integrity dashboard (session ALGER
+  233/234).
+* `workspaceBump` (`dashboard-plugin 0.0.9→0.0.10`, `workspace-bom
+  0.0.271→0.0.272`) : commit `7928c63`, tag annoté `v0.0.272` poussé ; Central
+  BOM + catalogue `0.0.272` (bundle nmcp
+  `525d6272-4701-4de4-a804-995800940810`, AUTOMATIC), propagation 200.
+* Train plan 29 artefacts (`dashboard-plugin` `v0.0.10` / ref `2c82a11`),
+  lock `2ffade7` ; gardes vertes : tags 29/29, identité 19 repos, provenance
+  29, refs pinned 29, version pinned, catalogue/BOM channels,
+  `awaitPropagation` 29 × 9 = 261 fichiers 200.
+* CI : run `52561216614` (`scope=all`) **verte** — inclut les guards du train et `Check · dashboard` avec le catalogue 0.0.272 ; run `52561023754` (`scope=guards`) annulé par la concurrence du run scopé all.
+
+== Adoption consommateur
+
+* `dashboard-gradle` (`b6deaa1`, session 234) : settings `catalogVersion 0.272`,
+  toml local/racine `dashboard = 0.0.10`, racine plugin version `0.0.10`,
+  `settings-gradle.lockfile` aligné ; gates VERTS.
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/workspace-bom -f scope=guards`
+  → `52561216614` (`scope=all`) **verte** ; `52561023754` (`scope=guards`) annulé par concurrence.
+
+== Rapport
+
+* `.agents/sessions/466-train-0.0.272-dashboard-0.0.10.adoc`.

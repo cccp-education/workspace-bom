@@ -621,3 +621,9 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * `scanReleaseCve` : 104 composants, 5 vulnérables, 34 advisories.
 * `release/cve-allowlist.txt` triée (34 IDs + correctifs planifiés) ; `failOn=any` opt-in.
 * Rapport `.agents/sessions/464-gbl-030-cve-triage.adoc`.
+
+== Session 466 (2026-12-29) — Train 0.0.272 (dashboard-plugin 0.0.10)
+
+* `dashboard-plugin 0.0.10` (tag `v0.0.10`, commit `2c82a11`) : Central `91bb9dd2` + Portal, propagation 200.
+* `workspaceBump` `7928c63`, tag `v0.0.272`, Central BOM+catalogue `0.0.272` (`525d6272`), lock `2ffade7`, gardes vertes, CI guards `52561023754` / `52561216614`.
+* Rapport `.agents/sessions/466-train-0.0.272-dashboard-0.0.10.adoc`.
