@@ -1,8 +1,8 @@
 version: 1
-# GBL-017 D11 — release train '0.0.275'. One entry per artefact, in
+# GBL-017 D11 — release train '0.0.276'. One entry per artefact, in
 # publication order (N0 first). A train is green only when every tag is
 # pushed and every artefact answers 200 (verifyTrainLockMatchesTags).
-train: 0.0.275
+train: 0.0.276
 artifacts:
   agent-contracts:
     layer: N0
@@ -96,9 +96,9 @@ artifacts:
     ref: c048bcf68e266932b7e6b76b56402b2bb1046f50
   bakery-plugin:
     layer: N2
-    coordinate: education.cccp:bakery-plugin:0.0.85
-    tag: v0.0.85
-    ref: 28216d4ec289a98f44440880438ae7bfc3318e70
+    coordinate: education.cccp:bakery-plugin:0.0.86
+    tag: v0.0.86
+    ref: 17dda7954f7c7222e7b634934243edc38bcbb1eb
   capsule-plugin:
     layer: N2
     coordinate: education.cccp:capsule-plugin:0.0.29
@@ -136,9 +136,9 @@ artifacts:
     ref: 909e19a8d268ce58a3eeafe6888268d4476a3896
   plantuml-plugin:
     layer: N2
-    coordinate: education.cccp:plantuml-plugin:0.0.24
-    tag: v0.0.24
-    ref: 5e4a0826f2ee851ccf7d903365a561d87ccf3050
+    coordinate: education.cccp:plantuml-plugin:0.0.25
+    tag: v0.0.25
+    ref: 920e13b9256d863d6a82ec39a0e57db6f4a1cd5f
   readme-plugin:
     layer: N2
     coordinate: education.cccp:readme-plugin:0.0.2
@@ -146,6 +146,6 @@ artifacts:
     ref: 603fbb3d1f0bf27ef32ecfab536e6dc183cf1f3e
   slider-plugin:
     layer: N2
-    coordinate: education.cccp:slider-plugin:0.0.29
-    tag: v0.0.29
-    ref: e458b8d2e20f3a16254a01a890f1cf5eb5992fad
+    coordinate: education.cccp:slider-plugin:0.0.30
+    tag: v0.0.30
+    ref: d3883be604aaa5a5f6d7e0e9bfb150c5497d8f0f
