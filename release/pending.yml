@@ -1,14 +1,14 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "Batch 1 GBL-030: dashboard-plugin 0.0.11 (thymeleaf 3.1.8) + planner-plugin 0.0.3 (jackson 2.21.10)"
+reason: "Batch 2 GBL-030: capsule-plugin 0.0.29 + hyperframes-plugin 0.0.27 (jackson 2.21.10)"
 artifacts:
-  dashboard-plugin:
-    from: 0.0.10
-    to: 0.0.11
-  planner-plugin:
-    from: 0.0.2
-    to: 0.0.3
+  capsule-plugin:
+    from: 0.0.28
+    to: 0.0.29
+  hyperframes-plugin:
+    from: 0.0.26
+    to: 0.0.27
   workspace-bom:
-    from: 0.0.273
-    to: 0.0.274
+    from: 0.0.274
+    to: 0.0.275
