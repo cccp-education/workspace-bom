@@ -1,0 +1,100 @@
+= Session 474 — Clôture GBL-019 (US-7 + EPIC, décision pilote)
+:session: 474
+:date: 2026-12-30
+:epic: GBL-019 (owner MEMPHIS) — `MEM-SMOKE-LIVRABLE`
+:type: clôture documentaire (décision pilote)
+:statut: ✅ TERMINÉ (US-0→7)
+
+== Mission
+
+Exécuter la clôture documentaire de `GBL-019-7` et de l'EPIC **GBL-019** sur
+décision pilote explicite : la validation locale du smoke `training` (exception
+pilote, CI bloquée facturation GitHub Actions) est acceptée comme preuve, donc
+`US-7` passe en done malgré le critère formel « 2 semaines vertes CI » non
+écoulé, avec la réserve explicite « validation locale, CI training non
+exécutable (facturation externe) ».
+
+Aucun code, aucun test local, aucun bump/publication/tag.
+
+== Décision pilote
+
+* `GBL-019-7` : **✅ TERMINÉ (décision pilote)**.
+* Réserve conservée : « validation locale, CI training non exécutable
+  (facturation externe) ».
+* Critère formel « 2 semaines vertes CI » non écoulé — accepté sur décision
+  pilote explicite.
+* **EPIC GBL-019 / `MEM-SMOKE-LIVRABLE` : ✅ TERMINÉ (US-0→7)**.
+
+== État final GBL-019 (US-0→7)
+
+[cols="1,3,2"]
+|===
+| US | Contenu | Statut
+
+| GBL-019-0
+| Cadrage (diagnostic, 9 décisions, propriétés par borough, anti-faux-vert)
+| ✅ (2026-12-16)
+
+| GBL-019-1
+| Convention `education.cccp.build.smoke` (`smokeTest`, `SmokeReport`,
+  `report.json`, `verifySmokeCoverage`)
+| ✅ (`0.0.33` / `0.0.49`)
+
+| GBL-019-2
+| Pilote `document` (PDF pages + TOC, EPUB VALID)
+| ✅
+
+| GBL-019-3
+| Pilote `capsule` (ffprobe durée/résolution/audio, sous-titre)
+| ✅
+
+| GBL-019-4
+| Pilote `codex` (chunks + jointure page + doute)
+| ✅
+
+| GBL-019-5
+| `report.json` → ALGER + SHA du lock (`versions.plugin/pluginVersion/lockSha`,
+  `SmokeReportReader`, carte ALGER)
+| ✅ (S-438, vérifié S-473)
+
+| GBL-019-6
+| Rollout 6 boroughs (`slider`, `hyperframes`, `planner`, `codebase`,
+  `bakery`, `training`)
+| ✅ (5 CI vertes + `training` validé localement — exception pilote)
+
+| GBL-019-7
+| Promotion `smoke.yml` requis sur `main` après 2 semaines vertes
+| ✅ TERMINÉ (décision pilote, réserve training/CI facturation)
+|===
+
+== Vérifications de clôture
+
+* Dépôts vérifiés propres avant modification (`workspace-bom`, `conventions`,
+  `training`, `configuration`) — aucun changement non lié.
+* `conventions` non modifié (aucun statut GBL-019 périmé à corriger côté
+  convention ; pointeurs historiques US-1 conservés).
+* `training` : mention de clôture ajoutée au rapport
+  `.agents/sessions/083-gbl-019-6-training-smoke.adoc` (sans bump).
+* Snapshot jardin secret `configuration/vision-archive/2026-12-30_1156-session-gbl019-cloture/`
+  + symlink `latest` ; snapshot précédent `2026-12-30_1100-...` déjà committé
+  (S-111) et conservé.
+* Gates : Asciidoctor 0 ERROR/WARNING sur les `.adoc` modifiés/créés (erreurs
+  préexistantes hors zones touchées notées), grep secrets delta = 0, grep
+  marqueurs périmés GBL-019 = 0, `git status` propre après commit/push.
+
+== Fichiers modifiés
+
+* Racine : `BACKLOG.adoc` (en-tête, ligne agrégée, section détaillée
+  GBL-019/GBL-019-7, `Dernière mise à jour`).
+* `workspace-bom` : `BACKLOG.adoc` (en-tête, section `MEM-SMOKE-LIVRABLE`, ligne
+  GBL-019-7, paragraphe de clôture), `PROMPT_REPRISE.adoc` (Session 474),
+  `.agents/INDEX.adoc` (en-tête, table sessions, ligne EPIC),
+  `.agents/SESSIONS_HISTORY.adoc` (S-474), `.agents/sessions/474-gbl-019-cloture.adoc`.
+* `training-gradle` : `.agents/sessions/083-gbl-019-6-training-smoke.adoc`
+  (mention décision pilote).
+* Jardin secret : `configuration/vision-archive/2026-12-30_1156-session-gbl019-cloture/`
+  + `latest`.
+
+== Surface consommateur modifiée ?
+
+Non — aucun bump, aucun train, aucune publication, aucun tag.
