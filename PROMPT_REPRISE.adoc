@@ -8,8 +8,10 @@
   (GBL-019) », 3 tests, S-229/S-438) ; **US-6 ✅** 6 boroughs (`slider` CI 9/9,
   `hyperframes` CI `52711007485` PASS 15/15, `planner` CI `52706366692` PASS 8/8,
   `codebase` CI `52706370339` PASS 11/11, `bakery` CI `52719184915` 21/21 PASS,
-  `training` smoke `spg-spd` VERT mais CI `52715189263` 0 step/facturation
-  externe préexistant) ; **US-7 🟡** (promotion après 2 semaines vertes).
+  `training` smoke `spg-spd` **validé localement (exception pilote, CI
+  `52715189263` facturation externe bloquée)** : `report.json` PASS 11/11,
+  `verifySmokeCoverage` VERT, `smokeTest` hors `check`) ; **US-7 🟡** (promotion
+  après 2 semaines vertes).
 * Documentation seule : zéro code, zéro test local, zéro bump/publication/tag.
 * Rapports : `.agents/sessions/473-gbl-019-rollout-sync.adoc` + mise à jour
   `BACKLOG.adoc` et `.agents/INDEX.adoc`. Snapshot jardin secret inclus.
