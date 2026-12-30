@@ -29,7 +29,8 @@ _Dernière mise à jour : 2026-12-17 (S-430 — **US-3 livrée** : fermeture tra
 _Dernière mise à jour : 2026-12-17 (S-429 — **GBL-017-2b livrée** : exécution d'intégration + pilote `codebase`→`codex`. `workspaceAffected` (diff `sources.lock.yml` vs `.git` HEAD via `GitHead` pur ; lock vide ⇒ tout ; `-Pworkspace.affected` explicite), parapluie **filtré** (affecté + plancher N0 : 16 builds / 5 plugins), `gradle.properties` généré (`-Xmx2g -XX:MaxMetaspaceSize=1g`), `workspaceGuards` + `verifyNoRemoteInternalResolution` (sonde `bundling=external` ; chaque coordonnée interne = composant projet), `workspaceIntegration`, D8 sur `startParameter.taskNames` + graphe (échappatoire `release` prouvée). **Pilote** : guards verts 2m10s, `:codex-plugin:compileKotlin` 1m33s depuis la source ; `api-key-pool` corrigé dans `sources.yml`. Releases `conventions 0.0.37→0.0.42` ; catalogue `0.0.241` **non publié** = candidat train (D12).)_
 _Dernière mise à jour : 2026-12-17 (S-428 — **GBL-017-2 livrée** : générateur du parapluie composite `workspaceComposite` — `sources.yml` + catalogue Central projeté → `build/workspace-composite/` (`settings.gradle.kts` : `includeBuild` par source, `ws` re-pointé sur l'arbre de travail, `mavenCentral { excludeGroup("education.cccp") }` ; `build.gradle.kts` : agrégateur `workspaceIntegration`, aucune logique métier ; `workspace-init.gradle.kts` : garde `taskGraph`, `publish*` interdit en mode intégration). **Aucun `buildSrc`** (directive pilote) : logique migrée dans le plugin existant `education.cccp.build.sources` (`conventions 0.0.36` — tâches catalogue portées en Kotlin + `workspaceComposite`, 4+11 unit + 2 fonctionnels, CI verte `50031654394`). Réel : **28 builds inclus / 15 plugins**. Découvertes reportées à US-2b : le graphe complet n'est pas configurable dans le daemon par défaut (`MaxMetaspaceSize=384m`), `-I` se résout relativement à `-p`.)_
 _Dernière mise à jour : 2026-12-16 (S-426 — **GBL-017-1 livrée** : `sources.yml` (27 artefacts) + `sources.lock.yml` + convention `education.cccp.build.sources` (Kotlin, N0, `verifySourceManifest`/`verifySourceRefsPinned`) appliquée et résolue depuis Central ; prototype `buildSrc` Java supprimé ; catalogue/BOM `0.0.233` (bundle `a5f2341b`) ; CI verte `49857943608`.)_
-_Dernière mise à jour : 2026-12-16 (**EPIC `MEM-SMOKE-LIVRABLE` créé — smoke de livrable, GBL-019** : la boucle s'arrête au build ; `USAGE` et `SIGNAL` manquent. Un smoke par borough — artefact final, fixture réelle réduite, LLM factice + binaires réels, **propriété d'usage** — et un `report.json` qui alimente ALGER et porte le SHA du lock. Mécanique en N0 (convention), assertion au borough. 3 pilotes (`document`, `capsule`, `codex`), 8 US ≈ 23 pts. Cadrage racine `CADRAGE_EPIC_GBL_019_SMOKE_LIVRABLE.adoc`.)_
+_Dernière mise à jour : 2026-12-30 (S-473 — **GBL-019 SMOKE DE LIVRABLE — clôture rollout US-5 ✅ / US-6 ✅ / US-7 🟡** : US-5 vérifiée côté `dashboard-gradle` (`SmokeReportReader` lit `versions.plugin/pluginVersion/lockSha`, `CrawlDashboardTask.smokeFiles`, `DashboardData.smokes`, carte « Smoke livrable (GBL-019) », 3 tests, S-229) ; US-6 6 boroughs livrés — `slider` CI 9/9 ; `hyperframes` `e53f9ba`+`97930ca` CI `52711007485` PASS 15/15 ; `planner` `10ca7f2` CI `52706366692` PASS 8/8 ; `codebase` `fd97e2d` CI `52706370339` PASS 11/11 ; `bakery` `d5d6f5f3`→`64e373ca` CI `52719184915` 21/21 PASS ; `training` `d0095027` smoke `spg-spd` VERT, CI `52715189263` 0 step/facturation externe préexistant ; reste US-7 🟡 promotion après 2 semaines vertes. Gouvernance pure, aucun code/test/bump/publication/tag.)_
+_Dernière mise à jour (antérieure) : 2026-12-16 (**EPIC `MEM-SMOKE-LIVRABLE` créé — smoke de livrable, GBL-019** : la boucle s'arrête au build ; `USAGE` et `SIGNAL` manquent. Un smoke par borough — artefact final, fixture réelle réduite, LLM factice + binaires réels, **propriété d'usage** — et un `report.json` qui alimente ALGER et porte le SHA du lock. Mécanique en N0 (convention), assertion au borough. 3 pilotes (`document`, `capsule`, `codex`), 8 US ≈ 23 pts. Cadrage racine `CADRAGE_EPIC_GBL_019_SMOKE_LIVRABLE.adoc`.)_
 _Dernière mise à jour : 2026-12-16 (**EPIC `MEM-SOURCE-LOOP` créé — boucle de dev découplée de la publication, GBL-017** : cadrage transverse (zéro code, zéro publication). La boucle de dev est soumise au temps de publication de Maven Central — **86 versions de catalogue en 14 jours** (`0.0.144`→`0.0.230`), ≈ 18 des 24 sessions `S-399→S-422` = bumps, latence > 30 min, 3 incidents *stale*. Le manifeste de provenance (`sources.yml`) et le lock (`sources.lock.yml`) deviennent la **propriété de `workspace-bom`** (même autorité que le catalogue) ; 9 gardes, 8 US ~31 pts (contrat de tâches §15). Cadrage racine `CADRAGE_EPIC_GBL_017_BOUCLE_DEV_SOURCE.adoc`.)_
 _Dernière mise à jour : 2026-12-15 (S-421 — **catalogue/BOM `0.0.229`** : 10 contrats N0 adoptent `conventions-plugin 0.0.32` + catalogue `conventions-plugin 0.0.32` (avant `0.0.29`) ; publication nmcp AUTOMATIC bundle `fb26ae19`, propagation repo1 POM + catalogue 200 (metadata `0.0.229`) ; CI verte `49559459416`. EPIC BOM-PROPAGATION rollout ; `buildSrc` actuator retiré `8fe4f99`.)_
 _Dernière mise à jour : 2026-12-14 (S-409 — **dette N0 résorbée** : `PlatformCatalogAlignmentTest` à **pins dérivés** (zéro version de release en dur : `workspace-bom` semver dérivé, `*-contracts` unique dérivé, `*-plugin` non vides/semver dérivés avec `v` JitPack toléré) et gardes `generateCentralCatalogue`/`verifyCatalogueChannels`/`verifyBomChannel` **compatibles Configuration Cache** (`buildSrc` : `catalogue.CatalogueProjection` + tâches typées). Les 3 tâches stockent puis réutilisent leur CC ; **garde CI** `matrix-coverage` « store + reuse » ; CI `runAllTests` verte `49266051856` (commits `3b2f728`, `1021375`). Aucun bump, aucune publication ; `asciidoc-kmp` reste opt-in. Rapport `.agents/sessions/409-debt-n0-cache-safe-derived-pins.adoc`.)_
@@ -81,7 +82,7 @@ _Dernière mise à jour (antérieure) : 2026-10-31 (S-318 — **backlog transver
 _Dernière mise à jour (antérieure) : 2026-10-31 (S-317 — **cache CI commun au dépôt** (`setup-common-cache`/`save-common-cache` + `setup-ollama` repris, `setup-gradle cache-disabled`) + **builds N0 testés en CI** (`n0-contracts` : foojay 0.9.0→0.10.0, `jvmToolchain(25)`, tests dérivés corrigés) + **EPIC MEM-CI-CONSISTENCY clos** (garde `verifyCrossBoroughPins` US-3/US-5, US-4 `?: ""` ×12, US-2 JDK 25 ×8 workflows) + **CI-1.4 ✅** (`llm-ollama`, `qwen3:0.6b`, 11466) + **MEM-3.5 ✅** (`i18n_contracts.feature` 9/9) + **PLT-DIAGRAM-OWNERSHIP clos** (déjà publié S-280) + **BOM/catalog 0.0.116** (bundle `f4ca1a51`, `vibecoding-contracts 0.0.1` ajouté). CI verte `41248941480` 24/24. Précédent S-307 : BOM/catalog 0.0.101 document 0.0.25 + bakery 0.0.28.)
 
 '''
-== 🟡 EPIC MEM-SMOKE-LIVRABLE — smoke de livrable (GBL-019) — US-0 ✅
+== 🟡 EPIC MEM-SMOKE-LIVRABLE — smoke de livrable (GBL-019) — US-0..6 ✅, US-7 🟡
 
 *Contexte* : GBL-017 optimise `code → build → intégration` ; les étages **USAGE**
 et **SIGNAL** n'existent pas. Le CI prouve « rien n'est cassé », pas « ça
@@ -136,20 +137,33 @@ même en échec) ; garde `verifySmokeCoverage` ; 3 pilotes.
 | GBL-019-5
 | `report.json` → métriques ALGER + SHA du lock
 | 2
-| ✅ (S-438 — `versions.plugin/pluginVersion/lockSha` + ingestion ALGER ; les champs s'activent avec la prochaine release de `conventions`)
+| ✅ (S-438 — `versions.plugin/pluginVersion/lockSha` + ingestion ALGER ; vérifié S-473 côté `dashboard-gradle` : `SmokeReportReader`, `CrawlDashboardTask.smokeFiles`, `DashboardData.smokes`, carte « Smoke livrable (GBL-019) », 3 tests, S-229)
 
 | GBL-019-6
 | Rollout `slider`, `hyperframes`, `bakery`, `planner`, `codebase`, `training`
 | 5
-| 🟡 À FAIRE
+| ✅ (2026-12-30 — `slider` smoke existant CI 9/9 ; `hyperframes` `e53f9ba`+`97930ca` CI `52711007485` PASS 15/15 ; `planner` `10ca7f2` CI `52706366692` PASS 8/8 ; `codebase` `fd97e2d` CI `52706370339` PASS 11/11 ; `bakery` `d5d6f5f3`→`64e373ca` CI `52719184915` 21/21 PASS ; `training` `d0095027` smoke `spg-spd` VERT, CI `52715189263` 0 step/facturation externe préexistant)
 
 | GBL-019-7
 | Promotion en requis sur `main` après 2 semaines vertes
 | 1
-| 🟡 À FAIRE
+| 🟡 À FAIRE (en attente des 2 semaines vertes — ne pas marquer terminé)
 |===
 
-*Total* : 8 US, **≈ 23 pts**. Ordre : `0` → `1` → `2`/`3`/`4` (parallèle) →
+*Total* : 8 US, **≈ 23 pts**.
+
+*Rollout US-6 (2026-12-30)* : `slider` smoke existant (`SliderSmokeTask`, CI
+9/9, S-107/S-110/S-112) ; `hyperframes` `e53f9ba`+`97930ca`, CI `52711007485`
+**success**, `report.json` PASS 15/15 (MP4 15 s 1920×1080 audio, 3 scènes,
+piège verbatim) ; `planner` `10ca7f2`, CI `52706366692` **success**,
+`report.json` PASS 8/8 (plan exécuté, TestKit `SMOKE_PROBE_OK`) ; `codebase`
+`fd97e2d`, CI `52706370339` **success**, `report.json` PASS 11/11
+(pgvector+ONNX, doute, pages, similarité 1.00) ; `bakery`
+`d5d6f5f3`→`64e373ca`, CI `52719184915` **success 21/21**, `report.json` PASS
+(bake réel, 4 pages, 0 lien cassé, OG PNG, `lockSha=64e373ca`) ; `training`
+`d0095027`, smoke `spg-spd` compile/`verifySmokeCoverage` VERT, CI
+`52715189263` **0 step / échec externe facturation GitHub Actions**
+(préexistant, limite connue). Ordre : `0` → `1` → `2`/`3`/`4` (parallèle) →
 `5` → `6` → `7`.
 
 *KPIs (30 j)* : boroughs avec smoke 0 → ≥ 3 (puis 9) ; incidents « vert mais

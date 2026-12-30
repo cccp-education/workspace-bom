@@ -1,0 +1,100 @@
+= Session 473 — Synchronisation globale GBL-019 (smoke de livrable) — clôture rollout US-5/US-6, US-7 reste
+:session: 473
+:date: 2026-12-30
+:epic: GBL-019 (owner MEMPHIS) — `MEM-SMOKE-LIVRABLE`
+:type: synchronisation globale (documentation seule)
+:statut: ✅ TERMINÉ (US-5 ✅, US-6 ✅, US-7 🟡)
+
+== Mission
+
+Synchroniser la gouvernance transverse après le GO pilote de clôture du rollout
+GBL-019 : vérifier l'état réel des dépôts, l'état réel de US-5 côté
+`dashboard-gradle`, mettre à jour la littérature racine et des boroughs, et
+prendre le snapshot du jardin secret. Aucun code, aucun test local, aucun
+bump/publication/tag.
+
+== Vérification US-5 (dashboard-gradle)
+
+* `SmokeReportReader` (Jackson tolérant) lit `artifact`, `verdict`,
+  `durationMs`, `versions.plugin`, `versions.pluginVersion`,
+  `versions.lockSha`, compteurs de checks.
+* `CrawlDashboardTask.smokeFiles` (`@InputFiles`), ingestion
+  `**/build/smoke/report.json` avec repli `plugin` par segment de chemin.
+* `DashboardData.smokes` (`List<SmokeSummary>`), `DashboardPage.smokes` +
+  compteurs PASS/FAIL ; carte « Smoke livrable (GBL-019) » dans
+  `dashboard.thyme`.
+* Tests présents : `SmokeReportReaderTest` (dont `lockSha == abc123`),
+  `CrawlDashboardSmokeTest` (`"lockSha" : "abc123"` dans le pivot JSON),
+  `DashboardRendererTest` (`Smoke livrable (GBL-019)`).
+* Commits/reports : S-229 `.agents/sessions/229-smoke-verdicts-ingestion.adoc`
+  (ingestion) + S-438 (enrichissement `versions.plugin/pluginVersion/lockSha`).
+* Verdict : ✅ US-5 complet.
+
+== Rollout US-6 (6 boroughs)
+
+[cols="1,3,3,2"]
+|===
+| Borough | Commits | Preuve CI / report.json | Verdict
+
+| `slider`
+| smoke existant (`SliderSmokeTask`, S-107/S-110/S-112)
+| CI smoke 9/9
+| ✅
+
+| `hyperframes`
+| `e53f9ba` + `97930ca` (timeout 45m)
+| CI `52711007485` success ; `report.json` PASS 15/15 (MP4 15 s 1920×1080
+  audio, 3 scènes, piège verbatim)
+| ✅
+
+| `planner`
+| `10ca7f2`
+| CI `52706366692` success ; `report.json` PASS 8/8 (plan exécuté, TestKit
+  `SMOKE_PROBE_OK`)
+| ✅
+
+| `codebase`
+| `fd97e2d`
+| CI `52706370339` success ; `report.json` PASS 11/11 (pgvector+ONNX, doute,
+  pages, similarité 1.00)
+| ✅
+
+| `bakery`
+| `d5d6f5f3` → `64e373ca`
+| CI `52719184915` success 21/21 ; `report.json` PASS (bake réel, 4 pages,
+  0 lien cassé, OG PNG, `lockSha=64e373ca`)
+| ✅
+
+| `training`
+| `d0095027`
+| smoke `spg-spd` compile/`verifySmokeCoverage` VERT ; CI `52715189263`
+  **0 step** / échec externe facturation GitHub Actions (préexistant)
+| ⚠️ limite connue
+|===
+
+== US-7
+
+`GBL-019-7` reste **🟡** : promotion de `smoke.yml` en requis sur `main` après
+2 semaines vertes — non terminée.
+
+== Fichiers modifiés
+
+* Racine : `BACKLOG.adoc` (header, ligne agrégée, section détaillée).
+* `workspace-bom` : `BACKLOG.adoc`, `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`,
+  `.agents/sessions/473-gbl-019-rollout-sync.adoc`.
+* `hyperframes-gradle` : rapport `093-gbl-019-6-smoke-hyperframes.adoc`,
+  `INDEX.adoc`, `PROMPT_REPRISE.adoc`, `SESSIONS_HISTORY.adoc`.
+* `bakery-gradle` : rapport `368-gbl-019-6-smoke-bakery.adoc`, `INDEX.adoc`,
+  `PROMPT_REPRISE.adoc`, `SESSIONS_HISTORY.adoc`.
+* `planner` / `codebase` / `training` : rapports existants complétés avec la
+  preuve CI (et prompt/INDEX codebase aligné sur 304).
+* Jardin secret : snapshot `configuration/vision-archive/2026-12-30_...` +
+  symlink `latest`.
+
+== Gates
+
+* `ruby -r asciidoctor` : 0 ERROR / 0 WARNING sur les `.adoc` modifiés/créés.
+* Grep secrets sur delta : zéro.
+* Aucun marqueur périmé pour GBL-019-6 (`🟡 À FAIRE` supprimé, US-7 🟡
+  conservé explicitement).
+* Aucun bump, aucune publication, aucun tag, aucun test local.
