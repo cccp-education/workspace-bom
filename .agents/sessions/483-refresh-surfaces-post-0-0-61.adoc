@@ -1,0 +1,101 @@
+= Session 483 — Rafraîchissement des baselines `surface.txt` après rollout nmcp (conventions `0.0.61`)
+:session: 483
+:date: 2026-12-30
+:epic: GBL-021 (`MEM-RELEASE-BUDGET`) — US-3 (surfaces consommateur) ; suite CNV-25 vague F / PINS-BOM-5
+:statut: ✅ TERMINÉ — 13 surfaces rafraîchies (12 dépôts), 18 surfaces inchangées, aucun bump/tag/publication
+
+== Contexte
+
+Après le rollout `nmcp` centralisé via `conventions-plugin 0.0.61` (CNV-25,
+session conventions 112 / MEMPHIS 482) et le rollout initial des surfaces
+GBL-021-3 (conventions 116 / MEMPHIS 479), plusieurs baselines `surface.txt`
+étaient devenues périmées : la surface exposée par conventions `0.0.61` ajoute
+les tâches `verifyCentralPortalCentralized` et (selon le build)
+`verifyWorkspaceBomPin`.
+
+Mission : rafraîchir les baselines des **31 alias / 20 dépôts** du manifeste
+`workspace-bom/sources.yml`, committer et pousser uniquement les deltas réels.
+
+== Méthode
+
+* `printSurface --no-daemon --console=plain` par build.
+* Builds `settings.gradle.kts` déclarant `education.cccp.build.workspace`
+  `0.0.61` : exécution avec `-Dmaven.repo.local=/tmp/empty-m2` afin de capturer
+  la surface de la release `0.0.61` publiée (et non le jar local HEAD de
+  `~/.m2` republié S-113, qui porte les tâches source-only).
+* Autorité `workspace-bom` (racine) : même option `-Dmaven.repo.local=/tmp/empty-m2`.
+* `conventions-plugin` : `printSurface` enregistré par le build logic lui-même
+  (build sans déclaration `0.0.61`).
+* Dépôts à working tree sale : aucune écriture, aucun commit — signalés et
+  poursuite des autres dépôts.
+* Aucun test/check local, aucune publication, aucun bump/tag, zéro secret,
+  zéro Python.
+
+== Surfaces modifiées (13 surfaces / 12 dépôts)
+
+Message de commit commun : `build(surface): refresh GBL-021 surface after conventions 0.0.61`.
+
+[cols="3,2,5,1"]
+|===
+| Dépôt | Alias | Delta | Commit
+
+| api-key-pool-gradle | api-key-pool | +1 (`verifyCentralPortalCentralized`) | `e021366`
+| asciidoc-kernel-gradle | asciidoc-kernel | +1 (`verifyCentralPortalCentralized`) | `adf2931`
+| bakery-gradle | bakery-plugin | +2 (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) | `3d38b02f`
+| capsule-gradle | capsule-plugin | +2 (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) | `877a89f`
+| codex-gradle | codex-plugin | +2 (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) | `f104b72`
+| container-provision-gradle | container-provision-plugin | +2 (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) | `976dc4d`
+| dashboard-gradle | dashboard-plugin | +2 (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) | `dc2b4ca`
+| document-gradle | document-plugin | +2 (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) | `d1a0e0e`
+| image-gradle | image-plugin | +2 (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) | `8eb2496`
+| plantuml-gradle | plantuml-plugin | +2 (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) | `944cad6`
+| readme-gradle | readme-plugin | +2 (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) | `fb46703`
+| video-kernel-gradle | video-kernel | +1 (`verifyCentralPortalCentralized`) | `574259a`
+| video-kernel-gradle | youtube-auth-plugin | +2 (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) | `574259a`
+|===
+
+`video-kernel-gradle` regroupe ses deux `surface.txt` en un seul commit
+(`574259a`). Tous les commits sont poussés sur `main`.
+
+== Surfaces inchangées (18 alias / 8 dépôts)
+
+* `workspace-bom` (autorité) et ses **10 contrats N0** (`agent-contracts`,
+  `catalog-contracts`, `codebase-contracts`, `i18n-contracts`,
+  `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`,
+  `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`) : `SAME`
+  (déjà alignés par S-482 / S-479).
+* `dashboard-flow-gradle/dashboard-flow-plugin` : `SAME`.
+* `graphify-gradle/graphify-plugin` : `SAME`.
+* `hyperframes-gradle/hyperframes-plugin` : `SAME`.
+* `planner-gradle/planner-plugin` : `SAME`.
+* `slider-gradle/slider-plugin` : `SAME`.
+* `codebase-gradle/codebase-plugin` : `SAME` (working tree sale — session
+  concurrente 324 — non modifié, surface non écrasée ; `printSurface` avec
+  `/tmp/empty-m2` confirme l'égalité).
+* `conventions-gradle/conventions-plugin` : `SAME` (working tree sale — session
+  concurrente 122 `CNV-HYG-6` — non modifié, surface non écrasée).
+
+== Vérification anti-artefact jar local HEAD
+
+Recherche exacte `^task: (workspaceSurfaces|workspaceTrain)$` sur les
+**31 baselines committées** : **0 match**. Aucune baseline ne contient les
+tâches source-only non publiées.
+
+== Blocage / signalement
+
+* `codebase-gradle` et `conventions-gradle` : working tree sale (modifications
+  et fichiers non suivis d'une session concurrente). Aucun fichier de surface
+  n'y a été modifié (deltas nuls) et aucun changement concurrent n'a été
+  touché. Rapports de gouvernance de cette session limités au périmètre
+  documentaire demandé.
+
+== Bilan
+
+* Surface consommateur modifiée ? **non** (baselines alignées sur la surface
+  déjà publiée de conventions `0.0.61` ; aucune version/API modifiée).
+* Aucune publication distante, aucun bump/tag, aucun test/check local, zéro
+  secret, zéro Python.
+* Gouvernance synchronisée : `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, archive `2026-12` ; côté conventions-gradle :
+  rapport session 123 + `PROMPT_REPRISE.adoc` + `.agents/INDEX.adoc` +
+  `.agents/SESSIONS_HISTORY.adoc` + archive `2026-12`.
