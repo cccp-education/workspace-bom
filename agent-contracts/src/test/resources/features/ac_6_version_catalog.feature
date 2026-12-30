@@ -17,7 +17,7 @@ Feature: workspace-catalog — single source of truth for cross-borough plugin v
 
   Scenario: Typed accessor reads a plugin version from the catalog
     When the consumer reads version "planner-plugin" through the typed accessor
-    Then the accessor returns a published semver "0.0.2"
+    Then the accessor returns a published semver "0.0.3"
     And the version is resolvable from mavenLocal or Central
 
   Scenario: Hygiene — platform script has no hardcoded education cccp coordinates
