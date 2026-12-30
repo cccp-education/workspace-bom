@@ -103,7 +103,7 @@ jobs:
         run: |
           set -euo pipefail
           ./gradlew -p build/workspace-composite \
-            -I build/workspace-composite/workspace-init.gradle.kts \
+            -I "$PWD/build/workspace-composite/workspace-init.gradle.kts" \
             workspaceAssemble --no-daemon --console=plain
 
       - name: Report the frozen run lock
