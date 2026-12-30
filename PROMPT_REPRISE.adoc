@@ -1,5 +1,14 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 481 — PINS-BOM-5 : adoption `verifyWorkspaceBomPin` + exécution réelle `workspaceRefreshLocks` (2026-12-30)
+
+* `workspaceRefreshLocks -Pbuild.conventions=source` → `WORKSPACE REFRESH LOCKS OK: 31 build(s) refreshed (31 target(s))` (7m18s) ; échec isolé initial `document-plugin` (verification-metadata manquante pour catalogue `0.0.279`) corrigé (+10 lignes) puis run vert ; `review-plugin` + `flow-plugin` (hors `sources.yml`) rafraîchis manuellement.
+* Deltas locks : 2 nouveaux `settings-gradle.lockfile` (`workspace-bom`, `conventions-plugin`) + 15 consommateurs re-pinnés `catalogVersion → 0.0.279` et locks mis à jour ; aucun bump de version plugin.
+* Garde `verifyWorkspaceBomPin -PverifyWorkspaceBomPin.enabled=true` : findings réels (littéraux BOM, plateformes en dur, locks désalignés) ; corrections par `WorkspaceCatalogCoordinates.workspaceBomNotation(channel, ws.versions.workspace.bom.get())`, plateformes `compileOnly`/`testImplementation`, exclusion `workspace-bom` du transitif `asciidoc-kernel`, re-pin `0.0.279` → **`WORKSPACE BOM PIN OK: expected '0.0.279'` 15/15 builds** ; `compileKotlin compileTestKotlin` 15/15 VERTS.
+* **PINS-BOM-5 🟡 PARTIEL** — refresh locks + garde sur périmètre exposé + re-pin prouvés ; reste consommateurs conventions settings `< 0.0.61` (dont 10 contrats `workspace-bom`), activation durable (décision pilote), release conventions fallback BOM `0.0.279`.
+* Aucune publication distante, aucun bump/tag, aucun `-Pchannel`, aucun test local ; zéro secret.
+* Rapport `.agents/sessions/481-pins-bom-5-rollout-garde-locks.adoc`.
+
 == Session 480 — GBL-021-2 : validation `workspaceTrain` local-first (2026-12-30)
 
 * Dry-run (`-Pworkspace.train.dryRun=true -Pworkspace.train.aliases=workspace-bom -Pbuild.conventions=source`) → `WORKSPACE TRAIN PLAN OK (dry-run, target=local): 0 to publish, 1 already local — no publication, no state write` ; rapport `build/workspace/train-report.md` écrit, état inchangé.

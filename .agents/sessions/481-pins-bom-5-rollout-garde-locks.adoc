@@ -1,0 +1,109 @@
+= Session 481 — PINS-BOM-5 : adoption `verifyWorkspaceBomPin` + exécution réelle `workspaceRefreshLocks`
+:session: 481
+:date: 2026-12-30
+:epic: PINS-BOM (EPIC transverse) — US-5 ; vérification GBL-021 (MEM-RELEASE-BUDGET)
+:statut: 🟡 PARTIEL — refresh locks 31/31 ✅, garde 15/15 builds exposés ✅, re-pin 0.0.279 ✅ ; consommateurs restants (conventions settings < 0.0.61) + activation durable à décider
+
+== Contexte
+
+Suite S-479/S-480 (surfaces + `workspaceTrain` local-first) et S-110→S-112
+(`conventions-plugin 0.0.61` publiée avec `verifyWorkspaceBomPin` opt-in,
+`workspaceRefreshLocks`, helper `WorkspaceCatalogCoordinates.workspaceBomNotation`).
+Aucune publication distante, aucun bump, aucun tag, aucun `-Pchannel`, aucun
+test/`check`/`build` local (Local = Build : `compileKotlin`/`compileTestKotlin`
+uniquement).
+
+== 1. Exécution réelle `workspaceRefreshLocks`
+
+Commande (depuis `foundry/public/workspace-bom`) :
+
+[source,bash]
+----
+./gradlew workspaceRefreshLocks -Pbuild.conventions=source --no-daemon --console=plain
+----
+
+* **Premier run** : 11 builds rafraîchis puis **échec isolé** sur
+  `document-gradle/document-plugin` — `Dependency verification failed for
+  configuration 'incomingCatalogForWs0'` (`workspace-catalog-0.0.279.toml` absent de
+  `gradle/verification-metadata.xml`). Correctif : régénération de la metadata
+  (`dependencies --write-locks --write-verification-metadata sha256`) → +10 lignes
+  (catalogue `0.0.279` + BOM `0.0.279`), aucun autre changement.
+* **Run final** : `WORKSPACE REFRESH LOCKS OK: 31 build(s) refreshed (31 target(s))`
+  — `BUILD SUCCESSFUL in 7m 18s`. Autorité `workspace-bom` + 30 builds de
+  `sources.yml` (10 contrats N0, N1, N2, `conventions-plugin`, `video-kernel-gradle`
+  ×2) ; `mode: artifact` ignoré (aucun).
+* Deux builds hors `sources.yml` rafraîchis manuellement avec la même commande :
+  `review-gradle/review-plugin` (`dependencies --write-locks`) et
+  `flow-gradle/flow-plugin` (via wrapper parent `-p flow-plugin`).
+* Deltas initiaux (avant re-pin) : 2 nouveaux `settings-gradle.lockfile` vides
+  (`workspace-bom/settings-gradle.lockfile`, `conventions-gradle` →
+  `conventions-gradle/conventions-plugin/settings-gradle.lockfile`) ; aucun autre
+  lockfile modifié (déjà aligné). Aucun bump de version plugin.
+
+== 2. Findings `verifyWorkspaceBomPin` (opt-in)
+
+Commande (locale, statique, jamais `test`/`check`/`build`) :
+
+[source,bash]
+----
+./gradlew verifyWorkspaceBomPin -PverifyWorkspaceBomPin.enabled=true --no-daemon --console=plain
+----
+
+* **Builds exposant la garde** (settings workspace plugin `0.0.61` + convention
+  `gradle-plugin`/`library`/`cucumber`/`functional-test`) : 14 builds, tous en
+  échec au départ sauf `dashboard-flow-plugin` (déjà vert à `0.0.278`).
+  * Coordonnées BOM littérales dans `build.gradle.kts` : `container-provision`
+    (`0.0.268`/`0.0.251`), `capsule` (`0.0.275`), `codex` (`0.0.277`/`0.0.136`),
+    `hyperframes` (`0.0.275`), `document` (`0.0.268`/`0.0.266`), `plantuml`
+    (`0.0.276`/`0.0.136`), `flow` (`0.0.268`/`0.0.136`).
+  * Lockfiles désalignés (`workspace-bom:0.0.278` du fallback conventions 0.0.61 vs
+    `ws` catalogue plus ancien) : `readme`, `image`, `planner`, `slider`,
+    `dashboard`, `graphify`, `review`, + les 6 ci-dessus. Entrées transitives
+    anciennes (plateforme `api` d'`asciidoc-kernel`) : `slider` (`0.0.227`),
+    `document` (`0.0.227`), `hyperframes` (`0.0.178`).
+  * `api-key-pool-plugin` et `asciidoc-kernel-plugin` (settings `0.0.61`) n'appliquent
+    aucune des 4 conventions (`publishing`/`lint`/`quality` seulement) → aucune
+    tâche `verifyWorkspaceBomPin` exposée.
+  * `flow-plugin` : pas de wrapper propre → exécuté via `flow-gradle/gradlew -p flow-plugin`.
+* **Correction (contrat pins BOM)** :
+  * `WorkspaceCatalogCoordinates.workspaceBomNotation(channel, ws.versions.workspace.bom.get())`
+    remplace tout littéral / `platform(...)` en dur (import `build.workspace.WorkspaceCatalogCoordinates`) ;
+  * ajout de `compileOnly(platform(workspaceBomPlatform))` +
+    `testImplementation(platform(workspaceBomPlatform))` sur les builds sans
+    plateforme (`readme`, `image`, `planner`, `slider`, `dashboard`, `graphify`,
+    `review`, `dashboard-flow`) ; `flow` conserve `implementation(platform(...))`
+    (surface inchangée) ;
+  * re-pin `catalogVersion` `→ "0.0.279"` (catalogue/BOM courant, train `0.0.279`)
+    dans `settings.gradle.kts` des 15 builds ;
+  * exclusion `education.cccp:workspace-bom` du transitif `asciidoc-kernel`
+    (`slider`, `document`, `hyperframes`) pour supprimer les plateformes anciennes ;
+  * `document` : `verification-metadata.xml` += catalogue/BOM `0.0.279`.
+* **Re-vérification** : `WORKSPACE BOM PIN OK: expected '0.0.279'` **15/15** builds
+  (14 + `flow`) ; `compileKotlin compileTestKotlin` **15/15 VERTS** (dont flow via
+  wrapper parent). Aucun test local.
+* **Activation durable** (propriété dans `ci/run.sh` / workflow) **non imposée** :
+  proposée au pilote (les builds restent opt-in `-PverifyWorkspaceBomPin.enabled=true`).
+
+== 3. Dépôts modifiés (15 consommateurs, commit/push par dépôt)
+
+`readme-gradle`, `image-gradle`, `planner-gradle`, `slider-gradle`,
+`container-provision-gradle`, `capsule-gradle`, `dashboard-gradle`, `codex-gradle`,
+`hyperframes-gradle`, `document-gradle`, `graphify-gradle`, `review-gradle`,
+`plantuml-gradle`, `flow-gradle`, `dashboard-flow-gradle` — chacun : build
+`build.gradle.kts` (+`settings.gradle.kts`), `gradle.lockfile`,
+`settings-gradle.lockfile` (+ metadata verification pour `document`).
+Aucun bump de version plugin propre, aucune publication, aucun tag.
+
+== 4. Reste (statut PINS-BOM-5 🟡 PARTIEL)
+
+* Consommateurs encore sur conventions settings `< 0.0.61` (garde non exposée) :
+  `bakery` (`0.0.59`), `codebase-plugin`, `academy`, `video-kernel-gradle`
+  (`video-kernel` + `youtube-auth`), `bureau`, `planner-gradle` racine,
+  `container-provision-gradle` racine, `flow-gradle` racine, les 10 contrats
+  `workspace-bom` (`0.0.57`) — nécessitent re-pin conventions + rollout ultérieur.
+* `workspace-bom` autorité : `sources` seulement (pas la garde) ; contrats à
+  adopter après pin `0.0.61`.
+* Décision pilote : activer durablement `verifyWorkspaceBomPin` (propriété/workflow)
+  et publier une release conventions bumpant le fallback BOM (`0.0.278 → 0.0.279`).
+* Aucune publication distante, aucun bump/tag, aucun `-Pchannel`, zéro secret, zéro
+  Python.

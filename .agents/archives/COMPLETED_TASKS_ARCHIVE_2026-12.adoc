@@ -713,3 +713,9 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * Reprise (même commande sans `force`) → `skip workspace-bom — already present in mavenLocal (state=published)`, `0 published, 1 already local` ; état `already-local`.
 * Refus distant `-Pworkspace.train.target=central` → `BUILD FAILED` exit 1 (`GBL-021 D21.2 — workspaceTrain is local-only: target 'central' is refused`).
 * **GBL-021-2 ✅ TERMINÉ** — EPIC `MEM-RELEASE-BUDGET` (GBL-021) US-0→4 ✅ ; aucune publication distante, aucun bump/tag, aucun test local ; rapport `.agents/sessions/480-gbl-021-2-train-local-validation.adoc`.
+
+== Session 481 (2026-12-30) — PINS-BOM-5 : adoption verifyWorkspaceBomPin + workspaceRefreshLocks réel
+
+* `workspaceRefreshLocks -Pbuild.conventions=source` → `WORKSPACE REFRESH LOCKS OK: 31 build(s) refreshed (31 target(s))` ; échec isolé `document-plugin` (verification-metadata catalogue 0.0.279) corrigé (+10 lignes) ; `review-plugin` + `flow-plugin` rafraîchis manuellement (hors sources.yml).
+* 2 `settings-gradle.lockfile` créés (`workspace-bom`, `conventions-plugin`) ; 15 consommateurs re-pinnés catalogue/BOM `0.0.279` + locks + garde `verifyWorkspaceBomPin` (`WORKSPACE BOM PIN OK: expected '0.0.279'` 15/15 ; `compileKotlin compileTestKotlin` VERTS).
+* **PINS-BOM-5 🟡 PARTIEL** ; aucune publication distante, aucun bump/tag, aucun test local ; rapport `.agents/sessions/481-pins-bom-5-rollout-garde-locks.adoc`.
