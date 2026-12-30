@@ -37,3 +37,7 @@ Reliquat non commité après crash : le `settings.gradle.kts` racine de
 
 * Commit/push sur `main` ; CI manuelle `test.yml` (`scope=guards`) à suivre.
 * Rapport `.agents/sessions/476-root-settings-workspace-profile-guard.adoc`.
+
+== Preuve CI (manuelle)
+
+* `test.yml` `scope=guards` run **`52761295956`** **success**.
