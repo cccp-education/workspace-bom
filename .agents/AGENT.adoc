@@ -72,6 +72,36 @@ Je suis un agent exécutant les instructions de l'utilisateur. Je n'ai AUCUNE in
 ** `.agents/INDEX.adoc` (roadmap, statut)
 ** `.agents/SESSIONS_HISTORY.adoc` (historique)
 
+== Profils workspace source (CNV-22 / CNV-23) — renvoi runbook
+
+`workspace-bom` est l'autorité de `sources.yml` / `sources.lock.yml` et le
+porteur du workflow manuel `.github/workflows/source-ci.yml`.
+
+* Profil = **propriété de build** (`-Pworkspace.profile=local|ci|release` ou
+  `WORKSPACE_PROFILE`), jamais une branche. Défaut `local` ;
+  `-Pworkspace.mode=release` legacy → `release`.
+* `local` : arbres de travail locaux (`workspaceComposite` + `workspaceIntegration` avec `:check`) ;
+  aucune publication.
+* `ci` : `workspaceMaterializeSources` clone/fetch les dépôts de `sources.yml`
+  dans le cache local `.gradle/workspace-cache` (`repos/<repo>.git`,
+  `checkouts/<repo>`, `refs/<repo>.sha`), réaffecté au nouveau SHA distant
+  quand un commit/push est détecté (`git ls-remote HEAD`), et gèle les SHA dans
+  `build/workspace/sources.ci.lock.yml` ; `workspaceComposite` est strict
+  (checkout manquant = échec) ; `workspaceAssemble` fait le build-only
+  (`:assemble` par build inclus, **sans** `test`/`check`/`kover`/publication).
+  Aucun bump, aucune publication.
+* `release` : artefacts publiés (Central/Portal), publication par le train
+  uniquement (`workspaceBump`, GBL-022) ; `workspaceComposite` y est refusé.
+* Workflow CI source **manuel** (`workflow_dispatch` uniquement) :
+  `source-ci.yml` (`WORKSPACE_PROFILE=ci`, cache `.gradle/workspace-cache`,
+  matérialisation → composite → `workspaceAssemble`, artefacts
+  `sources.ci.lock.yml` + `affected.json`, aucun bump/publication/tag).
+* Runbook de référence (conventions-gradle) :
+  `foundry/public/conventions-gradle/conventions-plugin/.agents/WORKSPACE_PROFILES_RUNBOOK.adoc`
+  (profils, cache, gardes, rollback SHA vs nouvelle version, limites).
+  Cadrage : `.agents/CADRAGE_EPIC_CNV_22_CNV_23_PROFILS_WORKSPACE.adoc` côté
+  conventions. Adoption pilote & mesure : CNV-23.5 (après release publiée).
+
 == Règle EAGER : Local = Build, Tests = CI (règle globale workspace)
 
 Règle transverse du `AGENTS.adoc` racine (révision S-430) :
