@@ -705,3 +705,11 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * 10 contrats N0 dotés de `surface.txt` ; collecte `workspaceSurfaces -Pbuild.conventions=source` → 31/31 (2m11s) ; `printSurface` OK (autorité relevée `-Dmaven.repo.local=/tmp/empty-m2`).
 * Aucun bump/tag/publication, aucun test local, surface consommateur **non** ; vérification `GBL-020-5`/`GBL-022-4` déjà ✅ côté workspace-bom (S-431/S-434).
 * Rapport `.agents/sessions/479-gbl-021-3-surface-rollout.adoc`.
+
+== Session 480 (2026-12-30) — GBL-021-2 : validation workspaceTrain local-first
+
+* Dry-run `workspaceTrain -Pbuild.conventions=source -Pworkspace.train.dryRun=true -Pworkspace.train.aliases=workspace-bom --no-daemon --console=plain` → `WORKSPACE TRAIN PLAN OK (dry-run, target=local): 0 to publish, 1 already local — no publication, no state write` ; rapport seul, état inchangé.
+* Run local réel (`Pworkspace.train.force=true`, même version `0.0.279`) → `1 published`, `build/workspace/train-state.json` `status: published`, POM local `~/.m2/repository/education/cccp/workspace-bom/0.0.279/workspace-bom-0.0.279.pom`.
+* Reprise (même commande sans `force`) → `skip workspace-bom — already present in mavenLocal (state=published)`, `0 published, 1 already local` ; état `already-local`.
+* Refus distant `-Pworkspace.train.target=central` → `BUILD FAILED` exit 1 (`GBL-021 D21.2 — workspaceTrain is local-only: target 'central' is refused`).
+* **GBL-021-2 ✅ TERMINÉ** — EPIC `MEM-RELEASE-BUDGET` (GBL-021) US-0→4 ✅ ; aucune publication distante, aucun bump/tag, aucun test local ; rapport `.agents/sessions/480-gbl-021-2-train-local-validation.adoc`.

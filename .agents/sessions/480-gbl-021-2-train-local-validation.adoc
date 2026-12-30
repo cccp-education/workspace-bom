@@ -1,0 +1,125 @@
+= Session 480 — GBL-021-2 : validation `workspaceTrain` local-first (dry-run, run local, reprise, refus distant)
+:session: 480
+:date: 2026-12-30
+:borough: MEMPHIS — workspace-bom (N0)
+:epic: GBL-021 (`MEM-RELEASE-BUDGET`) — US-2 (validée)
+:type: validation locale / gouvernance
+
+== Contexte
+
+Validation réelle de `workspaceTrain` local-only (GBL-021-2, livré côté
+`conventions` S-113/S-114) sur l'autorité `workspace-bom`. Aucune publication
+distante, aucun bump, aucun tag, aucun test/`check` local, aucun `-Pchannel`.
+`workspace-bom` et `conventions-gradle` propres à l'ouverture (`main` synchro).
+
+Propriétés Gradle lues dans `WorkspaceTrainLocalTask.kt` :
+`workspace.train.dryRun`, `workspace.train.aliases`, `workspace.train.force`,
+`workspace.train.target`, `workspace.train.mavenLocal`.
+
+== Commandes exactes et résultats (depuis `foundry/public/workspace-bom`)
+
+=== 1. Dry-run (plan + rapport, aucune écriture d'état)
+
+[source,bash]
+----
+./gradlew workspaceTrain -Pbuild.conventions=source \
+  -Pworkspace.train.dryRun=true -Pworkspace.train.aliases=workspace-bom \
+  --no-daemon --console=plain
+----
+
+[source,text]
+----
+workspaceTrain (dry-run): skip workspace-bom (already present in mavenLocal (state=already-local))
+WORKSPACE TRAIN PLAN OK (dry-run, target=local): 0 to publish, 1 already local — no publication, no state write
+BUILD SUCCESSFUL in 15s
+----
+
+Rapport écrit `build/workspace/train-report.md` (mode dry-run, `planned: 0`,
+`already-local: 1`), `train-state.json` **non modifié**.
+
+=== 2. Exécution locale réelle (`publishToMavenLocal` uniquement)
+
+Le POM local `0.0.279` étant déjà présent, `force` a été utilisé pour exercer
+réellement le chemin `publishToMavenLocal` (même version, même commit — aucun
+bump) :
+
+[source,bash]
+----
+./gradlew workspaceTrain -Pbuild.conventions=source \
+  -Pworkspace.train.aliases=workspace-bom -Pworkspace.train.force=true \
+  --no-daemon --console=plain
+----
+
+[source,text]
+----
+workspaceTrain: publish workspace-bom (education.cccp:workspace-bom:0.0.279) in /home/cheroliv/workspace/foundry/public/workspace-bom -> publishToMavenLocal
+workspaceTrain: published locally workspace-bom (education.cccp:workspace-bom:0.0.279)
+WORKSPACE TRAIN OK (target=local): 1 published, 0 already local (1 artefact(s), ...) — no remote publication
+BUILD SUCCESSFUL in 14s
+----
+
+État `build/workspace/train-state.json` : entrée `workspace-bom`
+`education.cccp:workspace-bom:0.0.279` en `status: published`, détail
+`publishToMavenLocal OK; local POM present`. Rapport `train-report.md` :
+`published: 1`. Sonde locale POM :
+`~/.m2/repository/education/cccp/workspace-bom/0.0.279/workspace-bom-0.0.279.pom`
+(16 068 o, `.module` 29 735 o, `.asc` 228 o) — horodatage mis à jour par la
+publication locale.
+
+=== 3. Reprise / idempotence
+
+[source,bash]
+----
+./gradlew workspaceTrain -Pbuild.conventions=source \
+  -Pworkspace.train.aliases=workspace-bom \
+  --no-daemon --console=plain
+----
+
+[source,text]
+----
+workspaceTrain: skip workspace-bom — already present in mavenLocal (state=published)
+WORKSPACE TRAIN OK (target=local): 0 published, 1 already local (1 artefact(s), ...) — no remote publication
+BUILD SUCCESSFUL in 9s
+----
+
+`train-state.json` : `already-local`, détail
+`already present in mavenLocal (state=published)` ; rapport : `published: 0`,
+`already-local: 1`.
+
+=== 4. Refus explicite d'une cible distante
+
+[source,bash]
+----
+./gradlew workspaceTrain -Pbuild.conventions=source \
+  -Pworkspace.train.aliases=workspace-bom \
+  -Pworkspace.train.target=central --no-daemon --console=plain
+----
+
+[source,text]
+----
+FAILURE: Build failed with an exception.
+> GBL-021 D21.2 — workspaceTrain is local-only: target 'central' is refused.
+  Remote publication (publishAggregationToCentralPortal,
+  publishAllPublicationsToCentralPortal, publishPlugins,
+  publishAggregationToCentralSnapshots,
+  publishAllPublicationsToCentralSnapshots, JitPack, -Pchannel) requires an
+  explicit pilot GO; use only 'local' (publishToMavenLocal).
+BUILD FAILED in 12s   (exit 1)
+----
+
+== Fichiers de preuve
+
+* Plan/rappel : `build/workspace/train-state.json` (ignoré par `.gitignore:3`)
+* Rapport : `build/workspace/train-report.md` (ignoré)
+* POM local : `~/.m2/repository/education/cccp/workspace-bom/0.0.279/workspace-bom-0.0.279.pom`
+
+== Verdict
+
+* **GBL-021-2 ✅ TERMINÉ** — dry-run, exécution locale `publishToMavenLocal`,
+  reprise idempotente (`already-local`, 0 published) et refus distant
+  actionnable tous prouvés sur l'alias autorité `workspace-bom`.
+* EPIC `MEM-RELEASE-BUDGET` (GBL-021) : US-0→4 toutes ✅.
+* Aucune publication distante (Central/Portal/JitPack), aucun `-Pchannel`,
+  aucun bump/tag, aucun test/`check` local, aucun secret, aucun autre dépôt
+  modifié.
+* Surface consommateur modifiée ? **non** (docs only).

@@ -1,5 +1,14 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 480 — GBL-021-2 : validation `workspaceTrain` local-first (2026-12-30)
+
+* Dry-run (`-Pworkspace.train.dryRun=true -Pworkspace.train.aliases=workspace-bom -Pbuild.conventions=source`) → `WORKSPACE TRAIN PLAN OK (dry-run, target=local): 0 to publish, 1 already local — no publication, no state write` ; rapport `build/workspace/train-report.md` écrit, état inchangé.
+* Exécution locale réelle (`publishToMavenLocal` seul, `force` pour exercer le chemin sur version existante) → `WORKSPACE TRAIN OK (target=local): 1 published` ; `build/workspace/train-state.json` `workspace-bom` `education.cccp:workspace-bom:0.0.279` `status: published` ; POM sonde `~/.m2/repository/education/cccp/workspace-bom/0.0.279/workspace-bom-0.0.279.pom`.
+* Reprise/idempotence (même commande sans `force`) → `skip workspace-bom — already present in mavenLocal (state=published)`, `0 published, 1 already local`, état `already-local`.
+* Refus distant `-Pworkspace.train.target=central` → `BUILD FAILED` exit 1, message `GBL-021 D21.2 — workspaceTrain is local-only: target 'central' is refused`.
+* **GBL-021-2 ✅ TERMINÉ** — EPIC `MEM-RELEASE-BUDGET` (GBL-021) US-0→4 ✅ ; aucune publication distante, aucun bump/tag, aucun test local, surface consommateur **non**.
+* Rapport `.agents/sessions/480-gbl-021-2-train-local-validation.adoc`.
+
 == Session 479 — GBL-021-3 : rollout des surfaces consommateur (2026-12-30)
 
 * 31 baselines `surface.txt` sur 20 dépôts (autorité + 10 contrats `workspace-bom`, 18 N0/N1/N2, `conventions-plugin`, `video-kernel` ×2) ; `workspace-bom/surface.txt` réaligné conventions `0.0.61` publiée (delta **+2** : `workspaceMaterializeSources`, `workspaceRefreshLocks`) ; `workspaceSurfaces`/`workspaceTrain` (S-113 source-only) exclus de la baseline release → candidat release conventions.
