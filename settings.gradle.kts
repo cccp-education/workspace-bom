@@ -1,18 +1,25 @@
 @file:Suppress("UnstableApiUsage")
 
 // GBL-020 D20.1 — build-logic loop: consume the conventions plugin from the
-// working tree instead of a published artefact. Off by default; NEVER in CI or a
-// train (guarded). Release mode keeps the literal version declared by the build.
+// working tree instead of a published artefact. Off by default; release mode
+// keeps the literal version declared by the build. CNV-22 D5 allows it from
+// source in `local` (outside CI) and in `ci` (source CI profile), never in
+// `release`/train.
 val buildConventions = providers.gradleProperty("build.conventions").getOrElse("release")
 require(buildConventions == "release" || buildConventions == "source") {
     "Unknown build.conventions '$buildConventions' (expected 'release' or 'source')"
+}
+val workspaceMode = providers.gradleProperty("workspace.mode").orNull?.trim()?.lowercase()
+require(workspaceMode == null || workspaceMode == "integration" || workspaceMode == "release" || workspaceMode == "artifact") {
+    "Unknown workspace mode '$workspaceMode'. Expected integration, release or artifact " +
+        "(-Pworkspace.mode, GBL-017 D7)."
 }
 // CNV-22 D1/D5 — profile resolution mirrors WorkspaceProfile.resolve:
 // -Pworkspace.profile > WORKSPACE_PROFILE > legacy -Pworkspace.mode=release > local.
 val workspaceProfileRaw =
     providers.gradleProperty("workspace.profile").orNull
         ?: providers.environmentVariable("WORKSPACE_PROFILE").orNull
-        ?: if (providers.gradleProperty("workspace.mode").orNull?.trim()?.lowercase() == "release") {
+        ?: if (workspaceMode == "release") {
             "release"
         } else {
             "local"
@@ -22,12 +29,17 @@ require(workspaceProfile == "local" || workspaceProfile == "ci" || workspaceProf
     "Unknown workspace profile '$workspaceProfileRaw'. Expected 'local', 'ci' or 'release' " +
         "(-Pworkspace.profile=local|ci|release)."
 }
+val ciEnvironment = System.getenv("CI")?.trim()?.lowercase() == "true"
 if (buildConventions == "source") {
     check(workspaceProfile != "release") {
         "build.conventions=source is forbidden in workspace.profile=release (CNV-22 D5): " +
             "release consumes published artefacts only."
     }
-    check(System.getenv("CI") != "true" || workspaceProfile == "ci") {
+    check(workspaceMode != "release") {
+        "build.conventions=source is forbidden in a train (workspace.mode=release, CNV-22 D5): " +
+            "only workspace.profile=release with workspace.mode=release may publish from a train."
+    }
+    check(!ciEnvironment || workspaceProfile == "ci") {
         "build.conventions=source is forbidden in CI unless workspace.profile=ci (CNV-22 D5): " +
             "select the ci profile explicitly (WORKSPACE_PROFILE=ci or -Pworkspace.profile=ci)."
     }
