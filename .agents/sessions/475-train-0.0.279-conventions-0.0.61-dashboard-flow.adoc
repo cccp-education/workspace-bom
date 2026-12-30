@@ -1,0 +1,49 @@
+= Session 475 — Train `0.0.279` (release `conventions-plugin 0.0.61` + `dashboard-flow-plugin 0.0.1`)
+:session: 475
+:date: 2026-12-30
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / clôture (GO pilote explicite)
+
+== Livré
+
+* **`conventions-plugin 0.0.61`** (ABIDJAN S-112) : commit `040c6a2`, CI
+  `test.yml` (`scope=all`) `52734227769` **success**, Central bundle nmcp
+  `c6040d7d-5c0b-4cec-a879-56e7a58c6851` (AUTOMATIC) + Portal `publishPlugins`,
+  propagation 9/9 HTTP 200 (≈13 min), tag annoté `v0.0.61` (peeled `040c6a2`).
+  Contenu : S-110 pins BOM + S-111 Central Portal/nmcp.
+* **`dashboard-flow-plugin 0.0.1`** (BROOKLIN FLOW S-009) : adoption
+  conventions `0.0.61` + workspace-bom `0.0.278` (commit `1bae421`, CI
+  `ci.yml` `52740380581` **success**), Central bundle nmcp
+  `1c99a209-46df-4814-9283-9efc9c884fdf` (AUTOMATIC) + Portal
+  `publishPlugins`, propagation 200 (POM/JAR/module/marker), tag annoté
+  `v0.0.1` (peeled `1bae421`).
+* **Train MEMPHIS `0.0.279`** :
+  * re-pin `workspace-bom/build.gradle.kts` `build.sources 0.0.60 → 0.0.61` ;
+  * `workspaceBump` (`conventions-plugin 0.0.60→0.0.61`, `workspace-bom
+    0.0.278→0.0.279`) : commit `52f4f8a`, `release/pending.yml` + projection
+    Central ; tag annoté `v0.0.279` (peeled `52f4f8a`) poussé ;
+  * Central BOM + catalogue `0.0.279` : bundle nmcp
+    `c66d963a-88b9-4443-994b-27843b764ac6` (AUTOMATIC), propagation 200
+    (BOM POM/module + catalogue `.toml`) ;
+  * `workspaceTrainPlan -Pworkspace.train=0.0.279` : **30 artefacts** N0→N3
+    (dont `dashboard-flow-plugin 0.0.1`), refs = commits des tags ; `workspaceLock`
+    (30 refs) ; `release/release.lock.yml` + `sources.lock.yml` commit
+    `5137868` ;
+  * gardes vertes : `ci/train-tags.sh` 30/30, `verifyTrainLockMatchesTags`
+    30/30, `verifyTagCommitIdentity` 20 repos, `verifyVersionPinned`,
+    `verifySourceManifest` 30, `verifySourceRefsPinned` 30,
+    `verifyCatalogueChannels`, `verifyBomChannel`.
+* CI manuelle `test.yml` (`scope=guards`) run **`52742491135`** verte.
+
+== Décisions / suite
+
+* GO pilote explicite appliqué : release `conventions 0.0.61` + train `0.0.279`,
+  avec publication `dashboard-flow-plugin 0.0.1` (entrée source/catalogue du
+  train ; local-first levé par la décision de train).
+* Suite : pilote 1 consommateur puis rollout des 35 `settings.gradle.kts`
+  (nmcp centralisé) + `verifyWorkspaceBomPin` / `workspaceRefreshLocks`.
+* Surface consommateur modifiée ? **oui** (release + train exécutés sur GO).
+
+== Rapport
+
+* `.agents/sessions/475-train-0.0.279-conventions-0.0.61-dashboard-flow.adoc`.

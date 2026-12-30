@@ -674,3 +674,10 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * Profil `ci` : 20 repos / 30 alias matérialisés, composite strict 16 builds / 5 plugins (`dashboard-flow-plugin` inclus), `workspaceAssemble` VERT 2m21s ; gardes provenance 30 OK. Zéro publication, zéro bump.
 * GitHub Pages des 2 dashboards : `status=built`, HTTP 200.
 * Rapport `.agents/sessions/472-sources-dashboard-flow-profil-ci.adoc`.
+
+== Session 475 (2026-12-30) — Train 0.0.279 (conventions-plugin 0.0.61 + dashboard-flow-plugin 0.0.1)
+
+* `conventions-plugin 0.0.61` (commit `040c6a2`, CI `52734227769`, Central `c6040d7d` + Portal, propagation 9/9 200, tag `v0.0.61`).
+* `dashboard-flow-plugin 0.0.1` (commit `1bae421`, CI `52740380581`, Central `1c99a209` + Portal, propagation 200, tag `v0.0.1`).
+* Train `0.0.279` : `workspaceBump` `52f4f8a`, tag `v0.0.279`, Central BOM+catalogue `c66d963a`, propagation 200 ; train lock 30 artefacts `5137868`, gardes vertes ; CI guards `52742491135` verte.
+* GO pilote explicite ; rapport `.agents/sessions/475-train-0.0.279-conventions-0.0.61-dashboard-flow.adoc`.

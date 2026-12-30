@@ -1,5 +1,25 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 475 — Train `0.0.279` (release `conventions-plugin 0.0.61` + `dashboard-flow-plugin 0.0.1`) (2026-12-30)
+
+* `conventions-plugin 0.0.61` : commit `040c6a2`, CI `52734227769` verte,
+  Central bundle `c6040d7d-5c0b-4cec-a879-56e7a58c6851` + Portal, propagation
+  9/9 HTTP 200 (≈13 min), tag `v0.0.61` (peeled `040c6a2`).
+* `dashboard-flow-plugin 0.0.1` : adoption conventions `0.0.61` / BOM `0.0.278`
+  (commit `1bae421`, CI `52740380581` verte), Central bundle
+  `1c99a209-46df-4814-9283-9efc9c884fdf` + Portal, propagation 200, tag `v0.0.1`
+  (peeled `1bae421`).
+* Train `0.0.279` : re-pin `build.sources 0.0.61`, `workspaceBump` commit
+  `52f4f8a` (`conventions-plugin 0.0.61`, `workspace-bom 0.0.279`), tag
+  `v0.0.279` (peeled `52f4f8a`), Central BOM+catalogue
+  `c66d963a-88b9-4443-994b-27843b764ac6`, propagation 200 ; `workspaceTrainPlan`
+  30 artefacts, lock `5137868` ; gardes vertes (`verifyTrainLockMatchesTags`
+  30/30, `verifyTagCommitIdentity` 20 repos, `verifySourceManifest` 30,
+  `verifySourceRefsPinned` 30, `verifyVersionPinned`, channels) ; CI guards
+  run `52742491135` verte.
+* Surface consommateur modifiée ? **oui** (GO pilote). Rapport
+  `.agents/sessions/475-train-0.0.279-conventions-0.0.61-dashboard-flow.adoc`.
+
 == Session 474 — Clôture GBL-019 (US-7 + EPIC, décision pilote) (2026-12-30)
 
 * **GBL-019-7 ✅ TERMINÉ (décision pilote)** : la validation locale du smoke
