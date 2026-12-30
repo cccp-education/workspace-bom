@@ -698,3 +698,10 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * Exception `office/` dans `.agents/AGENT.adoc` (commit `2f1ccf9`) : tout en local pour `office/`, règle `local` = compile/lint max, `ci` = CI uniquement.
 * GBL-021-2/3 CODE LIVRÉ local-first (source-only) ; GBL-021-4 ✅ TERMINÉ (5 dépôts restants clos : plantuml `52740058171`, bakery `52740063088`, hyperframes `52740067972`, video-kernel `52740073877`, slider `52740079135`).
 * Documentation seule ; rapport `.agents/sessions/478-office-exception-local-ci.adoc`.
+
+== Session 479 (2026-12-30) — GBL-021-3 rollout des surfaces consommateur
+
+* 31 baselines `surface.txt` / 20 dépôts committées ; `workspace-bom/surface.txt` réaligné conventions `0.0.61` publiée (delta +2 : `workspaceMaterializeSources`, `workspaceRefreshLocks`), `workspaceSurfaces`/`workspaceTrain` (source-only) exclus de la baseline release.
+* 10 contrats N0 dotés de `surface.txt` ; collecte `workspaceSurfaces -Pbuild.conventions=source` → 31/31 (2m11s) ; `printSurface` OK (autorité relevée `-Dmaven.repo.local=/tmp/empty-m2`).
+* Aucun bump/tag/publication, aucun test local, surface consommateur **non** ; vérification `GBL-020-5`/`GBL-022-4` déjà ✅ côté workspace-bom (S-431/S-434).
+* Rapport `.agents/sessions/479-gbl-021-3-surface-rollout.adoc`.

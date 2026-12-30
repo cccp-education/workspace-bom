@@ -1,0 +1,53 @@
+= Session 479 — GBL-021-3 : rollout des surfaces consommateur par borough (autorité + 10 contrats)
+:session: 479
+:date: 2026-12-30
+:epic: GBL-021 (`MEM-RELEASE-BUDGET`) — US-3 ; vérification GBL-020-5 / GBL-022-4
+:statut: ✅ TERMINÉ — 31 alias / 20 dépôts, aucun bump ni publication
+
+== Contexte
+
+Après conventions S-113 (`workspaceSurfaces`/`printSurface`) et S-116 (rollout
+31 alias), l'autorité `workspace-bom` committe sa baseline `surface.txt` mise à
+jour et les 10 baselines de ses contrats N0. Aucun changement de code, aucune
+version, aucune publication.
+
+== Livré (workspace-bom)
+
+* `surface.txt` : baseline réalignée sur conventions `0.0.61` publiée
+  (relevé `printSurface -Dmaven.repo.local=/tmp/empty-m2`) → delta **+2 tâches**
+  (`workspaceMaterializeSources`, `workspaceRefreshLocks`). Les tâches
+  `workspaceSurfaces`/`workspaceTrain` (S-113, source-only, non publiées) sont
+  exclues de la baseline release (delta candidat release conventions).
+* 10 contrats N0 : `surface.txt` ajouté à `agent-contracts`,
+  `catalog-contracts`, `codebase-contracts`, `i18n-contracts`,
+  `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`,
+  `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`.
+* 31 alias / 20 dépôts au total (détail et commits : conventions
+  `.agents/sessions/116-gbl-021-3-surface-rollout.adoc`).
+
+== Preuves (Local = Build, aucun test local)
+
+* `workspace-bom` : `./gradlew printSurface -Dmaven.repo.local=/tmp/empty-m2`
+  → VERT (`education.cccp:workspace-bom`).
+* Contrats : `printSurface` OK sur les 10 sous-builds.
+* Collecte : conventions `workspaceSurfaces -Pbuild.conventions=source`
+  → `WORKSPACE SURFACES OK: 31 surface(s)` (2m11s).
+* Aucun `test`/`check`/`functionalTest`/`cucumberTest`/`build`/`publish*` local ;
+  aucun bump, aucun tag, aucune publication.
+
+== Vérification statuts (réalignement racine)
+
+* `GBL-020-5` : ✅ côté `workspace-bom` (S-431, `ci/loop-kpi.sh` +
+  `loop-report.json` + goldens) — racine 🔴 à synchroniser via snapshot.
+* `GBL-022-4` : ✅ côté `workspace-bom` (S-434, ordre du train + runbook +
+  `release.lock.yml` committé) — racine 🔴 à synchroniser via snapshot.
+* `GBL-021-3` : ✅ TERMINÉ (rollout surfaces 31 alias / 20 dépôts).
+
+== Bilan
+
+* Surface consommateur modifiée ? **non** (baselines générées ; versions/API
+  inchangées).
+* Gouvernance : `BACKLOG`/`PROMPT_REPRISE`/`INDEX`/`SESSIONS_HISTORY`/archive
+  synchronisés ; rapport `.agents/sessions/479-gbl-021-3-surface-rollout.adoc`.
+* Suite : release conventions sur GO pilote (S-113/S-114/S-116) ; CNV-25
+  vague C ; adoption `verifyWorkspaceBomPin`/`workspaceRefreshLocks`.

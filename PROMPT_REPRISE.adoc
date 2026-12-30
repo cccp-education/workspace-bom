@@ -1,5 +1,13 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 479 — GBL-021-3 : rollout des surfaces consommateur (2026-12-30)
+
+* 31 baselines `surface.txt` sur 20 dépôts (autorité + 10 contrats `workspace-bom`, 18 N0/N1/N2, `conventions-plugin`, `video-kernel` ×2) ; `workspace-bom/surface.txt` réaligné conventions `0.0.61` publiée (delta **+2** : `workspaceMaterializeSources`, `workspaceRefreshLocks`) ; `workspaceSurfaces`/`workspaceTrain` (S-113 source-only) exclus de la baseline release → candidat release conventions.
+* 10 contrats N0 : `surface.txt` ajouté ; collecte conventions `workspaceSurfaces -Pbuild.conventions=source` → **31/31** (`WORKSPACE SURFACES OK: 31 surface(s)`, 2m11s).
+* Preuves : `printSurface` OK sur 10 contrats + autorité (`-Dmaven.repo.local=/tmp/empty-m2` pour l'autorité `0.0.61`) ; aucun test local, aucun bump/tag/publication ; surface consommateur **non**.
+* Vérification : `GBL-020-5` et `GBL-022-4` déjà ✅ côté `workspace-bom` (S-431/S-434) — alignement racine via snapshot `configuration`.
+* Rapport `.agents/sessions/479-gbl-021-3-surface-rollout.adoc`.
+
 == Session 478 — Exception `office` local-only + statuts GBL-021-2/3/4 (clôture documentaire) (2026-12-30)
 
 * Exception `office/` consignée dans `.agents/AGENT.adoc` (commit `2f1ccf9`, miroir conventions `478bc38`) : pour `office/` tout en local (compilation, tests, `check`, validation), CI bloquée facturation ; exception limitée à `office/`, jamais étendue aux autres boroughs.

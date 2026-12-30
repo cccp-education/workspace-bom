@@ -51,7 +51,9 @@ task: workspaceBump
 task: workspaceComposite
 task: workspaceLock
 task: workspaceLoopReport
+task: workspaceMaterializeSources
 task: workspaceNextVersion
 task: workspaceProposeTrain
+task: workspaceRefreshLocks
 task: workspaceTrainPlan
 task: workspaceVerify
