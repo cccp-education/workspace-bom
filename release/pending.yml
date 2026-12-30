@@ -1,11 +1,11 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "CNV-23.5 conventions-plugin 0.0.60 (workspace profiles)"
+reason: "S-110 pins BOM + S-111 Central Portal (conventions-plugin 0.0.61)"
 artifacts:
   conventions-plugin:
-    from: 0.0.59
-    to: 0.0.60
+    from: 0.0.60
+    to: 0.0.61
   workspace-bom:
-    from: 0.0.277
-    to: 0.0.278
+    from: 0.0.278
+    to: 0.0.279
