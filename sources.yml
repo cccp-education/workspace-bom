@@ -80,6 +80,13 @@ artifacts:
     repo: https://github.com/cccp-education/conventions-gradle
     subdir: conventions-plugin
     mode: auto
+  dashboard-flow-plugin:
+    group: education.cccp
+    name: dashboard-flow-plugin
+    layer: N3
+    repo: https://github.com/cccp-education/dashboard-flow-gradle
+    subdir: dashboard-flow-plugin
+    mode: source
   dashboard-plugin:
     group: education.cccp
     name: dashboard-plugin

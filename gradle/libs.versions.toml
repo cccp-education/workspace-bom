@@ -58,6 +58,7 @@ hyperframes-plugin = "0.0.27"
 image-plugin = "0.0.2"
 graphify-plugin = "0.0.5"
 dashboard-plugin = "0.0.11"
+dashboard-flow-plugin = "0.0.1"
 api-key-pool-plugin = "0.0.2"
 codebase-plugin = "0.0.20"
 container-provision-plugin = "0.0.2"
@@ -139,6 +140,7 @@ planner = { id = "education.cccp.planner", version.ref = "planner-plugin" }
 readme = { id = "education.cccp.readme", version.ref = "readme-plugin" }
 graphify = { id = "education.cccp.graphify", version.ref = "graphify-plugin" }
 dashboard = { id = "education.cccp.dashboard", version.ref = "dashboard-plugin" }
+dashboard-flow = { id = "education.cccp.dashboard-flow", version.ref = "dashboard-flow-plugin" }
 capsule = { id = "education.cccp.capsule", version.ref = "capsule-plugin" }
 container-provision = { id = "education.cccp.container-provision", version.ref = "container-provision-plugin" }
 
@@ -314,6 +316,7 @@ hyperframes-plugin = { module = "com.github.cccp-education.hyperframes-gradle:hy
 image-plugin = { module = "com.github.cccp-education.image-gradle:image-plugin", version.ref = "image-plugin" }
 graphify-plugin = { module = "com.github.cccp-education.graphify-gradle:graphify-plugin", version.ref = "graphify-plugin" }
 dashboard-plugin = { module = "com.github.cccp-education.dashboard-gradle:dashboard-plugin", version.ref = "dashboard-plugin" }
+dashboard-flow-plugin = { module = "com.github.cccp-education.dashboard-flow-gradle:dashboard-flow-plugin", version.ref = "dashboard-flow-plugin" }
 api-key-pool-plugin = { module = "com.github.cccp-education:api-key-pool-gradle", version.ref = "api-key-pool-plugin" }
 codebase-plugin = { module = "com.github.cccp-education.codebase-gradle:codebase-plugin", version.ref = "codebase-plugin" }
 container-provision-plugin = { module = "com.github.cccp-education.container-provision-gradle:container-provision-plugin", version.ref = "container-provision-plugin" }

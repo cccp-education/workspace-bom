@@ -1,0 +1,87 @@
+= Session 472 — Intégration source `dashboard-flow-plugin` (N3) + preuve profil `ci`
+:session: 472
+:date: 2026-12-30
+:borough: MEMPHIS — workspace-bom (N0, autorité workspace)
+:type: provenance / catalogue / profil ci (aucun bump, aucun train, aucune publication, aucun test local)
+
+== Mission
+
+Priorité 2 de la session : intégrer `dashboard-flow-plugin` (N3, Brooklin Flow)
+en source local-first dans l'autorité workspace, aligner son sous-build sur le
+dernier train (`conventions 0.0.60`, catalogue `0.0.278`) et prouver le profil
+`ci` (matérialisation + composite strict + `workspaceAssemble`), sans aucune
+publication.
+
+== Livré
+
+* `sources.yml` : entrée `dashboard-flow-plugin` — groupe `education.cccp`,
+  nom `dashboard-flow-plugin`, layer `N3`, repo
+  `https://github.com/cccp-education/dashboard-flow-gradle`, subdir
+  `dashboard-flow-plugin`, `mode: source`.
+* `sources.lock.yml` : entrée `dashboard-flow-plugin` épinglée
+  `3a9ef718c5312aa30cf6df335291d7db30b87866` (30 refs).
+* `gradle/libs.versions.toml` + `gradle/central/libs.versions.toml` (source
+  unique projetée) : `dashboard-flow-plugin = "0.0.1"`, alias plugin
+  `dashboard-flow = { id = "education.cccp.dashboard-flow", version.ref =
+  "dashboard-flow-plugin" }`, module JitPack
+  `com.github.cccp-education.dashboard-flow-gradle:dashboard-flow-plugin` et
+  projection Central `education.cccp:dashboard-flow-plugin`.
+* `dashboard-flow-gradle/dashboard-flow-plugin/settings.gradle.kts` :
+  conventions `0.0.60`, `catalogVersion 0.0.278` ;
+  `settings-gradle.lockfile` réaligné (`workspace-catalog:0.0.278`).
+
+== Preuves locales (Local = Build, aucun test local)
+
+----
+./gradlew verifySourceManifest verifySourceRefsPinned verifyCatalogueChannels verifyVersionPinned --no-daemon --console=plain
+# SOURCES OK: 30 internal artefacts
+# SOURCES LOCK OK: 30 pinned source(s)
+# VERSION PINNED OK: no undeclared bump
+# CATALOGUE OK: JitPack and Central projections are consistent and unmixed
+# BUILD SUCCESSFUL
+----
+
+----
+WORKSPACE_PROFILE=ci ./gradlew workspaceMaterializeSources workspaceComposite --no-daemon --console=plain
+# WORKSPACE MATERIALIZE SOURCES OK: 20 repo(s) (0 reused, 20 updated), 30 alias(es)
+# WORKSPACE AFFECTED OK: 12/30 source(s) ...
+# WORKSPACE COMPOSITE OK: profile=ci, ... 28 included build(s) (15 plugin(s))
+# BUILD SUCCESSFUL
+
+WORKSPACE_PROFILE=ci ./gradlew workspaceComposite -Pworkspace.affected=dashboard-flow-plugin --no-daemon --console=plain
+# WORKSPACE AFFECTED OK: 1/30 source(s) (dashboard-flow-plugin)
+# WORKSPACE COMPOSITE OK: profile=ci, ... 16 included build(s) (5 plugin(s))
+# settings.gradle.kts contient includeBuild(".../dashboard-flow-gradle/dashboard-flow-plugin")
+# BUILD SUCCESSFUL
+
+WORKSPACE_PROFILE=ci ./gradlew -p build/workspace-composite \
+  -I "$PWD/build/workspace-composite/workspace-init.gradle.kts" \
+  workspaceAssemble --no-daemon --console=plain
+# BUILD SUCCESSFUL in 2m 21s (77 tâches)
+# gardes verifyDagAcyclic / verifyLayerMonotonicity / verifyWorkspaceCheckouts /
+# verifyNoRemoteInternalResolution / verifyInternalPluginExclusion VERTS
+# 0 test / 0 check / 0 kover / 0 publish*
+----
+
+* `dashboard-flow-plugin` compilé/assemblé depuis les sources matérialisées en
+  profil `ci` strict ; aucune publication.
+* Vérification croisée : GitHub Pages des 2 dashboards actives (`status=built`)
+  et HTTP 200 (`https://cccp.education/dashboard-gradle/`,
+  `https://cccp.education/dashboard-flow-gradle/`).
+
+== Surface consommateur
+
+**Surface consommateur modifiée ? non** pour les artefacts publiés (aucune
+version bumpée, aucun train, aucune publication). Entrée source/catalogue
+ajoutée côté autorité workspace — candidat train/BOM ultérieur sur GO explicite.
+
+== Décision en attente
+
+* GO pilote pour la release `conventions-plugin 0.0.61` (EPIC transverse pins
+  BOM, code livré S-110 côté `conventions`) puis train BOM/catalogue et rollout
+  `verifyWorkspaceBomPin` / `workspaceRefreshLocks`.
+* Aucun bump `workspace-bom` en session (un train publie ; GBL-022 D22).
+
+== Rapport
+
+* `.agents/sessions/472-sources-dashboard-flow-profil-ci.adoc`.

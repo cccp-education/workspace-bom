@@ -666,3 +666,11 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * `workspace-bom/catalog 0.0.277` (commit `72b61c5`, tag `v0.0.277`, Central `2225228e`, propagation 200) ; lock `7165983` ; gardes vertes.
 * Allowlist vide ; `workspace.cve.failOn=any` activé ; scan 100 composants / 0 vulnérable / 0 bloquant.
 * Rapport `.agents/sessions/471-train-0.0.277-batch4-cloture-gbl030.adoc`.
+
+== Session 472 (2026-12-30) — Intégration source `dashboard-flow-plugin` (N3) + preuve profil `ci`
+
+* `sources.yml` + `sources.lock.yml` : `dashboard-flow-plugin` (N3, `mode: source`, ref `3a9ef71…`, 30 refs).
+* Catalogue JitPack + Central : `dashboard-flow-plugin = "0.0.1"`, alias plugin `dashboard-flow`, module `dashboard-flow-plugin` ; sous-build aligné conventions `0.0.60` / catalogue `0.0.278`.
+* Profil `ci` : 20 repos / 30 alias matérialisés, composite strict 16 builds / 5 plugins (`dashboard-flow-plugin` inclus), `workspaceAssemble` VERT 2m21s ; gardes provenance 30 OK. Zéro publication, zéro bump.
+* GitHub Pages des 2 dashboards : `status=built`, HTTP 200.
+* Rapport `.agents/sessions/472-sources-dashboard-flow-profil-ci.adoc`.

@@ -1,5 +1,28 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 472 — Intégration source `dashboard-flow-plugin` (N3) + profil `ci` (2026-12-30)
+
+* `sources.yml` : entrée `dashboard-flow-plugin` (N3, repo `dashboard-flow-gradle`,
+  subdir `dashboard-flow-plugin`, `mode: source`) ; `sources.lock.yml` épinglé
+  `3a9ef71…` (30 refs).
+* Catalogues JitPack + Central : `dashboard-flow-plugin = "0.0.1"`, alias plugin
+  `dashboard-flow`, module `dashboard-flow-plugin` ; `verifySourceManifest`
+  30 OK, `verifySourceRefsPinned` 30 OK, `verifyCatalogueChannels` OK,
+  `verifyVersionPinned` OK.
+* Sous-build `dashboard-flow-plugin` aligné : conventions `0.0.60`, catalogue
+  `0.0.278`, `settings-gradle.lockfile` réaligné.
+* Profil `ci` prouvé : `workspaceMaterializeSources` 20 repos / 30 alias ;
+  `workspaceComposite` strict avec `-Pworkspace.affected=dashboard-flow-plugin`
+  (16 builds / 5 plugins, `dashboard-flow-plugin` inclus) ;
+  `workspaceAssemble` **BUILD SUCCESSFUL 2m21s** (77 tâches, gardes vertes, zéro
+  publication).
+* GitHub Pages des 2 dashboards : API `status=built`, **HTTP 200**
+  (`https://cccp.education/dashboard-gradle/` et
+  `https://cccp.education/dashboard-flow-gradle/`).
+* **Surface consommateur modifiée ? non** (aucun bump, aucun train, aucune
+  publication) ; entrée source/catalogue = candidat train ultérieur sur GO.
+* Rapport `.agents/sessions/472-sources-dashboard-flow-profil-ci.adoc`.
+
 == Session 471 — Train `0.0.277` (batch 4 GBL-030 : codex `0.0.14`) + clôture GBL-030 (2026-12-30)
 
 * `codex-plugin 0.0.14` (bump `91e3d12`, CI `52693655189` verte, tag `v0.0.14`, Central `676c9fbf-bc96-41ed-948a-4a628586e9b9` + Portal, propagation 200).

@@ -25,6 +25,8 @@ artifacts:
     ref: 8e4c8d65cf538022a235d0f1866583fce9060c05
   conventions-plugin:
     ref: 47ba7d7c6c07910e9242bbdb073f09ae6c13aab5
+  dashboard-flow-plugin:
+    ref: 2c2ff1324f95e9c32da778e2f2c2c0dc9d8abf2a
   dashboard-plugin:
     ref: 883465a17d9bea8a28fb4c7e4dca8a86bbf41d3b
   document-plugin:
