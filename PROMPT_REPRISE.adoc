@@ -1,5 +1,12 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 470 — Train `0.0.276` (batch 3 GBL-030 : bakery `0.0.86` + plantuml `0.0.25` + slider `0.0.30`) (2026-12-30)
+
+* `plantuml-plugin 0.0.25` (tag `v0.0.25`, Central `16d61140` + Portal, CI `52682195044`), `slider-plugin 0.0.30` (tag `v0.0.30`, Central `8b890c25` + Portal, CI `52682194764`), `bakery-plugin 0.0.86` (tag `v0.0.86`, Central `d304a0b4` + Portal, CI `52684549377` ; `Publish website` rouge pré-publication reruné).
+* `workspaceBump` (`workspace-bom 0.0.276`, commit `c6f94ee`, tag `v0.0.276`, Central BOM+catalogue `a30c1dc2-4647-4273-ab01-94e904cdf7ed`, propagation 200) ; train lock `4efbef4` (29 artefacts), gardes vertes.
+* Allowlist commons-io retirée ; `scanReleaseCve -Pworkspace.cve.failOn=any` = **101 composants, 1 vulnérable (tika-core 3.1.0), 0 bloquant**.
+* Prochaine session : batch 4 (codex `0.0.14` tika 3.4.0 + jackson), train final, retrait de la dernière entrée allowlist, activation `failOn=any` sur GO. Rapport `.agents/sessions/470-train-0.0.276-batch3.adoc`.
+
 == Session 469 — Train `0.0.275` (batch 2 GBL-030 : capsule `0.0.29` + hyperframes `0.0.27`) (2026-12-30)
 
 * `capsule-plugin 0.0.29` (bump `6ab039e`, CI `52674031369` verte, tag `v0.0.29`, Central `ee95c405-64d1-4678-b806-91ea2c2a0268` + Portal, propagation 200) ; `hyperframes-plugin 0.0.27` (re-pin `f52e96d` + fix toml `c2213dc`, CI `52675203671` verte, tag `v0.0.27`, Central `e090b4bb-5cc3-4717-acdd-c663fe06bf9d` + Portal, propagation 200).

@@ -1,0 +1,34 @@
+= Session 470 — Train `0.0.276` (batch 3 GBL-030 : bakery `0.0.86` + plantuml `0.0.25` + slider `0.0.30`)
+:session: 470
+:date: 2026-12-30
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / sécurité
+
+== Releases consommateurs (batch 3)
+
+* `plantuml-plugin 0.0.25` (HTOWN S-275) : bump `plantuml 0.0.24 → 0.0.25` + re-pin catalogue/BOM `0.0.276` + lockfiles (commit `920e13b`), CI `52682195044` verte, tag `v0.0.25`, Central bundle nmcp `16d61140-d395-4468-b5ea-ea417cae7e62` (AUTOMATIC) + Portal, propagation repo1 **200**.
+* `slider-plugin 0.0.30` (MIAMI S-176) : bump `slider 0.0.29 → 0.0.30` + re-pin catalogue `0.0.276` (commit `d3883be`), CI `52682194764` verte, tag `v0.0.30`, Central bundle nmcp `8b890c25-2480-44dd-84c1-2fabfa78be59` (AUTOMATIC) + Portal, propagation repo1 **200**.
+* `bakery-plugin 0.0.86` (BUSHWICK S-367) : alignement catalogue/BOM `0.0.276` + toml/racine `0.0.86` + lockfiles (`plantuml-plugin 0.0.25`, `workspace-bom 0.0.276`, commit `17dda795`), CI `Test` `52684549377` verte, tag `v0.0.86`, Central bundle nmcp `d304a0b4-621b-476e-818d-6613d3c0cc41` (AUTOMATIC) + Portal, propagation repo1 **200**. Incident : `Publish website` `52684549867` rouge avant publication (root déclarait 0.0.86), rerun après propagation.
+
+== Ordonnancement (leçon)
+
+* La BOM `0.0.276` contraint `plantuml-plugin 0.0.25` (dépendance de compile de bakery) : bakery ne peut compiler qu'après publication/propagation de plantuml 0.0.25 (résolu localement via `publishToMavenLocal`, puis propagé). Ordre réel : BOM 0.276 → plantuml 0.0.25 → bakery 0.0.86.
+
+== Train `0.0.276`
+
+* `workspaceBump` (`bakery-plugin 0.0.85→0.0.86`, `plantuml-plugin 0.0.24→0.0.25`, `slider-plugin 0.0.29→0.0.30`, `workspace-bom 0.0.275→0.0.276`) : commit `c6f94ee`, tag `v0.0.276`.
+* Publication Central : bundle nmcp `a30c1dc2-4647-4273-ab01-94e904cdf7ed` (AUTOMATIC), propagation repo1 **200** (BOM POM/module + catalogue `.toml` 0.0.276).
+* Train lock `0.0.276` (commit `4efbef4`) : `release/release.lock.yml` (29 artefacts) + `sources.lock.yml`.
+* Gardes vertes : tags 29/29, identité 19 repos, provenance 29, refs pinned, version pinned, catalogue/BOM channels.
+
+== GBL-030 après batch 3
+
+* `release/cve-allowlist.txt` : bloc commons-io retiré ; reste uniquement `tika-core 3.1.0` (batch 4, codex `0.0.14`).
+* `recordReleaseSbom` puis `scanReleaseCve -Pworkspace.cve.failOn=any` : **101 composants, 1 vulnérable, 0 bloquant** (vs 104/5/34 → 100/3/0 → 98/2/0 → 101/1/0).
+
+== Décisions / suite
+
+* Batch 4 : codex `0.0.14` (tika 3.4.0 + jackson 2.21.10), retrait de la dernière entrée allowlist, train final.
+* `-Pworkspace.cve.failOn=any` reste opt-in ; GO pilote attendu pour l'activation en défaut du train.
+* Note : `.agents/AGENT.adoc` (modifié) et `.github/workflows/source-ci.yml` (non suivi) proviennent d'une session parallèle CNV-23, non touchés/committés.
+* Rapport `.agents/sessions/470-train-0.0.276-batch3.adoc`.

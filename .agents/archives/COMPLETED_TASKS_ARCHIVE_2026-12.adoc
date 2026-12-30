@@ -650,3 +650,12 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * `workspace-bom/catalog 0.0.275` (commit `1959533`, tag `v0.0.275`, Central `3f88c675`, propagation 200) ; lock `2d465c7` ; gardes vertes.
 * Allowlist jackson retirée ; CVE scan `failOn=any` = 98 composants / 2 vulnérables / 0 bloquant.
 * Rapport `.agents/sessions/469-train-0.0.275-batch2.adoc`.
+
+== Session 470 (2026-12-30) — Train 0.0.276 (batch 3 GBL-030)
+
+* `plantuml-plugin 0.0.25` (tag `v0.0.25`, Central `16d61140` + Portal, propagation 200).
+* `slider-plugin 0.0.30` (tag `v0.0.30`, Central `8b890c25` + Portal, propagation 200).
+* `bakery-plugin 0.0.86` (tag `v0.0.86`, Central `d304a0b4` + Portal, propagation 200).
+* `workspace-bom/catalog 0.0.276` (commit `c6f94ee`, tag `v0.0.276`, Central `a30c1dc2`, propagation 200) ; lock `4efbef4` ; gardes vertes.
+* Allowlist commons-io retirée ; CVE scan `failOn=any` = 101 composants / 1 vulnérable / 0 bloquant.
+* Rapport `.agents/sessions/470-train-0.0.276-batch3.adoc`.
