@@ -69,6 +69,15 @@ WORKSPACE_PROFILE=ci ./gradlew -p build/workspace-composite \
   et HTTP 200 (`https://cccp.education/dashboard-gradle/`,
   `https://cccp.education/dashboard-flow-gradle/`).
 
+== CI manuelle (preuve finale)
+
+* `gh workflow run source-ci.yml --repo cccp-education/workspace-bom -f note="S-472 dashboard-flow source N3 + ci profile"`
+  → run **`52704825217`** **success** (commit `f8f5230`, job
+  `Source CI (materialize -> composite -> assemble)` VERT).
+* Preuves croisées : `dashboard-flow` CI **`52704825483`** success,
+  `conventions` CI **`52704825414`** success, `graphify` CI **`52704825488`**
+  success.
+
 == Surface consommateur
 
 **Surface consommateur modifiée ? non** pour les artefacts publiés (aucune
