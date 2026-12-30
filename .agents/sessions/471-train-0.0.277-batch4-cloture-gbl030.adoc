@@ -1,0 +1,30 @@
+= Session 471 — Train `0.0.277` (batch 4 GBL-030 : codex `0.0.14`) + clôture GBL-030 (allowlist vide, `failOn=any` activé)
+:session: 471
+:date: 2026-12-30
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / sécurité
+
+== Release consommateur (batch 4)
+
+* `codex-plugin 0.0.14` (BROOKLYN S-255) : bump `codex-plugin 0.0.13 → 0.0.14` + re-pin catalogue/BOM `0.0.277` + lockfiles (commit `91e3d12`), CI `Test` `52693655189` verte, tag `v0.0.14`, Central bundle nmcp `676c9fbf-bc96-41ed-948a-4a628586e9b9` (AUTOMATIC) + Portal, propagation repo1 **200**.
+
+== Train `0.0.277`
+
+* `workspaceBump` (`codex-plugin 0.0.13→0.0.14`, `workspace-bom 0.0.276→0.0.277`) : commit `72b61c5`, tag `v0.0.277`.
+* Publication Central : bundle nmcp `2225228e-fe24-47a5-bb7a-59b318e96e25` (AUTOMATIC), propagation repo1 **200** (BOM POM/module + catalogue `.toml` 0.0.277).
+* Train lock `0.0.277` (commit `7165983`) : `release/release.lock.yml` (29 artefacts, codex `v0.0.14`/`91e3d12`) + `sources.lock.yml`.
+* Gardes vertes : tags 29/29, identité 19 repos, provenance 29, refs pinned, version pinned, catalogue/BOM channels.
+
+== Clôture GBL-030 (4 batches)
+
+* `release/cve-allowlist.txt` : dernière entrée `tika-core 3.1.0` retirée → allowlist **vide** (commentaires seulement).
+* Activation : `workspace.cve.failOn=any` ajouté dans `workspace-bom/gradle.properties` — toute advisory non allowlistée fait désormais échouer `scanReleaseCve` par défaut.
+* `recordReleaseSbom` puis `scanReleaseCve` (sans `-P`, donc `failOn=any` actif) :
+  **100 composants, 0 vulnérable, 0 bloquant**.
+* Trajectoire : S-464 104/5/34 → S-468 100/3/0 → S-469 98/2/0 → S-470 101/1/0 → S-471 **100/0/0**.
+* Releases cumulées : dashboard 0.0.11, planner 0.0.3, capsule 0.0.29, hyperframes 0.0.27, bakery 0.0.86, plantuml 0.0.25, slider 0.0.30, codex 0.0.14 + BOM/catalogue 0.0.273→0.0.277.
+
+== Suite
+
+* Refactor transverse BOM pins & adhérences Sonatype : Phase 0 audits read-only lancés en parallèle (inventaire pins/locks/gardes, inventaire publication Sonatype/Portal/JitPack, faisabilité helper/guards conventions).
+* Rapport `.agents/sessions/471-train-0.0.277-batch4-cloture-gbl030.adoc`.

@@ -1,5 +1,12 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 471 — Train `0.0.277` (batch 4 GBL-030 : codex `0.0.14`) + clôture GBL-030 (2026-12-30)
+
+* `codex-plugin 0.0.14` (bump `91e3d12`, CI `52693655189` verte, tag `v0.0.14`, Central `676c9fbf-bc96-41ed-948a-4a628586e9b9` + Portal, propagation 200).
+* `workspaceBump` (`workspace-bom 0.0.277`, commit `72b61c5`, tag `v0.0.277`, Central BOM+catalogue `2225228e-fe24-47a5-bb7a-59b318e96e25`, propagation 200) ; train lock `7165983` (29 artefacts), gardes vertes.
+* **GBL-030 clos** : allowlist vide, `workspace.cve.failOn=any` activé dans `gradle.properties`, `scanReleaseCve` par défaut = **100 composants, 0 vulnérable, 0 bloquant**.
+* Phase 0 audits read-only (BOM pins + Sonatype/publication + API conventions) livrés en parallèle ; prochaine étape = EPIC transverse refactor BOM pins / nettoyage adhérences Sonatype (pilote conventions puis rollout par vagues). Rapport `.agents/sessions/471-train-0.0.277-batch4-cloture-gbl030.adoc`.
+
 == Session 470 — Train `0.0.276` (batch 3 GBL-030 : bakery `0.0.86` + plantuml `0.0.25` + slider `0.0.30`) (2026-12-30)
 
 * `plantuml-plugin 0.0.25` (tag `v0.0.25`, Central `16d61140` + Portal, CI `52682195044`), `slider-plugin 0.0.30` (tag `v0.0.30`, Central `8b890c25` + Portal, CI `52682194764`), `bakery-plugin 0.0.86` (tag `v0.0.86`, Central `d304a0b4` + Portal, CI `52684549377` ; `Publish website` rouge pré-publication reruné).

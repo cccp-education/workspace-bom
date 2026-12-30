@@ -659,3 +659,10 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * `workspace-bom/catalog 0.0.276` (commit `c6f94ee`, tag `v0.0.276`, Central `a30c1dc2`, propagation 200) ; lock `4efbef4` ; gardes vertes.
 * Allowlist commons-io retirée ; CVE scan `failOn=any` = 101 composants / 1 vulnérable / 0 bloquant.
 * Rapport `.agents/sessions/470-train-0.0.276-batch3.adoc`.
+
+== Session 471 (2026-12-30) — Train 0.0.277 (batch 4) + clôture GBL-030
+
+* `codex-plugin 0.0.14` (tag `v0.0.14`, Central `676c9fbf` + Portal, propagation 200).
+* `workspace-bom/catalog 0.0.277` (commit `72b61c5`, tag `v0.0.277`, Central `2225228e`, propagation 200) ; lock `7165983` ; gardes vertes.
+* Allowlist vide ; `workspace.cve.failOn=any` activé ; scan 100 composants / 0 vulnérable / 0 bloquant.
+* Rapport `.agents/sessions/471-train-0.0.277-batch4-cloture-gbl030.adoc`.
