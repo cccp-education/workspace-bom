@@ -10,24 +10,11 @@ pluginManagement {
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention").version("0.10.0")
-    id("com.gradleup.nmcp.settings").version("1.5.0")
     // CNV-20.6 / CNV-21-6 — channel, repositories, workspace catalogue `ws` and
     // JitPack shim are supplied by the shared settings plugin (data below).
-    id("education.cccp.build.workspace").version("0.0.57")
-}
-
-val globalProps =
-    java.util.Properties().also {
-        val globalFile = file(System.getProperty("user.home") + "/.gradle/gradle.properties")
-        if (globalFile.exists()) it.load(globalFile.inputStream())
-    }
-
-nmcpSettings {
-    centralPortal {
-        username = globalProps.getProperty("ossrhUsername") ?: ""
-        password = globalProps.getProperty("ossrhPassword") ?: ""
-        publishingType = "AUTOMATIC"
-    }
+    // CNV-25 — Central Portal publication is applied and configured by the
+    // shared settings plugin (no local settings block).
+    id("education.cccp.build.workspace").version("0.0.61")
 }
 
 workspaceConventions {
