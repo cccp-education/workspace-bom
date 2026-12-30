@@ -1,0 +1,42 @@
+= Session 477 — Profils workspace `local`/`ci` : garde `build.conventions=source` affiné + CI `source-ci.yml` verte
+:session: 477
+:date: 2026-12-30
+:borough: MEMPHIS — workspace-bom (N0)
+:type: correctif garde / validation CI
+
+== Règle pilote
+
+* Profil `local` en local = maximum `compile`/`lint` (jamais `assemble`,
+  `workspaceAssemble`, `workspaceMaterializeSources`, `workspaceComposite`,
+  `workspaceTrain` réel, ni `test`/`check`).
+* Profil `ci` : uniquement en CI (`source-ci.yml`, `WORKSPACE_PROFILE=ci`) ;
+  ne pas simuler en local.
+* Aucune publication distante ; aucun bump/tag.
+
+== Livré
+
+* `settings.gradle.kts` : garde aligné sur `WorkspaceProfileGuard` /
+  `workspace-init.gradle.kts` de conventions —
+  validation `workspace.mode` (`integration|release|artifact`), refus de
+  `build.conventions=source` en `release` **et** en train
+  (`workspace.mode=release`), autorisation sous `CI=true` uniquement si
+  `workspace.profile=ci`, `CI` insensible à la casse, valeurs inconnues
+  refusées.
+* Preuves locales (compile/lint + `help` seulement) :
+  * conventions : `compileKotlin compileTestKotlin` VERT (`ktlintCheck`
+    inexistant dans ce projet) ;
+  * workspace-bom : `help` VERT pour `local+source` et `CI+WORKSPACE_PROFILE=ci+source` ;
+  * refus attendus : `CI+local+source`, `release+source`, `ci+workspace.mode=release+source`,
+    profil/mode/conventions inconnus.
+* `workspace-bom/.github/workflows/source-ci.yml` :
+  `gh workflow run source-ci.yml --repo cccp-education/workspace-bom -f note="CNV-23 profils local/ci — validation CI"`
+  → run `52761881991` **SUCCESS** (4m17s, commit `19948ae`) : profil `ci`,
+  matérialisation 20 repos / 30 alias, composite 28 builds (15 plugins),
+  `workspaceAssemble` 2m27s, 0 tâche `test`/`check`/`kover`/`publish*`.
+* Littérature : runbook `WORKSPACE_PROFILES_RUNBOOK.adoc` + `AGENT.adoc`
+  (conventions) et `workspace-bom/.agents/AGENT.adoc` alignés sur la règle
+  local=compile/lint, ci=CI uniquement.
+
+== Clôture
+
+* Aucun bump/publication/tag ; surface consommateur **non**.
