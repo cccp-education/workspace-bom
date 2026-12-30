@@ -2029,7 +2029,17 @@ convention `quality`.
 
 |===
 
+== ✅ CNV-25 vague F — Central Portal / nmcp centralisé via conventions `0.0.61` (10 contrats N0) — TERMINÉ (S-482)
+
+* 10 contrats N0 : settings `education.cccp.build.workspace` `0.0.57 → 0.0.61`, retrait plugin `com.gradleup.nmcp.settings` + `globalProps` + `nmcpSettings` locaux (grep 10 settings = **0**), `workspaceConventions` conservé (catalog `0.0.269`, `useMavenLocal = true`).
+* Locks (`dependencies --write-locks`) : 10/10 ; `workspace-bom` `0.0.127 → 0.0.278`, `byte-buddy` `1.14.11 → 1.18.3`, `assertj` `3.25.3 → 3.27.7` (agent-contracts : + `jackson-*` test `2.21.3 → 2.22.4`).
+* Gates locales : `compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi` **10/10 VERTS** ; `verifyCentralPortalCentralized` **10/10** → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* Surface : **+2 tâches sur les 10** (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`), baselines `surface.txt` mises à jour → **surface consommateur modifiée → candidat release/train**.
+* CI : commit `2082210` ; `scope=all` `52802172920` failure (uniquement `Check · planner`/`Check · dashboard`, HEAD voisins hors périmètre), **`scope=guards` `52803592951` success** (`N0 · contracts (11 builds, 5 concurrent)` ✅ + `CI matrix coverage guard` ✅).
+* Rapport `.agents/sessions/482-cnv-25-vague-f-central-portal-contracts.adoc`.
+
 == PINS-BOM-5 (S-481, 2026-12-30) — 🟡 PARTIEL
 
 * `workspaceRefreshLocks` réel 31/31 ✅ ; garde `verifyWorkspaceBomPin` 15/15 builds exposés ✅ ; re-pin catalogue/BOM `0.0.279` 15 consommateurs + locks ✅ ; 2 `settings-gradle.lockfile` créés.
-* Reste : consommateurs conventions settings `< 0.0.61` (dont 10 contrats `workspace-bom`), activation durable/workflow (décision pilote), release conventions fallback BOM `0.0.279`. Rapport `.agents/sessions/481-pins-bom-5-rollout-garde-locks.adoc`.
+* 10 contrats `workspace-bom` migrés S-482 (conventions `0.0.61`, vague CNV-25 F).
+* Reste : consommateurs conventions settings `< 0.0.61` (hors contrats), activation durable/workflow (décision pilote), release conventions fallback BOM `0.0.279`. Rapport `.agents/sessions/481-pins-bom-5-rollout-garde-locks.adoc`.

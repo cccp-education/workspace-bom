@@ -1,5 +1,16 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 482 — CNV-25 vague F : Central Portal / nmcp centralisé via conventions `0.0.61` (10 contrats N0) (2026-12-30)
+
+* 10 contrats N0 (`agent-contracts`, `catalog-contracts`, `codebase-contracts`, `i18n-contracts`, `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`, `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`) : settings `education.cccp.build.workspace` `0.0.57 → 0.0.61`, retrait du plugin `com.gradleup.nmcp.settings` + `globalProps` + `nmcpSettings` locaux ; grep de contrôle = **0** sur les 10 settings ; `workspaceConventions { ... }` conservé.
+* Locks (`dependencies --write-locks`) : 10/10 `BUILD SUCCESSFUL` ; `workspace-bom` `0.0.127 → 0.0.278` + `byte-buddy` `1.14.11 → 1.18.3` + `assertj` `3.25.3 → 3.27.7` (agent-contracts en plus `jackson-*` test `2.21.3 → 2.22.4`) ; `settings-gradle.lockfile` inchangés.
+* Gates locales : `compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi` **10/10 VERTS** (`validatePlugins` absent — contrats non plugins) ; `verifyCentralPortalCentralized` **10/10** → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* Surface : `printSurface` → **delta +2 sur les 10** (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) ; baselines `surface.txt` mises à jour → **surface consommateur modifiée → candidat release/train**.
+* Commit code **`2082210`** (poussé). CI `test.yml` sur `2082210` : **`scope=all` run `52802172920` = failure** — `N0 · contracts` ✅ vert, mais `Check · planner` (`Unresolved reference 'workspaceBomNotation'`) et `Check · dashboard` (ktlint/detekt) rouges sur HEAD de dépôts voisins (hors périmètre, non modifiés) ; **`scope=guards` run `52803592951` = success** (`N0 · contracts` ✅ + `CI matrix coverage guard` ✅).
+* Reste : activation durable des gardes opt-in (décision pilote), release conventions fallback BOM `0.0.279`, HEAD voisins planner/dashboard par leurs sessions.
+* Aucune publication distante, aucun bump/tag, aucun test local, zéro secret, zéro Python.
+* Rapport `.agents/sessions/482-cnv-25-vague-f-central-portal-contracts.adoc`.
+
 == Session 481 — PINS-BOM-5 : adoption `verifyWorkspaceBomPin` + exécution réelle `workspaceRefreshLocks` (2026-12-30)
 
 * `workspaceRefreshLocks -Pbuild.conventions=source` → `WORKSPACE REFRESH LOCKS OK: 31 build(s) refreshed (31 target(s))` (7m18s) ; échec isolé initial `document-plugin` (verification-metadata manquante pour catalogue `0.0.279`) corrigé (+10 lignes) puis run vert ; `review-plugin` + `flow-plugin` (hors `sources.yml`) rafraîchis manuellement.

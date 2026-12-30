@@ -1,5 +1,17 @@
 = Archive des tâches complétées — Décembre 2026
 
+== Session 482 — 2026-12-30 — CNV-25 vague F : Central Portal / nmcp centralisé via conventions `0.0.61` (10 contrats N0)
+
+=== Fait
+* 10 contrats N0 : settings `education.cccp.build.workspace` `0.0.57 → 0.0.61`, retrait du plugin `com.gradleup.nmcp.settings`, `globalProps` et `nmcpSettings` locaux (grep 10 settings = 0), `workspaceConventions` conservé.
+* Locks 10/10 (`workspace-bom` `0.0.127 → 0.0.278`, `byte-buddy`, `assertj` ; agent-contracts + `jackson` test `2.22.4`) ; gates locales `compileKotlin`/`compileTestKotlin`/`ktlintCheck`/`checkKotlinAbi` 10/10 VERTS + `verifyCentralPortalCentralized` 10/10 (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`).
+* Surface : +2 tâches sur les 10 (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`) → baselines `surface.txt` mises à jour, **surface consommateur modifiée → candidat release/train**.
+* Commit code `2082210` ; CI `scope=all` `52802172920` failure sur `Check · planner`/`Check · dashboard` (HEAD voisins hors périmètre, non modifiés), **`scope=guards` `52803592951` success** (`N0 · contracts` inclus).
+* Aucune publication distante, aucun bump/tag, aucun test local.
+
+=== Prochaine session
+* Activation durable des gardes opt-in (décision pilote), release conventions fallback BOM `0.0.279` ; correction des HEAD voisins planner/dashboard par leurs sessions.
+
 == Session 465 — 2026-12-29 — CNV-21-4 : convention `quality` sur les 10 contrats N0
 
 === Fait

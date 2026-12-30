@@ -1,0 +1,159 @@
+= Session 482 — CNV-25 vague F : Central Portal / nmcp centralisé via conventions `0.0.61` (10 contrats N0)
+:session: 482
+:date: 2026-12-30
+:epic: CNV-25 (vague F — contrats N0) ; PINS-BOM-5 (reste)
+:statut: ✅ TERMINÉ — 10/10 contrats migrés, gates locales vertes, CI `scope=guards` verte (`N0 · contracts` inclus)
+
+== Contexte
+
+Vague F du rollout CNV-25 : les 10 sous-builds de contrats N0 de `workspace-bom`
+(`agent-contracts`, `catalog-contracts`, `codebase-contracts`, `i18n-contracts`,
+`llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`,
+`pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`) passent au
+settings plugin `education.cccp.build.workspace` `0.0.61`, qui applique et
+configure `com.gradleup.nmcp.settings` de façon centralisée (CNV-25 S-111).
+Le `settings.gradle.kts` racine (`workspace-bom`) n'est **pas** concerné
+(bootstrap/train) et n'a pas été modifié.
+
+Aucune publication distante, aucun bump/tag, aucun test/`check`/`build` local ;
+zéro secret, zéro Python, aucun autre dépôt ni jardin secret modifié.
+
+== 1. `settings.gradle.kts` des 10 contrats
+
+Pour chacun des 10 `settings.gradle.kts` :
+
+* retrait de `id("com.gradleup.nmcp.settings").version("1.5.0")` ;
+* retrait du bloc `val globalProps = ...` et de `nmcpSettings { centralPortal { ... } }` ;
+* `id("education.cccp.build.workspace")` : `0.0.57` → `0.0.61` ;
+* `workspaceConventions { ... }` conservé tel quel (catalog `0.0.269`,
+  jitpack `0.0.136`/`0.0.19`, `projectName`, `useMavenLocal = true`), logique
+  canal/JitPack inchangée.
+
+Grep de contrôle (10 fichiers) :
+
+[source,bash]
+----
+grep -nE "nmcpSettings|globalProps|com.gradleup.nmcp.settings|ossrhUsername|ossrhPassword" \
+  agent-contracts/settings.gradle.kts catalog-contracts/settings.gradle.kts \
+  codebase-contracts/settings.gradle.kts i18n-contracts/settings.gradle.kts \
+  llm-pool-contracts/settings.gradle.kts ocr-contracts/settings.gradle.kts \
+  opencode-session-contracts/settings.gradle.kts pipeline-contracts/settings.gradle.kts \
+  plantuml-contracts/settings.gradle.kts runtime-contracts/settings.gradle.kts | wc -l
+----
+
+→ **0** match sur les 10 settings (10 fichiers, 30 insertions / 160 suppressions).
+
+== 2. Locks (`--write-locks`)
+
+Commande par contrat :
+
+[source,bash]
+----
+./gradlew dependencies --write-locks --no-daemon --console=plain
+----
+
+Résultat : **10/10 `BUILD SUCCESSFUL`** (15–52 s chacun). Deltas
+`gradle.lockfile` (les `settings-gradle.lockfile` sont inchangés) :
+
+* **agent-contracts** (13 insertions / 8 suppressions) :
+  * `education.cccp:workspace-bom` `0.0.127` → `0.0.278` ;
+  * `jackson-*` `testRuntimeClasspath` `2.21.3` → `2.22.4` (bom 2.21.3 → 2.22.4) ;
+  * `net.bytebuddy:byte-buddy` `1.14.11` → `1.18.3` ;
+  * `org.assertj:assertj-core` `3.25.3` → `3.27.7`.
+* **catalog-, codebase-, i18n-, llm-pool-, ocr-, opencode-session-, pipeline-,
+  plantuml-, runtime-contracts** (3 lignes changées chacun) :
+  * `education.cccp:workspace-bom` `0.0.127` → `0.0.278` ;
+  * `net.bytebuddy:byte-buddy` `1.14.11` → `1.18.3` ;
+  * `org.assertj:assertj-core` `3.25.3` → `3.27.7`.
+
+Attendu : `workspace-bom:0.0.278` via le fallback BOM de conventions `0.0.61`
+et alignements associés (take du delta réel).
+
+== 3. Gates locales (Local = Build)
+
+Commande par contrat (adaptée aux tâches présentes — `validatePlugins` n'existe
+pas sur les contrats, ce ne sont pas des plugins Gradle) :
+
+[source,bash]
+----
+./gradlew compileKotlin compileTestKotlin ktlintCheck checkKotlinAbi --no-daemon --console=plain
+----
+
+Résultat : **10/10 `BUILD SUCCESSFUL`** (24–55 s chacun) :
+`agent-contracts` 55s, `catalog-contracts` 31s, `codebase-contracts` 35s,
+`i18n-contracts` 50s, `llm-pool-contracts` 24s, `ocr-contracts` 28s,
+`opencode-session-contracts` 29s, `pipeline-contracts` 26s,
+`plantuml-contracts` 29s, `runtime-contracts` 28s.
+
+Garde Central Portal centralisé (opt-in) :
+
+[source,bash]
+----
+./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true --no-daemon --console=plain
+----
+
+Résultat : **10/10 `BUILD SUCCESSFUL`**, sortie identique par contrat :
+
+[source,text]
+----
+CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed
+----
+
+== 4. Surface consommateur (GBL-021-3)
+
+Commande par contrat :
+
+[source,bash]
+----
+./gradlew printSurface --no-daemon --console=plain
+----
+
+Comparaison `build/surface.txt` vs `<contrat>/surface.txt` : **delta identique sur
+les 10 contrats** (2 lignes ajoutées, 0 retirée) :
+
+[source,text]
+----
++task: verifyCentralPortalCentralized
++task: verifyWorkspaceBomPin
+----
+
+Baselines `surface.txt` mises à jour (10 fichiers, +2 lignes chacun).
+
+**Surface consommateur modifiée → candidat release/train** (conventions `0.0.61`
+expose 2 nouvelles tâches aux 10 contrats).
+
+== 5. Git / CI
+
+* Commit code : **`2082210`** (`main`, poussé) —
+  `build(contracts): adopt centralized Central Portal/nmcp via conventions 0.0.61 (S-482)`
+  (30 fichiers : 10 settings + 10 locks + 10 surfaces).
+* CI manuelle `test.yml` (`runAllTests`), déclenchée sur `2082210` :
+  * **`scope=all` — run `52802172920` : `failure`** — `N0 · contracts (11 builds, 5 concurrent)`
+    ✅ **success**, `CI matrix coverage guard` ✅, 20 jobs bakery ✅ ;
+    seule la matrice des boroughs échoue sur des dépôts **hors périmètre** :
+    * `Check · planner` : `planner-gradle/planner-plugin/build.gradle.kts:25`
+      `Unresolved reference 'workspaceBomNotation'` (HEAD du dépôt voisin,
+      session PINS-BOM-5) ;
+    * `Check · dashboard` : `dashboard-gradle` ktlint/detekt rouges (HEAD du dépôt
+      voisin, hors périmètre CNV-25 vague F).
+    Aucune de ces deux défaillances n'est causée par le delta contrats ; aucun
+    dépôt voisin n'a été modifié (interdit mission).
+  * **`scope=guards` — run `52803592951` : `success`** (2 jobs exécutés) —
+    `N0 · contracts (11 builds, 5 concurrent)` ✅ **success**,
+    `CI matrix coverage guard` ✅ success (boroughs/bakery skippés par `scope=guards`).
+    Preuve CI retenue pour le delta : **run `52803592951` vert**.
+
+== 6. Reste (hors périmètre session)
+
+* Activation durable de `verifyCentralPortalCentralized` / `verifyWorkspaceBomPin`
+  dans la CI (décision pilote) ;
+* correction des HEAD voisins `planner-gradle` / `dashboard-gradle` par leurs
+  sessions respectives (hors mission) ;
+* release conventions fallback BOM `0.0.279` (décision pilote).
+
+== 7. Bilans
+
+* **Surface consommateur modifiée → candidat release/train**.
+* Aucune publication distante, aucun bump/tag.
+* Aucun test local, zéro secret, zéro Python.
+* Rapport unique (les 10 contrats n'ont pas de `.agents/` propre à cette vague).
