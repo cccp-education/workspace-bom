@@ -97,6 +97,11 @@ porteur du workflow manuel `.github/workflows/source-ci.yml`.
   Les tests/`check` restent dans les workflows CI des dépôts.
 * `release` : artefacts publiés (Central/Portal), publication par le train
   uniquement (`workspaceBump`, GBL-022) ; `workspaceComposite` y est refusé.
+* **Exception `office`** : pour tout ce qui concerne `office/` (sites, métiers),
+  **tout se fait en local** — compilation, tests, `check`, validation — la CI
+  `office` étant bloquée par la facturation GitHub Actions. Cette exception ne
+  s'applique pas aux boroughs publics/privés hors `office` (local =
+  `compile`/`lint` maximum, `ci` en CI).
 * Workflow CI source **manuel** (`workflow_dispatch` uniquement) :
   `source-ci.yml` (`WORKSPACE_PROFILE=ci`, cache `.gradle/workspace-cache`,
   matérialisation → composite → `workspaceAssemble`, artefacts
