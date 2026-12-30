@@ -1,5 +1,18 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 484 — Release/train LOCAL `dashboard-plugin 0.0.12` + `dashboard-flow-plugin 0.0.2` (2026-12-30)
+
+* Cycle release/train **local uniquement** (GO pilote explicite ; aucune publication distante, aucun tag, aucun `-Pchannel`, aucun test local).
+* `workspaceProposeTrain` : `dashboard-plugin 0.0.11→0.0.12`, `dashboard-flow-plugin 0.0.1→0.0.2`, `workspace-bom 0.0.279→0.0.280`.
+* `workspaceBump` (seul écrivain) : `WORKSPACE BUMP OK: 3 artefact(s)` — catalogues JitPack/Central + `release/pending.yml` écrits par la tâche ; `verifyVersionPinned` → `VERSION PINNED OK: no undeclared bump`.
+* Train local autorité : dry-run `1 to publish`, run réel `1 published` (`workspace-bom` + `workspace-catalog` `0.0.280` en `mavenLocal`) ; refus `-Pworkspace.train.target=central` prouvé (`LocalTrainGuard`).
+* Candidats : alignement local (catalogues `0.0.280`, versions `0.0.12`/`0.0.2`, locks rafraîchis), gates vertes (`dashboard` : compile/ktlint/validatePlugins/ABI/`verifyCentralPortalCentralized` ; `flow` : + `compileFunctionalTestKotlin` + `verifyWorkspaceBomPin` `expected '0.0.280'`), `publishToMavenLocal` `CI=true` OK (POM/JAR/module + markers, 0 `.asc`).
+* **Anti-pattern refusé** : pas de version en dur dans `dashboard-flow-plugin/build.gradle.kts` ; version dérivée de `ws.versions.dashboard.flow.plugin` (catalogue workspace). Correctif conservé local non poussé.
+* Train local global : `WORKSPACE TRAIN OK (target=local): 0 published, 3 already local` (reprise idempotente ; `build/workspace/train-state.json` + `train-report.md`). `build/workspace/release.lock.yml` régénéré (plan local) ; `release/release.lock.yml` et `sources.lock.yml` intacts.
+* Édits de version/lock **revertis après preuve** (rien de poussé ne référence `0.0.280`/`0.0.12`/`0.0.2`) ; seule la doc de clôture est poussable.
+* **Surface consommateur modifiée ? oui** (additif `renderDashboard` / défaut `ui/dist`). Prochaine décision pilote : GO release/train **distant** (tags `v0.0.12`/`v0.0.2` + `workspace-bom 0.0.280`, Central + Portal, lock/train `0.0.280`).
+* Rapport `.agents/sessions/484-release-train-local-dashboard-plugin-dashboard-flow.adoc`.
+
 == Session 483 — Rafraîchissement des baselines `surface.txt` après conventions `0.0.61` (2026-12-30)
 
 * Relevé `printSurface` des **31 alias / 20 dépôts** (`-Dmaven.repo.local=/tmp/empty-m2` pour les builds conventions `0.0.61` et l'autorité `workspace-bom`) : **13 surfaces modifiées / 12 dépôts** (delta `+1` ou `+2` : `verifyCentralPortalCentralized`, `verifyWorkspaceBomPin`), **18 surfaces inchangées** (autorité + 10 contrats N0, `dashboard-flow`, `graphify`, `hyperframes`, `planner`, `slider`, `codebase`, `conventions`).

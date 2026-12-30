@@ -1,0 +1,152 @@
+= Session 484 — Release/train LOCAL : `dashboard-plugin 0.0.12` + `dashboard-flow-plugin 0.0.2` (workspace-bom `0.0.280`)
+:session: 484
+:date: 2026-12-30
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release/train LOCAL uniquement (aucune publication distante, aucun tag)
+:etat: ✅ TERMINÉE — train local prouvé, candidats 0.0.12 / 0.0.2 en mavenLocal
+
+== Mission
+
+GO pilote explicite : cycle **release/train local** (GBL-021 D21.2 / GBL-022 D22)
+des candidats `dashboard-plugin 0.0.12` et `dashboard-flow-plugin 0.0.2` via
+l'autorité `workspace-bom` (`0.0.279 → 0.0.280`). Interdit : Sonatype/Central/Portal,
+JitPack, `publishPlugins`, tags `v*`, push de branche `dashboard`, `-Pchannel`.
+Le train local publie **uniquement** en `mavenLocal` (`publishToMavenLocal`).
+
+== Déroulé (dans l'ordre, depuis `foundry/public/workspace-bom`)
+
+=== 1. Proposition read-only
+
+[source,bash]
+----
+./gradlew workspaceProposeTrain -Pbuild.conventions=source --no-daemon --console=plain
+----
+
+`build/workspace/train-proposal.md` : `dashboard-plugin 0.0.11 → 0.0.12`,
+`dashboard-flow-plugin 0.0.1 → 0.0.2`, `workspace-bom 0.0.279 → 0.0.280`.
+Aucune écriture de version.
+
+=== 2. Bump explicite (seul écrivain autorisé : `workspaceBump`)
+
+[source,bash]
+----
+./gradlew workspaceBump -Pbuild.conventions=source \
+  -Pworkspace.bump=workspace-bom,dashboard-plugin,dashboard-flow-plugin \
+  -Pworkspace.confirmBump=true \
+  -Pworkspace.releaseReason="dashboard-plugin 0.0.12 (renderDashboard) + dashboard-flow-plugin 0.0.2 (ui/dist) — local train"
+----
+
+`WORKSPACE BUMP OK: 3 artefact(s) — dashboard-flow-plugin->0.0.2, dashboard-plugin->0.0.12, workspace-bom->0.0.280`.
+Fichiers écrits **par la tâche uniquement** : `gradle/libs.versions.toml`,
+`gradle/central/libs.versions.toml`, `release/pending.yml`.
+`verifyVersionPinned -Pbuild.conventions=source` → `VERSION PINNED OK: no undeclared bump`.
+
+=== 3. Train local de l'autorité (N0) d'abord
+
+[source,bash]
+----
+./gradlew workspaceTrain -Pbuild.conventions=source \
+  -Pworkspace.train.aliases=workspace-bom -Pworkspace.train.dryRun=true --no-daemon --console=plain
+./gradlew workspaceTrain -Pbuild.conventions=source \
+  -Pworkspace.train.aliases=workspace-bom --no-daemon --console=plain
+----
+
+* Dry-run : `WORKSPACE TRAIN PLAN OK (dry-run, target=local): 1 to publish, 0 already local — no publication, no state write`.
+* Run réel : `WORKSPACE TRAIN OK (target=local): 1 published, 0 already local` —
+  publication locale `workspace-bom` + `workspace-catalog` `0.0.280`
+  (`~/.m2/repository/education/cccp/workspace-bom/0.0.280/workspace-bom-0.0.280.pom`
+  + `.module` ; `workspace-catalog/0.0.280` POM/module/toml).
+* Refus distant vérifié : `-Pworkspace.train.target=central` → `BUILD FAILED`
+  (`GBL-021 D21.2 — workspaceTrain is local-only: target 'central' is refused`, garde `LocalTrainGuard`).
+
+=== 4. Candidats — alignement local (non poussé) + gates + publication locale
+
+* **`dashboard-gradle`** : `dashboard-plugin/settings.gradle.kts` `catalogVersion = "0.0.280"` ;
+  `gradle/libs.versions.toml` (racine) et `dashboard-plugin/gradle/libs.versions.toml`
+  `dashboard = "0.0.12"` ; locks rafraîchis (`dependencies --write-locks`,
+  `settings-gradle.lockfile` + `gradle.lockfile` → `workspace-bom/catalog 0.0.280`).
+  Gates (`-PuseMavenLocal=true`) : `compileKotlin compileTestKotlin ktlintCheck
+  validatePlugins checkKotlinAbi verifyCentralPortalCentralized
+  -PverifyCentralPortalCentralized.enabled=true` → **BUILD SUCCESSFUL**,
+  `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+  Publication locale : `CI=true ./gradlew publishToMavenLocal -Pversion=0.0.12
+  -PuseMavenLocal=true` → **BUILD SUCCESSFUL** (0 `.asc`).
+* **`dashboard-flow-gradle`** : `dashboard-flow-plugin/settings.gradle.kts`
+  `catalogVersion = "0.0.280"` ; `gradle/libs.versions.toml` (racine)
+  `dashboard-flow = "0.0.2"` ; locks rafraîchis (0.0.280).
+  **Correctif anti-pattern** : le fallback `orElse("0.0.2")` initialement prévu
+  (numéro de version en dur, volatil et sans preuve fonctionnelle) a été
+  **refusé** ; la version est dérivée de la source de vérité du catalogue
+  workspace : `orElse(ws.versions.dashboard.flow.plugin)` (même pattern que
+  `dashboard-plugin`). Gates (`-PuseMavenLocal=true`) : `compileKotlin
+  compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins
+  checkKotlinAbi verifyWorkspaceBomPin -PverifyWorkspaceBomPin.enabled=true`
+  → **BUILD SUCCESSFUL**, `WORKSPACE BOM PIN OK: expected '0.0.280', 6 file(s) analyzed`.
+  Publication locale : `CI=true ./gradlew publishToMavenLocal -Pversion=0.0.2
+  -PuseMavenLocal=true` → **BUILD SUCCESSFUL** (0 `.asc`).
+* Aucun test local (`test`/`check`/`build`/`functionalTest`/`cucumberTest`/`npm test`).
+
+=== 5. Train local global (probe, reprise, rapport)
+
+`build/workspace/release.lock.yml` (artefact de build ignoré) a été régénéré
+depuis le catalogue via `workspaceTrainPlan -Pbuild.conventions=source
+-Pworkspace.train=0.0.280` pour porter `dashboard-plugin:0.0.12` et
+`dashboard-flow-plugin:0.0.2` (`release/release.lock.yml` et `sources.lock.yml`
+**non** réécrits).
+
+[source,bash]
+----
+./gradlew workspaceTrain -Pbuild.conventions=source \
+  -Pworkspace.train.aliases=workspace-bom,dashboard-plugin,dashboard-flow-plugin \
+  -Pworkspace.train.dryRun=true --no-daemon --console=plain
+./gradlew workspaceTrain -Pbuild.conventions=source \
+  -Pworkspace.train.aliases=workspace-bom,dashboard-plugin,dashboard-flow-plugin \
+  --no-daemon --console=plain
+----
+
+* Dry-run : `WORKSPACE TRAIN PLAN OK (dry-run, target=local): 0 to publish, 3 already local`.
+* Run réel : `WORKSPACE TRAIN OK (target=local): 0 published, 3 already local`
+  (reprise idempotente vérifiée : second run identique, 0 republish).
+* `build/workspace/train-state.json` : `conventions-plugin` (already-local),
+  `workspace-bom 0.0.280` (already-local, `state=published`), `dashboard-plugin 0.0.12`
+  (already-local), `dashboard-flow-plugin 0.0.2` (already-local).
+  Rapport `build/workspace/train-report.md` (`published: 0`, `already-local: 3`).
+
+=== 6. Preuves locales (aucun appel réseau)
+
+* `~/.m2/repository/education/cccp/dashboard-plugin/0.0.12/` : `.pom`, `.jar`,
+  `.module`, `-sources.jar`, `-javadoc.jar` ; marker
+  `~/.m2/repository/education/cccp/dashboard/education.cccp.dashboard.gradle.plugin/0.0.12/*.pom`.
+* `~/.m2/repository/education/cccp/dashboard-flow-plugin/0.0.2/` : `.pom`, `.jar`,
+  `.module`, `-sources.jar`, `-javadoc.jar` ; marker
+  `~/.m2/repository/education/cccp/dashboard-flow/education.cccp.dashboard-flow.gradle.plugin/0.0.2/*.pom`.
+* Aucun `.asc` (publication `CI=true`, signature désactivée).
+* **Constat POM** : les POM publiés n'importent pas `workspace-bom` (plateforme
+  `compileOnly`, comportement identique à `0.0.11`/`0.0.1`) ; la contrainte BOM
+  `0.0.280` est prouvée par la résolution (`workspace-bom:0.0.280`) et la garde
+  `verifyWorkspaceBomPin` (`expected '0.0.280'`) ; le POM local
+  `workspace-bom:0.0.280` et `workspace-catalog:0.0.280` existent.
+
+=== 7. Périmètre Git / publication
+
+* Après preuve, les édits de version/lock non publiables ont été **revertis**
+  (`workspace-bom` catalogues + `pending.yml` ; `dashboard` settings/tomls/locks ;
+  `dashboard-flow` settings/toml/locks) pour ne rien pousser référençant
+  `0.0.280`/`0.0.12`/`0.0.2`.
+* Seul le correctif de version dérivée du catalogue `ws` sur
+  `dashboard-flow-plugin/build.gradle.kts` est conservé **local, non poussé**
+  (résout `0.0.1` contre le catalogue `0.0.279` ; `properties` → `version: 0.0.1`).
+* Aucun tag, aucun `-Pchannel`, aucune publication distante, aucun test local,
+  zéro secret, zéro Python.
+
+== Verdict
+
+* **Train local prouvé** : autorité `0.0.280` + candidats `0.0.12` / `0.0.2`
+  présents en `mavenLocal`, reprise idempotente, refus distant actionnable.
+* **Surface consommateur modifiée ? oui** (additif `renderDashboard` /
+  défaut `uiSourceDir = ui/dist`) → candidats `dashboard-plugin 0.0.12` et
+  `dashboard-flow-plugin 0.0.2` prêts localement.
+* **Prochaine décision pilote** : GO release/train **distant** (tags `v0.0.12` /
+  `v0.0.2` + `workspace-bom 0.0.280`, Central + Portal, lock/train `0.0.280`).
+* Rapports borough : `dashboard-gradle/dashboard-plugin/.agents/sessions/242-release-train-local-0.0.12.adoc`,
+  `dashboard-flow-gradle/dashboard-flow-plugin/.agents/sessions/013-release-train-local-0.0.2.adoc`.

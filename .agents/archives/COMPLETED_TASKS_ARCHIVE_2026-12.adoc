@@ -738,3 +738,9 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * Commits poussés par dépôt : `api-key-pool` `e021366`, `asciidoc-kernel` `adf2931`, `bakery` `3d38b02f`, `capsule` `877a89f`, `codex` `f104b72`, `container-provision` `976dc4d`, `dashboard` `dc2b4ca`, `document` `d1a0e0e`, `image` `8eb2496`, `plantuml` `944cad6`, `readme` `fb46703`, `video-kernel` `574259a` (2 surfaces).
 * Working tree sale (`codebase-gradle` S-324, `conventions-gradle` S-122) non écrasé, deltas nuls ; vérification exacte `^task: (workspaceSurfaces|workspaceTrain)$` = 0 match sur les 31 baselines.
 * Aucun bump/tag/publication, aucun test/check local, zéro secret, zéro Python ; surface consommateur **non**. Rapport `.agents/sessions/483-refresh-surfaces-post-0-0-61.adoc`.
+
+== Session 484 (2026-12-30) — Release/train LOCAL dashboard-plugin 0.0.12 + dashboard-flow-plugin 0.0.2
+
+* GO pilote local-only : `workspaceProposeTrain` → `workspaceBump` (`3 artefact(s)`, catalogues + `pending.yml`, `verifyVersionPinned` OK) ; train local autorité `workspace-bom`/`workspace-catalog` `0.0.280` en `mavenLocal` (`1 published`) ; refus `target=central` prouvé.
+* Candidats : gates vertes (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin` `expected '0.0.280'`), `publishToMavenLocal` `CI=true` OK (`0.0.12`/`0.0.2` + markers, 0 `.asc`) ; version flow dérivée de `ws.versions.dashboard.flow.plugin` (anti-pattern version en dur refusé).
+* Train local global `0 published, 3 already local` (idempotent) ; édits version/lock revertis après preuve ; aucune publication distante, aucun tag, aucun test local ; **surface consommateur oui** → GO distant à décider. Rapport `.agents/sessions/484-release-train-local-dashboard-plugin-dashboard-flow.adoc`.

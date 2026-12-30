@@ -2043,3 +2043,16 @@ convention `quality`.
 * `workspaceRefreshLocks` réel 31/31 ✅ ; garde `verifyWorkspaceBomPin` 15/15 builds exposés ✅ ; re-pin catalogue/BOM `0.0.279` 15 consommateurs + locks ✅ ; 2 `settings-gradle.lockfile` créés.
 * 10 contrats `workspace-bom` migrés S-482 (conventions `0.0.61`, vague CNV-25 F).
 * Reste : consommateurs conventions settings `< 0.0.61` (hors contrats), activation durable/workflow (décision pilote), release conventions fallback BOM `0.0.279`. Rapport `.agents/sessions/481-pins-bom-5-rollout-garde-locks.adoc`.
+
+== ✅ Release/train LOCAL `dashboard-plugin 0.0.12` + `dashboard-flow-plugin 0.0.2` — TERMINÉ (S-484, 2026-12-30)
+
+* GO pilote explicite : **local uniquement** (aucune publication distante, aucun tag, aucun `-Pchannel`, aucun test local).
+* `workspaceProposeTrain` : `dashboard-plugin 0.0.11→0.0.12`, `dashboard-flow-plugin 0.0.1→0.0.2`, `workspace-bom 0.0.279→0.0.280`.
+* `workspaceBump` (seul écrivain) : `WORKSPACE BUMP OK: 3 artefact(s)` ; catalogues JitPack/Central + `release/pending.yml` écrits par la tâche ; `verifyVersionPinned` OK.
+* Train local autorité : `workspace-bom` + `workspace-catalog` `0.0.280` publiés en `mavenLocal` (`1 published`) ; refus distant `-Pworkspace.train.target=central` prouvé.
+* Candidats : gates vertes (`dashboard` : compile/ktlint/validatePlugins/ABI/`verifyCentralPortalCentralized` ; `flow` : + `compileFunctionalTestKotlin` + `verifyWorkspaceBomPin` `expected '0.0.280'`), `publishToMavenLocal` `CI=true` OK (`0.0.12` / `0.0.2` + markers, 0 `.asc`).
+* Train local global : `WORKSPACE TRAIN OK (target=local): 0 published, 3 already local` ; reprise idempotente ; `build/workspace/train-state.json` + `train-report.md`.
+* Correctif anti-pattern : `dashboard-flow-plugin/build.gradle.kts` dérive la version de `ws.versions.dashboard.flow.plugin` (pas de numéro en dur) — conservé local non poussé.
+* Édits version/lock **revertis après preuve** ; **surface consommateur oui** (additif `renderDashboard` / défaut `ui/dist`).
+* **Prochaine décision pilote** : GO release/train distant (tags `v0.0.12` / `v0.0.2` + `workspace-bom 0.0.280`, Central + Portal, lock/train `0.0.280`).
+* Rapport `.agents/sessions/484-release-train-local-dashboard-plugin-dashboard-flow.adoc`.
