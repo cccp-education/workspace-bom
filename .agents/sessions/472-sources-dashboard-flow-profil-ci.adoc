@@ -19,7 +19,8 @@ publication.
   `https://github.com/cccp-education/dashboard-flow-gradle`, subdir
   `dashboard-flow-plugin`, `mode: source`.
 * `sources.lock.yml` : entrée `dashboard-flow-plugin` épinglée
-  `3a9ef718c5312aa30cf6df335291d7db30b87866` (30 refs).
+  `969a81f0ee414d64893fb099ecafade1fef8fcde` (30 refs ; intégration initiale
+  `3a9ef71`, réaligné après le commit de clôture de `dashboard-flow` S-008).
 * `gradle/libs.versions.toml` + `gradle/central/libs.versions.toml` (source
   unique projetée) : `dashboard-flow-plugin = "0.0.1"`, alias plugin
   `dashboard-flow = { id = "education.cccp.dashboard-flow", version.ref =

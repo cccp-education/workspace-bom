@@ -4,7 +4,7 @@
 
 * `sources.yml` : entrée `dashboard-flow-plugin` (N3, repo `dashboard-flow-gradle`,
   subdir `dashboard-flow-plugin`, `mode: source`) ; `sources.lock.yml` épinglé
-  `3a9ef71…` (30 refs).
+  `969a81f…` (30 refs).
 * Catalogues JitPack + Central : `dashboard-flow-plugin = "0.0.1"`, alias plugin
   `dashboard-flow`, module `dashboard-flow-plugin` ; `verifySourceManifest`
   30 OK, `verifySourceRefsPinned` 30 OK, `verifyCatalogueChannels` OK,

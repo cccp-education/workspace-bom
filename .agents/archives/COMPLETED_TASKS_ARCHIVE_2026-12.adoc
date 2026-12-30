@@ -669,7 +669,7 @@ active. L'archivage évite de rejouer un train déjà effectué.
 
 == Session 472 (2026-12-30) — Intégration source `dashboard-flow-plugin` (N3) + preuve profil `ci`
 
-* `sources.yml` + `sources.lock.yml` : `dashboard-flow-plugin` (N3, `mode: source`, ref `3a9ef71…`, 30 refs).
+* `sources.yml` + `sources.lock.yml` : `dashboard-flow-plugin` (N3, `mode: source`, ref `969a81f…`, 30 refs).
 * Catalogue JitPack + Central : `dashboard-flow-plugin = "0.0.1"`, alias plugin `dashboard-flow`, module `dashboard-flow-plugin` ; sous-build aligné conventions `0.0.60` / catalogue `0.0.278`.
 * Profil `ci` : 20 repos / 30 alias matérialisés, composite strict 16 builds / 5 plugins (`dashboard-flow-plugin` inclus), `workspaceAssemble` VERT 2m21s ; gardes provenance 30 OK. Zéro publication, zéro bump.
 * GitHub Pages des 2 dashboards : `status=built`, HTTP 200.
