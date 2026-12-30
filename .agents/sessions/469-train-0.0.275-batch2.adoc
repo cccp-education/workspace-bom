@@ -1,0 +1,31 @@
+= Session 469 — Train `0.0.275` (batch 2 GBL-030 : capsule `0.0.29` + hyperframes `0.0.27`)
+:session: 469
+:date: 2026-12-30
+:borough: MEMPHIS — workspace-bom (N0)
+:type: release / train / sécurité
+
+== Releases consommateurs (batch 2)
+
+* `capsule-plugin 0.0.29` (DÉTROIT S-253) : bump `capsule 0.0.28 → 0.0.29` (commit `6ab039e`), CI `52674031369` verte, tag annoté `v0.0.29`, Central bundle nmcp `ee95c405-64d1-4678-b806-91ea2c2a0268` (AUTOMATIC) + Portal `publishPlugins`, propagation repo1 **200**.
+* `hyperframes-plugin 0.0.27` (WATTS S-092) : re-pin catalogue 0.0.275 (`f52e96d`) + fix toml local 0.0.27 (`c2213dc`, 1er CI `52674615809` rouge sur la garde de publication), CI `52675203671` verte, tag annoté `v0.0.27`, Central bundle nmcp `e090b4bb-5cc3-4717-acdd-c663fe06bf9d` (AUTOMATIC) + Portal, propagation repo1 **200**.
+
+== Train `0.0.275`
+
+* `workspaceBump` (`capsule-plugin 0.0.28→0.0.29`, `hyperframes-plugin 0.0.26→0.0.27`, `workspace-bom 0.0.274→0.0.275`) : commit `1959533`, tag `v0.0.275`.
+* Publication Central : bundle nmcp `3f88c675-44c7-46ac-b8b8-01f3e7bf9e8c` (AUTOMATIC), propagation repo1 **200** (BOM POM/module + catalogue `.toml` 0.0.275).
+* Train lock `0.0.275` (commit `2d465c7`) : `release/release.lock.yml` (29 artefacts, capsule `v0.0.29`/`6ab039e`, hyperframes `v0.0.27`/`c2213dc`) + `sources.lock.yml` (29 refs).
+* Gardes vertes : tags 29/29, identité 19 repos, provenance 29, refs pinned, version pinned, catalogue/BOM channels.
+
+== GBL-030 après batch 2
+
+* `release/cve-allowlist.txt` : blocs jackson retirés (aucun composant jackson vulnérable dans le scan post-batch 2) ; reste `commons-io 2.13.0` (batch 3) et `tika-core 3.1.0` (batch 4).
+* `recordReleaseSbom` puis `scanReleaseCve -Pworkspace.cve.failOn=any` :
+  **98 composants, 2 vulnérables, 0 bloquant** (vs 104/5/34, puis 100/3/0 après batch 1).
+* Alignements post-release : capsule `d89da4d` (catalogue 0.0.275 + pins/lockfiles, CI `52677862158`), hyperframes `d778b65` (closure, CI `52677895223`).
+
+== Décisions / suite
+
+* Batch 3 : bakery `0.0.86`, plantuml `0.0.25`, slider `0.0.30` (commons-io 2.22.0 + jackson 2.21.10 ; retirer commons-io de l'allowlist).
+* Batch 4 : codex `0.0.14` (tika 3.4.0 + jackson ; retirer tika de l'allowlist).
+* Train final + activation `-Pworkspace.cve.failOn=any` sur GO pilote.
+* Rapport `.agents/sessions/469-train-0.0.275-batch2.adoc`.

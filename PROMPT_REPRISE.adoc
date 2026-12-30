@@ -1,5 +1,12 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 469 — Train `0.0.275` (batch 2 GBL-030 : capsule `0.0.29` + hyperframes `0.0.27`) (2026-12-30)
+
+* `capsule-plugin 0.0.29` (bump `6ab039e`, CI `52674031369` verte, tag `v0.0.29`, Central `ee95c405-64d1-4678-b806-91ea2c2a0268` + Portal, propagation 200) ; `hyperframes-plugin 0.0.27` (re-pin `f52e96d` + fix toml `c2213dc`, CI `52675203671` verte, tag `v0.0.27`, Central `e090b4bb-5cc3-4717-acdd-c663fe06bf9d` + Portal, propagation 200).
+* `workspaceBump` (`capsule-plugin 0.0.29`, `hyperframes-plugin 0.0.27`, `workspace-bom 0.0.275`, commit `1959533`, tag `v0.0.275`, Central BOM+catalogue `3f88c675-44c7-46ac-b8b8-01f3e7bf9e8c`, propagation 200) ; train lock `2d465c7` (29 artefacts), gardes vertes.
+* Allowlist jackson retirée ; `scanReleaseCve -Pworkspace.cve.failOn=any` = **98 composants, 2 vulnérables, 0 bloquant** (commons-io 2.13.0, tika-core 3.1.0). Alignements capsule `d89da4d` + hyperframes `d778b65`.
+* Prochaine session : batch 3 (bakery `0.0.86`, plantuml `0.0.25`, slider `0.0.30`), batch 4 (codex `0.0.14`), train final + `failOn=any` sur GO. Rapport `.agents/sessions/469-train-0.0.275-batch2.adoc`.
+
 == Session 468 — Train `0.0.274` (batch 1 GBL-030 : dashboard `0.0.11` + planner `0.0.3`) (2026-12-29)
 
 * `dashboard-plugin 0.0.11` (tag `v0.0.11` sur `edc24e0`, Central `977aad9e-2461-41c5-8516-d13598c1296a` + Portal, propagation 200) ; `planner-plugin 0.0.3` (bump `909e19a`, tag `v0.0.3`, Central `4e92fa93-f17a-41fa-90a5-d204674ee283` + Portal, propagation 200, purge POM stale jackson 2.18.2).

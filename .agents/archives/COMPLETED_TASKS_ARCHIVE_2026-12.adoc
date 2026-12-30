@@ -642,3 +642,11 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * `workspace-bom/catalog 0.0.274` (commit `708dfc9`, tag `v0.0.274`, Central `4d12e4b9`, propagation 200) ; lock `5fc45df` ; gardes vertes.
 * Allowlist thymeleaf retirée ; CVE scan `failOn=any` = 100 composants / 3 vulnérables / 0 bloquant.
 * Rapport `.agents/sessions/468-train-0.0.274-batch1.adoc`.
+
+== Session 469 (2026-12-30) — Train 0.0.275 (batch 2 GBL-030)
+
+* `capsule-plugin 0.0.29` (tag `v0.0.29`, Central `ee95c405` + Portal, propagation 200).
+* `hyperframes-plugin 0.0.27` (tag `v0.0.27`, Central `e090b4bb` + Portal, propagation 200).
+* `workspace-bom/catalog 0.0.275` (commit `1959533`, tag `v0.0.275`, Central `3f88c675`, propagation 200) ; lock `2d465c7` ; gardes vertes.
+* Allowlist jackson retirée ; CVE scan `failOn=any` = 98 composants / 2 vulnérables / 0 bloquant.
+* Rapport `.agents/sessions/469-train-0.0.275-batch2.adoc`.

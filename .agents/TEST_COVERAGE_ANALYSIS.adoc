@@ -734,3 +734,7 @@ Aucun test modifié. Gardes locales exécutées : `verifySourceManifest`,
 == Session 468 (2026-12-29) — Train 0.0.274 (batch 1 GBL-030)
 
 Aucun test modifié. Gardes locales vertes (tags 29/29, identité 19 repos, provenance 29, refs pinned, version pinned, channels). CI `scope=all` `52575891076` verte ; `scanReleaseCve -Pworkspace.cve.failOn=any` : 100 composants / 3 vulnérables / 0 bloquant.
+
+== Session 469 (2026-12-30) — Train 0.0.275 (batch 2 GBL-030)
+
+Aucun test modifié. Gardes locales vertes ; CI capsule `52674031369` et hyperframes `52675203671` vertes ; `scanReleaseCve -Pworkspace.cve.failOn=any` : 98 composants / 2 vulnérables / 0 bloquant.
