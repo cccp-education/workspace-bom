@@ -7,12 +7,29 @@ val buildConventions = providers.gradleProperty("build.conventions").getOrElse("
 require(buildConventions == "release" || buildConventions == "source") {
     "Unknown build.conventions '$buildConventions' (expected 'release' or 'source')"
 }
+// CNV-22 D1/D5 — profile resolution mirrors WorkspaceProfile.resolve:
+// -Pworkspace.profile > WORKSPACE_PROFILE > legacy -Pworkspace.mode=release > local.
+val workspaceProfileRaw =
+    providers.gradleProperty("workspace.profile").orNull
+        ?: providers.environmentVariable("WORKSPACE_PROFILE").orNull
+        ?: if (providers.gradleProperty("workspace.mode").orNull?.trim()?.lowercase() == "release") {
+            "release"
+        } else {
+            "local"
+        }
+val workspaceProfile = workspaceProfileRaw.trim().lowercase()
+require(workspaceProfile == "local" || workspaceProfile == "ci" || workspaceProfile == "release") {
+    "Unknown workspace profile '$workspaceProfileRaw'. Expected 'local', 'ci' or 'release' " +
+        "(-Pworkspace.profile=local|ci|release)."
+}
 if (buildConventions == "source") {
-    check(System.getenv("CI") != "true") {
-        "build.conventions=source is forbidden in CI: the authoritative build must use a published plugin"
+    check(workspaceProfile != "release") {
+        "build.conventions=source is forbidden in workspace.profile=release (CNV-22 D5): " +
+            "release consumes published artefacts only."
     }
-    check(providers.gradleProperty("workspace.mode").getOrElse("integration") != "release") {
-        "build.conventions=source is forbidden in a train (workspace.mode=release)"
+    check(System.getenv("CI") != "true" || workspaceProfile == "ci") {
+        "build.conventions=source is forbidden in CI unless workspace.profile=ci (CNV-22 D5): " +
+            "select the ci profile explicitly (WORKSPACE_PROFILE=ci or -Pworkspace.profile=ci)."
     }
     pluginManagement.includeBuild("../conventions-gradle/conventions-plugin")
 }

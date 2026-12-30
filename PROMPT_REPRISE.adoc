@@ -1,5 +1,11 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 476 — `settings.gradle.kts` racine aligné sur les profils workspace (CNV-22 D1/D5) (2026-12-30)
+
+* Résolution de profil miroir (`-Pworkspace.profile` > `WORKSPACE_PROFILE` > `-Pworkspace.mode=release` > `local`), validation `local|ci|release` ; gardes `build.conventions=source` alignées (interdit en `release` ; en CI seulement si profil `ci`).
+* Preuves locales : `./gradlew help` VERT ; `CI=true WORKSPACE_PROFILE=ci ./gradlew help -Pbuild.conventions=source` VERT ; `CI=true WORKSPACE_PROFILE=release ...` échoue attendu ; gardes provenance/catalogue/BOM vertes.
+* Aucun bump/publication ; surface consommateur **non**. Rapport `.agents/sessions/476-root-settings-workspace-profile-guard.adoc`.
+
 == Session 475 — Train `0.0.279` (release `conventions-plugin 0.0.61` + `dashboard-flow-plugin 0.0.1`) (2026-12-30)
 
 * `conventions-plugin 0.0.61` : commit `040c6a2`, CI `52734227769` verte,

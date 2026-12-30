@@ -746,3 +746,7 @@ Aucun test modifié. Gardes locales vertes ; CI plantuml `52682195044`, slider `
 == Session 471 (2026-12-30) — Train 0.0.277 (batch 4) + clôture GBL-030
 
 Aucun test modifié. Gardes locales vertes ; CI codex `52693655189` verte ; `scanReleaseCve` (`failOn=any` par défaut) : 100 composants / 0 vulnérable / 0 bloquant. Phase 0 audits read-only refactor BOM/Sonatype lancés en parallèle.
+
+== Session 476 (2026-12-30) — settings racine profils workspace
+
+Aucun test unitaire modifié. Preuves locales : `./gradlew help` VERT ; `CI=true WORKSPACE_PROFILE=ci ./gradlew help -Pbuild.conventions=source` VERT ; `CI=true WORKSPACE_PROFILE=release ...` échoue attendu ; gardes `verifySourceManifest`/`verifySourceRefsPinned`/`verifyVersionPinned`/`verifyCatalogueChannels`/`verifyBomChannel` vertes.

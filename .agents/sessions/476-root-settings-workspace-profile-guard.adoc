@@ -1,0 +1,39 @@
+= Session 476 — Alignement `workspace-bom/settings.gradle.kts` sur les profils workspace (CNV-22 D1/D5)
+:session: 476
+:date: 2026-12-30
+:borough: MEMPHIS — workspace-bom (N0)
+:type: correctif / profil workspace
+
+== Contexte
+
+Reliquat non commité après crash : le `settings.gradle.kts` racine de
+`workspace-bom` gardait l'ancien garde `build.conventions=source`
+(`CI != true` + `workspace.mode != release`) au lieu de la résolution de profil
+`local|ci|release` livrée dans `conventions-plugin 0.0.60/0.0.61`
+(`WorkspaceProfile`, `WorkspaceProfileGuard`, CNV-22 D1/D5).
+
+== Livré
+
+* `settings.gradle.kts` racine : ajout de la résolution de profil miroir de
+  `WorkspaceProfile.resolve` (`-Pworkspace.profile` > `WORKSPACE_PROFILE` >
+  `-Pworkspace.mode=release` > `local`), validation explicite
+  `local|ci|release`, et gardes alignées :
+  * `build.conventions=source` interdit en `release` ;
+  * `build.conventions=source` interdit en CI **sauf** `workspace.profile=ci`.
+* Preuves locales (Local = Build) :
+  * `./gradlew help` → VERT (défaut) ;
+  * `CI=true WORKSPACE_PROFILE=ci ./gradlew help -Pbuild.conventions=source` →
+    VERT ;
+  * `CI=true WORKSPACE_PROFILE=release ./gradlew help -Pbuild.conventions=source`
+    → échoue avec le message attendu
+    `build.conventions=source is forbidden in workspace.profile=release (CNV-22 D5)` ;
+  * gardes provenance : `verifySourceManifest` 30 OK,
+    `verifySourceRefsPinned` 30 OK, `verifyVersionPinned` OK,
+    `verifyCatalogueChannels` OK, `verifyBomChannel` OK.
+* Aucun bump, aucun tag, aucune publication ; surface consommateur modifiée ?
+  **non** (alignement garde de settings sur un profil déjà publié).
+
+== Clôture
+
+* Commit/push sur `main` ; CI manuelle `test.yml` (`scope=guards`) à suivre.
+* Rapport `.agents/sessions/476-root-settings-workspace-profile-guard.adoc`.
