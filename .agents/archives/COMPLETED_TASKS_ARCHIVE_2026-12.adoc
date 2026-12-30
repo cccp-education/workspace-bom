@@ -687,3 +687,14 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * `settings.gradle.kts` : résolution `workspace.profile` + gardes `build.conventions=source` alignées CNV-22 D1/D5.
 * Preuves locales (help/ci/source/release refusé) + gardes provenance/catalogue/BOM vertes ; aucun bump/publication.
 * Rapport `.agents/sessions/476-root-settings-workspace-profile-guard.adoc`.
+
+== Session 477 (2026-12-30) — Profils workspace local/ci : garde affiné + CI source-ci.yml verte
+
+* `settings.gradle.kts` aligné `WorkspaceProfileGuard` + CI `source-ci.yml` run `52761881991` SUCCESS (profil `ci`, 20 repos/30 alias, composite 28 builds, `workspaceAssemble` 2m27s, zéro test/check/kover/publish).
+* Aucun bump/publication/tag ; rapport `.agents/sessions/477-workspace-profiles-local-ci-validation.adoc`.
+
+== Session 478 (2026-12-30) — Exception office local-only + statuts GBL-021-2/3/4
+
+* Exception `office/` dans `.agents/AGENT.adoc` (commit `2f1ccf9`) : tout en local pour `office/`, règle `local` = compile/lint max, `ci` = CI uniquement.
+* GBL-021-2/3 CODE LIVRÉ local-first (source-only) ; GBL-021-4 ✅ TERMINÉ (5 dépôts restants clos : plantuml `52740058171`, bakery `52740063088`, hyperframes `52740067972`, video-kernel `52740073877`, slider `52740079135`).
+* Documentation seule ; rapport `.agents/sessions/478-office-exception-local-ci.adoc`.

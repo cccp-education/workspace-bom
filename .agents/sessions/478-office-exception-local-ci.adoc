@@ -1,0 +1,51 @@
+= Session 478 — Exception `office` local-only + statuts GBL-021-2/3/4 (clôture documentaire)
+:session: 478
+:date: 2026-12-30
+:borough: MEMPHIS — workspace-bom (N0)
+:type: documentation / gouvernance
+
+== Contexte
+
+Les commits `2f1ccf9` (exception `office` dans `.agents/AGENT.adoc`) et
+`d9a8740` (statuts GBL-021-2/3 local-first dans `BACKLOG.adoc`) sont postérieurs
+à la dernière clôture `S-475`/`S-476` ; le rapport `S-477` existait mais
+`.agents/INDEX.adoc` et `.agents/SESSIONS_HISTORY.adoc` étaient encore à `S-476`.
+Cette session de clôture documentaire synchronise l'ensemble, sans code, test
+local, bump, publication ni tag.
+
+== Règle pilote (rappel)
+
+* Profil `local` : maximum `compile`/`lint` en session locale ; jamais
+  `assemble`, `workspaceAssemble`, `workspaceMaterializeSources`,
+  `workspaceComposite`, `workspaceTrain` réel, ni `test`/`check`.
+* Profil `ci` : CI uniquement (`source-ci.yml`, `WORKSPACE_PROFILE=ci`), jamais
+  simulé en local.
+* **Exception `office/`** : pour `office/` (sites, métiers), tout se fait en
+  local — compilation, tests, `check`, validation — car la CI `office` est
+  bloquée par la facturation GitHub Actions ; exception limitée à `office/`.
+* **GBL-021-2/3 local-first** : code livré côté `conventions` (S-113/S-114,
+  source-only, preuves locales) ; aucun bump/publication distante, aucun test
+  local sur ce delta.
+* **GBL-021-4 CI scopée** : ✅ TERMINÉ — 5 dépôts restants clos avec runs verts
+  `plantuml` `52740058171`, `bakery` `52740063088`, `hyperframes` `52740067972`,
+  `video-kernel` `52740073877`, `slider` `52740079135`.
+
+== Livré dans la session (documentation seule)
+
+* Création du présent rapport de session.
+* Synchronisation `BACKLOG.adoc` (en-tête + statuts GBL-021-2/3/4 sans faux
+  statut de publication distante), `PROMPT_REPRISE.adoc`,
+  `.agents/INDEX.adoc` (S-477 et S-478), `.agents/SESSIONS_HISTORY.adoc`
+  (S-477 et S-478), archive mensuelle.
+* Vérification de cohérence : exception `office` identique dans
+  `conventions-plugin/AGENT.adoc` (`478bc38`) et `workspace-bom/.agents/AGENT.adoc`
+  (`2f1ccf9`), alignée sur le runbook `WORKSPACE_PROFILES_RUNBOOK.adoc`.
+
+== Limites / reste
+
+* GBL-021-2 : train multi-build réel non exécuté (preuves locales authority).
+* GBL-021-3 : rollout des `surface.txt` par borough restant.
+* CNV-25 : rollout des `settings.gradle.kts` restants et adoption
+  `verifyWorkspaceBomPin`/`workspaceRefreshLocks` sur GO.
+* Aucun test local, aucune CI déclenchée (session documentaire).
+* Surface consommateur modifiée ? **non** (docs only).

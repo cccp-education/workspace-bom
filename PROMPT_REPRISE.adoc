@@ -1,5 +1,13 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 478 — Exception `office` local-only + statuts GBL-021-2/3/4 (clôture documentaire) (2026-12-30)
+
+* Exception `office/` consignée dans `.agents/AGENT.adoc` (commit `2f1ccf9`, miroir conventions `478bc38`) : pour `office/` tout en local (compilation, tests, `check`, validation), CI bloquée facturation ; exception limitée à `office/`, jamais étendue aux autres boroughs.
+* Règle `local`/`ci` rappelée : `local` = `compile`/`lint` maximum, `ci` = CI uniquement (`source-ci.yml`, `WORKSPACE_PROFILE=ci`) ; jamais simulé en local.
+* `BACKLOG.adoc` : GBL-021-2/3 confirmés **CODE LIVRÉ local-first (source-only, preuves locales S-113/S-114, aucun bump/publication distante, aucun test local)** ; **GBL-021-4 ✅ TERMINÉ** — 5 dépôts restants clos avec runs verts `plantuml` `52740058171`, `bakery` `52740063088`, `hyperframes` `52740067972`, `video-kernel` `52740073877`, `slider` `52740079135` ; clôtures `conventions` S-115 / `workspace-bom` S-478 / boroughs.
+* Synchronisation `PROMPT_REPRISE`, `.agents/INDEX.adoc` (S-477 + S-478), `.agents/SESSIONS_HISTORY.adoc` (S-477 + S-478), archive ; rapport `.agents/sessions/478-office-exception-local-ci.adoc`.
+* Aucun code, aucun test local, aucun bump/publication/tag ; surface consommateur **non**.
+
 == Session 477 — Profils workspace `local`/`ci` : garde affiné + CI `source-ci.yml` verte (2026-12-30)
 
 * `settings.gradle.kts` : garde `build.conventions=source` aligné sur `WorkspaceProfileGuard`/`workspace-init.gradle.kts` (validation `workspace.mode`, refus en `release` et en train `workspace.mode=release`, source sous `CI=true` seulement si `workspace.profile=ci`, `CI` insensible à la casse, valeurs inconnues refusées).
