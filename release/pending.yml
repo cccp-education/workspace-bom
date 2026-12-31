@@ -1,11 +1,11 @@
 version: 1
 # GBL-022 — bump intent. The catalogue may declare these versions only
 # once the train has published them and awaitPropagation proved them (D22).
-reason: "S-110 pins BOM + S-111 Central Portal (conventions-plugin 0.0.61)"
+reason: "surface change"
 artifacts:
   conventions-plugin:
-    from: 0.0.60
-    to: 0.0.61
+    from: 0.0.61
+    to: 0.0.62
   workspace-bom:
-    from: 0.0.278
-    to: 0.0.279
+    from: 0.0.279
+    to: 0.0.280
