@@ -1,0 +1,24 @@
+= Session 486 — Train `0.0.281` (`dashboard-plugin 0.0.12` + `dashboard-flow-plugin 0.0.2`)
+
+:date: 2026-12-31
+:statut: ✅ TRAIN PUBLIÉ (Central + Portal, GO pilote explicite)
+
+* `dashboard-plugin 0.0.12` : `publishToMavenLocal` + Central
+  (`publishAggregationToCentralPortal -Pversion=0.0.12`) + Portal
+  (`publishPlugins`), propagation 200 (POM/JAR + marker), tag `v0.0.12`
+  (commit `8b95d91`), CI `Lint` verte.
+* `dashboard-flow-plugin 0.0.2` : correctif de dérivation de version commité
+  (`0698e98`), CI `ci.yml` run `52988396765` **success**, Central bundle
+  **`2707b69e-7194-452c-8fff-49b3f73923e7`** + Portal, propagation 200
+  (POM/JAR), tag `v0.0.2`.
+* `workspaceBump` : `dashboard-plugin 0.0.12`, `dashboard-flow-plugin 0.0.2`,
+  `workspace-bom 0.280 → 0.281` (commit `18f533f`), tag annoté `v0.0.281`.
+* BOM + catalogue `0.0.281` : Central bundle
+  **`cfef8802-0582-4abd-af83-f1f1ca1e30d6`** (AUTOMATIC), propagation 200
+  (POM, `.toml`, `.module`).
+* `workspaceTrainPlan -Pworkspace.train=0.0.281` (30 artefacts) +
+  `workspaceLock` ; `release/release.lock.yml` + `sources.lock.yml` commit
+  **`4978013`** ; gardes vertes : `train-tags` 30/30, `train-tags-remote` 20
+  repos, `TRAIN LOCK OK 30`, `TAG COMMIT OK 20 repos`, `SOURCES LOCK OK 30`,
+  `VERSION PINNED OK`, `CATALOGUE OK`, `BOM OK`.
+* Aucun test local, zéro secret, zéro Python.

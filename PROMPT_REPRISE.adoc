@@ -1,5 +1,12 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 486 — Train `0.0.281` (`dashboard-plugin 0.0.12` + `dashboard-flow-plugin 0.0.2`) (2026-12-31)
+
+* `dashboard-plugin 0.0.12` : Central + Portal, propagation 200, tag `v0.0.12` (commit `8b95d91`).
+* `dashboard-flow-plugin 0.0.2` : correctif version `0698e98`, CI `52988396765` success, Central bundle `2707b69e-7194-452c-8fff-49b3f73923e7` + Portal, propagation 200, tag `v0.0.2`.
+* Train `0.0.281` : `workspaceBump` commit `18f533f`, tag `v0.0.281`, Central BOM+catalogue bundle `cfef8802-0582-4abd-af83-f1f1ca1e30d6`, propagation 200, `workspaceTrainPlan` 30 artefacts + `workspaceLock`, lock commit `4978013`, gardes vertes (`TRAIN LOCK OK 30`, `TAG COMMIT OK 20 repos`, `SOURCES LOCK OK 30`, `VERSION PINNED OK`, `CATALOGUE OK`, `BOM OK`).
+* Aucun test local, zéro secret, zéro Python. Rapport `.agents/sessions/486-train-0.0.281-dashboard-plugin-dashboard-flow.adoc`.
+
 == Session 485 — Train `0.0.280` (release `conventions-plugin 0.0.62`) (2026-12-31)
 
 * GO pilote explicite : `conventions-plugin 0.0.62` (commit `20089f9`, CI `52982515734` success, Central bundle `c63188e8-abe7-4336-8364-f929465e9134` + Portal, propagation 200, tag `v0.0.62`).
