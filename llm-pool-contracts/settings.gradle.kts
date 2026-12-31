@@ -14,11 +14,11 @@ plugins {
     // JitPack shim are supplied by the shared settings plugin (data below).
     // CNV-25 — Central Portal publication is applied and configured by the
     // shared settings plugin (no local settings block).
-    id("education.cccp.build.workspace").version("0.0.61")
+    id("education.cccp.build.workspace").version("0.0.62")
 }
 
 workspaceConventions {
-    catalogVersion = "0.0.269"
+    catalogVersion = "0.0.281"
     jitpackCatalogVersion = "0.0.136"
     jitpackConventionsVersion = "0.0.19"
     projectName = "llm-pool-contracts"

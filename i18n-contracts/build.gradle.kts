@@ -1,3 +1,4 @@
+import build.workspace.WorkspaceCatalogCoordinates
 import java.time.Duration
 
 plugins {
@@ -11,7 +12,18 @@ plugins {
 group = "education.cccp"
 version = providers.gradleProperty("version").getOrElse("0.0.5")
 
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom
+            .get(),
+    )
+
 dependencies {
+    testImplementation(platform(workspaceBomPlatform))
+    testRuntimeOnly(platform(workspaceBomPlatform))
+
     implementation(kotlin("stdlib"))
 
     // MEM-3.5 — the N0 BDD suite (`i18n_contracts.feature`) mirrors the sibling
