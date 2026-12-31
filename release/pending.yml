@@ -3,9 +3,12 @@ version: 1
 # once the train has published them and awaitPropagation proved them (D22).
 reason: "surface change"
 artifacts:
-  conventions-plugin:
-    from: 0.0.61
-    to: 0.0.62
+  dashboard-flow-plugin:
+    from: 0.0.1
+    to: 0.0.2
+  dashboard-plugin:
+    from: 0.0.11
+    to: 0.0.12
   workspace-bom:
-    from: 0.0.279
-    to: 0.0.280
+    from: 0.0.280
+    to: 0.0.281

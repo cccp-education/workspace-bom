@@ -1,6 +1,6 @@
 [versions]
 # ── Workspace BOM shared versions ─────────────────────────────────────────────
-workspace-bom = "0.0.280"
+workspace-bom = "0.0.281"
 
 # ── Kotlin ────────────────────────────────────────────────────────────────────
 kotlin = "2.5.0"
@@ -57,8 +57,8 @@ readme-plugin = "0.0.2"
 hyperframes-plugin = "0.0.27"
 image-plugin = "0.0.2"
 graphify-plugin = "0.0.5"
-dashboard-plugin = "0.0.11"
-dashboard-flow-plugin = "0.0.1"
+dashboard-plugin = "0.0.12"
+dashboard-flow-plugin = "0.0.2"
 api-key-pool-plugin = "0.0.2"
 codebase-plugin = "0.0.20"
 container-provision-plugin = "0.0.2"
