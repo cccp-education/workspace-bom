@@ -744,3 +744,18 @@ active. L'archivage évite de rejouer un train déjà effectué.
 * GO pilote local-only : `workspaceProposeTrain` → `workspaceBump` (`3 artefact(s)`, catalogues + `pending.yml`, `verifyVersionPinned` OK) ; train local autorité `workspace-bom`/`workspace-catalog` `0.0.280` en `mavenLocal` (`1 published`) ; refus `target=central` prouvé.
 * Candidats : gates vertes (`verifyCentralPortalCentralized`, `verifyWorkspaceBomPin` `expected '0.0.280'`), `publishToMavenLocal` `CI=true` OK (`0.0.12`/`0.0.2` + markers, 0 `.asc`) ; version flow dérivée de `ws.versions.dashboard.flow.plugin` (anti-pattern version en dur refusé).
 * Train local global `0 published, 3 already local` (idempotent) ; édits version/lock revertis après preuve ; aucune publication distante, aucun tag, aucun test local ; **surface consommateur oui** → GO distant à décider. Rapport `.agents/sessions/484-release-train-local-dashboard-plugin-dashboard-flow.adoc`.
+
+== Session 485 (2026-12-31) — Train `0.0.280` (release `conventions-plugin 0.0.62`)
+
+* `conventions-plugin 0.0.62` (commit `20089f9`, CI `52982515734`, Central bundle `c63188e8-abe7-4336-8364-f929465e9134` + Portal, propagation 200, tag `v0.0.62`).
+* Train `0.0.280` : `workspaceBump` `4af45a7`, tag `v0.0.280`, Central BOM+catalogue `7dece7f9-02ae-4906-9156-2caeadca2190`, lock `b117881`, gardes vertes. Rapport `.agents/sessions/485-train-0.0.280-conventions-0.0.62.adoc`.
+
+== Session 486 (2026-12-31) — Train `0.0.281` (`dashboard-plugin 0.0.12` + `dashboard-flow-plugin 0.0.2`)
+
+* `dashboard-plugin 0.0.12` et `dashboard-flow-plugin 0.0.2` publiés Central + Portal, propagation 200, tags `v0.0.12` / `v0.0.2`.
+* `workspaceBump` `18f533f`, tag `v0.0.281`, Central BOM+catalogue bundle `cfef8802-0582-4abd-af83-f1f1ca1e30d6`, lock `4978013`, gardes vertes. Rapport `.agents/sessions/486-train-0.0.281-dashboard-plugin-dashboard-flow.adoc`.
+
+== Session 487 (2026-12-31) — Rollout contrats N0 catalogue `0.0.281` + clôture train `0.0.281`
+
+* 10 contrats N0 : settings plugin `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281`, locks rafraîchis, plateforme channel-aware `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ajoutée pour `verifyWorkspaceBomPin` ; `compileKotlin`/`ktlintCheck` VERTS ; commit `eab584d`.
+* Clôture documentaire (train `0.0.281` + rollout) ; aucun code/test local, zéro secret. Rapport `.agents/sessions/487-contracts-rollout-0.0.281-train-0.0.281.adoc`.

@@ -1,0 +1,29 @@
+= Session 487 — Rollout contrats N0 catalogue 0.0.281 + clôture train 0.0.281
+
+:date: 2026-12-31
+:statut: ✅ TERMINÉE
+:surface_consommateur: non
+
+== Train `0.0.281` (clôture S-486)
+
+* `dashboard-plugin 0.0.12` + `dashboard-flow-plugin 0.0.2` publiés (Central + Portal, propagation 200, tags `v0.0.12` / `v0.0.2`).
+* `workspaceBump` : `workspace-bom 0.0.280 → 0.0.281` (commit `18f533f`), tag annoté `v0.0.281`.
+* BOM + catalogue `0.0.281` : Central bundle `cfef8802-0582-4abd-af83-f1f1ca1e30d6` (AUTOMATIC), propagation 200.
+* `workspaceTrainPlan` (30 artefacts) + `workspaceLock` ; `release/release.lock.yml` + `sources.lock.yml` commit `4978013` ; gardes vertes (`TRAIN LOCK OK 30`, `TAG COMMIT OK 20 repos`, `SOURCES LOCK OK 30`, `VERSION PINNED OK`, `CATALOGUE OK`, `BOM OK`).
+
+== Rollout des 10 contrats N0 (commit `eab584d`)
+
+* Sous-builds : `agent-contracts`, `catalog-contracts`, `codebase-contracts`, `i18n-contracts`, `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`, `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`.
+* Settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62` ; `catalogVersion` `0.0.279 → 0.0.281` (les 10 `settings.gradle.kts`).
+* Locks rafraîchis (`gradle.lockfile` + `settings-gradle.lockfile`, `workspace-bom` `0.279 → 0.281`).
+* Déclaration de plateforme channel-aware `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ajoutée dans chaque `build.gradle.kts` pour satisfaire `verifyWorkspaceBomPin`.
+* `compileKotlin` / `ktlintCheck` VERTS.
+* Gouvernance des contrats : seul `agent-contracts` possède un dossier `.agents/` (note ajoutée à son `SESSIONS_HISTORY.adoc`) ; les 9 autres n'ont pas de gouvernance locale — consignation centralisée dans le présent rapport.
+
+== Portée
+
+* Clôture documentaire uniquement : aucun code/build modifié, aucun test local, zéro secret, zéro Python.
+
+== Rapport
+
+* `.agents/sessions/487-contracts-rollout-0.0.281-train-0.0.281.adoc`

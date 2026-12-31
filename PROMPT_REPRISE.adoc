@@ -1,5 +1,16 @@
 = PROMPT_REPRISE — MEMPHIS (workspace-bom)
 
+== Session 487 (TERMINÉE) — Rollout contrats N0 catalogue 0.0.281 + clôture train 0.0.281 (2026-12-31)
+
+* 10 contrats N0 (`agent-contracts`, `catalog-contracts`, `codebase-contracts`, `i18n-contracts`, `llm-pool-contracts`, `ocr-contracts`, `opencode-session-contracts`, `pipeline-contracts`, `plantuml-contracts`, `runtime-contracts`) : settings plugin `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281`, locks rafraîchis, plateforme channel-aware `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ajoutée pour satisfaire `verifyWorkspaceBomPin` ; `compileKotlin` / `ktlintCheck` VERTS ; commit `eab584d`.
+* Train `0.0.281` : `dashboard-plugin 0.0.12` + `dashboard-flow-plugin 0.0.2`, `workspaceBump` commit `18f533f`, tag `v0.0.281`, Central bundle `cfef8802-0582-4abd-af83-f1f1ca1e30d6`, lock commit `4978013`, gardes vertes. Rapport `.agents/sessions/487-contracts-rollout-0.0.281-train-0.0.281.adoc` (détail S-486 : `.agents/sessions/486-train-0.0.281-dashboard-plugin-dashboard-flow.adoc`).
+* Aucun code/build modifié en clôture, aucun test local, zéro secret.
+
+== Prochaine session — 488 (2026-12-31)
+
+* Aucun EPIC ouvert ; maintenance/rollout à la demande du pilote.
+* Suite éventuelle : activation durable des gardes opt-in (décision pilote).
+
 == Session 486 — Train `0.0.281` (`dashboard-plugin 0.0.12` + `dashboard-flow-plugin 0.0.2`) (2026-12-31)
 
 * `dashboard-plugin 0.0.12` : Central + Portal, propagation 200, tag `v0.0.12` (commit `8b95d91`).
