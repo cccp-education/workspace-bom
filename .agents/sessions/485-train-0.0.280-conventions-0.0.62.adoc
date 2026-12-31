@@ -1,0 +1,21 @@
+= Session 485 — Train `0.0.280` (release `conventions-plugin 0.0.62`)
+
+:date: 2026-12-31
+:statut: ✅ TRAIN PUBLIÉ (Central, GO pilote explicite)
+
+* `conventions-plugin 0.0.62` publié Central bundle
+  `c63188e8-abe7-4336-8364-f929465e9134` + Portal, propagation 200, tag
+  `v0.0.62` (commit `20089f9`).
+* Re-pin `build.sources 0.0.61 → 0.0.62` ; `workspaceBump` : `WORKSPACE BUMP OK:
+  2 artefact(s)` — `conventions-plugin 0.0.62`, `workspace-bom 0.280`, commit
+  `4af45a7`, tag annoté `v0.0.280` poussé.
+* BOM + catalogue `0.0.280` : Central bundle nmcp
+  `7dece7f9-02ae-4906-9156-2caeadca2190` (AUTOMATIC), propagation 200 (POM,
+  `.toml`, `.module`).
+* `workspaceTrainPlan -Pworkspace.train=0.0.280` : 30 artefacts ; `workspaceLock`
+  30 refs ; `release/release.lock.yml` + `sources.lock.yml` commit `b117881`.
+* Gardes vertes : `ci/train-tags.sh` 30/30, `ci/train-tags-remote.sh` 20 repos,
+  `verifyTrainLockMatchesTags` TRAIN LOCK OK 30, `verifyTagCommitIdentity` 20
+  repos, `verifySourceManifest`/`verifySourceRefsPinned`, `verifyVersionPinned`,
+  `verifyCatalogueChannels`, `verifyBomChannel`.
+* Aucun test local, zéro secret, zéro Python.
